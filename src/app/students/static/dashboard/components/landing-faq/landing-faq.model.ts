@@ -1,50 +1,138 @@
-export interface FaqItem {
-  id: string;
-  num: string;
-  question: string;
-  answer: string;
-  tag?: string;
+export type FaqCategory = 'services' | 'countries' | 'student-life';
+
+export interface FaqCategoryTab {
+  id: FaqCategory;
+  label: string;
 }
 
-export const FAQ_ITEMS: FaqItem[] = [
+export interface FaqItem {
+  id: string;
+  category: FaqCategory;
+  question: string;
+  answer: string;
+}
+
+export const FAQ_CATEGORIES: readonly FaqCategoryTab[] = [
+  { id: 'services', label: 'Our Services' },
+  { id: 'countries', label: 'Countries' },
+  { id: 'student-life', label: 'Student Life' },
+];
+
+export const FAQ_ITEMS: readonly FaqItem[] = [
+  // ==========================================
+  // TAB 1: OUR SERVICES
+  // ==========================================
   {
-    id: 'faq-1',
-    num: '01',
-    tag: 'NEET & Eligibility',
-    question: 'Is qualifying NEET mandatory to study MBBS abroad?',
+    id: 'services-1',
+    category: 'services',
+    question: 'How does MBBS.NET handle the MBBS admission process?',
     answer:
-      'Yes. Under National Medical Commission (NMC) regulations, Indian students must qualify for NEET-UG to be eligible to practice in India upon graduation. In addition, you need at least 50% aggregate marks in Physics, Chemistry, and Biology (PCB) in Class 12.',
+      'We manage your entire admission in 5 clear steps: eligibility check, university shortlisting, document apostille & translation, official university admission letter, and visa stamping with escorted airport departure.',
   },
   {
-    id: 'faq-2',
-    num: '02',
-    tag: 'Degree Validity',
-    question: 'Will my foreign medical degree be valid in India?',
+    id: 'services-2',
+    category: 'services',
+    question: 'Does MBBS.NET charge any consultancy or agent fees?',
     answer:
-      'Yes, as long as your university satisfies NMC Foreign Medical Graduate Licentiate (FMGL) regulations: an English-medium curriculum, at least 54 months of medical coursework followed by a 12-month clinical internship, and a license to practice in the host country.',
+      'No. Profile evaluation, university shortlisting, and counseling are 100% free. Tuition fees are paid directly to the university official bank account with zero donation and no hidden agent commissions.',
   },
   {
-    id: 'faq-3',
-    num: '03',
-    tag: 'Budget & Costs',
-    question: 'What is the realistic total cost of studying medicine abroad?',
+    id: 'services-3',
+    category: 'services',
+    question: 'Do you provide assistance with securing education loans?',
     answer:
-      'Total tuition fees typically range between ₹15 Lakhs and ₹45 Lakhs across the full 5-6 year course, depending on the country. Living expenses, including hostel accommodation, meals, and health insurance, generally add ₹1.5L to ₹3L per year.',
+      'Yes. We assist with education loans through leading nationalized banks (including SBI and Canara Bank) and the Vidya Lakshmi portal, issuing official university bonafide certificates for pre-visa loan sanction.',
   },
   {
-    id: 'faq-4',
-    num: '04',
-    tag: 'Safety & Campus Life',
-    question: 'How safe are foreign universities for Indian students?',
+    id: 'services-4',
+    category: 'services',
+    question: 'Is an in-person visit required to complete the admission?',
     answer:
-      'Reputable medical universities provide 24/7 campus security, secure international hostels, on-site Indian mess facilities, and active Indian student communities. MBBS.NET helps you review verified safety ratings and student experiences before deciding.',
+      'No. The complete process—from document submission to university offer letters and visa delivery—can be completed 100% online through our portal. In-person consultations are also available at our regional centers.',
   },
   {
-    id: 'faq-5',
-    num: '05',
-    tag: 'Platform & Guidance',
-    question: 'How does MBBS.NET help me choose and apply?',
+    id: 'services-5',
+    category: 'services',
+    question: 'Are all partner universities NMC and WHO compliant?',
     answer:
-      'MBBS.NET provides verified university profiles, transparent fee comparisons, direct regulatory checks, and personalized admission guidance—empowering you with an unbiased, direct application pathway without inflated agent commissions.',
+      'Yes. Every partner university is listed in WDOMS and complies with NMC FMGL 2021 regulations: a 54-month medical course, 12-month clinical internship, 100% English medium, and host-country practice rights.',
+  },
+
+  // ==========================================
+  // TAB 2: COUNTRIES
+  // ==========================================
+  {
+    id: 'countries-1',
+    category: 'countries',
+    question: 'Which are the top countries for studying MBBS abroad?',
+    answer:
+      'Georgia, Russia, Uzbekistan, Kazakhstan, and Romania are the most preferred destinations, offering 100% English-medium programs, high safety rankings, affordable government tuition, and large Indian student communities.',
+  },
+  {
+    id: 'countries-2',
+    category: 'countries',
+    question: 'What is the total budget needed for a 6-year MBBS abroad?',
+    answer:
+      'Total 6-year tuition packages range from ₹15 Lakhs to ₹36 Lakhs depending on the country. Living expenses (hostel accommodation, Indian food, and medical insurance) typically average ₹1.5L to ₹2.5L per year.',
+  },
+  {
+    id: 'countries-3',
+    category: 'countries',
+    question: 'Is the medium of instruction 100% in English?',
+    answer:
+      'Yes. All lectures, lab practicals, textbooks, and exams are conducted 100% in English. Universities teach conversational local language as a supplementary subject solely for hospital patient interaction during clinical years.',
+  },
+  {
+    id: 'countries-4',
+    category: 'countries',
+    question: 'Is NEET qualification mandatory, and what is its validity?',
+    answer:
+      'Yes. Qualifying NEET-UG is strictly mandatory as per NMC guidelines to study medicine abroad. Your NEET-UG qualification remains officially valid for 3 consecutive academic years from the result declaration date.',
+  },
+  {
+    id: 'countries-5',
+    category: 'countries',
+    question: 'Will the foreign MBBS degree allow me to practice in the host country?',
+    answer:
+      'Yes. In strict compliance with NMC FMGL 2021 Regulation 4(d), our partner universities award an MD/MBBS degree that grants full legal eligibility to register and practice medicine in the host country.',
+  },
+
+  // ==========================================
+  // TAB 3: STUDENT LIFE
+  // ==========================================
+  {
+    id: 'student-life-1',
+    category: 'student-life',
+    question: 'Are Indian food and campus hostels available?',
+    answer:
+      'Yes. Universities provide secure campus hostels with Wi-Fi and central heating, along with dedicated on-campus Indian messes serving fresh North and South Indian vegetarian and non-vegetarian meals daily.',
+  },
+  {
+    id: 'student-life-2',
+    category: 'student-life',
+    question: 'How does MBBS.NET assist students during travel and arrival?',
+    answer:
+      'We arrange escorted batch flights from major Indian airports with an MBBS.NET representative. On arrival, our local team handles airport pickup, university hostel check-in, local SIM cards, and biometric residence permits.',
+  },
+  {
+    id: 'student-life-3',
+    category: 'student-life',
+    question: 'How safe are overseas campuses for Indian students?',
+    answer:
+      'Campuses maintain 24/7 CCTV surveillance, biometric hostel entry, resident wardens, and zero-tolerance anti-ragging policies. Local Indian student associations and Indian embassy helplines provide continuous support.',
+  },
+  {
+    id: 'student-life-4',
+    category: 'student-life',
+    question: 'Is coaching for India NExT and USMLE provided?',
+    answer:
+      'Yes. Partner universities integrate NExT (FMGE) and USMLE coaching into the curriculum from Year 2 onwards, supported by top Indian clinical question banks and faculty-led mock tests.',
+  },
+  {
+    id: 'student-life-5',
+    category: 'student-life',
+    question: 'What support is provided in case of a medical emergency?',
+    answer:
+      'All students receive comprehensive international health insurance covering outpatient care and hospitalization. On-campus medical clinics and 24/7 MBBS.NET local student coordinators provide immediate assistance.',
   },
 ];

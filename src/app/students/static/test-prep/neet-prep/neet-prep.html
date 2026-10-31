@@ -1,0 +1,806 @@
+<div class="test-prep-page neet-page">
+  <!-- Hero Section -->
+  <section class="prep-hero-section">
+    <div class="prep-container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span>NATIONAL ELIGIBILITY CUM ENTRANCE TEST (UG) 2026</span>
+          </div>
+
+          <h1 class="hero-title">
+            Master NEET UG 2026 with <span class="highlight-lime">High-Yield NCERT Practice</span> & Rank Analytics
+          </h1>
+
+          <p class="hero-desc">
+            Complete exam preparation for Physics, Chemistry, and Biology. Solve 15+ years of solved papers, practice timed chapter sprints, and benchmark your score for top medical colleges in India and NMC-approved universities abroad.
+          </p>
+
+          <div class="hero-actions">
+            <a routerLink="/dynamic/neet" class="btn-primary-prep">
+              <span>Start Free Practice Test</span>
+              <app-icon name="arrow-right" [size]="16" />
+            </a>
+            <button type="button" (click)="openCallbackModal()" class="btn-secondary-prep">
+              <app-icon name="chat" [size]="16" />
+              <span>Talk to an Academic Advisor</span>
+            </button>
+          </div>
+
+          <!-- Quick Stat Spec Cards -->
+          <div class="hero-stats-row">
+            <div class="stat-pill">
+              <strong>720</strong>
+              <span>Total Marks</span>
+            </div>
+            <div class="stat-pill">
+              <strong>200 Mins</strong>
+              <span>Exam Duration</span>
+            </div>
+            <div class="stat-pill">
+              <strong>180 / 200</strong>
+              <span>Questions to Attempt</span>
+            </div>
+            <div class="stat-pill">
+              <strong>3 Years</strong>
+              <span>Abroad Validity</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Visual: Executive Score Matrix & Dual-Track Gateway -->
+        <div class="hero-visual-col">
+          <div class="score-matrix-card">
+            <div class="card-glass-header">
+              <div class="matrix-badge">
+                <span class="pulse-lime"></span>
+                <span>NEET 2026 SCORE MATRIX</span>
+              </div>
+              <span class="exam-tag">NTA Pattern · 720M</span>
+            </div>
+
+            <div class="matrix-subject-bars">
+              <!-- Biology -->
+              <div class="subject-bar-item">
+                <div class="bar-labels">
+                  <span class="subject-name">Biology (Botany + Zoology)</span>
+                  <span class="subject-marks">360 / 720 Marks <span class="pct-pill">50%</span></span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill bio-fill" style="width: 50%;"></div>
+                </div>
+              </div>
+
+              <!-- Chemistry -->
+              <div class="subject-bar-item">
+                <div class="bar-labels">
+                  <span class="subject-name">Chemistry (Physical, Org, Inorg)</span>
+                  <span class="subject-marks">180 / 720 Marks <span class="pct-pill">25%</span></span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill chem-fill" style="width: 25%;"></div>
+                </div>
+              </div>
+
+              <!-- Physics -->
+              <div class="subject-bar-item">
+                <div class="bar-labels">
+                  <span class="subject-name">Physics (Mechanics, Modern, Elec)</span>
+                  <span class="subject-marks">180 / 720 Marks <span class="pct-pill">25%</span></span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill phys-fill" style="width: 25%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dual Admissions Gateway Box -->
+            <div class="matrix-cutoffs-box">
+              <div class="cutoff-item">
+                <span class="cutoff-lbl">India Govt Medical Colleges</span>
+                <strong class="cutoff-val">650+ Target Score</strong>
+                <span class="cutoff-sub">AIIMS, JIPMER & State Govt Quota</span>
+              </div>
+              <div class="cutoff-item highlight-gateway">
+                <span class="cutoff-lbl">Global MBBS Universities</span>
+                <strong class="cutoff-val">137+ Qualifying Score</strong>
+                <span class="cutoff-sub">NMC & WHO Approved (50th %ile)</span>
+              </div>
+            </div>
+
+            <!-- Accreditation Guarantee Footer Strip -->
+            <div class="matrix-footer-strip">
+              <span class="strip-icon">&#10003;</span>
+              <span>Qualifying NEET unlocks admissions in NMC & WHO approved global universities.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick 4-Step Process Pipeline: Making the process crystal clear upfront -->
+      <div class="hero-process-pipeline" aria-label="NEET Preparation to Admission Process">
+        <div class="pipeline-header">
+          <div class="pipeline-title-group">
+            <span class="pipeline-eyebrow">YOUR PREPARATION ROADMAP</span>
+            <h3 class="pipeline-heading">4-Step Pathway: From High-Yield Drills to Medical College Admission</h3>
+          </div>
+          <span class="pipeline-badge">
+            <span class="pipeline-dot"></span>
+            Official NMC & NTA Aligned
+          </span>
+        </div>
+
+        <div class="pipeline-steps-grid">
+          <!-- Step 1 -->
+          <div class="pipeline-step-item">
+            <div class="step-badge-wrap">
+              <span class="step-pill-num">01</span>
+              <span class="step-phase-tag">PRACTICE</span>
+            </div>
+            <h4 class="step-card-title">NCERT Chapter Drills</h4>
+            <p class="step-card-desc">Master 24 high-yield chapters that account for over 70% of questions in the actual exam.</p>
+            <div class="step-footer-metric">
+              <span class="metric-icon">&#9733;</span>
+              <span>70%+ Exam Weightage</span>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="pipeline-step-item">
+            <div class="step-badge-wrap">
+              <span class="step-pill-num">02</span>
+              <span class="step-phase-tag">SPEED & MOCKS</span>
+            </div>
+            <h4 class="step-card-title">Timed PYQ Sprints</h4>
+            <p class="step-card-desc">Solve 15+ years of solved papers in timed 45-minute blocks under real NTA conditions.</p>
+            <div class="step-footer-metric">
+              <span class="metric-icon">&#9733;</span>
+              <span>45-Min Sprints</span>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="pipeline-step-item">
+            <div class="step-badge-wrap">
+              <span class="step-pill-num">03</span>
+              <span class="step-phase-tag">BENCHMARK</span>
+            </div>
+            <h4 class="step-card-title">Dual Cutoff Gateway</h4>
+            <p class="step-card-desc">Benchmark against 650+ for India Govt seats or 137+ for NMC-approved global MBBS seats.</p>
+            <div class="step-footer-metric">
+              <span class="metric-icon">&#9733;</span>
+              <span>650+ India / 137+ Global</span>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="pipeline-step-item">
+            <div class="step-badge-wrap">
+              <span class="step-pill-num">04</span>
+              <span class="step-phase-tag">ADMISSIONS</span>
+            </div>
+            <h4 class="step-card-title">1-on-1 Seat Allotment</h4>
+            <p class="step-card-desc">Direct strategy session with top doctors and academic counselors on WhatsApp or phone.</p>
+            <div class="step-footer-metric">
+              <span class="metric-icon">&#9733;</span>
+              <span>15-Min Response</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NMC Overseas MBBS Guidelines Section -->
+  <section class="nmc-guidelines-section">
+    <div class="prep-container">
+      <div class="nmc-banner-card">
+        <div class="nmc-header-grid">
+          <div class="nmc-header-text">
+            <span class="nmc-pill-tag">OFFICIAL NMC MANDATE</span>
+            <h2 class="nmc-title">National Medical Commission (NMC) Guidelines for Studying Abroad</h2>
+            <p class="nmc-subtitle">
+              Under the Foreign Medical Graduate Licentiate (FMGL) Regulations, NEET UG is the sole statutory qualification required for Indian citizens seeking medical education abroad.
+            </p>
+            <div class="nmc-statutory-badges">
+              <span class="statutory-pill">
+                <span class="pill-check">&#10003;</span> Gazette Notification Regulated
+              </span>
+              <span class="statutory-pill">
+                <span class="pill-check">&#10003;</span> 100% FMGL Compliant
+              </span>
+              <span class="statutory-pill">
+                <span class="pill-check">&#10003;</span> WHO & WDOMS Recognized
+              </span>
+            </div>
+          </div>
+          <div class="nmc-header-media">
+            <div class="nmc-media-card">
+              <img
+                src="/images/nmc-guidelines.jpg"
+                alt="NMC Accreditation & Gazette Certification"
+                class="nmc-certificate-img"
+                loading="lazy"
+              />
+              <div class="nmc-media-seal-badge">
+                <span class="seal-icon">&#9733;</span>
+                <div class="seal-text">
+                  <strong>STATUTORY MANDATE</strong>
+                  <span>Govt. of India Recognized</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nmc-rules-grid">
+          <div class="rule-card">
+            <div class="rule-icon-wrap">01</div>
+            <h4>3-Year Score Validity</h4>
+            <p>Your NEET UG qualification score remains officially valid for 3 continuous academic years for taking admission into recognized medical programs abroad.</p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-icon-wrap">02</div>
+            <h4>Qualifying Benchmark</h4>
+            <p>You only need to clear the minimum qualifying percentile (50th %ile for General, 40th %ile for Reserved) to secure NMC eligibility clearance.</p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-icon-wrap">03</div>
+            <h4>English Medium Course</h4>
+            <p>The overseas medical program must have an entire course of study taught in the English language with a minimum duration of 54 months.</p>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-icon-wrap">04</div>
+            <h4>12-Month Clinical Internship</h4>
+            <p>Students must complete a continuous 12-month rotating clinical internship in the same foreign medical institute before returning for NExT licensing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- High-Yield Syllabus & Weightage Explorer -->
+  <section class="syllabus-explorer-section">
+    <div class="prep-container">
+      <div class="section-heading-wrap">
+        <span class="section-eyebrow">CURATED HIGH-YIELD BLUEPRINT</span>
+        <h2 class="section-title">NEET UG 2026 Chapter-Wise Weightage & Topics</h2>
+        <p class="section-subtitle">Focus your revision on high-yield chapters that account for over 70% of questions in the actual exam.</p>
+      </div>
+
+      <!-- High-Yield Blueprint Spotlight Card with Image -->
+      <div class="syllabus-spotlight-card">
+        <div class="spotlight-media-wrap">
+          <img
+            src="/images/syllabus-blueprint.jpg"
+            alt="NEET Exam Chapter Weightage & Formula Blueprint"
+            class="spotlight-cover-img"
+            loading="lazy"
+          />
+          <div class="spotlight-tag">2026 High-Yield Blueprint</div>
+        </div>
+        <div class="spotlight-content">
+          <div class="spotlight-meta-header">
+            <span class="spotlight-pill">70%+ Weightage Core</span>
+            <span class="spotlight-update">Updated for NTA 2026 Rationalized Pattern</span>
+          </div>
+          <h3 class="spotlight-headline">Target the 24 High-Yield Chapters That Define Your Score</h3>
+          <p class="spotlight-desc">
+            Historical NTA data proves that over 70% of total NEET questions originate from just 24 core chapters. Prioritizing these foundational topics first builds an unshakeable 550+ score buffer.
+          </p>
+          <div class="spotlight-highlights-grid">
+            <div class="highlight-mini-card">
+              <span class="mini-card-subject bio">Biology</span>
+              <strong>350+ / 360</strong>
+              <span>Genetics, Ecology & Human Physiology</span>
+            </div>
+            <div class="highlight-mini-card">
+              <span class="mini-card-subject chem">Chemistry</span>
+              <strong>150+ / 180</strong>
+              <span>Chemical Bonding, Coordination & GOC</span>
+            </div>
+            <div class="highlight-mini-card">
+              <span class="mini-card-subject phys">Physics</span>
+              <strong>140+ / 180</strong>
+              <span>Mechanics, Modern Physics & Optics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subject Filter Tabs -->
+      <div class="subject-tabs-nav" role="tablist">
+        <button
+          type="button"
+          class="tab-btn"
+          [class.active]="activeSubject() === 'all'"
+          (click)="setSubject('all')"
+        >
+          All Subjects ({{ chapters.length }})
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          [class.active]="activeSubject() === 'biology'"
+          (click)="setSubject('biology')"
+        >
+          Biology (8)
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          [class.active]="activeSubject() === 'chemistry'"
+          (click)="setSubject('chemistry')"
+        >
+          Chemistry (8)
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          [class.active]="activeSubject() === 'physics'"
+          (click)="setSubject('physics')"
+        >
+          Physics (8)
+        </button>
+      </div>
+
+      <!-- Chapter Cards Grid -->
+      <div class="chapters-grid">
+        @for (chapter of filteredChapters; track chapter.name) {
+          <div class="chapter-card" [class.high-yield]="chapter.isHighYield">
+            <div class="card-top-row">
+              <span class="subject-badge" [class]="'badge-' + chapter.subject">
+                {{ chapter.subject | uppercase }}
+              </span>
+              @if (chapter.isHighYield) {
+                <span class="yield-tag">
+                  <span class="flame-icon">&#9733;</span> High Yield
+                </span>
+              }
+              <span class="standard-pill">{{ chapter.standard }}</span>
+            </div>
+
+            <h3 class="chapter-name">{{ chapter.name }}</h3>
+
+            <div class="chapter-meta-row">
+              <div class="meta-item">
+                <span class="meta-lbl">Expected Questions:</span>
+                <strong class="meta-val">{{ chapter.questions }} Qs</strong>
+              </div>
+              <div class="meta-item">
+                <span class="meta-lbl">Weightage:</span>
+                <strong class="meta-val">{{ chapter.weightagePercent }}%</strong>
+              </div>
+            </div>
+
+            <div class="weightage-bar-track">
+              <div
+                class="weightage-bar-fill"
+                [style.width.%]="chapter.weightagePercent * 4"
+              ></div>
+            </div>
+
+            <div class="card-footer-actions">
+              <a routerLink="/dynamic/neet" class="card-action-link">
+                <span>Practice Questions</span>
+                <app-icon name="arrow-right" [size]="14" />
+              </a>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Pillar High-Score Strategy: Tactical Process Redesign -->
+  <section class="strategy-pillars-section">
+    <div class="prep-container">
+      <div class="section-heading-wrap text-center">
+        <h2 class="section-title">The 4 Pillars of NEET 650+ Score</h2>
+      </div>
+
+      <!-- Modern Process Cards Grid -->
+      <div class="pillars-grid">
+        <!-- Pillar 01 -->
+        <div class="pillar-card stage-1">
+          <div class="card-glow-bar"></div>
+          <div class="pillar-watermark" aria-hidden="true">01</div>
+
+          <div class="pillar-header-row">
+            <div class="pillar-icon-badge">
+              <app-icon name="microscope" [size]="22" />
+            </div>
+            <div class="pillar-pill-group">
+              <span class="pillar-number-badge">PILLAR 01</span>
+              <span class="pillar-subject-indicator">Biology Focus</span>
+            </div>
+          </div>
+
+          <h3 class="pillar-heading">NCERT Line-by-Line Biology</h3>
+          <p class="pillar-body">
+            Over 95% of NEET biology questions come directly from NCERT textbook lines, diagram captions, and summary points. Master every chapter twice before solving advanced problems.
+          </p>
+
+          <ul class="process-checklist">
+            <li>
+              <span class="check-icon">&#10003;</span>
+              <span>Direct diagram, summary & table memorization</span>
+            </li>
+            <li>
+              <span class="check-icon">&#10003;</span>
+              <span>100% Botany & Zoology syllabus coverage</span>
+            </li>
+          </ul>
+
+          <div class="pillar-metric-chip">
+            <span class="chip-label">Target Benchmark</span>
+            <strong class="chip-val">350+ / 360 in Biology</strong>
+          </div>
+        </div>
+
+        <!-- Pillar 02 -->
+        <div class="pillar-card stage-2">
+          <div class="card-glow-bar"></div>
+          <div class="pillar-watermark" aria-hidden="true">02</div>
+
+          <div class="pillar-header-row">
+            <div class="pillar-icon-badge">
+              <app-icon name="clock" [size]="22" />
+            </div>
+            <div class="pillar-pill-group">
+              <span class="pillar-number-badge">PILLAR 02</span>
+              <span class="pillar-subject-indicator">Speed & Accuracy</span>
+            </div>
+          </div>
+
+          <h3 class="pillar-heading">PYQ Speed Sprints</h3>
+          <p class="pillar-body">
+            Solve 15 years of solved previous year papers in timed 45-minute blocks. Identify recurring patterns in Chemical Bonding, Current Electricity, and Genetics.
+          </p>
+
+          <ul class="process-checklist">
+            <li>
+              <span class="check-icon">&#10003;</span>
+              <span>15-Year NTA trend analysis & recurring templates</span>
+            </li>
+            <li>
+              <span class="check-icon">&#10003;</span>
+              <span>Timed 45-minute sprint simulation blocks</span>
+            </li>
+          </ul>
+
+          <div class="pillar-metric-chip">
+            <span class="chip-label">Timed Sprints</span>
+            <strong class="chip-val">45-Min High-Yield Blocks</strong>
+          </div>
+        </div>
+
+        <!-- Pillar 03 -->
+        <div class="pillar-card stage-3">
+          <div class="card-glow-bar"></div>
+          <div class="pillar-watermark" aria-hidden="true">03</div>
+
+          <div class="pillar-header-row">
+            <div class="pillar-icon-badge">
+              <app-icon name="activity" [size]="22" />
+            </div>
+            <div class="pillar-pill-group">
+              <span class="pillar-number-badge">PILLAR 03</span>
+              <span class="pillar-subject-indicator">Risk Control</span>
+            </div>
+          </div>
+
+          <h3 class="pillar-heading">Negative Marking Avoidance</h3>
+          <p class="pillar-body">
+            Each incorrect question costs -5 marks net (+4 lost, -1 deducted). Learn the art of educated elimination and skip questions with less than 50% confidence.
+          </p>
+
+          <ul class="process-checklist">
+            <li>
+              <span class="check-icon">&#10003;</span>
+              <span>Educated option elimination protocol</span>
+            </li>
+            <li>
+              <span class="check-icon">&#10003;</span>
+              <span>Error log tracking to zero unforced mistakes</span>
+            </li>
+          </ul>
+
+          <div class="pillar-metric-chip">
+            <span class="chip-label">Golden Rule</span>
+            <strong class="chip-val">50% Confidence Elimination</strong>
+          </div>
+        </div>
+
+        <!-- Pillar 04 -->
+        <div class="pillar-card stage-4">
+          <div class="card-glow-bar"></div>
+          <div class="pillar-watermark" aria-hidden="true">04</div>
+
+          <div class="pillar-header-row">
+            <div class="pillar-icon-badge">
+              <app-icon name="globe" [size]="22" />
+            </div>
+            <div class="pillar-pill-group">
+              <span class="pillar-number-badge">PILLAR 04</span>
+              <span class="pillar-subject-indicator">Global Seat Lock</span>
+            </div>
+          </div>
+
+          <h3 class="pillar-heading">Global Admissions Mapping</h3>
+          <p class="pillar-body">
+            Benchmark your expected score with international MBBS cutoffs in the UK, Australia, Georgia, Russia, and Uzbekistan to secure your safety backup early.
+          </p>
+
+          <ul class="process-checklist">
+            <li>
+              <span class="check-icon">&#10003;</span>
+              <span>Dual-cutoff benchmark (AIIMS 650+ vs Abroad 137+)</span>
+            </li>
+            <li>
+              <span class="check-icon">&#10003;</span>
+              <span>3-year NMC FMGL score validity lock</span>
+            </li>
+          </ul>
+
+          <div class="pillar-metric-chip">
+            <span class="chip-label">Dual Safety Net</span>
+            <strong class="chip-val">Direct Global MBBS Seats</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Us / Masterclass Banner Section (Above FAQ) -->
+  <section class="masterclass-cta-section">
+    <div class="prep-container">
+      <div class="masterclass-card">
+        <!-- Decorative Ribbon Shapes matching Reference Image -->
+        <div class="card-decor decor-top-left" aria-hidden="true">
+          <svg width="68" height="68" viewBox="0 0 68 68" fill="none">
+            <polygon points="0,0 68,0 0,68" fill="#fde68a" />
+            <polygon points="0,0 48,0 0,48" fill="#fbbf24" />
+          </svg>
+        </div>
+
+        <div class="card-decor decor-bottom-left" aria-hidden="true">
+          <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+            <polygon points="0,52 52,52 0,0" fill="#fde68a" />
+            <polygon points="0,52 36,52 0,16" fill="#fbbf24" />
+          </svg>
+        </div>
+
+        <div class="card-decor decor-right" aria-hidden="true">
+          <svg width="74" height="110" viewBox="0 0 74 110" fill="none">
+            <path d="M74,0 C50,20 40,35 40,55 C40,75 50,90 74,110 L74,0 Z" fill="#fde68a" opacity="0.9" />
+            <path d="M74,15 C56,32 50,44 50,55 C50,66 56,78 74,95 L74,15 Z" fill="#fbbf24" />
+          </svg>
+        </div>
+
+        <!-- Central Content -->
+        <div class="masterclass-content">
+          <h2 class="masterclass-title">Trust us on helping you with what you need!</h2>
+          <button
+            type="button"
+            class="btn-masterclass"
+            (click)="openCallbackModal('masterclass')"
+          >
+            <span>Join free Masterclass</span>
+          </button>
+        </div>
+
+        <!-- Faculty Group Visual -->
+        <div class="masterclass-faculty-wrap">
+          <img
+            src="/images/medical-mentors-team.png"
+            alt="MBBS.net Academic Doctors & Top Faculty Team"
+            class="masterclass-faculty-img"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive FAQs Section (Matching Reference White Card Container) -->
+  <section class="faqs-section" id="faqs">
+    <div class="prep-container">
+      <div class="section-heading-wrap text-center">
+        <h2 class="section-title">FAQ</h2>
+      </div>
+
+      <div class="faq-card-box">
+        <div class="faqs-accordion" role="list">
+          @for (faq of faqs; track faq.question; let i = $index; let last = $last) {
+            <div
+              class="faq-item"
+              [class.open]="openFaqIndex() === i"
+              [class.is-last]="last"
+              role="listitem"
+            >
+              <button
+                type="button"
+                class="faq-trigger"
+                (click)="toggleFaq(i)"
+                [attr.aria-expanded]="openFaqIndex() === i"
+                [attr.aria-controls]="'neet-faq-panel-' + i"
+                [id]="'neet-faq-trigger-' + i"
+              >
+                <span class="faq-q-text">{{ faq.question }}</span>
+                <span class="faq-toggle-icon" aria-hidden="true">
+                  <span class="icon-line icon-h"></span>
+                  <span
+                    class="icon-line icon-v"
+                    [class.is-hidden]="openFaqIndex() === i"
+                  ></span>
+                </span>
+              </button>
+              @if (openFaqIndex() === i) {
+                <div
+                  class="faq-body"
+                  [id]="'neet-faq-panel-' + i"
+                  role="region"
+                  [attr.aria-labelledby]="'neet-faq-trigger-' + i"
+                >
+                  <p>{{ faq.answer }}</p>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POP-UP MODAL (Lavender #cea1f8 Theme) -->
+  @if (callbackModalOpen()) {
+    <div
+      class="expert-modal-backdrop modal-backdrop"
+      (click)="closeCallbackModal()"
+      role="presentation"
+    >
+      <div
+        class="expert-modal-dialog"
+        (click)="$event.stopPropagation()"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="neet-modal-heading"
+      >
+        <!-- Modal Close Button (×) -->
+        <button
+          type="button"
+          class="modal-close-btn"
+          (click)="closeCallbackModal()"
+          aria-label="Close dialog"
+        >
+          &times;
+        </button>
+
+        <div class="modal-grid">
+          <!-- LEFT BANNER: Lavender #cea1f8 with Celebration, Confetti & 3D Graduation Cap -->
+          <div class="modal-banner-col">
+            <!-- Falling Celebration Confetti -->
+            <div class="confetti-container" aria-hidden="true">
+              <span class="confetti c1"></span>
+              <span class="confetti c2"></span>
+              <span class="confetti c3"></span>
+              <span class="confetti c4"></span>
+              <span class="confetti c5"></span>
+              <span class="confetti c6"></span>
+              <span class="confetti c7"></span>
+              <span class="confetti c8"></span>
+            </div>
+
+            <h2 class="modal-banner-title">
+              @if (modalMode() === 'masterclass') {
+                Join<br />
+                free MBBS<br />
+                Masterclass!
+              } @else {
+                Save<br />
+                big on your<br />
+                application<br />
+                fees!
+              }
+            </h2>
+
+            <!-- 3D Graduation Cap Art -->
+            <div class="grad-cap-art" aria-hidden="true">
+              <img
+                src="/images/grad-cap-3d-clean.png"
+                alt="Graduation celebration"
+                class="grad-cap-3d-img"
+              />
+            </div>
+          </div>
+
+          <!-- RIGHT FORM: White Form Column -->
+          <div class="modal-form-col">
+            <!-- Brand Logo -->
+            <div class="modal-brand-header">
+              <div class="modal-brand-logo">
+                <img
+                  src="/images/app-logo.png"
+                  alt="MBBS Logo"
+                  class="modal-brand-logo-img"
+                />
+                <span class="brand-text">Mbbs<span class="brand-dot">.net</span></span>
+              </div>
+            </div>
+
+            <!-- Main Heading -->
+            <h3 id="neet-modal-heading" class="modal-lead-heading">
+              @if (modalMode() === 'masterclass') {
+                Reserve your free seat with our <strong>NEET top-rank faculty!!</strong>
+              } @else {
+                We are just a call away from making your <strong>dreams into reality!!</strong>
+              }
+            </h3>
+
+            @if (!callbackSubmitted()) {
+              <form class="callback-form" (submit)="submitCallbackRequest($event)">
+                <div class="phone-input-group" [class.has-error]="callbackError()">
+                  <span class="prefix-number">+91</span>
+                  <span class="prefix-divider" aria-hidden="true"></span>
+                  <input
+                    type="tel"
+                    class="mobile-input-field"
+                    placeholder="Mobile Number"
+                    maxlength="10"
+                    name="mobile"
+                    [(ngModel)]="mobileNumber"
+                    (input)="onMobileInput($event)"
+                    autocomplete="tel"
+                    aria-label="Mobile Number"
+                  />
+                </div>
+
+                @if (callbackError()) {
+                  <p class="form-error-msg" role="alert">
+                    <span class="error-dot">!</span>
+                    <span>{{ callbackError() }}</span>
+                  </p>
+                }
+
+                <button type="submit" class="callback-submit-btn">
+                  <span>Request Callback</span>
+                </button>
+              </form>
+            } @else {
+              <div class="callback-success-card modal-success-box">
+                <div class="success-icon-wrap" aria-hidden="true">&#10003;</div>
+                <h4 class="success-title">Callback Requested!</h4>
+                <p class="success-desc">
+                  An MBBS.net academic counselor will connect with you on WhatsApp or call within 15 minutes.
+                </p>
+              </div>
+            }
+
+            <!-- Compact Assistance Line -->
+            <div class="modal-compact-contact">
+              <span>Need help? Call</span>
+              <a href="tel:+917810028959" class="contact-link">+91 78100 28959</a>
+              <span class="contact-sep">&middot;</span>
+              <a
+                href="https://wa.me/917810028959?text=Hi%20MBBS.net%20advisors,%20I%20would%20like%20NEET%20guidance"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-link"
+              >WhatsApp</a>
+            </div>
+
+            <!-- Legal Disclaimer -->
+            <p class="modal-legal-copy">
+              By continuing, you agree to our <a routerLink="/terms-and-conditions">terms</a> and <a routerLink="/privacy-policy">privacy policy</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

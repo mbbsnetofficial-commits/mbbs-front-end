@@ -4,55 +4,42 @@
   aria-labelledby="faq-heading"
   [class.is-revealed]="isRevealed()"
 >
-  <!-- Subtle ambient aesthetic glow -->
-  <div class="faq-ambient-glow" aria-hidden="true"></div>
-
   <div class="faq-container">
-    <div class="faq-editorial-grid">
-      <!-- LEFT COLUMN: Eyebrow, Heading, Context & Advisory Assist Card -->
-      <aside class="faq-left-column">
-        <div class="faq-eyebrow-wrap">
-          <span class="faq-badge-dot" aria-hidden="true"></span>
-          <span class="faq-eyebrow">FAQ</span>
-          <span class="faq-eyebrow-sep" aria-hidden="true">&bull;</span>
-          <span class="faq-eyebrow-sub" aria-hidden="true">Admissions Guide</span>
-        </div>
+    <!-- Centered Heading matching reference image -->
+    <h2 id="faq-heading" class="faq-heading">FAQ’s</h2>
 
-        <h2 id="faq-heading" class="faq-heading">
-          Questions before you begin?
-        </h2>
+    <!-- Centered Category Pills -->
+    <div class="faq-pills" role="tablist" aria-label="FAQ Categories">
+      @for (cat of categories; track cat.id; let cIdx = $index) {
+        <button
+          type="button"
+          role="tab"
+          class="faq-pill-btn"
+          [class.is-active]="activeCategory() === cat.id"
+          [attr.aria-selected]="activeCategory() === cat.id"
+          [attr.aria-controls]="'faq-panel-group-' + cat.id"
+          [id]="'faq-tab-' + cat.id"
+          (click)="selectCategory(cat.id)"
+          (keydown)="onPillKeyDown($event, cIdx)"
+        >
+          {{ cat.label }}
+        </button>
+      }
+    </div>
 
-        <p class="faq-copy">
-          Everything you need to know about studying medicine abroad, choosing the right destination, and starting your journey with MBBS.NET.
-        </p>
-
-        <!-- Sleek Interactive Advisory Card -->
-        <div class="faq-support-card">
-          <div class="faq-support-glow" aria-hidden="true"></div>
-          <div class="faq-support-top">
-            <div class="faq-status-pill">
-              <span class="faq-status-dot" aria-hidden="true"></span>
-              <span class="faq-status-text">Advisors Online</span>
-            </div>
-          </div>
-          <h3 class="faq-support-title">Have a specific question?</h3>
-          <p class="faq-support-desc">
-            Get personalized advice on university shortlists, NEET cutoffs, and budget planning.
-          </p>
-          <a href="#contact" class="faq-support-btn">
-            <span>Talk to an Admissions Advisor</span>
-            <span class="faq-support-arrow" aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-      </aside>
-
-      <!-- RIGHT COLUMN: Modern Card Accordion -->
-      <div class="faq-right-column">
-        <div class="faq-accordion" role="list">
-          @for (item of faqs; track item.id; let idx = $index) {
+    <!-- Centered Accordion Card Box -->
+    <div
+      class="faq-card-box"
+      role="tabpanel"
+      [id]="'faq-panel-group-' + activeCategory()"
+      [attr.aria-labelledby]="'faq-tab-' + activeCategory()"
+    >
+      <div class="faq-accordion" role="list">
+        @for (item of filteredFaqs(); track item.id; let idx = $index; let last = $last) {
           <div
-            class="faq-item faq-card"
+            class="faq-item"
             [class.is-open]="isOpen(item.id)"
+            [class.is-last]="last"
             role="listitem"
           >
             <button
@@ -64,19 +51,11 @@
               (click)="toggleItem(item.id)"
               (keydown)="onTriggerKeyDown($event, idx)"
             >
-              <div class="faq-trigger-content">
-                <div class="faq-meta-row">
-                  <span class="faq-num" aria-hidden="true">{{ item.num }}</span>
-                  @if (item.tag) {
-                  <span class="faq-tag" aria-hidden="true">{{ item.tag }}</span>
-                  }
-                </div>
-                <h3 class="faq-question">{{ item.question }}</h3>
-              </div>
-              <span class="faq-icon" aria-hidden="true">
-                <span class="faq-icon-line faq-icon-h"></span>
+              <span class="faq-question">{{ item.question }}</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
+                <span class="icon-line icon-h"></span>
                 <span
-                  class="faq-icon-line faq-icon-v"
+                  class="icon-line icon-v"
                   [class.is-hidden]="isOpen(item.id)"
                 ></span>
               </span>
@@ -94,8 +73,7 @@
               </div>
             </div>
           </div>
-          }
-        </div>
+        }
       </div>
     </div>
   </div>

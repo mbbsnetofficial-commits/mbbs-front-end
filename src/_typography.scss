@@ -253,14 +253,6 @@ body :where(.feature-card a, .guidance-copy li, .guidance-copy > a) {
   font-size: var(--type-caption) !important;
 }
 
-body .contact-section :where(label > span, input, textarea, footer button) {
-  font-size: var(--type-caption) !important;
-}
-
-body .contact-section form footer p {
-  font-size: var(--type-micro) !important;
-}
-
 body .site-footer :where(p, a, strong) {
   font-size: var(--type-caption) !important;
 }

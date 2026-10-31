@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { describe, beforeEach, it, expect } from 'vitest';
 import { LandingFaq } from './landing-faq';
-import { FAQ_ITEMS } from './landing-faq.model';
+import { FAQ_CATEGORIES, FAQ_ITEMS } from './landing-faq.model';
 
 describe('LandingFaq Component', () => {
   let fixture: ComponentFixture<LandingFaq>;
@@ -19,42 +19,68 @@ describe('LandingFaq Component', () => {
     fixture.detectChanges();
   });
 
-  it('1. FAQ renders correctly with section heading and copy', () => {
+  it('1. FAQ renders correctly with centered heading FAQ’s and category pills', () => {
     const section = element.querySelector('.landing-faq-section');
     expect(section).not.toBeNull();
 
-    const eyebrow = element.querySelector('.faq-eyebrow');
-    expect(eyebrow?.textContent?.trim()).toBe('FAQ');
-
     const heading = element.querySelector('#faq-heading');
-    expect(heading?.textContent?.trim()).toBe('Questions before you begin?');
+    expect(heading?.textContent?.trim()).toBe('FAQ’s');
 
-    const copy = element.querySelector('.faq-copy');
-    expect(copy?.textContent).toContain('Everything you need to know about studying medicine abroad');
+    const pills = element.querySelectorAll('.faq-pill-btn');
+    expect(pills.length).toBe(3);
+    expect(pills[0].textContent?.trim()).toBe('Our Services');
+    expect(pills[1].textContent?.trim()).toBe('Countries');
+    expect(pills[2].textContent?.trim()).toBe('Student Life');
   });
 
-  it('2. All curated questions render with proper index numbers (01-05)', () => {
+  it('2. Default category is "Our Services" and renders 5 services questions', () => {
+    expect(component.activeCategory()).toBe('services');
+
+    const activePill = element.querySelector('.faq-pill-btn.is-active');
+    expect(activePill?.textContent?.trim()).toBe('Our Services');
+    expect(activePill?.getAttribute('aria-selected')).toBe('true');
+
     const items = element.querySelectorAll('.faq-item');
     expect(items.length).toBe(5);
 
     const questions = element.querySelectorAll('.faq-question');
     expect(questions.length).toBe(5);
 
-    const numbers = element.querySelectorAll('.faq-num');
-    expect(numbers.length).toBe(5);
-
-    FAQ_ITEMS.forEach((item, index) => {
-      expect(numbers[index].textContent?.trim()).toBe(item.num);
-      expect(questions[index].textContent?.trim()).toBe(item.question);
+    const serviceFaqs = FAQ_ITEMS.filter((f) => f.category === 'services');
+    serviceFaqs.forEach((faq, index) => {
+      expect(questions[index].textContent?.trim()).toBe(faq.question);
     });
   });
 
-  it('3. All 5 answers exist in the DOM with correct text content', () => {
-    const answerElements = element.querySelectorAll('.faq-answer-text');
-    expect(answerElements.length).toBe(5);
+  it('3. Clicking category pills switches category and displays relevant questions', () => {
+    const pills = element.querySelectorAll<HTMLButtonElement>('.faq-pill-btn');
 
-    FAQ_ITEMS.forEach((item, index) => {
-      expect(answerElements[index].textContent?.trim()).toBe(item.answer);
+    // Click "Countries"
+    pills[1].click();
+    fixture.detectChanges();
+
+    expect(component.activeCategory()).toBe('countries');
+    expect(pills[1].classList.contains('is-active')).toBe(true);
+
+    const countryFaqs = FAQ_ITEMS.filter((f) => f.category === 'countries');
+    const countryQuestions = element.querySelectorAll('.faq-question');
+    expect(countryQuestions.length).toBe(5);
+    countryFaqs.forEach((faq, index) => {
+      expect(countryQuestions[index].textContent?.trim()).toBe(faq.question);
+    });
+
+    // Click "Student Life"
+    pills[2].click();
+    fixture.detectChanges();
+
+    expect(component.activeCategory()).toBe('student-life');
+    expect(pills[2].classList.contains('is-active')).toBe(true);
+
+    const studentLifeFaqs = FAQ_ITEMS.filter((f) => f.category === 'student-life');
+    const studentLifeQuestions = element.querySelectorAll('.faq-question');
+    expect(studentLifeQuestions.length).toBe(5);
+    studentLifeFaqs.forEach((faq, index) => {
+      expect(studentLifeQuestions[index].textContent?.trim()).toBe(faq.question);
     });
   });
 
@@ -82,10 +108,10 @@ describe('LandingFaq Component', () => {
     firstTrigger.click();
     fixture.detectChanges();
 
-    expect(component.activeId()).toBe('faq-1');
+    expect(component.activeId()).toBe('services-1');
     expect(firstTrigger.getAttribute('aria-expanded')).toBe('true');
 
-    const firstPanel = element.querySelector('#faq-panel-faq-1');
+    const firstPanel = element.querySelector('#faq-panel-services-1');
     expect(firstPanel?.classList.contains('is-expanded')).toBe(true);
 
     const firstItem = element.querySelectorAll('.faq-item')[0];
@@ -98,18 +124,18 @@ describe('LandingFaq Component', () => {
     // Open first FAQ
     triggers[0].click();
     fixture.detectChanges();
-    expect(component.activeId()).toBe('faq-1');
+    expect(component.activeId()).toBe('services-1');
     expect(triggers[0].getAttribute('aria-expanded')).toBe('true');
 
     // Open second FAQ
     triggers[1].click();
     fixture.detectChanges();
-    expect(component.activeId()).toBe('faq-2');
+    expect(component.activeId()).toBe('services-2');
     expect(triggers[0].getAttribute('aria-expanded')).toBe('false');
     expect(triggers[1].getAttribute('aria-expanded')).toBe('true');
 
-    const firstPanel = element.querySelector('#faq-panel-faq-1');
-    const secondPanel = element.querySelector('#faq-panel-faq-2');
+    const firstPanel = element.querySelector('#faq-panel-services-1');
+    const secondPanel = element.querySelector('#faq-panel-services-2');
     expect(firstPanel?.classList.contains('is-expanded')).toBe(false);
     expect(secondPanel?.classList.contains('is-expanded')).toBe(true);
   });
@@ -120,7 +146,7 @@ describe('LandingFaq Component', () => {
     // Open
     firstTrigger.click();
     fixture.detectChanges();
-    expect(component.activeId()).toBe('faq-1');
+    expect(component.activeId()).toBe('services-1');
 
     // Close by clicking again
     firstTrigger.click();
@@ -128,13 +154,27 @@ describe('LandingFaq Component', () => {
     expect(component.activeId()).toBeNull();
     expect(firstTrigger.getAttribute('aria-expanded')).toBe('false');
 
-    const firstPanel = element.querySelector('#faq-panel-faq-1');
+    const firstPanel = element.querySelector('#faq-panel-services-1');
     expect(firstPanel?.classList.contains('is-expanded')).toBe(false);
   });
 
-  it('8. Plus/minus icon state changes correctly via CSS class', () => {
+  it('8. Switching category tab resets the expanded accordion item', () => {
     const firstTrigger = element.querySelectorAll<HTMLButtonElement>('.faq-trigger')[0];
-    const verticalLine = firstTrigger.querySelector('.faq-icon-v');
+    firstTrigger.click();
+    fixture.detectChanges();
+    expect(component.activeId()).toBe('services-1');
+
+    // Switch to Countries
+    const pills = element.querySelectorAll<HTMLButtonElement>('.faq-pill-btn');
+    pills[1].click();
+    fixture.detectChanges();
+
+    expect(component.activeId()).toBeNull();
+  });
+
+  it('9. Plus/minus icon state changes correctly via CSS class', () => {
+    const firstTrigger = element.querySelectorAll<HTMLButtonElement>('.faq-trigger')[0];
+    const verticalLine = firstTrigger.querySelector('.icon-v');
 
     // Initially collapsed: vertical line is visible (plus)
     expect(verticalLine?.classList.contains('is-hidden')).toBe(false);
@@ -150,12 +190,13 @@ describe('LandingFaq Component', () => {
     expect(verticalLine?.classList.contains('is-hidden')).toBe(false);
   });
 
-  it('9. Accessible aria-expanded and aria-controls match panel ids', () => {
+  it('10. Accessible aria-expanded and aria-controls match panel ids', () => {
     const triggers = element.querySelectorAll<HTMLButtonElement>('.faq-trigger');
     const panels = element.querySelectorAll('.faq-panel');
+    const currentFaqs = component.filteredFaqs();
 
     triggers.forEach((trigger, index) => {
-      const item = FAQ_ITEMS[index];
+      const item = currentFaqs[index];
       expect(trigger.getAttribute('id')).toBe(`faq-trigger-${item.id}`);
       expect(trigger.getAttribute('aria-controls')).toBe(`faq-panel-${item.id}`);
       expect(panels[index].getAttribute('id')).toBe(`faq-panel-${item.id}`);
@@ -164,28 +205,29 @@ describe('LandingFaq Component', () => {
     });
   });
 
-  it('10. Keyboard Arrow navigation moves focus between triggers', () => {
+  it('11. Keyboard Arrow navigation moves focus between triggers and pills', () => {
+    // Test triggers navigation
     const triggers = element.querySelectorAll<HTMLButtonElement>('.faq-trigger');
-    const lastIndex = triggers.length - 1;
+    const lastTriggerIndex = triggers.length - 1;
 
-    // ArrowDown from trigger 0 should focus trigger 1
     const arrowDown = new KeyboardEvent('keydown', { key: 'ArrowDown', cancelable: true });
     triggers[0].dispatchEvent(arrowDown);
     fixture.detectChanges();
 
-    // ArrowUp from trigger 0 should loop to last trigger
     const arrowUp = new KeyboardEvent('keydown', { key: 'ArrowUp', cancelable: true });
     triggers[0].dispatchEvent(arrowUp);
     fixture.detectChanges();
 
-    // End key focuses last trigger
-    const endKey = new KeyboardEvent('keydown', { key: 'End', cancelable: true });
-    triggers[0].dispatchEvent(endKey);
+    // Test pills navigation
+    const pills = element.querySelectorAll<HTMLButtonElement>('.faq-pill-btn');
+    const arrowRight = new KeyboardEvent('keydown', { key: 'ArrowRight', cancelable: true });
+    pills[0].dispatchEvent(arrowRight);
     fixture.detectChanges();
+    expect(component.activeCategory()).toBe('countries');
 
-    // Home key focuses first trigger
-    const homeKey = new KeyboardEvent('keydown', { key: 'Home', cancelable: true });
-    triggers[lastIndex].dispatchEvent(homeKey);
+    const arrowLeft = new KeyboardEvent('keydown', { key: 'ArrowLeft', cancelable: true });
+    pills[1].dispatchEvent(arrowLeft);
     fixture.detectChanges();
+    expect(component.activeCategory()).toBe('services');
   });
 });

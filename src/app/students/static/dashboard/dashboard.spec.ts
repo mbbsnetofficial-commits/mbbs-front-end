@@ -108,179 +108,105 @@ describe('Dashboard Navigation', () => {
     expect(titleEl.nativeElement.textContent).toContain('All universities at a glance');
   });
 
-  describe('Scroll-Driven Journey Section (Section 2)', () => {
-    it('should render section 2 header with "Choose your path." and supporting line', () => {
-      const guidanceSection = fixture.debugElement.query(By.css('#guidance'));
-      expect(guidanceSection).toBeTruthy();
 
-      const eyebrow = guidanceSection.query(By.css('.journey-eyebrow'));
-      expect(eyebrow.nativeElement.textContent?.trim()).toBe('YOUR JOURNEY');
+  it('should not render the removed informed choice section in the DOM', () => {
+    const section = fixture.debugElement.query(By.css('.informed-choice-section'));
+    expect(section).toBeFalsy();
+  });
 
-      const heading = guidanceSection.query(By.css('.journey-heading'));
-      expect(heading.nativeElement.textContent?.trim()).toBe('Choose your path.');
-
-      const subheading = guidanceSection.query(By.css('.journey-subheading'));
-      expect(subheading.nativeElement.textContent?.trim()).toBe('Explore. Prepare. Apply.');
-    });
-
-    it('should render all three pathway stages with correct concise copy and CTAs', () => {
-      const stages = fixture.debugElement.queryAll(By.css('.pathway-stage'));
-      expect(stages.length).toBe(3);
-
-      // Stage 01: EXPLORE
-      expect(stages[0].query(By.css('.stage-number')).nativeElement.textContent?.trim()).toBe('01');
-      expect(stages[0].query(By.css('.stage-category')).nativeElement.textContent?.trim()).toBe('EXPLORE');
-      expect(stages[0].query(By.css('.stage-title')).nativeElement.textContent?.trim()).toBe('Find your university');
-      expect(stages[0].query(By.css('.stage-desc')).nativeElement.textContent?.trim()).toBe('Discover and compare medical universities.');
-      expect(stages[0].query(By.css('.stage-cta')).nativeElement.getAttribute('href')).toBe('#destinations');
-
-      // Stage 02: PREPARE
-      expect(stages[1].query(By.css('.stage-number')).nativeElement.textContent?.trim()).toBe('02');
-      expect(stages[1].query(By.css('.stage-category')).nativeElement.textContent?.trim()).toBe('PREPARE');
-      expect(stages[1].query(By.css('.stage-title')).nativeElement.textContent?.trim()).toBe('Get exam ready');
-      expect(stages[1].query(By.css('.stage-desc')).nativeElement.textContent?.trim()).toBe('Prepare for NEET, UCAT and GAMSAT.');
-      expect(stages[1].query(By.css('.stage-cta')).nativeElement.getAttribute('href')).toBe('/auth/register');
-
-      // Stage 03: APPLY
-      expect(stages[2].query(By.css('.stage-number')).nativeElement.textContent?.trim()).toBe('03');
-      expect(stages[2].query(By.css('.stage-category')).nativeElement.textContent?.trim()).toBe('APPLY');
-      expect(stages[2].query(By.css('.stage-title')).nativeElement.textContent?.trim()).toBe('Plan your admission');
-      expect(stages[2].query(By.css('.stage-desc')).nativeElement.textContent?.trim()).toBe('Understand requirements and move toward admission.');
-      expect(stages[2].query(By.css('.stage-cta')).nativeElement.getAttribute('href')).toBe('#contact');
-    });
-
-    it('should set Stage 01 as active while stages 02 & 03 remain visible but inactive at step 1', () => {
-      (component as any).activeJourneyStep.set(1);
+  describe('Test Prep Dropdown', () => {
+    it('should open Test Prep dropdown when openTestPrep() is called', () => {
+      (component as any).openTestPrep();
       fixture.detectChanges();
 
-      const stages = fixture.debugElement.queryAll(By.css('.pathway-stage'));
-      expect(stages[0].nativeElement.classList.contains('is-active')).toBe(true);
-      expect(stages[0].nativeElement.classList.contains('is-passed')).toBe(false);
+      const dropdownCard = fixture.debugElement.query(By.css('.test-prep-dropdown-card'));
+      expect(dropdownCard).toBeTruthy();
 
-      expect(stages[1].nativeElement.classList.contains('is-active')).toBe(false);
-      expect(stages[1].nativeElement.classList.contains('is-passed')).toBe(false);
+      const links = dropdownCard.queryAll(By.css('a'));
+      expect(links.length).toBe(2);
 
-      expect(stages[2].nativeElement.classList.contains('is-active')).toBe(false);
-      expect(stages[2].nativeElement.classList.contains('is-passed')).toBe(false);
+      const [neetLink, ucatLink] = links;
+      expect(neetLink.nativeElement.textContent?.trim()).toBe('NEET');
+      expect(neetLink.nativeElement.getAttribute('href')).toBe('/test-prep/neet');
+
+      expect(ucatLink.nativeElement.textContent?.trim()).toBe('UCAT');
+      expect(ucatLink.nativeElement.getAttribute('href')).toBe('/test-prep/ucat');
     });
 
-    it('should set Stage 01 as passed, Stage 02 as active (featured), and Stage 03 as inactive at step 2', () => {
-      (component as any).activeJourneyStep.set(2);
-      fixture.detectChanges();
+    it('should toggle Test Prep dropdown when toggleTestPrep() is called', () => {
+      expect((component as any).activeMegaMenu()).toBeNull();
 
-      const stages = fixture.debugElement.queryAll(By.css('.pathway-stage'));
-      expect(stages[0].nativeElement.classList.contains('is-passed')).toBe(true);
-      expect(stages[0].nativeElement.classList.contains('is-active')).toBe(false);
+      (component as any).toggleTestPrep();
+      expect((component as any).activeMegaMenu()).toBe('neet');
 
-      expect(stages[1].nativeElement.classList.contains('is-active')).toBe(true);
-      expect(stages[1].nativeElement.classList.contains('featured')).toBe(true);
-      expect(stages[1].nativeElement.classList.contains('is-passed')).toBe(false);
-
-      expect(stages[2].nativeElement.classList.contains('is-active')).toBe(false);
-      expect(stages[2].nativeElement.classList.contains('is-passed')).toBe(false);
+      (component as any).toggleTestPrep();
+      expect((component as any).activeMegaMenu()).toBeNull();
     });
 
-    it('should set Stages 01 & 02 as passed, and Stage 03 as active at step 3', () => {
-      (component as any).activeJourneyStep.set(3);
+    it('should cancel close timer when cancelCloseTestPrep() is invoked', () => {
+      (component as any).openTestPrep();
+      expect((component as any).activeMegaMenu()).toBe('neet');
+
+      (component as any).scheduleCloseTestPrep();
+      (component as any).cancelCloseTestPrep();
+      expect((component as any).testPrepCloseTimer).toBeNull();
+      expect((component as any).activeMegaMenu()).toBe('neet');
+    });
+
+    it('should close Test Prep and clear active menu when closeMegaMenu() is called', () => {
+      (component as any).openTestPrep();
       fixture.detectChanges();
+      expect(fixture.debugElement.query(By.css('.test-prep-dropdown-card'))).toBeTruthy();
 
-      const stages = fixture.debugElement.queryAll(By.css('.pathway-stage'));
-      expect(stages[0].nativeElement.classList.contains('is-passed')).toBe(true);
-      expect(stages[0].nativeElement.classList.contains('is-active')).toBe(false);
-
-      expect(stages[1].nativeElement.classList.contains('is-passed')).toBe(true);
-      expect(stages[1].nativeElement.classList.contains('is-active')).toBe(false);
-
-      expect(stages[2].nativeElement.classList.contains('is-active')).toBe(true);
-      expect(stages[2].nativeElement.classList.contains('is-passed')).toBe(false);
+      (component as any).closeMegaMenu();
+      fixture.detectChanges();
+      expect(fixture.debugElement.query(By.css('.test-prep-dropdown-card'))).toBeNull();
     });
   });
 
-  describe('Make an Informed Choice Section', () => {
-    it('should render the informed choice section with semantic heading and eyebrow', () => {
-      const section = fixture.debugElement.query(By.css('.informed-choice-section'));
-      expect(section).toBeTruthy();
-
-      const eyebrow = section.query(By.css('.choice-eyebrow'));
-      expect(eyebrow.nativeElement.textContent?.trim()).toBe('MAKE AN INFORMED CHOICE');
-
-      const heading = section.query(By.css('.choice-heading'));
-      expect(heading.nativeElement.textContent).toContain('KNOW WHAT');
-      expect(heading.nativeElement.textContent).toContain("YOU'RE CHOOSING.");
-
-      const copy = section.query(By.css('.choice-copy'));
-      expect(copy.nativeElement.textContent).toContain('Choosing where to study medicine is more than choosing a country.');
-    });
-
-    it('should render all three editorial information rows with correct numbers and titles', () => {
-      const rows = fixture.debugElement.queryAll(By.css('.choice-row'));
-      expect(rows.length).toBe(3);
-
-      // Row 01
-      expect(rows[0].query(By.css('.row-num')).nativeElement.textContent?.trim()).toBe('01');
-      expect(rows[0].query(By.css('.row-title')).nativeElement.textContent?.trim()).toBe('RECOGNITION');
-      expect(rows[0].query(By.css('.row-desc')).nativeElement.textContent).toContain('licensing considerations');
-
-      // Row 02
-      expect(rows[1].query(By.css('.row-num')).nativeElement.textContent?.trim()).toBe('02');
-      expect(rows[1].query(By.css('.row-title')).nativeElement.textContent?.trim()).toBe('CLINICAL TRAINING');
-      expect(rows[1].query(By.css('.row-desc')).nativeElement.textContent).toContain('clinical education');
-
-      // Row 03
-      expect(rows[2].query(By.css('.row-num')).nativeElement.textContent?.trim()).toBe('03');
-      expect(rows[2].query(By.css('.row-title')).nativeElement.textContent?.trim()).toBe('COST & LIFESTYLE');
-      expect(rows[2].query(By.css('.row-desc')).nativeElement.textContent).toContain('wider cost of studying medicine abroad');
-    });
-
-    it('should render editorial CTA linking to the journey section', () => {
-      const cta = fixture.debugElement.query(By.css('.choice-cta'));
-      expect(cta).toBeTruthy();
-      expect(cta.nativeElement.textContent).toContain('EXPLORE THE MEDICAL JOURNEY');
-      expect(cta.nativeElement.getAttribute('href')).toBe('#guidance');
-    });
-
-    it('should render two-column editorial layout with progress rail and subtle SVG watermarks', () => {
-      const grid = fixture.debugElement.query(By.css('.choice-editorial-grid'));
-      expect(grid).toBeTruthy();
-
-      const leftCol = fixture.debugElement.query(By.css('.choice-left-column'));
-      const rightCol = fixture.debugElement.query(By.css('.choice-right-column'));
-      expect(leftCol).toBeTruthy();
-      expect(rightCol).toBeTruthy();
-
-      const accent = fixture.debugElement.query(By.css('.choice-eyebrow-accent'));
-      expect(accent).toBeTruthy();
-
-      const progressNodes = fixture.debugElement.queryAll(By.css('.progress-node'));
-      expect(progressNodes.length).toBe(3);
-
-      expect(fixture.debugElement.query(By.css('.row-visual-recognition'))).toBeTruthy();
-      expect(fixture.debugElement.query(By.css('.row-visual-clinical'))).toBeTruthy();
-      expect(fixture.debugElement.query(By.css('.row-visual-cost'))).toBeTruthy();
-    });
-
-    it('should support hover and selection interaction on decision rows', () => {
-      const rows = fixture.debugElement.queryAll(By.css('.choice-row'));
-      expect(rows.length).toBe(3);
-
-      // Initially step 1 is active
-      expect(rows[0].nativeElement.classList.contains('is-active')).toBe(true);
-
-      // Hover row 2
-      rows[1].triggerEventHandler('mouseenter', null);
+  describe('Destinations Dropdown', () => {
+    it('should open Destinations dropdown when openDestinations() is called', () => {
+      (component as any).openDestinations();
       fixture.detectChanges();
-      expect(rows[1].nativeElement.classList.contains('is-active')).toBe(true);
-      expect(rows[0].nativeElement.classList.contains('is-active')).toBe(false);
 
-      // Mouse leave reverts to active row
-      rows[1].triggerEventHandler('mouseleave', null);
-      fixture.detectChanges();
-      expect(rows[0].nativeElement.classList.contains('is-active')).toBe(true);
+      const dropdownCard = fixture.debugElement.query(By.css('.destinations-dropdown-card'));
+      expect(dropdownCard).toBeTruthy();
 
-      // Click row 3 to select
-      rows[2].triggerEventHandler('click', null);
-      fixture.detectChanges();
-      expect(rows[2].nativeElement.classList.contains('is-active')).toBe(true);
+      const links = dropdownCard.queryAll(By.css('a'));
+      expect(links.length).toBe(20);
+
+      const countryNames = links.map((l) => l.nativeElement.textContent?.trim());
+      expect(countryNames).toContain('Australia');
+      expect(countryNames).toContain('Austria');
+      expect(countryNames).toContain('Bulgaria');
+      expect(countryNames).toContain('Caribbean');
+      expect(countryNames).toContain('Croatia');
+      expect(countryNames).toContain('Cyprus');
+      expect(countryNames).toContain('Czech Republic');
+      expect(countryNames).toContain('Estonia');
+      expect(countryNames).toContain('Greece');
+      expect(countryNames).toContain('Hungary');
+      expect(countryNames).toContain('Ireland');
+      expect(countryNames).toContain('Latvia');
+      expect(countryNames).toContain('Lithuania');
+      expect(countryNames).toContain('Malaysia');
+      expect(countryNames).toContain('Malta');
+      expect(countryNames).toContain('New Zealand');
+      expect(countryNames).toContain('Poland');
+      expect(countryNames).toContain('Romania');
+      expect(countryNames).toContain('Slovakia');
+      expect(countryNames).toContain('UK');
+    });
+
+    it('should toggle Destinations dropdown when toggleDestinations() is called', () => {
+      expect((component as any).activeMegaMenu()).toBeNull();
+
+      (component as any).toggleDestinations();
+      expect((component as any).activeMegaMenu()).toBe('destinations');
+
+      (component as any).toggleDestinations();
+      expect((component as any).activeMegaMenu()).toBeNull();
     });
   });
 });
+

@@ -20,6 +20,23 @@ export const routes: Routes = [
       import('./students/static/static.routes').then((m) => m.staticRoutes),
   },
   {
+    path: 'test-prep',
+    loadChildren: () =>
+      import('./students/static/test-prep/test-prep.routes').then(
+        (m) => m.testPrepRoutes
+      ),
+  },
+  {
+    path: 'neet',
+    redirectTo: '/test-prep/neet',
+    pathMatch: 'full',
+  },
+  {
+    path: 'ucat',
+    redirectTo: '/test-prep/ucat',
+    pathMatch: 'full',
+  },
+  {
     path: 'terms-and-conditions',
     loadComponent: () =>
       import('./layouts/static-layout/static-layout').then(

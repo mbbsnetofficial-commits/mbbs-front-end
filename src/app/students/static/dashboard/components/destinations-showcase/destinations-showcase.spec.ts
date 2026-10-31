@@ -1,0 +1,195 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { By } from '@angular/platform-browser';
+
+import {
+  DestinationsShowcase,
+  DESTINATION_COUNTRIES,
+} from './destinations-showcase';
+
+describe('DestinationsShowcase Component', () => {
+  let component: DestinationsShowcase;
+  let fixture: ComponentFixture<DestinationsShowcase>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [DestinationsShowcase],
+      providers: [provideRouter([])],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(DestinationsShowcase);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create DestinationsShowcase component', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should render all 20 destination countries in the selector rail', () => {
+    const pills = fixture.debugElement.queryAll(By.css('.country-pill'));
+    expect(pills.length).toBe(20);
+
+    const countryNames = pills.map((p) => p.query(By.css('.pill-name')).nativeElement.textContent?.trim());
+    expect(countryNames).toContain('UK');
+    expect(countryNames).toContain('Ireland');
+    expect(countryNames).toContain('Australia');
+    expect(countryNames).toContain('New Zealand');
+    expect(countryNames).toContain('Czech Republic');
+  });
+
+  it('should default to UK with correct title, benefits, and Talk to an UK expert button', () => {
+    const titleEl = fixture.debugElement.query(By.css('.country-brush-title'));
+    expect(titleEl.nativeElement.textContent?.trim()).toBe('UNITED KINGDOM');
+
+    const subtitleEl = fixture.debugElement.query(By.css('.benefits-subtitle'));
+    expect(subtitleEl.nativeElement.textContent).toContain('Benefits of Studying in the UK');
+
+    const benefitItems = fixture.debugElement.queryAll(By.css('.benefit-item'));
+    expect(benefitItems.length).toBe(5);
+    expect(benefitItems[0].nativeElement.textContent).toContain('50 out of the 100 top Universities');
+
+    const expertBtn = fixture.debugElement.query(By.css('.talk-expert-btn'));
+    expect(expertBtn.nativeElement.textContent?.trim()).toBe('Talk to an UK expert');
+    expect(expertBtn.nativeElement.classList.contains('btn-red')).toBe(true);
+  });
+
+  it('should update showcase card when Ireland is selected', () => {
+    const irelandCountry = DESTINATION_COUNTRIES.find((c) => c.shortName === 'Ireland')!;
+    component.selectCountry(irelandCountry);
+    fixture.detectChanges();
+
+    const titleEl = fixture.debugElement.query(By.css('.country-brush-title'));
+    expect(titleEl.nativeElement.textContent?.trim()).toBe('IRELAND');
+
+    const subtitleEl = fixture.debugElement.query(By.css('.benefits-subtitle'));
+    expect(subtitleEl.nativeElement.textContent).toContain('Benefits of Studying in Ireland');
+
+    const benefitItems = fixture.debugElement.queryAll(By.css('.benefit-item'));
+    expect(benefitItems[0].nativeElement.textContent).toContain('All Irish universities are ranked in the top 3%');
+
+    const expertBtn = fixture.debugElement.query(By.css('.talk-expert-btn'));
+    expect(expertBtn.nativeElement.textContent?.trim()).toBe('Talk to an Ireland expert');
+    expect(expertBtn.nativeElement.classList.contains('btn-dark')).toBe(true);
+
+    const showcaseCard = fixture.debugElement.query(By.css('.showcase-card'));
+    expect(showcaseCard.nativeElement.classList.contains('theme-ireland')).toBe(true);
+  });
+
+  it('should select country by name and render landmark image for Australia, Austria, Bulgaria, Caribbean', () => {
+    const countriesWithCutouts = [
+      { name: 'Australia', img: 'assets/destinations/australia-landmark.png', theme: 'theme-australia' },
+      { name: 'Austria', img: 'assets/destinations/austria-landmark.png', theme: 'theme-austria' },
+      { name: 'Bulgaria', img: 'assets/destinations/bulgaria-landmark.png', theme: 'theme-bulgaria' },
+      { name: 'Caribbean', img: 'assets/destinations/caribbean-landmark.png', theme: 'theme-caribbean' },
+    ];
+
+    for (const item of countriesWithCutouts) {
+      component.selectCountryByName(item.name);
+      fixture.detectChanges();
+
+      expect(component.selectedCountry().shortName).toBe(item.name);
+      expect(component.selectedCountry().landmarkImg).toBe(item.img);
+
+      const showcaseCard = fixture.debugElement.query(By.css('.showcase-card'));
+      expect(showcaseCard.nativeElement.classList.contains(item.theme)).toBe(true);
+
+      const landmarkImg = fixture.debugElement.query(By.css('.landmark-img-asset'));
+      expect(landmarkImg).toBeTruthy();
+      expect(landmarkImg.nativeElement.getAttribute('src')).toBe(item.img);
+    }
+  });
+
+  describe('Pop-up Modal (Image 3)', () => {
+    it('should NOT render expert modal by default', () => {
+      expect(fixture.debugElement.query(By.css('.expert-modal-backdrop'))).toBeNull();
+    });
+
+    it('should open expert modal when Talk to expert button is clicked', () => {
+      const expertBtn = fixture.debugElement.query(By.css('.talk-expert-btn'));
+      expertBtn.triggerEventHandler('click', null);
+      fixture.detectChanges();
+
+      const modalBackdrop = fixture.debugElement.query(By.css('.expert-modal-backdrop'));
+      expect(modalBackdrop).toBeTruthy();
+
+      const bannerTitle = modalBackdrop.query(By.css('.modal-banner-title'));
+      expect(bannerTitle.nativeElement.textContent).toContain('Save');
+      expect(bannerTitle.nativeElement.textContent).toContain('big on your');
+      expect(bannerTitle.nativeElement.textContent).toContain('application');
+      expect(bannerTitle.nativeElement.textContent).toContain('fees!');
+
+      const leadHeading = modalBackdrop.query(By.css('.modal-lead-heading'));
+      expect(leadHeading.nativeElement.textContent).toContain('We are just a call away from making your');
+      expect(leadHeading.nativeElement.textContent).toContain('dreams into reality!!');
+
+      const hotline = modalBackdrop.query(By.css('.reach-number'));
+      expect(hotline.nativeElement.textContent?.trim()).toBe('+91 78100 28959');
+      expect(hotline.nativeElement.getAttribute('href')).toBe('tel:+917810028959');
+
+      const qrLink = modalBackdrop.query(By.css('.qr-code-link'));
+      expect(qrLink).toBeTruthy();
+      expect(qrLink.nativeElement.getAttribute('href')).toContain('https://wa.me/917810028959');
+
+      const logoImg = modalBackdrop.query(By.css('.modal-brand-logo-img'));
+      expect(logoImg).toBeTruthy();
+      expect(logoImg.nativeElement.getAttribute('src')).toBe('/images/app-logo.png');
+
+      const capImg = modalBackdrop.query(By.css('.grad-cap-3d-img'));
+      expect(capImg).toBeTruthy();
+      expect(capImg.nativeElement.getAttribute('src')).toBe('/images/grad-cap-3d-clean.png');
+    });
+
+    it('should close expert modal when close button is clicked', () => {
+      component.openExpertModal();
+      fixture.detectChanges();
+      expect(fixture.debugElement.query(By.css('.expert-modal-backdrop'))).toBeTruthy();
+
+      const closeBtn = fixture.debugElement.query(By.css('.modal-close-btn'));
+      closeBtn.triggerEventHandler('click', null);
+      fixture.detectChanges();
+
+      expect(fixture.debugElement.query(By.css('.expert-modal-backdrop'))).toBeNull();
+    });
+
+    it('should close expert modal on document Escape key', () => {
+      component.openExpertModal();
+      fixture.detectChanges();
+      expect(component.isExpertModalOpen()).toBe(true);
+
+      component.handleEscape();
+      fixture.detectChanges();
+
+      expect(component.isExpertModalOpen()).toBe(false);
+    });
+
+    it('should validate 10-digit mobile number and display callback confirmation', () => {
+      component.openExpertModal();
+      fixture.detectChanges();
+
+      // Submit invalid phone number
+      component.mobileNumber.set('1234');
+      const submitEvent = new SubmitEvent('submit', { cancelable: true });
+      component.submitCallbackRequest(submitEvent);
+      fixture.detectChanges();
+
+      expect(component.callbackSubmitted()).toBe(false);
+      expect(component.callbackError()).toBe('Please enter a valid 10-digit mobile number');
+
+      // Submit valid phone number
+      component.mobileNumber.set('9876543210');
+      component.submitCallbackRequest(submitEvent);
+      fixture.detectChanges();
+
+      expect(component.callbackSubmitted()).toBe(true);
+      expect(component.callbackError()).toBe('');
+
+      const successCard = fixture.debugElement.query(By.css('.callback-success-card'));
+      expect(successCard).toBeTruthy();
+      expect(successCard.nativeElement.textContent).toContain('Callback Requested!');
+      expect(successCard.nativeElement.textContent).toContain('specialist will call you shortly');
+      expect(successCard.nativeElement.textContent).not.toContain('9876543210');
+      expect(component.mobileNumber()).toBe('');
+    });
+  });
+});
