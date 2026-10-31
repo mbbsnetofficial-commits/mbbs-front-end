@@ -33,7 +33,6 @@
               (mouseleave)="scheduleCloseDropdown()">
               @for (country of destinationCountries; track country) {
               <a href="#destinations" role="menuitem"
-                [class.active-country]="selectedCountryName() === country || (country === 'UK' && selectedCountryName() === 'United Kingdom')"
                 (click)="onSelectCountryFromNav(country)">{{ country }}</a>
               }
             </div>
@@ -246,6 +245,12 @@
     </div>
   </section>
 
+  <!-- Overseas Education Consultants Section (Matching User Image 1) -->
+  <app-overseas-guidance />
+
+  <!-- World's Top Hospital Partners (Fortune Section - Matching Reference Image) -->
+  <app-hospital-partners />
+
   <app-destinations-showcase />
   <div id="guidance">
     <!-- FAQ Section (Editorial Two-Column Accordion) -->
@@ -260,7 +265,17 @@
       <!-- TOP CENTER CTA BLOCK (Matching Reference Image) -->
       <div class="footer-cta-block">
         <h2 class="footer-cta-heading">READY TO START YOUR MEDICAL JOURNEY?</h2>
-        <a href="#contact" class="footer-pill-cta">
+        <a
+          href="javascript:void(0)"
+          class="footer-pill-cta"
+          (click)="openStartConversation($event)"
+          role="button"
+          tabindex="0"
+          (keydown.enter)="openStartConversation($event)"
+          (keydown.space)="openStartConversation($event)"
+          aria-haspopup="dialog"
+          aria-label="Start a conversation with an MBBS advisor"
+        >
           START A CONVERSATION.
         </a>
       </div>

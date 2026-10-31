@@ -36,6 +36,7 @@ export interface DestinationCountry {
   name: string;
   shortName: string;
   title: string;
+  titleImg?: string;
   flag: string;
   subtitle: string;
   benefits: string[];
@@ -48,12 +49,34 @@ export interface DestinationCountry {
 
 export const DESTINATION_COUNTRIES: DestinationCountry[] = [
   {
+    id: 'caribbean',
+    name: 'Caribbean',
+    shortName: 'Caribbean',
+    title: 'CARIBBEAN',
+    titleImg: 'assets/destinations/caribbean-title.png',
+    flag: '🏝️',
+    subtitle: 'Benefits of Studying in the Caribbean',
+    benefits: [
+      'Direct USMLE-aligned curriculum with top first-time pass rates',
+      'Clinical clerkships in ACGME-accredited US teaching hospitals',
+      'Over 90% US and Canadian residency match rate for graduates',
+      'Rolling admissions in Jan, May, and Sept with no MCAT required',
+      'CAAM-HP accredited medical degrees with global practice rights',
+    ],
+    btnLabel: 'Talk to a Caribbean expert',
+    btnVariant: 'dark',
+    themeClass: 'theme-caribbean',
+    landmarkType: 'caribbean',
+    landmarkImg: 'assets/destinations/caribbean-landmark.png',
+  },
+  {
     id: 'uk',
     name: 'United Kingdom',
     shortName: 'UK',
     title: 'UNITED KINGDOM',
+    titleImg: 'assets/destinations/uk-title.png',
     flag: '🇬🇧',
-    subtitle: "Benefits of Studying in the UK",
+    subtitle: 'Benefits of Studying in the UK',
     benefits: [
       '50 out of the 100 top Universities are in the UK',
       'Highest quality of education at very affordable cost as low as 12 lakhs',
@@ -72,6 +95,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     name: 'Ireland',
     shortName: 'Ireland',
     title: 'IRELAND',
+    titleImg: 'assets/destinations/ireland-title.png',
     flag: '🇮🇪',
     subtitle: 'Benefits of Studying in Ireland',
     benefits: [
@@ -92,6 +116,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     name: 'Australia',
     shortName: 'Australia',
     title: 'AUSTRALIA',
+    titleImg: 'assets/destinations/australia-title.png',
     flag: '🇦🇺',
     subtitle: 'Benefits of Studying in Australia',
     benefits: [
@@ -112,6 +137,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     name: 'Austria',
     shortName: 'Austria',
     title: 'AUSTRIA',
+    titleImg: 'assets/destinations/austria-title.png',
     flag: '🇦🇹',
     subtitle: 'Benefits of Studying in Austria',
     benefits: [
@@ -132,6 +158,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     name: 'Bulgaria',
     shortName: 'Bulgaria',
     title: 'BULGARIA',
+    titleImg: 'assets/destinations/bulgaria-title.png',
     flag: '🇧🇬',
     subtitle: 'Benefits of Studying in Bulgaria',
     benefits: [
@@ -146,26 +173,6 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     themeClass: 'theme-bulgaria',
     landmarkType: 'bulgaria',
     landmarkImg: 'assets/destinations/bulgaria-landmark.png',
-  },
-  {
-    id: 'caribbean',
-    name: 'Caribbean',
-    shortName: 'Caribbean',
-    title: 'CARIBBEAN',
-    flag: '🏝️',
-    subtitle: 'Benefits of Studying in the Caribbean',
-    benefits: [
-      'Direct USMLE-aligned curriculum with top first-time pass rates',
-      'Clinical clerkships in ACGME-accredited US teaching hospitals',
-      'Over 90% US and Canadian residency match rate for graduates',
-      'Rolling admissions in Jan, May, and Sept with no MCAT required',
-      'CAAM-HP accredited medical degrees with global practice rights',
-    ],
-    btnLabel: 'Talk to a Caribbean expert',
-    btnVariant: 'dark',
-    themeClass: 'theme-caribbean',
-    landmarkType: 'caribbean',
-    landmarkImg: 'assets/destinations/caribbean-landmark.png',
   },
   {
     id: 'croatia',
@@ -455,6 +462,15 @@ export class DestinationsShowcase {
   readonly callbackError = signal('');
 
   private readonly pillTrackRef = viewChild<ElementRef<HTMLDivElement>>('pillTrack');
+  readonly canScrollLeft = signal(false);
+  readonly canScrollRight = signal(true);
+
+  public updateScrollState(): void {
+    const track = this.pillTrackRef()?.nativeElement;
+    if (!track) return;
+    this.canScrollLeft.set(track.scrollLeft > 10);
+    this.canScrollRight.set(track.scrollLeft < track.scrollWidth - track.clientWidth - 10);
+  }
 
   public selectCountry(country: DestinationCountry): void {
     const idx = this.countries.findIndex((c) => c.id === country.id);
@@ -478,8 +494,9 @@ export class DestinationsShowcase {
   public scrollCarousel(direction: 'left' | 'right'): void {
     const track = this.pillTrackRef()?.nativeElement;
     if (track && typeof track.scrollBy === 'function') {
-      const scrollAmount = direction === 'right' ? 240 : -240;
+      const scrollAmount = direction === 'right' ? 804 : -804;
       track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+      setTimeout(() => this.updateScrollState(), 350);
     }
   }
 
@@ -489,6 +506,7 @@ export class DestinationsShowcase {
     const pill = track.querySelector(`[data-country-id="${countryId}"]`) as HTMLElement;
     if (pill && typeof pill.scrollIntoView === 'function') {
       pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      setTimeout(() => this.updateScrollState(), 350);
     }
   }
 

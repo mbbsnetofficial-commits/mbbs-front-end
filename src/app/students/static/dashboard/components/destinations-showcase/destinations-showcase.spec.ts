@@ -38,20 +38,57 @@ describe('DestinationsShowcase Component', () => {
     expect(countryNames).toContain('Czech Republic');
   });
 
-  it('should default to UK with correct title, benefits, and Talk to an UK expert button', () => {
-    const titleEl = fixture.debugElement.query(By.css('.country-brush-title'));
-    expect(titleEl.nativeElement.textContent?.trim()).toBe('UNITED KINGDOM');
+  it('should default to Caribbean with correct title, benefits, and Talk to a Caribbean expert button', () => {
+    const titleGraphic = fixture.debugElement.query(By.css('.country-title-graphic'));
+    expect(titleGraphic).toBeTruthy();
+    expect(titleGraphic.nativeElement.getAttribute('src')).toBe('assets/destinations/caribbean-title.png');
+    expect(titleGraphic.nativeElement.getAttribute('alt')).toBe('CARIBBEAN');
+
+    const subtitleEl = fixture.debugElement.query(By.css('.benefits-subtitle'));
+    expect(subtitleEl.nativeElement.textContent).toContain('Benefits of Studying in the Caribbean');
+
+    const benefitItems = fixture.debugElement.queryAll(By.css('.benefit-item'));
+    expect(benefitItems.length).toBe(5);
+    expect(benefitItems[0].nativeElement.textContent).toContain('Direct USMLE-aligned curriculum');
+
+    const expertBtn = fixture.debugElement.query(By.css('.talk-expert-btn'));
+    expect(expertBtn.nativeElement.textContent?.trim()).toBe('Talk to a Caribbean expert');
+    expect(expertBtn.nativeElement.classList.contains('btn-dark')).toBe(true);
+
+    const showcaseCard = fixture.debugElement.query(By.css('.showcase-card'));
+    expect(showcaseCard.nativeElement.classList.contains('theme-caribbean')).toBe(true);
+
+    const landmarkImg = fixture.debugElement.query(By.css('.landmark-img-asset'));
+    expect(landmarkImg).toBeTruthy();
+    expect(landmarkImg.nativeElement.getAttribute('src')).toBe('assets/destinations/caribbean-landmark.png');
+  });
+
+  it('should update showcase card when UK is selected with brush title and landmark asset', () => {
+    const ukCountry = DESTINATION_COUNTRIES.find((c) => c.shortName === 'UK')!;
+    component.selectCountry(ukCountry);
+    fixture.detectChanges();
+
+    const titleGraphic = fixture.debugElement.query(By.css('.country-title-graphic'));
+    expect(titleGraphic).toBeTruthy();
+    expect(titleGraphic.nativeElement.getAttribute('src')).toBe('assets/destinations/uk-title.png');
+    expect(titleGraphic.nativeElement.getAttribute('alt')).toBe('UNITED KINGDOM');
 
     const subtitleEl = fixture.debugElement.query(By.css('.benefits-subtitle'));
     expect(subtitleEl.nativeElement.textContent).toContain('Benefits of Studying in the UK');
 
     const benefitItems = fixture.debugElement.queryAll(By.css('.benefit-item'));
-    expect(benefitItems.length).toBe(5);
     expect(benefitItems[0].nativeElement.textContent).toContain('50 out of the 100 top Universities');
 
     const expertBtn = fixture.debugElement.query(By.css('.talk-expert-btn'));
     expect(expertBtn.nativeElement.textContent?.trim()).toBe('Talk to an UK expert');
     expect(expertBtn.nativeElement.classList.contains('btn-red')).toBe(true);
+
+    const showcaseCard = fixture.debugElement.query(By.css('.showcase-card'));
+    expect(showcaseCard.nativeElement.classList.contains('theme-uk')).toBe(true);
+
+    const landmarkImg = fixture.debugElement.query(By.css('.landmark-img-asset'));
+    expect(landmarkImg).toBeTruthy();
+    expect(landmarkImg.nativeElement.getAttribute('src')).toBe('assets/destinations/uk-landmark.png');
   });
 
   it('should update showcase card when Ireland is selected', () => {
@@ -59,8 +96,10 @@ describe('DestinationsShowcase Component', () => {
     component.selectCountry(irelandCountry);
     fixture.detectChanges();
 
-    const titleEl = fixture.debugElement.query(By.css('.country-brush-title'));
-    expect(titleEl.nativeElement.textContent?.trim()).toBe('IRELAND');
+    const titleGraphic = fixture.debugElement.query(By.css('.country-title-graphic'));
+    expect(titleGraphic).toBeTruthy();
+    expect(titleGraphic.nativeElement.getAttribute('src')).toBe('assets/destinations/ireland-title.png');
+    expect(titleGraphic.nativeElement.getAttribute('alt')).toBe('IRELAND');
 
     const subtitleEl = fixture.debugElement.query(By.css('.benefits-subtitle'));
     expect(subtitleEl.nativeElement.textContent).toContain('Benefits of Studying in Ireland');
@@ -76,12 +115,13 @@ describe('DestinationsShowcase Component', () => {
     expect(showcaseCard.nativeElement.classList.contains('theme-ireland')).toBe(true);
   });
 
-  it('should select country by name and render landmark image for Australia, Austria, Bulgaria, Caribbean', () => {
+  it('should select country by name and render landmark image and title graphic for UK, Australia, Austria, Bulgaria, Caribbean', () => {
     const countriesWithCutouts = [
-      { name: 'Australia', img: 'assets/destinations/australia-landmark.png', theme: 'theme-australia' },
-      { name: 'Austria', img: 'assets/destinations/austria-landmark.png', theme: 'theme-austria' },
-      { name: 'Bulgaria', img: 'assets/destinations/bulgaria-landmark.png', theme: 'theme-bulgaria' },
-      { name: 'Caribbean', img: 'assets/destinations/caribbean-landmark.png', theme: 'theme-caribbean' },
+      { name: 'UK', img: 'assets/destinations/uk-landmark.png', titleImg: 'assets/destinations/uk-title.png', theme: 'theme-uk' },
+      { name: 'Australia', img: 'assets/destinations/australia-landmark.png', titleImg: 'assets/destinations/australia-title.png', theme: 'theme-australia' },
+      { name: 'Austria', img: 'assets/destinations/austria-landmark.png', titleImg: 'assets/destinations/austria-title.png', theme: 'theme-austria' },
+      { name: 'Bulgaria', img: 'assets/destinations/bulgaria-landmark.png', titleImg: 'assets/destinations/bulgaria-title.png', theme: 'theme-bulgaria' },
+      { name: 'Caribbean', img: 'assets/destinations/caribbean-landmark.png', titleImg: 'assets/destinations/caribbean-title.png', theme: 'theme-caribbean' },
     ];
 
     for (const item of countriesWithCutouts) {
@@ -90,6 +130,7 @@ describe('DestinationsShowcase Component', () => {
 
       expect(component.selectedCountry().shortName).toBe(item.name);
       expect(component.selectedCountry().landmarkImg).toBe(item.img);
+      expect(component.selectedCountry().titleImg).toBe(item.titleImg);
 
       const showcaseCard = fixture.debugElement.query(By.css('.showcase-card'));
       expect(showcaseCard.nativeElement.classList.contains(item.theme)).toBe(true);
@@ -97,6 +138,10 @@ describe('DestinationsShowcase Component', () => {
       const landmarkImg = fixture.debugElement.query(By.css('.landmark-img-asset'));
       expect(landmarkImg).toBeTruthy();
       expect(landmarkImg.nativeElement.getAttribute('src')).toBe(item.img);
+
+      const titleGraphic = fixture.debugElement.query(By.css('.country-title-graphic'));
+      expect(titleGraphic).toBeTruthy();
+      expect(titleGraphic.nativeElement.getAttribute('src')).toBe(item.titleImg);
     }
   });
 

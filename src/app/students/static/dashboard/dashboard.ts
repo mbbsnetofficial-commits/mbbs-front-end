@@ -18,6 +18,8 @@ import { CseService } from '../../../shared/services/cse.service';
 import { GroupedCountryUniversities } from '../../../shared/models/admin-university.model';
 import { DestinationsShowcase } from './components/destinations-showcase/destinations-showcase';
 import { LandingFaq } from './components/landing-faq/landing-faq';
+import { HospitalPartners } from './components/hospital-partners/hospital-partners';
+import { OverseasGuidance } from './components/overseas-guidance/overseas-guidance';
 
 export interface MegaMenuLink {
   label: string;
@@ -36,7 +38,7 @@ export interface MegaMenuSection {
 
 @Component({
   selector: 'app-dashboard',
-  imports: [RouterLink, Icon, DestinationsShowcase, LandingFaq],
+  imports: [RouterLink, Icon, DestinationsShowcase, LandingFaq, HospitalPartners, OverseasGuidance],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -164,10 +166,7 @@ export class Dashboard implements OnDestroy {
   protected readonly helpSearch = signal('');
   protected readonly activeMegaMenu = signal<'universities' | 'neet' | 'destinations' | null>(null);
   protected readonly destinationsShowcase = viewChild(DestinationsShowcase);
-  protected readonly selectedCountryName = computed(() => {
-    const sc = this.destinationsShowcase()?.selectedCountry();
-    return sc?.name || sc?.shortName || 'United Kingdom';
-  });
+  protected readonly selectedCountryName = signal<string | null>(null);
 
   protected readonly helpTopics = [
     'How do I contact the MBBS.net guidance team?',
@@ -330,14 +329,20 @@ export class Dashboard implements OnDestroy {
 
   protected onSelectCountryFromNav(country: string): void {
     this.closeMegaMenu();
+    this.selectedCountryName.set(null);
     this.destinationsShowcase()?.selectCountryByName(country);
     if (isPlatformBrowser(this.platformId) && typeof document !== 'undefined') {
       const destEl = document.getElementById('destinations');
-      if (destEl) {
+      if (destEl && typeof destEl.scrollIntoView === 'function') {
         destEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
   }
 
-
+  public openStartConversation(event?: Event): void {
+    if (event) {
+      event.preventDefault();
+    }
+    this.destinationsShowcase()?.openExpertModal();
+  }
 }

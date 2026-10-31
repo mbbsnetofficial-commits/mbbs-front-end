@@ -198,6 +198,29 @@ describe('Dashboard Navigation', () => {
       expect(countryNames).toContain('UK');
     });
 
+    it('should have no country selected initially in Destinations dropdown', () => {
+      (component as any).openDestinations();
+      fixture.detectChanges();
+
+      const dropdownCard = fixture.debugElement.query(By.css('.destinations-dropdown-card'));
+      const activeLink = dropdownCard.query(By.css('a.active-country'));
+      expect(activeLink).toBeNull();
+      expect((component as any).selectedCountryName()).toBeNull();
+    });
+
+    it('should not mark any country as active-country after onSelectCountryFromNav() is called', () => {
+      (component as any).onSelectCountryFromNav('Malta');
+      fixture.detectChanges();
+
+      (component as any).openDestinations();
+      fixture.detectChanges();
+
+      const dropdownCard = fixture.debugElement.query(By.css('.destinations-dropdown-card'));
+      const activeLinks = dropdownCard.queryAll(By.css('a.active-country'));
+      expect(activeLinks.length).toBe(0);
+      expect((component as any).selectedCountryName()).toBeNull();
+    });
+
     it('should toggle Destinations dropdown when toggleDestinations() is called', () => {
       expect((component as any).activeMegaMenu()).toBeNull();
 
@@ -208,5 +231,45 @@ describe('Dashboard Navigation', () => {
       expect((component as any).activeMegaMenu()).toBeNull();
     });
   });
+
+  describe('Overseas Guidance, Hospital Partners & Start Conversation Pop-up', () => {
+    it('should render OverseasGuidance above HospitalPartners and HospitalPartners above DestinationsShowcase in dashboard DOM', () => {
+      const overseasGuidanceEl = fixture.debugElement.query(By.css('app-overseas-guidance'));
+      const hospitalPartnersEl = fixture.debugElement.query(By.css('app-hospital-partners'));
+      const destinationsShowcaseEl = fixture.debugElement.query(By.css('app-destinations-showcase'));
+
+      expect(overseasGuidanceEl).toBeTruthy();
+      expect(hospitalPartnersEl).toBeTruthy();
+      expect(destinationsShowcaseEl).toBeTruthy();
+
+      // Verify DOM order: OverseasGuidance precedes HospitalPartners
+      const comparison1 = overseasGuidanceEl.nativeElement.compareDocumentPosition(
+        hospitalPartnersEl.nativeElement
+      );
+      expect(comparison1 & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+      // Verify DOM order: HospitalPartners precedes DestinationsShowcase
+      const comparison2 = hospitalPartnersEl.nativeElement.compareDocumentPosition(
+        destinationsShowcaseEl.nativeElement
+      );
+      expect(comparison2 & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('should trigger destinationsShowcase.openExpertModal when START A CONVERSATION CTA is clicked', () => {
+      const showcaseComponent = (component as any).destinationsShowcase();
+      expect(showcaseComponent).toBeTruthy();
+
+      const openExpertModalSpy = vi.spyOn(showcaseComponent, 'openExpertModal');
+
+      const footerPillCta = fixture.debugElement.query(By.css('.footer-pill-cta'));
+      expect(footerPillCta).toBeTruthy();
+
+      footerPillCta.triggerEventHandler('click', new MouseEvent('click'));
+      fixture.detectChanges();
+
+      expect(openExpertModalSpy).toHaveBeenCalled();
+    });
+  });
 });
+
 

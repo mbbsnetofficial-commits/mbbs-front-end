@@ -23,7 +23,6 @@
             (mouseleave)="scheduleCloseDropdown()">
             @for (country of destinationCountries; track country) {
             <a routerLink="/" fragment="destinations" role="menuitem"
-              [class.active-country]="selectedCountry() === country"
               (click)="onSelectCountry(country)">{{ country }}</a>
             }
           </div>

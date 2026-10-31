@@ -14,7 +14,7 @@ export class StaticLayout {
   public readonly isScrolled = signal<boolean>(false);
   public readonly mobileNavOpen = signal<boolean>(false);
   public readonly activeMegaMenu = signal<'destinations' | 'neet' | null>(null);
-  public readonly selectedCountry = signal<string>('Georgia');
+  public readonly selectedCountry = signal<string | null>(null);
 
   private closeDropdownTimer: any = null;
 
@@ -51,7 +51,7 @@ export class StaticLayout {
   }
 
   public onSelectCountry(country: string): void {
-    this.selectedCountry.set(country);
+    this.selectedCountry.set(null);
     this.closeMegaMenu();
   }
 

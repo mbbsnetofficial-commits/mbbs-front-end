@@ -9,8 +9,16 @@
       <!-- Left Column: Country Benefits & Expert CTA -->
       <div class="card-content-col">
         <!-- Stylized Marker / Brush Country Title -->
-        <h2 class="country-brush-title">
-          {{ selectedCountry().title }}
+        <h2 class="country-brush-title" [class.has-graphic]="!!selectedCountry().titleImg">
+          @if (selectedCountry().titleImg) {
+            <img
+              [src]="selectedCountry().titleImg"
+              [alt]="selectedCountry().title"
+              class="country-title-graphic"
+            />
+          } @else {
+            {{ selectedCountry().title }}
+          }
         </h2>
 
         <!-- Subtitle -->
@@ -716,16 +724,24 @@
         <h4 class="selector-heading">Choose your dream country</h4>
 
         <div class="selector-rail-wrapper">
-          <button
-            type="button"
-            class="carousel-nav-btn prev"
-            aria-label="Scroll countries left"
-            (click)="scrollCarousel('left')"
-          >
-            &lsaquo;
-          </button>
+          @if (canScrollLeft()) {
+            <button
+              type="button"
+              class="carousel-nav-btn prev"
+              aria-label="Scroll countries left"
+              (click)="scrollCarousel('left')"
+            >
+              &lsaquo;
+            </button>
+          }
 
-          <div class="pill-track" #pillTrack role="tablist" aria-label="Available Medical Destination Countries">
+          <div
+            class="pill-track"
+            #pillTrack
+            (scroll)="updateScrollState()"
+            role="tablist"
+            aria-label="Available Medical Destination Countries"
+          >
             @for (country of countries; track country.id) {
               <button
                 type="button"
@@ -742,14 +758,16 @@
             }
           </div>
 
-          <button
-            type="button"
-            class="carousel-nav-btn next"
-            aria-label="Scroll countries right"
-            (click)="scrollCarousel('right')"
-          >
-            &rsaquo;
-          </button>
+          @if (canScrollRight()) {
+            <button
+              type="button"
+              class="carousel-nav-btn next"
+              aria-label="Scroll countries right"
+              (click)="scrollCarousel('right')"
+            >
+              &rsaquo;
+            </button>
+          }
         </div>
       </div>
     </div>
