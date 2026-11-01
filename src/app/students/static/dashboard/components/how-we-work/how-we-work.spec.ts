@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
 import { vi } from 'vitest';
 import { HowWeWork, HOW_WE_WORK_STEPS } from './how-we-work';
 
@@ -10,6 +11,7 @@ describe('HowWeWork Component', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [HowWeWork],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HowWeWork);
@@ -125,8 +127,12 @@ describe('HowWeWork Component', () => {
     expect(viewAllLink.nativeElement.getAttribute('target')).toBe('_blank');
   });
 
-  it('should trigger onTalkToExpert without rendering any pop-up modal', () => {
-    const talkSpy = vi.spyOn(component, 'onTalkToExpert');
+  it('should NOT render expert modal by default', () => {
+    expect(fixture.debugElement.query(By.css('.expert-modal-backdrop'))).toBeNull();
+  });
+
+  it('should open expert modal when Talk to expert button is clicked and display Image 2 elements', () => {
+    const talkSpy = vi.spyOn(component, 'openExpertModal');
 
     const firstCardCta = fixture.debugElement.query(
       By.css('.milestone-step-card .talk-expert-cta-btn')
@@ -137,10 +143,81 @@ describe('HowWeWork Component', () => {
     fixture.detectChanges();
 
     expect(talkSpy).toHaveBeenCalledWith(component.steps[0]);
+    expect(component.isExpertModalOpen()).toBe(true);
 
-    // Verify absolutely no pop-up dialog is rendered in the DOM
+    const modalBackdrop = fixture.debugElement.query(By.css('.expert-modal-backdrop'));
+    expect(modalBackdrop).toBeTruthy();
+
+    const bannerTitle = modalBackdrop.query(By.css('.modal-banner-title'));
+    expect(bannerTitle).toBeTruthy();
+    expect(bannerTitle.nativeElement.textContent).toContain('Save');
+    expect(bannerTitle.nativeElement.textContent).toContain('big on your');
+    expect(bannerTitle.nativeElement.textContent).toContain('application');
+    expect(bannerTitle.nativeElement.textContent).toContain('fees!');
+
+    const gradCap = modalBackdrop.query(By.css('.grad-cap-3d-img'));
+    expect(gradCap).toBeTruthy();
+    expect(gradCap.nativeElement.getAttribute('src')).toBe('/images/grad-cap-3d-clean.png');
+
+    const leadHeading = modalBackdrop.query(By.css('.modal-lead-heading'));
+    expect(leadHeading).toBeTruthy();
+    expect(leadHeading.nativeElement.textContent).toContain('We are just a call away');
+
+    const hotline = modalBackdrop.query(By.css('.reach-number'));
+    expect(hotline).toBeTruthy();
+    expect(hotline.nativeElement.textContent?.trim()).toBe('+91 78100 28959');
+
+    const qrLink = modalBackdrop.query(By.css('.qr-code-link'));
+    expect(qrLink).toBeTruthy();
+    expect(qrLink.nativeElement.getAttribute('href')).toContain('https://wa.me/917810028959');
+  });
+
+  it('should close expert modal when close button is clicked', () => {
+    component.openExpertModal(component.steps[0]);
+    fixture.detectChanges();
+
+    expect(fixture.debugElement.query(By.css('.expert-modal-backdrop'))).toBeTruthy();
+
+    const closeBtn = fixture.debugElement.query(By.css('.modal-close-btn'));
+    expect(closeBtn).toBeTruthy();
+    closeBtn.nativeElement.click();
+    fixture.detectChanges();
+
+    expect(component.isExpertModalOpen()).toBe(false);
     expect(fixture.debugElement.query(By.css('.expert-modal-backdrop'))).toBeNull();
-    expect(fixture.debugElement.query(By.css('.masterclass-modal-card'))).toBeNull();
+  });
+
+  it('should close expert modal on document Escape key', () => {
+    component.openExpertModal(component.steps[0]);
+    fixture.detectChanges();
+
+    expect(component.isExpertModalOpen()).toBe(true);
+
+    component.handleEscape();
+    fixture.detectChanges();
+
+    expect(component.isExpertModalOpen()).toBe(false);
+  });
+
+  it('should validate and handle callback request submission in expert modal', () => {
+    component.openExpertModal(component.steps[0]);
+    fixture.detectChanges();
+
+    // Invalid phone number (< 10 digits)
+    component.mobileNumber.set('12345');
+    const fakeEvent = { preventDefault: vi.fn() } as unknown as SubmitEvent;
+    component.submitCallbackRequest(fakeEvent);
+
+    expect(fakeEvent.preventDefault).toHaveBeenCalled();
+    expect(component.callbackError()).toBe('Please enter a valid 10-digit mobile number');
+    expect(component.callbackSubmitted()).toBe(false);
+
+    // Valid 10-digit phone number
+    component.mobileNumber.set('9876543210');
+    component.submitCallbackRequest(fakeEvent);
+
+    expect(component.callbackError()).toBe('');
+    expect(component.callbackSubmitted()).toBe(true);
   });
 
   it('should toggle video playback when clicking play button or frame', () => {

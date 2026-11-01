@@ -2,12 +2,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  HostListener,
   Inject,
   PLATFORM_ID,
   ViewChild,
   signal,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 export interface WorkflowStep {
   readonly id: number;
@@ -156,7 +158,7 @@ export const HOW_WE_WORK_STEPS: readonly WorkflowStep[] = [
 
 @Component({
   selector: 'app-how-we-work',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './how-we-work.html',
   styleUrl: './how-we-work.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -183,6 +185,13 @@ export class HowWeWork {
   readonly videoUrl = 'https://www.go.study/assets/our-free-services.mp4';
   readonly viewAllExternalUrl = 'https://www.go.study/free-premium-services';
 
+  // Pop-up Modal State (Matching User Reference Image)
+  readonly isExpertModalOpen = signal(false);
+  readonly activeStep = signal<WorkflowStep | null>(null);
+  readonly mobileNumber = signal('');
+  readonly callbackSubmitted = signal(false);
+  readonly callbackError = signal('');
+
   constructor(@Inject(PLATFORM_ID) private readonly platformId: object) {}
 
   // Video Trigger
@@ -195,7 +204,7 @@ export class HowWeWork {
           if (res && typeof res.catch === 'function') {
             res.catch(() => {});
           }
-        } catch (err) {
+        } catch {
           // Ignore media error in non-browser env
         }
         this.isVideoPlaying.set(true);
@@ -274,21 +283,44 @@ export class HowWeWork {
     }
   }
 
-  // Talk to Expert: Smoothly scrolls to the on-page consultation form (app-expert-callback-banner)
+  // Modal Handlers: Opens the exact Pop-up Modal shown in User Reference Image
+  openExpertModal(step?: WorkflowStep): void {
+    if (step) {
+      this.activeStep.set(step);
+    }
+    this.callbackSubmitted.set(false);
+    this.callbackError.set('');
+    this.mobileNumber.set('');
+    this.isExpertModalOpen.set(true);
+  }
+
+  closeExpertModal(): void {
+    this.isExpertModalOpen.set(false);
+    this.callbackError.set('');
+  }
+
   onTalkToExpert(step?: WorkflowStep): void {
-    if (isPlatformBrowser(this.platformId)) {
-      const target =
-        document.querySelector('app-expert-callback-banner') ||
-        document.getElementById('expert-callback');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        const phoneInput = target.querySelector<HTMLInputElement>(
-          'input.phone-digits-field, input[type="tel"]'
-        );
-        if (phoneInput) {
-          setTimeout(() => phoneInput.focus(), 600);
-        }
-      }
+    this.openExpertModal(step);
+  }
+
+  submitCallbackRequest(event: SubmitEvent): void {
+    event.preventDefault();
+    const cleaned = this.mobileNumber().trim().replace(/\D/g, '');
+
+    if (!cleaned || cleaned.length < 10) {
+      this.callbackError.set('Please enter a valid 10-digit mobile number');
+      return;
+    }
+
+    this.callbackError.set('');
+    this.callbackSubmitted.set(true);
+    this.mobileNumber.set('');
+  }
+
+  @HostListener('document:keydown.escape')
+  handleEscape(): void {
+    if (this.isExpertModalOpen()) {
+      this.closeExpertModal();
     }
   }
 }
