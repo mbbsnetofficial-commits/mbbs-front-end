@@ -370,9 +370,22 @@ describe('Dashboard Navigation', () => {
       expect(comparison2 & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
-    it('should render StudyAbroadAdvisors on the dashboard', () => {
+    it('should render StudyAbroadAdvisors directly below HowWeWork and above ExpertCallbackBanner on the dashboard', () => {
+      const howWeWorkEl = fixture.debugElement.query(By.css('app-how-we-work'));
       const advisorsEl = fixture.debugElement.query(By.css('app-study-abroad-advisors'));
+      const expertBannerEl = fixture.debugElement.query(By.css('app-expert-callback-banner'));
+
+      expect(howWeWorkEl).toBeTruthy();
       expect(advisorsEl).toBeTruthy();
+      expect(expertBannerEl).toBeTruthy();
+
+      // HowWeWork -> StudyAbroadAdvisors
+      const comparison1 = howWeWorkEl.nativeElement.compareDocumentPosition(advisorsEl.nativeElement);
+      expect(comparison1 & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+      // StudyAbroadAdvisors -> ExpertCallbackBanner
+      const comparison2 = advisorsEl.nativeElement.compareDocumentPosition(expertBannerEl.nativeElement);
+      expect(comparison2 & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
   });
 });
