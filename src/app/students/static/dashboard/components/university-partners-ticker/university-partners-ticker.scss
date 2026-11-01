@@ -10,16 +10,16 @@
   position: relative;
   width: 100%;
   background: #ffffff;
-  padding: clamp(56px, 6vw, 92px) 0 clamp(40px, 4.5vw, 68px) 0;
+  padding: clamp(64px, 7vw, 104px) 0 clamp(44px, 5vw, 76px) 0;
   box-sizing: border-box;
   overflow: hidden;
 
   @media (max-width: 1024px) {
-    padding: clamp(44px, 5vw, 68px) 0 clamp(32px, 3.8vw, 50px) 0;
+    padding: clamp(50px, 5.5vw, 76px) 0 clamp(36px, 4vw, 56px) 0;
   }
 
   @media (max-width: 640px) {
-    padding: clamp(36px, 4.5vw, 50px) 0 clamp(24px, 3vw, 38px) 0;
+    padding: clamp(38px, 4.8vw, 54px) 0 clamp(28px, 3.2vw, 42px) 0;
   }
 }
 
@@ -28,23 +28,23 @@
 // ===========================================================================
 .univ-partners-header {
   text-align: center;
-  max-width: 900px;
-  margin: 0 auto clamp(32px, 3.8vw, 48px) auto;
+  max-width: 960px;
+  margin: 0 auto clamp(36px, 4vw, 52px) auto;
   padding: 0 20px;
   box-sizing: border-box;
 
   @media (max-width: 640px) {
-    margin-bottom: 24px;
+    margin-bottom: 26px;
     padding: 0 16px;
   }
 }
 
 .univ-partners-heading {
   font-family: inherit;
-  font-size: clamp(28px, 3.4vw, 42px);
+  font-size: clamp(30px, 3.6vw, 44px);
   font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  line-height: 1.18;
+  letter-spacing: -0.028em;
   color: #111827;
   margin: 0;
 }
@@ -65,37 +65,37 @@
   bottom: 0;
   z-index: 5;
   pointer-events: none;
-  width: clamp(60px, 11vw, 180px);
+  width: clamp(80px, 14vw, 220px);
 
   &.scroll-fade-left {
     left: 0;
-    background: linear-gradient(to right, #ffffff 18%, rgba(255, 255, 255, 0) 100%);
+    background: linear-gradient(to right, #ffffff 22%, rgba(255, 255, 255, 0) 100%);
   }
 
   &.scroll-fade-right {
     right: 0;
-    background: linear-gradient(to left, #ffffff 18%, rgba(255, 255, 255, 0) 100%);
+    background: linear-gradient(to left, #ffffff 22%, rgba(255, 255, 255, 0) 100%);
   }
 
   @media (max-width: 640px) {
-    width: 44px;
+    width: 48px;
   }
 
   @media (max-width: 380px) {
-    width: 30px;
+    width: 32px;
   }
 }
 
 // ===========================================================================
-// 4. MULTI-ROW MARQUEE TRACKS (Alternating Left & Right 60fps Movement)
+// 4. MULTI-ROW MARQUEE TRACKS (4 Rows, Alternating Directions, 60fps Movement)
 // ===========================================================================
 .univ-scroller-rows {
   display: flex;
   flex-direction: column;
-  gap: clamp(10px, 1.2vw, 16px);
+  gap: clamp(12px, 1.4vw, 18px);
   width: 100%;
 
-  // Pause all rows when container is hovered for pleasant user reading
+  // Pause all rows when hovered for seamless reading
   &:hover .univ-row-track {
     animation-play-state: paused;
   }
@@ -110,7 +110,7 @@
 .univ-row-track {
   display: flex;
   align-items: center;
-  gap: clamp(10px, 1.2vw, 16px);
+  gap: clamp(12px, 1.4vw, 18px);
   width: max-content;
   will-change: transform;
   transform: translate3d(0, 0, 0);
@@ -133,53 +133,53 @@
   }
 
   &.track-speed-1 {
-    animation-duration: 115s;
+    animation-duration: 110s;
   }
 
   &.track-speed-2 {
-    animation-duration: 125s;
-  }
-
-  &.track-speed-3 {
     animation-duration: 120s;
   }
 
+  &.track-speed-3 {
+    animation-duration: 115s;
+  }
+
   &.track-speed-4 {
-    animation-duration: 130s;
+    animation-duration: 125s;
   }
 
   @media (max-width: 768px) {
     &.track-speed-1 {
-      animation-duration: 95s;
+      animation-duration: 90s;
     }
     &.track-speed-2 {
-      animation-duration: 105s;
-    }
-    &.track-speed-3 {
       animation-duration: 100s;
     }
+    &.track-speed-3 {
+      animation-duration: 95s;
+    }
     &.track-speed-4 {
-      animation-duration: 110s;
+      animation-duration: 105s;
     }
   }
 }
 
 // ===========================================================================
-// 5. UNIVERSITY BADGE CARDS (Matching Reference Image)
+// 5. UNIVERSITY LOGO BADGE CARDS (Matching Reference Image Grid Boxes)
 // ===========================================================================
 .univ-card {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: clamp(8px, 1vw, 12px);
+  justify-content: center;
+  width: clamp(190px, 17vw, 240px);
+  height: clamp(74px, 7vw, 86px);
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-  padding: clamp(8px, 1vw, 12px) clamp(14px, 1.5vw, 22px);
-  height: clamp(48px, 5vw, 60px);
+  border: 1px solid #dcdcdc;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+  padding: 10px 18px;
   box-sizing: border-box;
   flex-shrink: 0;
-  white-space: nowrap;
   user-select: none;
   cursor: pointer;
   transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
@@ -188,68 +188,122 @@
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     border-color: #cbd5e1;
   }
 
+  @media (max-width: 1024px) {
+    width: 190px;
+    height: 72px;
+    padding: 8px 14px;
+    border-radius: 14px;
+  }
+
   @media (max-width: 640px) {
-    border-radius: 12px;
+    width: 165px;
+    height: 64px;
     padding: 6px 12px;
-    height: 44px;
+    border-radius: 12px;
+  }
+
+  @media (max-width: 380px) {
+    width: 150px;
+    height: 60px;
+    padding: 5px 10px;
+  }
+}
+
+.univ-card-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+
+  @media (max-width: 640px) {
     gap: 8px;
   }
 }
 
-.univ-crest-icon {
-  display: inline-flex;
+.univ-emblem-box {
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: clamp(26px, 2.5vw, 32px);
-  height: clamp(26px, 2.5vw, 32px);
-  border-radius: 8px;
+  width: clamp(34px, 3.2vw, 42px);
+  height: clamp(34px, 3.2vw, 42px);
   flex-shrink: 0;
 
-  .crest-svg {
-    width: 60%;
-    height: 60%;
+  .univ-emblem-svg {
+    width: 100%;
+    height: 100%;
     display: block;
+    object-fit: contain;
   }
 
   @media (max-width: 640px) {
+    width: 28px;
+    height: 28px;
+  }
+
+  @media (max-width: 380px) {
     width: 24px;
     height: 24px;
-    border-radius: 6px;
   }
 }
 
-.univ-name {
-  font-size: clamp(13px, 1.05vw, 14.5px);
-  font-weight: 600;
-  color: #1e293b;
-  letter-spacing: -0.01em;
-  display: inline-block;
+.univ-brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+
+  &.serif-text .univ-brand-main {
+    font-family: Georgia, Cambria, 'Times New Roman', Times, serif;
+    font-weight: 700;
+  }
+}
+
+.univ-brand-main {
+  font-size: clamp(14px, 1.1vw, 15.5px);
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.015em;
 
   @media (max-width: 640px) {
     font-size: 12.5px;
   }
+
+  @media (max-width: 380px) {
+    font-size: 11.5px;
+  }
 }
 
-.univ-country-code {
-  font-size: clamp(10px, 0.8vw, 11px);
+.univ-brand-sub {
+  font-size: clamp(9px, 0.72vw, 10px);
   font-weight: 700;
-  color: #64748b;
-  background: #f1f5f9;
-  padding: 2px 6px;
-  border-radius: 6px;
-  letter-spacing: 0.04em;
   text-transform: uppercase;
-  flex-shrink: 0;
-  display: inline-block;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+  line-height: 1.1;
 
   @media (max-width: 640px) {
-    font-size: 9.5px;
-    padding: 1.5px 5px;
-    border-radius: 4px;
+    font-size: 8.5px;
+    margin-top: 1px;
+  }
+
+  @media (max-width: 380px) {
+    font-size: 7.5px;
   }
 }
 

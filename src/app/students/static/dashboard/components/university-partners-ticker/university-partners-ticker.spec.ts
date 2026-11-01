@@ -42,6 +42,7 @@ describe('UniversityPartnersTicker Component', () => {
 
     // Verify key partner universities from the user prompt are present
     expect(names).toContain('Curtin University');
+    expect(names).toContain('Griffith University');
     expect(names).toContain('Monash University');
     expect(names).toContain('University of Sydney');
     expect(names).toContain('Semmelweis University');
@@ -79,19 +80,21 @@ describe('UniversityPartnersTicker Component', () => {
     expect(rightMask).toBeTruthy();
   });
 
-  it('should render university badge cards with name, country code, and crest icon', () => {
+  it('should render university logo cards with emblem SVG and brand typography matching reference design', () => {
     const cards = fixture.debugElement.queryAll(By.css('.univ-card'));
     expect(cards.length).toBeGreaterThan(100);
 
     const firstCard = cards[0];
-    const nameEl = firstCard.query(By.css('.univ-name'));
-    const codeEl = firstCard.query(By.css('.univ-country-code'));
-    const iconEl = firstCard.query(By.css('.univ-crest-icon'));
+    const emblemEl = firstCard.query(By.css('.univ-emblem-box'));
+    const svgEl = firstCard.query(By.css('.univ-emblem-svg'));
+    const brandMainEl = firstCard.query(By.css('.univ-brand-main'));
+    const brandSubEl = firstCard.query(By.css('.univ-brand-sub'));
 
-    expect(nameEl).toBeTruthy();
-    expect(nameEl.nativeElement.textContent.trim().length).toBeGreaterThan(0);
-    expect(codeEl).toBeTruthy();
-    expect(codeEl.nativeElement.textContent.trim().length).toBeGreaterThan(0);
-    expect(iconEl).toBeTruthy();
+    expect(emblemEl).toBeTruthy();
+    expect(svgEl).toBeTruthy();
+    expect(brandMainEl).toBeTruthy();
+    expect(brandMainEl.nativeElement.textContent.trim().length).toBeGreaterThan(0);
+    expect(brandSubEl).toBeTruthy();
+    expect(brandSubEl.nativeElement.textContent.trim().length).toBeGreaterThan(0);
   });
 });
