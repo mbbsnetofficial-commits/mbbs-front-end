@@ -292,15 +292,20 @@ describe('Dashboard Navigation', () => {
       expect(comparison & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
-    it('should render MediaCoverageTicker above LandingFaq with continuous marquee movement', () => {
+    it('should render UniversityPartnersTicker above MediaCoverageTicker and LandingFaq', () => {
+      const univTickerEl = fixture.debugElement.query(By.css('app-university-partners-ticker'));
       const mediaTickerEl = fixture.debugElement.query(By.css('app-media-coverage-ticker'));
       const faqEl = fixture.debugElement.query(By.css('app-landing-faq'));
 
+      expect(univTickerEl).toBeTruthy();
       expect(mediaTickerEl).toBeTruthy();
       expect(faqEl).toBeTruthy();
 
-      const comparison = mediaTickerEl.nativeElement.compareDocumentPosition(faqEl.nativeElement);
-      expect(comparison & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      const comparisonWithMedia = univTickerEl.nativeElement.compareDocumentPosition(mediaTickerEl.nativeElement);
+      expect(comparisonWithMedia & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+      const comparisonWithFaq = univTickerEl.nativeElement.compareDocumentPosition(faqEl.nativeElement);
+      expect(comparisonWithFaq & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
   });
 });

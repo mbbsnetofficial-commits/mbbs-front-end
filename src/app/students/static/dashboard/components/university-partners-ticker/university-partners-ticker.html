@@ -1,0 +1,83 @@
+<section class="univ-partners-section" aria-label="Our University Partners">
+  <!-- Section Heading (Matching User Reference Image) -->
+  <div class="univ-partners-header">
+    <h2 class="univ-partners-heading">Our University Partners</h2>
+  </div>
+
+  <!-- Multi-Row Marquee Scroller Container -->
+  <div class="univ-scrolling-container">
+    <!-- Gradient Edge Fade Masks (Matching Gostudy Edge Blur) -->
+    <div class="scroll-fade-mask scroll-fade-left" aria-hidden="true"></div>
+    <div class="scroll-fade-mask scroll-fade-right" aria-hidden="true"></div>
+
+    <div class="univ-scroller-rows">
+      <!-- Row 1: Leftward Infinite Glide -->
+      <div class="univ-row-wrapper" aria-label="Partner Universities Row 1">
+        <div class="univ-row-track track-left track-speed-1">
+          @for (univ of row1; track $index) {
+            <div class="univ-card" [title]="univ.name + ' (' + univ.countryName + ')'">
+              <span class="univ-crest-icon" [style.background]="univ.brandColor + '14'" [style.color]="univ.brandColor">
+                <svg viewBox="0 0 24 24" class="crest-svg" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-3zm0 2.18l7 2.33v4.49c0 4.62-3.12 8.94-7 10.08-3.88-1.14-7-5.46-7-10.08V6.51l7-2.33z"/>
+                </svg>
+              </span>
+              <span class="univ-name">{{ univ.name }}</span>
+              <span class="univ-country-code">{{ univ.countryCode }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Row 2: Rightward Infinite Glide -->
+      <div class="univ-row-wrapper" aria-label="Partner Universities Row 2">
+        <div class="univ-row-track track-right track-speed-2">
+          @for (univ of row2; track $index) {
+            <div class="univ-card" [title]="univ.name + ' (' + univ.countryName + ')'">
+              <span class="univ-crest-icon" [style.background]="univ.brandColor + '14'" [style.color]="univ.brandColor">
+                <svg viewBox="0 0 24 24" class="crest-svg" fill="currentColor" aria-hidden="true">
+                  <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9z"/>
+                </svg>
+              </span>
+              <span class="univ-name">{{ univ.name }}</span>
+              <span class="univ-country-code">{{ univ.countryCode }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Row 3: Leftward Infinite Glide -->
+      <div class="univ-row-wrapper" aria-label="Partner Universities Row 3">
+        <div class="univ-row-track track-left track-speed-3">
+          @for (univ of row3; track $index) {
+            <div class="univ-card" [title]="univ.name + ' (' + univ.countryName + ')'">
+              <span class="univ-crest-icon" [style.background]="univ.brandColor + '14'" [style.color]="univ.brandColor">
+                <svg viewBox="0 0 24 24" class="crest-svg" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2L2 7h20L12 2zm-8 7v10h3V9H4zm5 0v10h3V9H9zm5 0v10h3V9h-3zm5 0v10h3V9h-3zM2 20h20v2H2v-2z"/>
+                </svg>
+              </span>
+              <span class="univ-name">{{ univ.name }}</span>
+              <span class="univ-country-code">{{ univ.countryCode }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Row 4: Rightward Infinite Glide -->
+      <div class="univ-row-wrapper" aria-label="Partner Universities Row 4">
+        <div class="univ-row-track track-right track-speed-4">
+          @for (univ of row4; track $index) {
+            <div class="univ-card" [title]="univ.name + ' (' + univ.countryName + ')'">
+              <span class="univ-crest-icon" [style.background]="univ.brandColor + '14'" [style.color]="univ.brandColor">
+                <svg viewBox="0 0 24 24" class="crest-svg" fill="currentColor" aria-hidden="true">
+                  <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/>
+                </svg>
+              </span>
+              <span class="univ-name">{{ univ.name }}</span>
+              <span class="univ-country-code">{{ univ.countryCode }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

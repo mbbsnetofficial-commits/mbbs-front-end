@@ -1,0 +1,288 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+// ===========================================================================
+// 1. UNIVERSITY PARTNERS SECTION (Matching Reference Image & Gostudy Movement)
+// ===========================================================================
+.univ-partners-section {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  padding: clamp(56px, 6vw, 92px) 0 clamp(40px, 4.5vw, 68px) 0;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  @media (max-width: 1024px) {
+    padding: clamp(44px, 5vw, 68px) 0 clamp(32px, 3.8vw, 50px) 0;
+  }
+
+  @media (max-width: 640px) {
+    padding: clamp(36px, 4.5vw, 50px) 0 clamp(24px, 3vw, 38px) 0;
+  }
+}
+
+// ===========================================================================
+// 2. SECTION HEADER (Matching Reference Image Heading)
+// ===========================================================================
+.univ-partners-header {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto clamp(32px, 3.8vw, 48px) auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+
+  @media (max-width: 640px) {
+    margin-bottom: 24px;
+    padding: 0 16px;
+  }
+}
+
+.univ-partners-heading {
+  font-family: inherit;
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #111827;
+  margin: 0;
+}
+
+// ===========================================================================
+// 3. SCROLLING CONTAINER & GRADIENT EDGE FADE MASKS (Gostudy Soft Lateral Blur)
+// ===========================================================================
+.univ-scrolling-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.scroll-fade-mask {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 5;
+  pointer-events: none;
+  width: clamp(60px, 11vw, 180px);
+
+  &.scroll-fade-left {
+    left: 0;
+    background: linear-gradient(to right, #ffffff 18%, rgba(255, 255, 255, 0) 100%);
+  }
+
+  &.scroll-fade-right {
+    right: 0;
+    background: linear-gradient(to left, #ffffff 18%, rgba(255, 255, 255, 0) 100%);
+  }
+
+  @media (max-width: 640px) {
+    width: 44px;
+  }
+
+  @media (max-width: 380px) {
+    width: 30px;
+  }
+}
+
+// ===========================================================================
+// 4. MULTI-ROW MARQUEE TRACKS (Alternating Left & Right 60fps Movement)
+// ===========================================================================
+.univ-scroller-rows {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.2vw, 16px);
+  width: 100%;
+
+  // Pause all rows when container is hovered for pleasant user reading
+  &:hover .univ-row-track {
+    animation-play-state: paused;
+  }
+}
+
+.univ-row-wrapper {
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+}
+
+.univ-row-track {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.2vw, 16px);
+  width: max-content;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+
+  // Individual row hover pause
+  &:hover {
+    animation-play-state: paused;
+  }
+
+  &.track-left {
+    animation-name: univScrollLeft;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  &.track-right {
+    animation-name: univScrollRight;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  &.track-speed-1 {
+    animation-duration: 115s;
+  }
+
+  &.track-speed-2 {
+    animation-duration: 125s;
+  }
+
+  &.track-speed-3 {
+    animation-duration: 120s;
+  }
+
+  &.track-speed-4 {
+    animation-duration: 130s;
+  }
+
+  @media (max-width: 768px) {
+    &.track-speed-1 {
+      animation-duration: 95s;
+    }
+    &.track-speed-2 {
+      animation-duration: 105s;
+    }
+    &.track-speed-3 {
+      animation-duration: 100s;
+    }
+    &.track-speed-4 {
+      animation-duration: 110s;
+    }
+  }
+}
+
+// ===========================================================================
+// 5. UNIVERSITY BADGE CARDS (Matching Reference Image)
+// ===========================================================================
+.univ-card {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 12px);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  padding: clamp(8px, 1vw, 12px) clamp(14px, 1.5vw, 22px);
+  height: clamp(48px, 5vw, 60px);
+  box-sizing: border-box;
+  flex-shrink: 0;
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.22s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    border-color: #cbd5e1;
+  }
+
+  @media (max-width: 640px) {
+    border-radius: 12px;
+    padding: 6px 12px;
+    height: 44px;
+    gap: 8px;
+  }
+}
+
+.univ-crest-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(26px, 2.5vw, 32px);
+  height: clamp(26px, 2.5vw, 32px);
+  border-radius: 8px;
+  flex-shrink: 0;
+
+  .crest-svg {
+    width: 60%;
+    height: 60%;
+    display: block;
+  }
+
+  @media (max-width: 640px) {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+  }
+}
+
+.univ-name {
+  font-size: clamp(13px, 1.05vw, 14.5px);
+  font-weight: 600;
+  color: #1e293b;
+  letter-spacing: -0.01em;
+  display: inline-block;
+
+  @media (max-width: 640px) {
+    font-size: 12.5px;
+  }
+}
+
+.univ-country-code {
+  font-size: clamp(10px, 0.8vw, 11px);
+  font-weight: 700;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 2px 6px;
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  display: inline-block;
+
+  @media (max-width: 640px) {
+    font-size: 9.5px;
+    padding: 1.5px 5px;
+    border-radius: 4px;
+  }
+}
+
+// ===========================================================================
+// 6. ANIMATION KEYFRAMES & ACCESSIBILITY
+// ===========================================================================
+@keyframes univScrollLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes univScrollRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .univ-row-track {
+    animation: none !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
