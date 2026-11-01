@@ -43,12 +43,12 @@
 }
 
 // ---------------------------------------------------------------------------
-// Floating Filter Tabs Pill Bar (NEET, UCAT, MCAT - Matching User Reference Image)
+// Floating Filter Tabs Pill Bar (NEET, UCAT, MCAT)
 // ---------------------------------------------------------------------------
 .test-prep-tabs-nav {
   display: flex;
   justify-content: center;
-  margin: 0 0 clamp(36px, 4vw, 52px);
+  margin: 0 0 clamp(28px, 3.5vw, 42px);
 }
 
 .test-prep-tabs-pill-bar {
@@ -56,27 +56,27 @@
   align-items: center;
   background: #ffffff;
   border-radius: 9999px;
-  padding: 8px 12px;
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.07), 0 2px 8px rgba(0, 0, 0, 0.03);
+  padding: 6px 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
   border: 1px solid rgba(0, 0, 0, 0.05);
-  gap: 12px;
+  gap: 8px;
   box-sizing: border-box;
 
   @media (max-width: 480px) {
     width: 100%;
     justify-content: space-between;
-    padding: 6px;
-    gap: 6px;
+    padding: 5px;
+    gap: 4px;
   }
 }
 
 .tab-course-btn {
   border: none;
   background: transparent;
-  padding: 13px 40px;
+  padding: 11px 36px;
   border-radius: 9999px;
   font-family: var(--font-sans, 'Satoshi', sans-serif);
-  font-size: clamp(16px, 1.35vw, 19px);
+  font-size: clamp(15.5px, 1.25vw, 17.5px);
   font-weight: 750;
   color: #4b5563;
   cursor: pointer;
@@ -85,54 +85,54 @@
   white-space: nowrap;
 
   &:hover:not(.active) {
-    color: #111827;
+    color: #092b2a;
     background: #f8fafc;
   }
 
+  // Active Tab Pill - Styled with Primary Brand Color #e2fe54
   &.active {
-    background: #05ac4d;
-    color: #ffffff;
-    font-weight: 800;
-    box-shadow: 0 6px 18px rgba(5, 172, 77, 0.35);
-    border: none;
+    background: #e2fe54;
+    color: #092b2a;
+    font-weight: 850;
+    box-shadow: 0 4px 14px rgba(226, 254, 84, 0.45);
+    border: 1px solid rgba(9, 43, 42, 0.08);
   }
 
   @media (max-width: 480px) {
-    padding: 10px 22px;
-    font-size: 15px;
+    padding: 9px 20px;
+    font-size: 14.5px;
   }
 }
 
 // ---------------------------------------------------------------------------
-// Main Showcase Card (Signature #e2fe54 Primary Lime Theme)
+// Main Showcase Card (Signature #e2fe54 Primary Lime Theme - Sleek Balanced Height)
 // ---------------------------------------------------------------------------
 .test-prep-showcase-card {
   background: #e2fe54;
-  border-radius: clamp(28px, 3.5vw, 42px);
-  padding: clamp(48px, 5vw, 76px) clamp(36px, 5vw, 72px);
+  border-radius: clamp(24px, 3vw, 36px);
+  padding: clamp(28px, 3.2vw, 42px) clamp(30px, 4vw, 56px);
   box-sizing: border-box;
-  min-height: 520px;
   display: flex;
   align-items: center;
-  box-shadow: 0 20px 60px rgba(226, 254, 84, 0.35), 0 4px 16px rgba(9, 43, 42, 0.06);
+  box-shadow: 0 16px 48px rgba(226, 254, 84, 0.3), 0 4px 12px rgba(9, 43, 42, 0.05);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card-grid {
   width: 100%;
   display: grid;
-  grid-template-columns: 1.25fr 0.95fr;
+  grid-template-columns: 1.22fr 0.98fr;
   align-items: center;
-  gap: clamp(36px, 5vw, 72px);
+  gap: clamp(28px, 4vw, 56px);
 
-  @media (max-width: 960px) {
+  @media (max-width: 900px) {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 32px;
   }
 }
 
 // ---------------------------------------------------------------------------
-// Left Column: Course Details & Action Buttons (Larger Font Sizes Inside Box)
+// Left Column: Course Details & Action Buttons
 // ---------------------------------------------------------------------------
 .card-content-col {
   display: flex;
@@ -141,29 +141,29 @@
   text-align: left;
 }
 
-// Single-Word Title (Only NEET / UCAT / MCAT - Large Prominent Display)
+// Single-Word Title (Only NEET / UCAT / MCAT)
 .course-single-wordmark {
   font-family: var(--font-display, 'Cabinet Grotesk', 'Satoshi', sans-serif);
-  font-size: clamp(48px, 5.5vw, 68px);
+  font-size: clamp(38px, 4.2vw, 54px);
   font-weight: 900;
   color: #092b2a;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  margin: 0 0 clamp(20px, 2.5vw, 30px) 0;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  margin: 0 0 clamp(12px, 1.5vw, 18px) 0;
   user-select: none;
 }
 
 .course-para {
   font-family: var(--font-sans, 'Satoshi', system-ui, sans-serif);
-  font-size: clamp(17px, 1.4vw, 19.5px);
-  line-height: 1.68;
+  font-size: clamp(15px, 1.2vw, 16.5px);
+  line-height: 1.62;
   color: #092b2a;
-  margin: 0 0 20px 0;
-  max-width: 640px;
-  font-weight: 600;
+  margin: 0 0 14px 0;
+  max-width: 560px;
+  font-weight: 550;
 
   &.course-para-secondary {
-    margin-bottom: clamp(32px, 4vw, 44px);
+    margin-bottom: clamp(20px, 2.5vw, 28px);
   }
 }
 
@@ -171,7 +171,7 @@
 .card-cta-group {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
@@ -180,13 +180,13 @@
   color: #092b2a;
   border: 2px solid #092b2a;
   border-radius: 9999px;
-  padding: 16px 36px;
+  padding: 13px 30px;
   font-family: var(--font-sans, 'Satoshi', sans-serif);
-  font-size: clamp(16px, 1.3vw, 18px);
-  font-weight: 850;
+  font-size: clamp(15px, 1.2vw, 16.5px);
+  font-weight: 800;
   cursor: pointer;
   letter-spacing: -0.01em;
-  box-shadow: 0 6px 18px rgba(9, 43, 42, 0.14);
+  box-shadow: 0 4px 14px rgba(9, 43, 42, 0.12);
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
               background-color 0.2s ease,
               color 0.2s ease,
@@ -196,7 +196,7 @@
     background: #092b2a;
     color: #ffffff;
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(9, 43, 42, 0.28);
+    box-shadow: 0 8px 20px rgba(9, 43, 42, 0.24);
   }
 
   &:active {
@@ -209,17 +209,17 @@
   color: #ffffff;
   border: 2px solid #092b2a;
   border-radius: 9999px;
-  padding: 16px 40px;
+  padding: 13px 34px;
   font-family: var(--font-sans, 'Satoshi', sans-serif);
-  font-size: clamp(16px, 1.3vw, 18px);
-  font-weight: 850;
+  font-size: clamp(15px, 1.2vw, 16.5px);
+  font-weight: 800;
   cursor: pointer;
   letter-spacing: -0.01em;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 20px rgba(9, 43, 42, 0.28);
+  box-shadow: 0 6px 18px rgba(9, 43, 42, 0.24);
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
               background-color 0.2s ease,
               border-color 0.2s ease,
@@ -230,7 +230,7 @@
     border-color: #18181b;
     color: #ffffff;
     transform: translateY(-2px);
-    box-shadow: 0 10px 26px rgba(9, 43, 42, 0.38);
+    box-shadow: 0 8px 22px rgba(9, 43, 42, 0.32);
   }
 
   &:active {
@@ -250,11 +250,11 @@
 
 .video-card-container {
   width: 100%;
-  max-width: 460px;
-  border-radius: 26px;
+  max-width: 360px;
+  border-radius: 22px;
   overflow: hidden;
   position: relative;
-  box-shadow: 0 20px 48px rgba(9, 43, 42, 0.22);
+  box-shadow: 0 16px 38px rgba(9, 43, 42, 0.2);
   cursor: pointer;
   background: #fdfaf4;
   aspect-ratio: 345 / 379;
@@ -263,7 +263,7 @@
 
   &:hover {
     transform: translateY(-3px);
-    box-shadow: 0 24px 54px rgba(9, 43, 42, 0.28);
+    box-shadow: 0 20px 46px rgba(9, 43, 42, 0.26);
 
     .play-glass-disc {
       transform: translate(-50%, -50%) scale(1.08);
@@ -271,8 +271,8 @@
     }
   }
 
-  @media (max-width: 960px) {
-    max-width: 480px;
+  @media (max-width: 900px) {
+    max-width: 380px;
   }
 }
 
