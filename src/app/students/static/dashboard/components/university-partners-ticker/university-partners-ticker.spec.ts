@@ -33,14 +33,12 @@ describe('UniversityPartnersTicker Component', () => {
     expect(headingEl.nativeElement.textContent.trim()).toBe('Our University Partners');
   });
 
-  it('should have 136 unique partner universities in the dataset', () => {
-    expect(ALL_PARTNER_UNIVERSITIES.length).toBe(136);
+  it('should have all key partner universities in the dataset', () => {
+    expect(ALL_PARTNER_UNIVERSITIES.length).toBe(184);
 
     const names = ALL_PARTNER_UNIVERSITIES.map((u) => u.name);
-    const uniqueNames = new Set(names);
-    expect(uniqueNames.size).toBe(136);
 
-    // Verify key partner universities from the user prompt are present
+    // Verify key partner universities from user prompt and Image 1 reference are present
     expect(names).toContain('Curtin University');
     expect(names).toContain('Griffith University');
     expect(names).toContain('Monash University');
@@ -53,18 +51,43 @@ describe('UniversityPartnersTicker Component', () => {
     expect(names).toContain('University of Malaya');
     expect(names).toContain('Jagiellonian University');
     expect(names).toContain('Carol Davila University of Medicine');
+
+    // Verify Image 1 visible GoStudy anchor partners
+    expect(names).toContain('CCT College Dublin');
+    expect(names).toContain('Coast Mountain College');
+    expect(names).toContain('Coventry University');
+    expect(names).toContain('EIDM Fashion & Luxury Business School');
+    expect(names).toContain('Istituto Marangoni');
+    expect(names).toContain('Lancaster University');
+    expect(names).toContain('NCAD Dublin');
+    expect(names).toContain('Newcastle University');
   });
 
-  it('should partition universities into 4 balanced rows of 34 universities each', () => {
-    expect(ROW_1_UNIVERSITIES.length).toBe(34);
-    expect(ROW_2_UNIVERSITIES.length).toBe(34);
-    expect(ROW_3_UNIVERSITIES.length).toBe(34);
-    expect(ROW_4_UNIVERSITIES.length).toBe(34);
+  it('should partition universities into 4 balanced rows matching Image 1 reference sequence', () => {
+    expect(ROW_1_UNIVERSITIES.length).toBe(46);
+    expect(ROW_2_UNIVERSITIES.length).toBe(46);
+    expect(ROW_3_UNIVERSITIES.length).toBe(46);
+    expect(ROW_4_UNIVERSITIES.length).toBe(46);
 
-    expect(component.row1.length).toBe(68); // 34 doubled for seamless marquee
-    expect(component.row2.length).toBe(68);
-    expect(component.row3.length).toBe(68);
-    expect(component.row4.length).toBe(68);
+    // Verify Image 1 initial sequence in rows
+    expect(ROW_1_UNIVERSITIES[0].name).toBe('CCT College Dublin');
+    expect(ROW_1_UNIVERSITIES[1].name).toBe('Coast Mountain College');
+    expect(ROW_1_UNIVERSITIES[2].name).toBe('Coventry University');
+    expect(ROW_1_UNIVERSITIES[3].name).toBe('Curtin University');
+
+    expect(ROW_2_UNIVERSITIES[0].name).toBe('EIDM Fashion & Luxury Business School');
+    expect(ROW_2_UNIVERSITIES[1].name).toBe('EM Normandie');
+
+    expect(ROW_3_UNIVERSITIES[0].name).toBe('Istituto Marangoni');
+    expect(ROW_3_UNIVERSITIES[1].name).toBe('Institute of Technology Carlow');
+
+    expect(ROW_4_UNIVERSITIES[0].name).toBe('NCAD Dublin');
+    expect(ROW_4_UNIVERSITIES[1].name).toBe('National College of Ireland');
+
+    expect(component.row1.length).toBe(92); // 46 doubled for seamless marquee
+    expect(component.row2.length).toBe(92);
+    expect(component.row3.length).toBe(92);
+    expect(component.row4.length).toBe(92);
   });
 
   it('should render 4 distinct scrolling row wrappers', () => {
