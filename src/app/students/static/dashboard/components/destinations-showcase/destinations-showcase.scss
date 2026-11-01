@@ -12,7 +12,7 @@
 .destinations-showcase-section {
   position: relative;
   width: 100%;
-  padding: clamp(18px, 2vw, 28px) 0 clamp(72px, 6vw, 100px) 0;
+  padding: clamp(18px, 2vw, 28px) 0 clamp(24px, 2.5vw, 42px) 0;
   box-sizing: border-box;
   background: transparent;
 }
@@ -34,9 +34,7 @@
   min-height: clamp(700px, 50vw, 750px);
   border-radius: 32px;
   overflow: hidden;
-  box-shadow:
-    0 28px 70px -12px rgba(0, 0, 0, 0.45),
-    0 4px 20px rgba(0, 0, 0, 0.2);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -384,7 +382,7 @@
   padding: 14px 16px;
   min-height: 94px;
   box-sizing: border-box;
-  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.25);
+  box-shadow: none;
 }
 
 .carousel-nav-btn {
@@ -491,18 +489,22 @@
 // ============================================================
 // 2. POP-UP MODAL (Matching User Image 3)
 // ============================================================
+// 2. POP-UP MODAL (Matching User Image 3 & Multi-Device Responsive)
+// ============================================================
 .expert-modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(0, 0, 0, 0.68);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: clamp(10px, 2.5vw, 24px);
   box-sizing: border-box;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   animation: modalFadeIn 0.22s ease-out;
 }
 
@@ -519,17 +521,38 @@
   position: relative;
   width: 100%;
   max-width: 890px;
+  max-height: min(650px, 94vh);
   background: #ffffff;
-  border-radius: 24px;
+  border-radius: clamp(18px, 2.4vw, 24px);
   overflow: hidden;
   box-shadow:
     0 25px 60px -10px rgba(0, 0, 0, 0.4),
     0 10px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
   animation: modalSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  margin: auto;
 
-  @media (max-width: 720px) {
-    max-width: 480px;
+  @media (max-height: 700px) {
+    max-height: 92vh;
+  }
+
+  @media (max-width: 1024px) and (min-width: 769px) {
+    max-width: 800px;
+    max-height: 90vh;
+  }
+
+  @media (max-width: 768px) {
+    max-width: 520px;
+    max-height: 92vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     border-radius: 20px;
+  }
+
+  @media (max-width: 380px) {
+    border-radius: 16px;
+    max-height: 95vh;
   }
 }
 
@@ -545,27 +568,32 @@
 // Close Button (×)
 .modal-close-btn {
   position: absolute;
-  top: 14px;
-  right: 16px;
-  width: 36px;
-  height: 36px;
+  top: clamp(10px, 1.6vw, 14px);
+  right: clamp(10px, 1.6vw, 16px);
+  width: clamp(32px, 3.6vw, 36px);
+  height: clamp(32px, 3.6vw, 36px);
   border-radius: 50%;
   border: 0;
-  background: rgba(0, 0, 0, 0.05);
+  background: rgba(0, 0, 0, 0.06);
   color: #4b5563;
-  font-size: 24px;
+  font-size: clamp(22px, 2.4vw, 24px);
   line-height: 1;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 20;
+  z-index: 25;
   transition: all 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
 
   &:hover {
-    background: rgba(0, 0, 0, 0.12);
+    background: rgba(0, 0, 0, 0.14);
     color: #111827;
     transform: rotate(90deg);
+  }
+
+  &:active {
+    transform: scale(0.92);
   }
 }
 
@@ -573,10 +601,18 @@
   display: grid;
   grid-template-columns: 42% 58%;
   min-height: 525px;
+  width: 100%;
 
-  @media (max-width: 720px) {
+  @media (max-width: 1024px) and (min-width: 769px) {
+    grid-template-columns: 40% 60%;
+    min-height: 480px;
+  }
+
+  @media (max-width: 768px) {
     grid-template-columns: 1fr;
     min-height: auto;
+    display: flex;
+    flex-direction: column;
   }
 }
 
@@ -587,7 +623,7 @@
   position: relative;
   background: #e2fe54;
   background: linear-gradient(150deg, #e2fe54 0%, #daf93c 60%, #cbf523 100%);
-  padding: 44px 36px;
+  padding: clamp(32px, 3.6vw, 44px) clamp(24px, 3vw, 36px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -595,9 +631,21 @@
   color: #092B2A;
   box-sizing: border-box;
 
-  @media (max-width: 720px) {
-    padding: 32px 24px;
-    min-height: 200px;
+  @media (max-width: 1024px) and (min-width: 769px) {
+    padding: 30px 24px;
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    min-height: auto;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 380px) {
+    padding: 14px 16px;
   }
 }
 
@@ -624,18 +672,52 @@
     &.c7 { top: 82%; left: 10%; background: #ffffff; transform: rotate(-50deg); }
     &.c8 { top: 78%; right: 12%; background: #ff7849; transform: rotate(30deg); }
   }
+
+  @media (max-width: 768px) {
+    .confetti {
+      width: 6px;
+      height: 10px;
+      opacity: 0.7;
+
+      &.c4, &.c5, &.c7 {
+        display: none;
+      }
+    }
+  }
 }
 
 .modal-banner-title {
   margin: 0;
   font-family: var(--font-display, 'Cabinet Grotesk', 'Satoshi', sans-serif);
-  font-size: clamp(26px, 3.2vw, 36px);
+  font-size: clamp(24px, 2.9vw, 36px);
   font-weight: 900;
   line-height: 1.15;
   color: #092B2A;
   letter-spacing: -0.015em;
   position: relative;
   z-index: 2;
+  text-align: left;
+
+  @media (max-width: 1024px) and (min-width: 769px) {
+    font-size: 24px;
+    line-height: 1.18;
+  }
+
+  @media (max-width: 768px) {
+    font-size: clamp(17px, 4.4vw, 21px);
+    line-height: 1.22;
+    max-width: 65%;
+
+    br {
+      display: inline;
+      content: ' ';
+    }
+  }
+
+  @media (max-width: 380px) {
+    font-size: 15.5px;
+    max-width: 62%;
+  }
 }
 
 // 3D Graduation Cap Graphic
@@ -653,7 +735,7 @@
     width: 100%;
     max-width: 250px;
     height: auto;
-    max-height: 330px;
+    max-height: 320px;
     object-fit: contain;
     display: block;
     filter: drop-shadow(0 14px 28px rgba(9, 43, 42, 0.22));
@@ -663,6 +745,32 @@
     &:hover {
       transform: translateY(-4px) scale(1.02);
     }
+
+    @media (max-width: 1024px) and (min-width: 769px) {
+      max-width: 200px;
+      max-height: 240px;
+      margin-bottom: -12px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    margin-top: 0;
+    width: auto;
+    flex-shrink: 0;
+
+    .grad-cap-3d-img {
+      max-width: 105px;
+      max-height: 100px;
+      margin-bottom: 0;
+      filter: drop-shadow(0 6px 14px rgba(9, 43, 42, 0.18));
+    }
+  }
+
+  @media (max-width: 380px) {
+    .grad-cap-3d-img {
+      max-width: 80px;
+      max-height: 80px;
+    }
   }
 }
 
@@ -670,14 +778,26 @@
 // Right Column: Clean White Form & Direct Reach
 // ------------------------------------------------------------
 .modal-form-col {
-  padding: 42px 42px 34px 42px;
+  padding: clamp(28px, 3.4vw, 42px) clamp(24px, 3.2vw, 42px) clamp(22px, 2.8vw, 34px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   box-sizing: border-box;
+  text-align: left;
+  background: #ffffff;
 
-  @media (max-width: 720px) {
-    padding: 28px 24px 24px 24px;
+  @media (max-width: 1024px) and (min-width: 769px) {
+    padding: 28px 28px 24px;
+  }
+
+  @media (max-width: 768px) {
+    padding: 22px 20px 20px;
+    gap: 16px;
+  }
+
+  @media (max-width: 380px) {
+    padding: 16px 14px 16px;
+    gap: 12px;
   }
 }
 

@@ -1,8 +1,9 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, forkJoin, map, of, shareReplay, timeout } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { AdminCountry, AdminUniversity, GroupedCountryUniversities } from '../models/admin-university.model';
+import { ExpertLead, ExpertLeadResponse, AdminExpertLeadsResponse } from '../models/expert-lead.model';
 import { INDIA_FALLBACK_COUNTRY, INDIA_FALLBACK_UNIVERSITIES } from '../../students/static/dashboard/components/destinations-map/india-destination.data';
 
 @Injectable({
@@ -55,6 +56,45 @@ export class CseService {
 
   getAdminCountries(): Observable<AdminCountry[]> {
     return this.getAdminCountriesResponse().pipe(map(res => res.data));
+  }
+
+  /**
+   * Submit an expert callback lead (stores phone number into MongoDB database expert_leads)
+   */
+  submitExpertLead(
+    phone: string,
+    countryCode = '+91',
+    source = 'landing-expert-callback-banner',
+    notes = ''
+  ): Observable<ExpertLeadResponse> {
+    const url = `${this.baseUrl}/cse/expert-leads`;
+    const payload = {
+      phone,
+      country_code: countryCode,
+      source,
+      notes,
+    };
+    return this.http.post<ExpertLeadResponse>(url, payload);
+  }
+
+  /**
+   * Fetch expert callback leads for admin portal with pagination, status filter, and search
+   */
+  getAdminExpertLeads(params?: {
+    page?: number;
+    limit?: number;
+    status?: string;
+    search?: string;
+  }): Observable<AdminExpertLeadsResponse> {
+    const url = `${this.baseUrl}/cse/admin/expert-leads`;
+    let httpParams = new HttpParams();
+    if (params) {
+      if (params.page) httpParams = httpParams.set('page', params.page.toString());
+      if (params.limit) httpParams = httpParams.set('limit', params.limit.toString());
+      if (params.status) httpParams = httpParams.set('status', params.status);
+      if (params.search) httpParams = httpParams.set('search', params.search);
+    }
+    return this.http.get<AdminExpertLeadsResponse>(url, { params: httpParams });
   }
 
   getAdminUniversities(): Observable<AdminUniversity[]> {

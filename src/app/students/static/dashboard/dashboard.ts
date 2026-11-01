@@ -20,6 +20,8 @@ import { DestinationsShowcase } from './components/destinations-showcase/destina
 import { LandingFaq } from './components/landing-faq/landing-faq';
 import { HospitalPartners } from './components/hospital-partners/hospital-partners';
 import { OverseasGuidance } from './components/overseas-guidance/overseas-guidance';
+import { ExpertCallbackBanner } from './components/expert-callback-banner/expert-callback-banner';
+import { TrustMasterclassBanner } from './components/trust-masterclass-banner/trust-masterclass-banner';
 
 export interface MegaMenuLink {
   label: string;
@@ -38,7 +40,16 @@ export interface MegaMenuSection {
 
 @Component({
   selector: 'app-dashboard',
-  imports: [RouterLink, Icon, DestinationsShowcase, LandingFaq, HospitalPartners, OverseasGuidance],
+  imports: [
+    RouterLink,
+    Icon,
+    DestinationsShowcase,
+    LandingFaq,
+    HospitalPartners,
+    OverseasGuidance,
+    ExpertCallbackBanner,
+    TrustMasterclassBanner,
+  ],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

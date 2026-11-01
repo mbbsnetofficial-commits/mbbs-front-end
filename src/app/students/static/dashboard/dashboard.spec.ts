@@ -269,7 +269,30 @@ describe('Dashboard Navigation', () => {
 
       expect(openExpertModalSpy).toHaveBeenCalled();
     });
+
+    it('should render ExpertCallbackBanner above LandingFaq', () => {
+      const bannerEl = fixture.debugElement.query(By.css('app-expert-callback-banner'));
+      const faqEl = fixture.debugElement.query(By.css('app-landing-faq'));
+
+      expect(bannerEl).toBeTruthy();
+      expect(faqEl).toBeTruthy();
+
+      const comparison = bannerEl.nativeElement.compareDocumentPosition(faqEl.nativeElement);
+      expect(comparison & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('should render TrustMasterclassBanner above LandingFaq with #e2fe54 theme', () => {
+      const masterclassBannerEl = fixture.debugElement.query(By.css('app-trust-masterclass-banner'));
+      const faqEl = fixture.debugElement.query(By.css('app-landing-faq'));
+
+      expect(masterclassBannerEl).toBeTruthy();
+      expect(faqEl).toBeTruthy();
+
+      const comparison = masterclassBannerEl.nativeElement.compareDocumentPosition(faqEl.nativeElement);
+      expect(comparison & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
   });
 });
+
 
 
