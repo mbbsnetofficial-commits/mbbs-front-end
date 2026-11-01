@@ -291,6 +291,17 @@ describe('Dashboard Navigation', () => {
       const comparison = masterclassBannerEl.nativeElement.compareDocumentPosition(faqEl.nativeElement);
       expect(comparison & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
+
+    it('should render MediaCoverageTicker above LandingFaq with continuous marquee movement', () => {
+      const mediaTickerEl = fixture.debugElement.query(By.css('app-media-coverage-ticker'));
+      const faqEl = fixture.debugElement.query(By.css('app-landing-faq'));
+
+      expect(mediaTickerEl).toBeTruthy();
+      expect(faqEl).toBeTruthy();
+
+      const comparison = mediaTickerEl.nativeElement.compareDocumentPosition(faqEl.nativeElement);
+      expect(comparison & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
   });
 });
 

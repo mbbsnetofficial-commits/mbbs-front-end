@@ -22,6 +22,7 @@ import { HospitalPartners } from './components/hospital-partners/hospital-partne
 import { OverseasGuidance } from './components/overseas-guidance/overseas-guidance';
 import { ExpertCallbackBanner } from './components/expert-callback-banner/expert-callback-banner';
 import { TrustMasterclassBanner } from './components/trust-masterclass-banner/trust-masterclass-banner';
+import { MediaCoverageTicker } from './components/media-coverage-ticker/media-coverage-ticker';
 
 export interface MegaMenuLink {
   label: string;
@@ -49,6 +50,7 @@ export interface MegaMenuSection {
     OverseasGuidance,
     ExpertCallbackBanner,
     TrustMasterclassBanner,
+    MediaCoverageTicker,
   ],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
