@@ -206,6 +206,14 @@ export class HowWeWork {
     }
   }
 
+  onVideoPause(): void {
+    this.isVideoPlaying.set(false);
+  }
+
+  onVideoEnded(): void {
+    this.isVideoPlaying.set(false);
+  }
+
   // GoStudy Horizontal Scroll Controls
   scrollLeft(): void {
     if (this.scrollTrack) {

@@ -1,56 +1,45 @@
 <section class="how-we-work-section" aria-label="How We Work">
   <div class="how-we-work-container">
 
-    <!-- Top Cinema Video Teaser Card (Image 2: Lighter Lime Theme, No Glassmorphism) -->
-    <div class="how-we-work-video-card">
-      <div class="video-card-inner">
-        <!-- Giant Headline -->
-        <div class="video-title-wrap">
-          <span class="video-eyebrow">YOUR JOURNEY ABROAD</span>
-          <h2 class="video-main-heading">How we<br />work?</h2>
-          <p class="video-subtext">
-            From your very first counselling session to landing at your dream medical university campus, our 12-step guided roadmap guarantees a seamless, transparent experience.
-          </p>
-        </div>
+    <!-- Top Cinema Video Teaser Banner (Image 1: Full-width Cinema Video Banner) -->
+    <div
+      class="how-we-work-cinema-banner"
+      (click)="toggleVideo()"
+      role="button"
+      tabindex="0"
+      (keydown.enter)="toggleVideo()"
+      (keydown.space)="toggleVideo()"
+      aria-label="Play How We Work Video"
+    >
+      <video
+        #workVideoElement
+        [src]="videoUrl"
+        [poster]="videoPoster"
+        playsinline
+        class="background-cinema-video"
+        [attr.controls]="isVideoPlaying() ? true : null"
+        (pause)="onVideoPause()"
+        (ended)="onVideoEnded()"
+      ></video>
 
-        <!-- Video Player Frame (Image 2: Clean white play button, No Glassmorphism) -->
-        <div class="video-media-wrap">
-          <div
-            class="video-player-frame"
-            (click)="toggleVideo()"
-            role="button"
-            tabindex="0"
-            (keydown.enter)="toggleVideo()"
-            (keydown.space)="toggleVideo()"
-            aria-label="Play How We Work Video"
-          >
-            <video
-              #workVideoElement
-              [src]="videoUrl"
-              [poster]="videoPoster"
-              controls
-              playsinline
-              class="work-video-player"
-            ></video>
-
-            @if (!isVideoPlaying()) {
-              <div class="video-poster-overlay">
-                <img
-                  [src]="videoPoster"
-                  alt="How we work video preview"
-                  class="work-video-poster"
-                  loading="lazy"
-                />
-                <div class="video-play-disc" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" class="play-triangle" fill="#092b2a" aria-hidden="true">
-                    <polygon points="8,5 19,12 8,19" />
-                  </svg>
-                </div>
-              </div>
-            }
-          </div>
+      @if (!isVideoPlaying()) {
+        <div class="cinema-video-overlay">
+          <img
+            [src]="videoPoster"
+            alt="How we work video poster"
+            class="cinema-poster-fallback"
+            loading="lazy"
+          />
+          <h2 class="cinema-video-heading">
+            How we<br />work?
+          </h2>
+          <img
+            src="/images/gs-play-button.webp"
+            alt="Play Video"
+            class="cinema-play-triangle"
+          />
         </div>
-      </div>
+      }
     </div>
 
     <!-- 12-Step Process Horizontal Scroll Wrapper (Image 1: GoStudy Scroll Model) -->

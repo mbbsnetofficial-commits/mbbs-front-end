@@ -21,13 +21,17 @@ describe('HowWeWork Component', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render the Cinema Video Card with "How we work?" heading and video element', () => {
-    const headingEl = fixture.debugElement.query(By.css('.video-main-heading'));
+  it('should render the Cinema Video Card with "How we work?" heading, play button, and video element', () => {
+    const headingEl = fixture.debugElement.query(By.css('.cinema-video-heading'));
     expect(headingEl).toBeTruthy();
     expect(headingEl.nativeElement.textContent).toContain('How we');
     expect(headingEl.nativeElement.textContent).toContain('work?');
 
-    const videoEl = fixture.debugElement.query(By.css('.work-video-player'));
+    const playBtnEl = fixture.debugElement.query(By.css('.cinema-play-triangle'));
+    expect(playBtnEl).toBeTruthy();
+    expect(playBtnEl.nativeElement.getAttribute('src')).toBe('/images/gs-play-button.webp');
+
+    const videoEl = fixture.debugElement.query(By.css('.background-cinema-video'));
     expect(videoEl).toBeTruthy();
     expect(videoEl.nativeElement.getAttribute('src')).toBe(
       'https://www.go.study/assets/our-free-services.mp4'
@@ -141,10 +145,24 @@ describe('HowWeWork Component', () => {
 
   it('should toggle video playback when clicking play button or frame', () => {
     const toggleSpy = vi.spyOn(component, 'toggleVideo');
-    const videoFrame = fixture.debugElement.query(By.css('.video-player-frame'));
-    expect(videoFrame).toBeTruthy();
+    const banner = fixture.debugElement.query(By.css('.how-we-work-cinema-banner'));
+    expect(banner).toBeTruthy();
 
-    videoFrame.nativeElement.click();
+    banner.nativeElement.click();
     expect(toggleSpy).toHaveBeenCalled();
+  });
+
+  it('should set isVideoPlaying to false on video pause or ended', () => {
+    component.isVideoPlaying.set(true);
+    expect(component.isVideoPlaying()).toBe(true);
+
+    component.onVideoPause();
+    expect(component.isVideoPlaying()).toBe(false);
+
+    component.isVideoPlaying.set(true);
+    expect(component.isVideoPlaying()).toBe(true);
+
+    component.onVideoEnded();
+    expect(component.isVideoPlaying()).toBe(false);
   });
 });
