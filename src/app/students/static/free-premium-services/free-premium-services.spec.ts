@@ -34,18 +34,23 @@ describe('FreePremiumServices Component', () => {
     expect(quickPills.length).toBe(12);
   });
 
-  it('should render hero title with free premium services highlight', () => {
+  it('should render hero title and 3D team illustration matching Image 1', () => {
     const headingEl = fixture.debugElement.query(By.css('.hero-main-heading'));
     expect(headingEl).toBeTruthy();
-    expect(headingEl.nativeElement.textContent).toContain('Our wide range of');
-    expect(headingEl.nativeElement.textContent).toContain('free premium services');
+    expect(headingEl.nativeElement.textContent).toContain('Our wide');
+    expect(headingEl.nativeElement.textContent).toContain('range of services');
+
+    const teamImg = fixture.debugElement.query(By.css('.hero-team-image'));
+    expect(teamImg).toBeTruthy();
+    expect(teamImg.nativeElement.getAttribute('src')).toBe('/images/trial-banner.png');
   });
 
-  it('should open expert modal when hero CTA or card CTA is clicked', () => {
+  it('should open expert modal when Request Callback button or card CTA is clicked', () => {
     expect(component.isExpertModalOpen()).toBe(false);
 
-    const heroCta = fixture.debugElement.query(By.css('.hero-primary-btn'));
+    const heroCta = fixture.debugElement.query(By.css('.request-callback-cta-btn'));
     expect(heroCta).toBeTruthy();
+    expect(heroCta.nativeElement.textContent).toContain('Request Callback');
 
     heroCta.nativeElement.click();
     fixture.detectChanges();

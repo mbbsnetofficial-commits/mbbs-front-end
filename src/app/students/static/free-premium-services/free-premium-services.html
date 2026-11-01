@@ -10,40 +10,39 @@
     </div>
   </nav>
 
-  <!-- Hero Section -->
+  <!-- Hero Section (Image 1: Two-column mint green banner with 3D team illustration) -->
   <header class="services-hero-section">
     <div class="site-container">
-      <div class="hero-inner">
-        <span class="hero-eyebrow">100% FREE ADMISSION & VISA SERVICES</span>
-        <h1 class="hero-main-heading">
-          Our wide range of <span class="highlight-lime">free premium services</span>
-        </h1>
-        <p class="hero-subtext">
-          From shortlisting recognized medical colleges to campus hostel arrival, MBBS.net has your entire study abroad journey covered. 12 comprehensive expert-guided steps—completely free of charge for Indian medical aspirants.
-        </p>
+      <div class="hero-content-grid">
+        <!-- Left: 3D Team Illustration (Matching Image 1) -->
+        <div class="hero-image-col">
+          <img
+            src="/images/trial-banner.png"
+            alt="Our wide range of services team illustration"
+            class="hero-team-image"
+            priority
+          />
+        </div>
 
-        <div class="hero-actions-row">
-          <button
-            type="button"
-            class="hero-primary-btn"
-            (click)="openExpertModal()"
-            aria-label="Talk to an admissions specialist"
-          >
-            <!-- Speech bubble SVG -->
-            <svg viewBox="0 0 24 24" class="btn-svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-            </svg>
-            <span>Talk to our expert</span>
-          </button>
+        <!-- Right: Heading, Text & Request Callback CTA (Matching Image 1) -->
+        <div class="hero-text-col">
+          <h1 class="hero-main-heading">
+            Our wide<br />range of services
+          </h1>
+          <p class="hero-subtext">
+            From shortlisting to accommodation, we at MBBS.net have got your study abroad journey covered. To learn about our premium services offered for free, scroll down below!
+          </p>
 
-          <a
-            href="#services-catalog"
-            class="hero-secondary-btn"
-            aria-label="Explore all 12 services below"
-          >
-            <span>Explore all 12 steps</span>
-            <span class="arrow-down" aria-hidden="true">&darr;</span>
-          </a>
+          <div class="hero-actions-row">
+            <button
+              type="button"
+              class="request-callback-cta-btn"
+              (click)="openExpertModal()"
+              aria-label="Request Callback from an admissions specialist"
+            >
+              Request Callback
+            </button>
+          </div>
         </div>
       </div>
     </div>
