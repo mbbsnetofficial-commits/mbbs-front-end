@@ -26,6 +26,7 @@ import { UniversityPartnersTicker } from './components/university-partners-ticke
 import { MediaCoverageTicker } from './components/media-coverage-ticker/media-coverage-ticker';
 import { AbroadDreamResources } from './components/abroad-dream-resources/abroad-dream-resources';
 import { TestPrepCurriculum } from './components/test-prep-curriculum/test-prep-curriculum';
+import { HowWeWork } from './components/how-we-work/how-we-work';
 
 export interface MegaMenuLink {
   label: string;
@@ -57,6 +58,7 @@ export interface MegaMenuSection {
     TrustMasterclassBanner,
     UniversityPartnersTicker,
     MediaCoverageTicker,
+    HowWeWork,
   ],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',

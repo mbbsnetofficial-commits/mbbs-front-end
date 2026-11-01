@@ -351,6 +351,24 @@ describe('Dashboard Navigation', () => {
       const comparison = testPrepEl.nativeElement.compareDocumentPosition(resourcesEl.nativeElement);
       expect(comparison & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
+
+    it('should render HowWeWork directly below UniversityPartnersTicker and above ExpertCallbackBanner', () => {
+      const univTickerEl = fixture.debugElement.query(By.css('app-university-partners-ticker'));
+      const howWeWorkEl = fixture.debugElement.query(By.css('app-how-we-work'));
+      const expertBannerEl = fixture.debugElement.query(By.css('app-expert-callback-banner'));
+
+      expect(univTickerEl).toBeTruthy();
+      expect(howWeWorkEl).toBeTruthy();
+      expect(expertBannerEl).toBeTruthy();
+
+      // UniversityPartnersTicker -> HowWeWork
+      const comparison1 = univTickerEl.nativeElement.compareDocumentPosition(howWeWorkEl.nativeElement);
+      expect(comparison1 & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+      // HowWeWork -> ExpertCallbackBanner
+      const comparison2 = howWeWorkEl.nativeElement.compareDocumentPosition(expertBannerEl.nativeElement);
+      expect(comparison2 & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
   });
 });
 
