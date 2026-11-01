@@ -292,18 +292,32 @@ describe('Dashboard Navigation', () => {
       expect(comparison & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
-    it('should render UniversityPartnersTicker above MediaCoverageTicker and LandingFaq', () => {
+    it('should render UniversityPartnersTicker directly below DestinationsShowcase and above ExpertCallbackBanner and LandingFaq', () => {
+      const destinationsEl = fixture.debugElement.query(By.css('app-destinations-showcase'));
       const univTickerEl = fixture.debugElement.query(By.css('app-university-partners-ticker'));
+      const expertBannerEl = fixture.debugElement.query(By.css('app-expert-callback-banner'));
       const mediaTickerEl = fixture.debugElement.query(By.css('app-media-coverage-ticker'));
       const faqEl = fixture.debugElement.query(By.css('app-landing-faq'));
 
+      expect(destinationsEl).toBeTruthy();
       expect(univTickerEl).toBeTruthy();
+      expect(expertBannerEl).toBeTruthy();
       expect(mediaTickerEl).toBeTruthy();
       expect(faqEl).toBeTruthy();
 
+      // DestinationsShowcase -> UniversityPartnersTicker
+      const comparisonWithDestinations = destinationsEl.nativeElement.compareDocumentPosition(univTickerEl.nativeElement);
+      expect(comparisonWithDestinations & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+      // UniversityPartnersTicker -> ExpertCallbackBanner
+      const comparisonWithExpert = univTickerEl.nativeElement.compareDocumentPosition(expertBannerEl.nativeElement);
+      expect(comparisonWithExpert & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+      // UniversityPartnersTicker -> MediaCoverageTicker
       const comparisonWithMedia = univTickerEl.nativeElement.compareDocumentPosition(mediaTickerEl.nativeElement);
       expect(comparisonWithMedia & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
+      // UniversityPartnersTicker -> LandingFaq
       const comparisonWithFaq = univTickerEl.nativeElement.compareDocumentPosition(faqEl.nativeElement);
       expect(comparisonWithFaq & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
