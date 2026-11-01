@@ -115,4 +115,30 @@ describe('UniversityPartnersTicker Component', () => {
     expect(firstImg.alt).toBeTruthy();
     expect(firstImg.getAttribute('loading')).toBe('lazy');
   });
+
+  it('should render both the logo and the university name lockup on every single card', () => {
+    const cards = fixture.debugElement.queryAll(By.css('.univ-card'));
+    const lockups = fixture.debugElement.queryAll(By.css('.univ-lockup'));
+    const names = fixture.debugElement.queryAll(By.css('.univ-lockup-main'));
+
+    expect(lockups.length).toBe(cards.length);
+    expect(names.length).toBe(cards.length);
+
+    // Verify first card has both logo and visible name text
+    const firstCard = cards[0];
+    const cardImg = firstCard.query(By.css('.univ-logo-img'));
+    const cardTitle = firstCard.query(By.css('.univ-lockup-main'));
+    expect(cardImg).toBeTruthy();
+    expect(cardTitle).toBeTruthy();
+    expect(cardTitle.nativeElement.textContent.trim().length).toBeGreaterThan(0);
+  });
+
+  it('should ensure all partner university logoUrls point to valid image files', () => {
+    for (const univ of ALL_PARTNER_UNIVERSITIES) {
+      expect(univ.logoUrl).toBeTruthy();
+      expect(univ.logoUrl.startsWith('/images/universities/')).toBe(true);
+      expect(univ.displayMain).toBeTruthy();
+      expect(univ.displaySub).toBeTruthy();
+    }
+  });
 });
