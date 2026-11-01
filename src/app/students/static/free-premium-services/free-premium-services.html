@@ -56,67 +56,111 @@
     </div>
   </nav>
 
-  <!-- 12 Services Detailed Catalog -->
+  <!-- 12 Services Detailed Catalog (Matching Images 1, 2, 3) -->
   <section id="services-catalog" class="services-catalog-section" aria-label="All 12 Medical Admission Services">
     <div class="site-container">
-      <div class="services-cards-grid">
+      <div class="services-list-stack">
         @for (service of services; track service.id) {
           <article
             [id]="'service-stage-' + service.id"
-            class="service-detail-card"
-            [class.first-stage-highlight]="service.id === 1"
+            class="service-section-card"
           >
-            <!-- Card Header: Number + Category Tag -->
-            <div class="service-card-header">
-              <div class="badge-group">
-                <span class="service-stage-pill">Stage {{ service.stageNumber }}</span>
-                <span class="service-tag-pill">{{ service.stageTag }}</span>
-              </div>
-              <span class="free-stamp-badge">100% Free</span>
-            </div>
+            <!-- 1. Video Banner Container (Matching Image 2) -->
+            <div
+              class="service-video-banner"
+              (click)="toggleVideoPlay(service.id, videoElement)"
+              role="button"
+              tabindex="0"
+              (keydown.enter)="toggleVideoPlay(service.id, videoElement)"
+              (keydown.space)="toggleVideoPlay(service.id, videoElement)"
+              [attr.aria-label]="'Play ' + service.title + ' video'"
+            >
+              <video
+                #videoElement
+                [src]="service.videoUrl"
+                [poster]="service.posterUrl"
+                loop
+                playsinline
+                preload="none"
+                class="service-video-element"
+                [attr.controls]="playingVideoId() === service.id ? true : null"
+                (pause)="onVideoPause(service.id)"
+                (ended)="onVideoEnded(service.id)"
+              >
+                Your browser does not support the video tag.
+              </video>
 
-            <!-- Card Body -->
-            <div class="service-card-body">
-              <h2 class="service-title">{{ service.title }}</h2>
-              <p class="service-tagline">{{ service.tagline }}</p>
-              <p class="service-description">{{ service.description }}</p>
-
-              <!-- Deliverable Bullet Points -->
-              <div class="service-features-list">
-                <h3 class="features-subheading">What's included in this step:</h3>
-                <ul>
-                  @for (bullet of service.bulletPoints; track bullet) {
-                    <li>
-                      <svg viewBox="0 0 20 20" class="bullet-check-icon" fill="currentColor" aria-hidden="true">
-                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                      </svg>
-                      <span>{{ bullet }}</span>
-                    </li>
-                  }
-                </ul>
-              </div>
-
-              <!-- Insight FAQ Box -->
-              @if (service.faqs.length > 0) {
-                <div class="service-faq-box">
-                  <span class="faq-question-label">Q: {{ service.faqs[0].question }}</span>
-                  <p class="faq-answer-text">{{ service.faqs[0].answer }}</p>
+              @if (playingVideoId() !== service.id) {
+                <div class="video-overlay-layer">
+                  <h3 class="video-title-heading">{{ service.title }}</h3>
+                  <img
+                    src="/images/gs-play-button.webp"
+                    alt="Play Video"
+                    class="video-play-btn-img"
+                    loading="lazy"
+                  />
                 </div>
               }
             </div>
 
-            <!-- Card Footer CTA -->
-            <div class="service-card-footer">
+            <!-- 2. Text Content Container (Matching Images 1 & 2) -->
+            <div class="service-content-container">
+              <p class="service-description-para">
+                {{ isServiceExpanded(service.id) ? service.description : (service.description | slice:0:380) + '...' }}
+                <button
+                  type="button"
+                  class="article-read-more-btn"
+                  (click)="toggleReadMore(service.id)"
+                  [attr.aria-expanded]="isServiceExpanded(service.id)"
+                >
+                  <b>{{ isServiceExpanded(service.id) ? 'Read Less' : 'Read More' }}</b>
+                </button>
+              </p>
+            </div>
+
+            <!-- 3. FAQ Section (Matching Image 3 - Revealed when Read More is active) -->
+            @if (isServiceExpanded(service.id)) {
+              <div class="trial-faq-container" [attr.aria-label]="service.title + ' FAQs'">
+                <h2 class="gs-faq-h2">FAQ</h2>
+
+                <div class="gs-faq-content-container">
+                  @for (faq of service.faqs; track faq.question; let faqIdx = $index) {
+                    <div class="gs-qanda">
+                      <button
+                        type="button"
+                        class="faq-question-row"
+                        (click)="toggleFaq(service.id, faqIdx)"
+                        [attr.aria-expanded]="isFaqOpen(service.id, faqIdx)"
+                      >
+                        <h3 class="faq-question-title">{{ faq.question }}</h3>
+                        <span class="faq-toggle-sign" aria-hidden="true">
+                          {{ isFaqOpen(service.id, faqIdx) ? '−' : '+' }}
+                        </span>
+                      </button>
+
+                      @if (isFaqOpen(service.id, faqIdx)) {
+                        <div class="faq-answer-pane">
+                          <p class="faq-answer-text">{{ faq.answer }}</p>
+                        </div>
+                      }
+                    </div>
+                    @if (faqIdx < service.faqs.length - 1) {
+                      <hr class="faq-divider" />
+                    }
+                  }
+                </div>
+              </div>
+            }
+
+            <!-- 4. Request Callback Pill Button (Matching Images 1 & 3) -->
+            <div class="card-cta-row">
               <button
                 type="button"
-                class="service-cta-btn"
+                class="card-request-callback-btn"
                 (click)="openExpertModal(service)"
-                [attr.aria-label]="'Talk to an expert about ' + service.title"
+                [attr.aria-label]="'Request callback for ' + service.title"
               >
-                <svg viewBox="0 0 24 24" class="btn-svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                </svg>
-                <span>Talk to expert about {{ service.title }}</span>
+                Request Callback
               </button>
             </div>
           </article>
