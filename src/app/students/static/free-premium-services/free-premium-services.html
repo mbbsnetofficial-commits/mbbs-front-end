@@ -1,0 +1,314 @@
+<main class="free-premium-services-page" aria-label="Free Premium Services">
+  <!-- Breadcrumb Navigation -->
+  <nav class="breadcrumb-container" aria-label="Breadcrumb">
+    <div class="site-container">
+      <ol class="breadcrumb-list">
+        <li><a routerLink="/" class="breadcrumb-link">Home</a></li>
+        <li class="breadcrumb-separator" aria-hidden="true">&rsaquo;</li>
+        <li class="breadcrumb-current" aria-current="page">Free Premium Services</li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="services-hero-section">
+    <div class="site-container">
+      <div class="hero-inner">
+        <span class="hero-eyebrow">100% FREE ADMISSION & VISA SERVICES</span>
+        <h1 class="hero-main-heading">
+          Our wide range of <span class="highlight-lime">free premium services</span>
+        </h1>
+        <p class="hero-subtext">
+          From shortlisting recognized medical colleges to campus hostel arrival, MBBS.net has your entire study abroad journey covered. 12 comprehensive expert-guided steps—completely free of charge for Indian medical aspirants.
+        </p>
+
+        <div class="hero-actions-row">
+          <button
+            type="button"
+            class="hero-primary-btn"
+            (click)="openExpertModal()"
+            aria-label="Talk to an admissions specialist"
+          >
+            <!-- Speech bubble SVG -->
+            <svg viewBox="0 0 24 24" class="btn-svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <span>Talk to our expert</span>
+          </button>
+
+          <a
+            href="#services-catalog"
+            class="hero-secondary-btn"
+            aria-label="Explore all 12 services below"
+          >
+            <span>Explore all 12 steps</span>
+            <span class="arrow-down" aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Quick Jump Navigation Bar -->
+  <nav class="quick-nav-bar" aria-label="Quick jump to service stages">
+    <div class="site-container">
+      <div class="quick-nav-track">
+        @for (service of services; track service.id) {
+          <button
+            type="button"
+            class="quick-jump-pill"
+            (click)="scrollToService(service.id)"
+            [attr.aria-label]="'Jump to step ' + service.stageNumber + ': ' + service.title"
+          >
+            <span class="pill-num">{{ service.stageNumber }}</span>
+            <span class="pill-name">{{ service.title }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  </nav>
+
+  <!-- 12 Services Detailed Catalog -->
+  <section id="services-catalog" class="services-catalog-section" aria-label="All 12 Medical Admission Services">
+    <div class="site-container">
+      <div class="services-cards-grid">
+        @for (service of services; track service.id) {
+          <article
+            [id]="'service-stage-' + service.id"
+            class="service-detail-card"
+            [class.first-stage-highlight]="service.id === 1"
+          >
+            <!-- Card Header: Number + Category Tag -->
+            <div class="service-card-header">
+              <div class="badge-group">
+                <span class="service-stage-pill">Stage {{ service.stageNumber }}</span>
+                <span class="service-tag-pill">{{ service.stageTag }}</span>
+              </div>
+              <span class="free-stamp-badge">100% Free</span>
+            </div>
+
+            <!-- Card Body -->
+            <div class="service-card-body">
+              <h2 class="service-title">{{ service.title }}</h2>
+              <p class="service-tagline">{{ service.tagline }}</p>
+              <p class="service-description">{{ service.description }}</p>
+
+              <!-- Deliverable Bullet Points -->
+              <div class="service-features-list">
+                <h3 class="features-subheading">What's included in this step:</h3>
+                <ul>
+                  @for (bullet of service.bulletPoints; track bullet) {
+                    <li>
+                      <svg viewBox="0 0 20 20" class="bullet-check-icon" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                      </svg>
+                      <span>{{ bullet }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+
+              <!-- Insight FAQ Box -->
+              @if (service.faqs.length > 0) {
+                <div class="service-faq-box">
+                  <span class="faq-question-label">Q: {{ service.faqs[0].question }}</span>
+                  <p class="faq-answer-text">{{ service.faqs[0].answer }}</p>
+                </div>
+              }
+            </div>
+
+            <!-- Card Footer CTA -->
+            <div class="service-card-footer">
+              <button
+                type="button"
+                class="service-cta-btn"
+                (click)="openExpertModal(service)"
+                [attr.aria-label]="'Talk to an expert about ' + service.title"
+              >
+                <svg viewBox="0 0 24 24" class="btn-svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+                <span>Talk to expert about {{ service.title }}</span>
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Advisory Guarantee Banner -->
+  <section class="services-guarantee-banner" aria-label="Why Our Services Are Free">
+    <div class="site-container">
+      <div class="guarantee-inner-card">
+        <div class="guarantee-text-col">
+          <span class="guarantee-eyebrow">OUR COMMITMENT TO ASPIRING DOCTORS</span>
+          <h2 class="guarantee-heading">Why are all 12 services 100% free?</h2>
+          <p class="guarantee-body">
+            MBBS.net is an officially accredited institutional admissions partner for leading government medical universities worldwide. We receive recruitment allocations directly from universities, ensuring you never pay any service charge, file opening fee, or consulting retainer.
+          </p>
+        </div>
+        <div class="guarantee-action-col">
+          <button
+            type="button"
+            class="guarantee-cta-btn"
+            (click)="openExpertModal()"
+            aria-label="Request free expert callback"
+          >
+            <span>Request Free Expert Callback</span>
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POP-UP MODAL (Matching User Reference Image 2) -->
+  @if (isExpertModalOpen()) {
+    <div
+      class="expert-modal-backdrop"
+      (click)="closeExpertModal()"
+      role="presentation"
+    >
+      <div
+        class="expert-modal-dialog"
+        (click)="$event.stopPropagation()"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="expert-modal-heading"
+      >
+        <!-- Modal Close Button (×) -->
+        <button
+          type="button"
+          class="modal-close-btn"
+          (click)="closeExpertModal()"
+          aria-label="Close dialog"
+        >
+          &times;
+        </button>
+
+        <div class="modal-grid">
+          <!-- LEFT BANNER: Festive Green with Celebration, Confetti & 3D Graduation Cap -->
+          <div class="modal-banner-col">
+            <!-- Falling Celebration Confetti -->
+            <div class="confetti-container" aria-hidden="true">
+              <span class="confetti c1"></span>
+              <span class="confetti c2"></span>
+              <span class="confetti c3"></span>
+              <span class="confetti c4"></span>
+              <span class="confetti c5"></span>
+              <span class="confetti c6"></span>
+              <span class="confetti c7"></span>
+              <span class="confetti c8"></span>
+            </div>
+
+            <h2 class="modal-banner-title">
+              Save<br />
+              big on your<br />
+              application<br />
+              fees!
+            </h2>
+
+            <!-- 3D Graduation Cap Art (Matching Reference Image) -->
+            <div class="grad-cap-art" aria-hidden="true">
+              <img
+                src="/images/grad-cap-3d-clean.png"
+                alt="Graduation celebration"
+                class="grad-cap-3d-img"
+              />
+            </div>
+          </div>
+
+          <!-- RIGHT FORM: White Form Column (Matching User Reference Image 2) -->
+          <div class="modal-form-col">
+            <!-- Brand Logo -->
+            <div class="modal-brand-header">
+              <div class="modal-brand-logo">
+                <img
+                  src="/images/app-logo.png"
+                  alt="MBBS Logo"
+                  class="modal-brand-logo-img"
+                />
+                <span class="brand-text">Mbbs<span class="brand-dot">.net</span></span>
+              </div>
+            </div>
+
+            <!-- Main Heading -->
+            <h3 id="expert-modal-heading" class="modal-lead-heading">
+              We are just a call away from making your <strong>dreams into reality!!</strong>
+            </h3>
+
+            @if (!callbackSubmitted()) {
+              <form class="callback-form" (submit)="submitCallbackRequest($event)">
+                <div class="phone-input-group" [class.has-error]="callbackError()">
+                  <span class="country-prefix-pill">+91</span>
+                  <input
+                    type="tel"
+                    class="mobile-input-field"
+                    placeholder="Mobile Number"
+                    maxlength="10"
+                    name="mobile"
+                    [value]="mobileNumber()"
+                    (input)="mobileNumber.set($any($event.target).value)"
+                    autocomplete="tel"
+                    aria-label="Mobile Number"
+                  />
+                </div>
+
+                @if (callbackError()) {
+                  <p class="form-error-msg" role="alert">{{ callbackError() }}</p>
+                }
+
+                <button type="submit" class="callback-submit-btn">
+                  Request Callback
+                </button>
+              </form>
+            } @else {
+              <div class="callback-success-card">
+                <div class="success-icon-wrap" aria-hidden="true">&#10003;</div>
+                <h4 class="success-title">Callback Requested!</h4>
+                <p class="success-desc">
+                  An MBBS.net <strong>{{ selectedService() ? selectedService()!.title : 'Admissions' }}</strong> specialist will call you shortly within 15 minutes.
+                </p>
+              </div>
+            }
+
+            <!-- Secondary Contact Section (Scan to Chat + Hotline) -->
+            <div class="secondary-contact-wrap">
+              <!-- Scan to Chat QR -->
+              <div class="scan-chat-block">
+                <span class="chat-label">SCAN TO CHAT</span>
+                <a
+                  href="https://wa.me/917810028959?text=Hi%20MBBS.net%20advisors,%20I%20would%20like%20guidance%20for%20studying%20medicine%20abroad"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="qr-code-link"
+                  aria-label="Scan or click QR code to chat with an admissions specialist on WhatsApp (+91 78100 28959)"
+                  title="Click or scan to chat on WhatsApp (+91 78100 28959)"
+                >
+                  <svg viewBox="0 0 29 29" class="qr-svg" shape-rendering="crispEdges" aria-hidden="true">
+                    <path fill="#ffffff" d="M0 0h29v29H0z"/>
+                    <path stroke="#000000" stroke-width="1" d="M2 2.5h7m4 0h1m1 0h2m3 0h7M2 3.5h1m5 0h1m1 0h1m7 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m2 0h1m1 0h4m3 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m2 0h3m1 0h1m2 0h1m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 9.5h1m3 0h1M2 10.5h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m7 0h1m2 0h1M3 11.5h1m1 0h1m3 0h2m8 0h2m5 0h1M2 12.5h1m2 0h1m1 0h2m2 0h1m2 0h2m2 0h1m1 0h2m2 0h3M5 13.5h1m1 0h1m5 0h1m3 0h1m7 0h1M2 14.5h2m1 0h1m2 0h2m4 0h2m4 0h2m1 0h1m1 0h2M3 15.5h1m2 0h1m2 0h2m1 0h3m1 0h2m1 0h2m2 0h1m2 0h1M2 16.5h1m2 0h2m1 0h1m1 0h1m1 0h3m4 0h1m1 0h1m2 0h3M3 17.5h3m1 0h1m2 0h2m2 0h2m2 0h3m1 0h1m2 0h1M2 18.5h1m2 0h1m1 0h2m4 0h1m2 0h8M10 19.5h4m3 0h2m3 0h2m1 0h2M2 20.5h7m3 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2M2 21.5h1m5 0h1m4 0h1m3 0h2m3 0h2m1 0h2M2 22.5h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h6m1 0h1M2 23.5h1m1 0h3m1 0h1m2 0h1m1 0h3m5 0h5M2 24.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m3 0h1m3 0h1M2 25.5h1m5 0h1m3 0h1m1 0h5m1 0h1m1 0h2m1 0h1M2 26.5h7m1 0h4m2 0h6m3 0h2"/>
+                  </svg>
+                </a>
+              </div>
+
+              <!-- Phone Reach Block -->
+              <div class="phone-reach-block">
+                <span class="reach-label">You can always reach us on</span>
+                <a href="tel:+917810028959" class="reach-number">+91 78100 28959</a>
+              </div>
+            </div>
+
+            <!-- Legal Disclaimer -->
+            <p class="modal-legal-copy">
+              By continuing, you agree to our
+              <a routerLink="/terms-and-conditions" (click)="closeExpertModal()">terms</a> and
+              <a routerLink="/privacy-policy" (click)="closeExpertModal()">privacy policy</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</main>

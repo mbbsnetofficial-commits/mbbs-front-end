@@ -183,7 +183,7 @@ export class HowWeWork {
   readonly isVideoPlaying = signal(false);
   readonly videoPoster = '/images/how-it-works-thumbnail.webp';
   readonly videoUrl = 'https://www.go.study/assets/our-free-services.mp4';
-  readonly viewAllExternalUrl = 'https://www.go.study/free-premium-services';
+  readonly viewAllServicesUrl = '/free-premium-services';
 
   // Pop-up Modal State (Matching User Reference Image)
   readonly isExpertModalOpen = signal(false);

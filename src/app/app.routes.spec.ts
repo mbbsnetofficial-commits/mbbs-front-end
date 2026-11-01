@@ -66,4 +66,9 @@ describe('App Routes', () => {
     await router.navigateByUrl('/account-deletion');
     expect(router.url).toBe('/delete-account');
   });
+
+  it('should navigate to /free-premium-services', async () => {
+    await router.navigateByUrl('/free-premium-services');
+    expect(router.url).toBe('/free-premium-services');
+  });
 });

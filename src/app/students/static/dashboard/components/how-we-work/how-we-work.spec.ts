@@ -117,14 +117,15 @@ describe('HowWeWork Component', () => {
     expect(scrollToSetSpy).toHaveBeenCalledWith(2);
   });
 
-  it('should render View all 12 steps link navigating to https://www.go.study/free-premium-services', () => {
+  it('should render View all 12 steps link navigating to /free-premium-services in our domain', () => {
     const viewAllLink = fixture.debugElement.query(By.css('.view-all-link-btn'));
     expect(viewAllLink).toBeTruthy();
     expect(viewAllLink.nativeElement.textContent).toContain('View all 12 steps');
-    expect(viewAllLink.nativeElement.getAttribute('href')).toBe(
-      'https://www.go.study/free-premium-services'
-    );
-    expect(viewAllLink.nativeElement.getAttribute('target')).toBe('_blank');
+    const routerLinkAttr =
+      viewAllLink.nativeElement.getAttribute('routerLink') ||
+      viewAllLink.nativeElement.getAttribute('href') ||
+      viewAllLink.nativeElement.getAttribute('ng-reflect-router-link');
+    expect(routerLinkAttr).toBe('/free-premium-services');
   });
 
   it('should NOT render expert modal by default', () => {

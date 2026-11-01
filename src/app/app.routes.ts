@@ -37,6 +37,24 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
+    path: 'free-premium-services',
+    loadComponent: () =>
+      import('./layouts/static-layout/static-layout').then(
+        ({ StaticLayout }) => StaticLayout
+      ),
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        title: 'Services We Offer | Free Premium Services | MBBS.NET',
+        loadComponent: () =>
+          import(
+            './students/static/free-premium-services/free-premium-services'
+          ).then((m) => m.FreePremiumServices),
+      },
+    ],
+  },
+  {
     path: 'terms-and-conditions',
     loadComponent: () =>
       import('./layouts/static-layout/static-layout').then(
