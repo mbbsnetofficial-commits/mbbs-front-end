@@ -217,7 +217,7 @@ button:disabled,
   opacity: 0.5;
 }
 
-input:not([type='checkbox']):not([type='radio']):not(.mobile-number-input):not(.phone-input),
+input:not([type='checkbox']):not([type='radio']):not(.mobile-number-input):not(.phone-input):not(.mobile-input-field),
 textarea,
 select {
   border: 1px solid var(--line-strong);
@@ -228,7 +228,7 @@ select {
     box-shadow 0.18s ease;
 }
 
-input:not([type='checkbox']):not([type='radio']):not(.mobile-number-input):not(.phone-input):focus,
+input:not([type='checkbox']):not([type='radio']):not(.mobile-number-input):not(.phone-input):not(.mobile-input-field):focus,
 textarea:focus,
 select:focus {
   border-color: var(--brand);
