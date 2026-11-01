@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { of, throwError } from 'rxjs';
+import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
 import { vi } from 'vitest';
 import {
   TestPrepCurriculum,
@@ -22,7 +23,10 @@ describe('TestPrepCurriculum Component', () => {
 
     await TestBed.configureTestingModule({
       imports: [TestPrepCurriculum],
-      providers: [{ provide: CseService, useValue: mockCseService }],
+      providers: [
+        provideRouter([]),
+        { provide: CseService, useValue: mockCseService },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestPrepCurriculum);
@@ -48,11 +52,11 @@ describe('TestPrepCurriculum Component', () => {
     expect(codes).toEqual(['NEET', 'UCAT', 'MCAT']);
   });
 
-  it('should default to NEET as active course and update details on tab click', () => {
+  it('should display single-word title (only NEET, not NEET|neet) and update details on tab click', () => {
     expect(component.activeCourseId()).toBe('neet');
 
-    const badgeEl = fixture.debugElement.query(By.css('.badge-code'));
-    expect(badgeEl.nativeElement.textContent.trim()).toBe('NEET');
+    const wordmarkEl = fixture.debugElement.query(By.css('.course-single-wordmark'));
+    expect(wordmarkEl.nativeElement.textContent.trim()).toBe('NEET');
 
     // Click UCAT tab
     const tabBtns = fixture.debugElement.queryAll(By.css('.tab-course-btn'));
@@ -60,14 +64,21 @@ describe('TestPrepCurriculum Component', () => {
     fixture.detectChanges();
 
     expect(component.activeCourseId()).toBe('ucat');
-    expect(fixture.debugElement.query(By.css('.badge-code')).nativeElement.textContent.trim()).toBe('UCAT');
+    expect(fixture.debugElement.query(By.css('.course-single-wordmark')).nativeElement.textContent.trim()).toBe('UCAT');
 
     // Click MCAT tab
     tabBtns[2].nativeElement.click();
     fixture.detectChanges();
 
     expect(component.activeCourseId()).toBe('mcat');
-    expect(fixture.debugElement.query(By.css('.badge-code')).nativeElement.textContent.trim()).toBe('MCAT');
+    expect(fixture.debugElement.query(By.css('.course-single-wordmark')).nativeElement.textContent.trim()).toBe('MCAT');
+  });
+
+  it('should render black Start Test button linking to /auth/login', () => {
+    const startTestBtn = fixture.debugElement.query(By.css('.btn-start-test-pill'));
+    expect(startTestBtn).toBeTruthy();
+    expect(startTestBtn.nativeElement.textContent.trim()).toBe('Start Test');
+    expect(startTestBtn.nativeElement.getAttribute('href')).toBe('/auth/login');
   });
 
   it('should render video placeholder frame with poster image and play button', () => {
@@ -82,7 +93,7 @@ describe('TestPrepCurriculum Component', () => {
     expect(playDisc).toBeTruthy();
   });
 
-  it('should open demo modal when clicking Book a FREE Demo button or video placeholder', () => {
+  it('should open reference callback modal when clicking Book a FREE Demo button', () => {
     expect(component.isDemoModalOpen()).toBe(false);
 
     const demoBtn = fixture.debugElement.query(By.css('.btn-demo-pill'));
@@ -94,9 +105,19 @@ describe('TestPrepCurriculum Component', () => {
 
     expect(component.isDemoModalOpen()).toBe(true);
 
-    const modalTitleEl = fixture.debugElement.query(By.css('.demo-modal-title'));
-    expect(modalTitleEl).toBeTruthy();
-    expect(modalTitleEl.nativeElement.textContent).toContain('Book your FREE Demo Class');
+    const bannerTitleEl = fixture.debugElement.query(By.css('.modal-banner-title'));
+    expect(bannerTitleEl).toBeTruthy();
+    expect(bannerTitleEl.nativeElement.textContent).toContain('Save');
+    expect(bannerTitleEl.nativeElement.textContent).toContain('big on your');
+
+    const headingEl = fixture.debugElement.query(By.css('.modal-lead-heading'));
+    expect(headingEl).toBeTruthy();
+    expect(headingEl.nativeElement.textContent).toContain('We are just a call away');
+
+    // Verify WhatsApp hotline reach block
+    const hotlineEl = fixture.debugElement.query(By.css('.reach-number'));
+    expect(hotlineEl).toBeTruthy();
+    expect(hotlineEl.nativeElement.textContent.trim()).toBe('+91 78100 28959');
   });
 
   it('should validate phone and submit lead via cseService when booking a demo', () => {
@@ -119,15 +140,17 @@ describe('TestPrepCurriculum Component', () => {
       '9876543210',
       '+91',
       'test prep demo',
-      'Free Demo Class Booking: NEET UG (NEET)'
+      'Free Demo Class Callback Request: NEET UG (NEET)'
     );
 
-    // Modal is removed immediately
-    expect(component.isDemoModalOpen()).toBe(false);
+    // Modal switches to success state
+    expect(component.isSubmitted()).toBe(true);
+    const successCard = fixture.debugElement.query(By.css('.callback-success-card'));
+    expect(successCard).toBeTruthy();
 
     // Toast is displayed
     expect(component.isToastVisible()).toBe(true);
-    expect(component.toastMessage()).toContain('Free Demo Booked for NEET');
+    expect(component.toastMessage()).toContain('Callback Requested for NEET');
   });
 
   it('should close demo modal with close button or Escape key', () => {

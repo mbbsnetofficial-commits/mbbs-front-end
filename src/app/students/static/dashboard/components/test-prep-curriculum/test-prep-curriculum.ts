@@ -12,6 +12,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { CseService } from '../../../../../shared/services/cse.service';
 
 export interface TestPrepCourse {
@@ -36,7 +37,7 @@ export const TEST_PREP_COURSES: readonly TestPrepCourse[] = [
       'Boost your NEET preparation with personalized lectures, cutting-edge resources, detailed feedback targeting your specific needs, and comprehensive performance analysis.',
     paragraph2:
       'Our course covers every step of your NEET prep with flexible sessions that fit your schedule. We ensure you have all the support you need to achieve your best possible score.',
-    videoUrl: '', // Empty placeholder ready for user video upload
+    videoUrl: '', // Ready for video upload
     poster: '/images/test-prep-video-placeholder.png',
     demoNotes: 'NEET UG Free Demo Class Registration',
   },
@@ -49,7 +50,7 @@ export const TEST_PREP_COURSES: readonly TestPrepCourse[] = [
       'Boost your UCAT preparation with personalized lectures, cutting-edge resources, detailed feedback targeting your specific needs, and comprehensive performance analysis.',
     paragraph2:
       'Our course covers every step of your UCAT prep with flexible sessions that fit your schedule. We ensure you have all the support you need to achieve your best possible score.',
-    videoUrl: '', // Empty placeholder ready for user video upload
+    videoUrl: '', // Ready for video upload
     poster: '/images/test-prep-video-placeholder.png',
     demoNotes: 'UCAT (UK & ANZ) Free Demo Class Registration',
   },
@@ -62,7 +63,7 @@ export const TEST_PREP_COURSES: readonly TestPrepCourse[] = [
       'Boost your MCAT preparation with personalized lectures, cutting-edge resources, detailed feedback targeting your specific needs, and comprehensive performance analysis.',
     paragraph2:
       'Our course covers every step of your MCAT prep with flexible sessions that fit your schedule. We ensure you have all the support you need to achieve your best possible score.',
-    videoUrl: '', // Empty placeholder ready for user video upload
+    videoUrl: '', // Ready for video upload
     poster: '/images/test-prep-video-placeholder.png',
     demoNotes: 'MCAT (USA & Canada) Free Demo Class Registration',
   },
@@ -70,7 +71,7 @@ export const TEST_PREP_COURSES: readonly TestPrepCourse[] = [
 
 @Component({
   selector: 'app-test-prep-curriculum',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './test-prep-curriculum.html',
   styleUrl: './test-prep-curriculum.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -85,12 +86,14 @@ export class TestPrepCurriculum implements OnInit, OnDestroy {
   readonly courses = TEST_PREP_COURSES;
   readonly activeCourseId = signal<string>('neet');
 
-  // Interactive Demo Modal State
+  // Interactive Reference Pop-up Modal State (Matching User Reference Image 2)
   readonly isDemoModalOpen = signal(false);
+  readonly isSubmitted = signal(false);
   readonly mobileNumber = signal('');
   readonly countryCode = signal('+91');
   readonly isSubmitting = signal(false);
   readonly errorMessage = signal('');
+  readonly submittedPhone = signal('');
 
   // Toast Notification State
   readonly toastMessage = signal('');
@@ -130,6 +133,7 @@ export class TestPrepCurriculum implements OnInit, OnDestroy {
 
   openDemoModal(): void {
     this.isDemoModalOpen.set(true);
+    this.isSubmitted.set(false);
     this.errorMessage.set('');
   }
 
@@ -160,7 +164,7 @@ export class TestPrepCurriculum implements OnInit, OnDestroy {
     this.isSubmitting.set(true);
 
     const course = this.activeCourse;
-    const notes = `Free Demo Class Booking: ${course.name} (${course.code})`;
+    const notes = `Free Demo Class Callback Request: ${course.name} (${course.code})`;
 
     // Submit lead to API: https://api2.mbbs.net/api/v1/cse/expert-leads with source = 'test prep demo'
     this.cseService
@@ -170,7 +174,7 @@ export class TestPrepCurriculum implements OnInit, OnDestroy {
           this.handleSuccessfulDemoBooking(raw, course);
         },
         error: (err) => {
-          console.warn('Demo booking network error, saving lead locally:', err);
+          console.warn('Demo callback request network error, saving lead locally:', err);
           this.handleSuccessfulDemoBooking(raw, course);
         },
       });
@@ -178,6 +182,9 @@ export class TestPrepCurriculum implements OnInit, OnDestroy {
 
   private handleSuccessfulDemoBooking(rawPhone: string, course: TestPrepCourse): void {
     this.isSubmitting.set(false);
+    this.isSubmitted.set(true);
+    this.submittedPhone.set(rawPhone);
+
     if (isPlatformBrowser(this.platformId)) {
       try {
         localStorage.setItem('mbbs_abroad_dream_phone', rawPhone);
@@ -186,14 +193,12 @@ export class TestPrepCurriculum implements OnInit, OnDestroy {
       }
     }
 
-    this.closeDemoModal();
     this.showToast(
-      `Free Demo Booked for ${course.code}! Our counselor will reach out on +91 ${rawPhone} shortly.`
+      `Callback Requested for ${course.code}! An academic advisor will call you on +91 ${rawPhone} shortly.`
     );
   }
 
   onVideoPlaceholderClick(): void {
-    // If videoUrl is provided in future, it can play; otherwise open the free demo modal
     const course = this.activeCourse;
     if (course.videoUrl && this.videoElement) {
       const vid = this.videoElement.nativeElement;
