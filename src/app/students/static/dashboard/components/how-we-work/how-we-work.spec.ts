@@ -1,25 +1,15 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { of } from 'rxjs';
 import { vi } from 'vitest';
 import { HowWeWork, HOW_WE_WORK_STEPS } from './how-we-work';
-import { CseService } from '../../../../../shared/services/cse.service';
 
 describe('HowWeWork Component', () => {
   let component: HowWeWork;
   let fixture: ComponentFixture<HowWeWork>;
-  let mockCseService: { submitExpertLead: ReturnType<typeof vi.fn> };
 
   beforeEach(async () => {
-    mockCseService = {
-      submitExpertLead: vi.fn().mockReturnValue(
-        of({ status: 'success', message: 'Lead submitted successfully' })
-      ),
-    };
-
     await TestBed.configureTestingModule({
       imports: [HowWeWork],
-      providers: [{ provide: CseService, useValue: mockCseService }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HowWeWork);
@@ -148,8 +138,8 @@ describe('HowWeWork Component', () => {
     expect(carouselCards.length).toBe(3);
   });
 
-  it('should open consultation modal when clicking Talk to expert on a card', () => {
-    expect(component.isModalOpen()).toBe(false);
+  it('should trigger onTalkToExpert when Talk to expert CTA is clicked', () => {
+    const talkSpy = vi.spyOn(component, 'onTalkToExpert');
 
     const firstCardCta = fixture.debugElement.query(
       By.css('.milestone-step-card .talk-expert-cta-btn')
@@ -159,66 +149,36 @@ describe('HowWeWork Component', () => {
     firstCardCta.nativeElement.click();
     fixture.detectChanges();
 
-    expect(component.isModalOpen()).toBe(true);
-    expect(component.selectedStep()?.title).toBe('Profile Evaluation');
-
-    const modalEl = fixture.debugElement.query(By.css('.masterclass-modal-card'));
-    expect(modalEl).toBeTruthy();
-    expect(modalEl.nativeElement.textContent).toContain('Profile Evaluation');
+    expect(talkSpy).toHaveBeenCalledWith(component.steps[0]);
   });
 
-  it('should close modal when clicking close button', () => {
-    component.openModal(component.steps[0]);
-    fixture.detectChanges();
-    expect(component.isModalOpen()).toBe(true);
+  it('should NOT render any pop-up modal dialog in the DOM', () => {
+    // Verify no modal backdrop or modal dialog element exists
+    const modalBackdrop = fixture.debugElement.query(By.css('.expert-modal-backdrop'));
+    const modalDialog = fixture.debugElement.query(By.css('.masterclass-modal-card'));
 
-    const closeBtn = fixture.debugElement.query(By.css('.modal-close-btn'));
-    expect(closeBtn).toBeTruthy();
-    closeBtn.nativeElement.click();
-    fixture.detectChanges();
+    expect(modalBackdrop).toBeNull();
+    expect(modalDialog).toBeNull();
 
-    expect(component.isModalOpen()).toBe(false);
-  });
-
-  it('should validate 10-digit mobile number before lead submission', () => {
-    component.openModal(component.steps[0]);
-    fixture.detectChanges();
-
-    // Submit with empty mobile
-    component.mobileNumber.set('');
-    component.onSubmitLead();
-    fixture.detectChanges();
-
-    expect(component.errorMessage()).toContain('Please enter a valid 10-digit mobile number');
-    expect(mockCseService.submitExpertLead).not.toHaveBeenCalled();
-
-    // Submit with 8 digits
-    component.mobileNumber.set('98765432');
-    component.onSubmitLead();
-    fixture.detectChanges();
-
-    expect(component.errorMessage()).toContain('Please enter a valid 10-digit mobile number');
-    expect(mockCseService.submitExpertLead).not.toHaveBeenCalled();
-  });
-
-  it('should submit lead via CseService with source "how we work" on valid mobile input', () => {
-    const targetStep = component.steps[2]; // University Shortlisting
-    component.openModal(targetStep);
-    fixture.detectChanges();
-
-    component.onMobileInput('9876543210');
-    expect(component.mobileNumber()).toBe('9876543210');
-
-    component.onSubmitLead();
-    fixture.detectChanges();
-
-    expect(mockCseService.submitExpertLead).toHaveBeenCalledWith(
-      '9876543210',
-      '+91',
-      'how we work',
-      expect.stringContaining('University Shortlisting')
+    // Even after clicking Talk to expert
+    const firstCardCta = fixture.debugElement.query(
+      By.css('.milestone-step-card .talk-expert-cta-btn')
     );
-    expect(component.isSubmitted()).toBe(true);
-    expect(component.isToastVisible()).toBe(true);
+    firstCardCta.nativeElement.click();
+    fixture.detectChanges();
+
+    expect(fixture.debugElement.query(By.css('.expert-modal-backdrop'))).toBeNull();
+    expect(fixture.debugElement.query(By.css('.masterclass-modal-card'))).toBeNull();
+  });
+
+  it('should NOT open any modal when clicking video player frame', () => {
+    const videoFrame = fixture.debugElement.query(By.css('.video-player-frame'));
+    expect(videoFrame).toBeTruthy();
+
+    videoFrame.nativeElement.click();
+    fixture.detectChanges();
+
+    expect(fixture.debugElement.query(By.css('.expert-modal-backdrop'))).toBeNull();
+    expect(fixture.debugElement.query(By.css('.masterclass-modal-card'))).toBeNull();
   });
 });

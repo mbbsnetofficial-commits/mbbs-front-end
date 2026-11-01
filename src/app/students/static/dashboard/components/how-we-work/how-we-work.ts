@@ -3,15 +3,11 @@ import {
   Component,
   ElementRef,
   Inject,
-  OnDestroy,
-  OnInit,
   PLATFORM_ID,
   ViewChild,
   signal,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { CseService } from '../../../../../shared/services/cse.service';
 
 export interface WorkflowStep {
   readonly id: number;
@@ -103,32 +99,32 @@ export const HOW_WE_WORK_STEPS: readonly WorkflowStep[] = [
     id: 8,
     setIndex: 2,
     stageNumber: '08',
-    stageTag: 'Scholarship',
+    stageTag: 'Financing',
     title: 'Scholarship Guidance',
     description:
-      'We guide you with institutional scholarship forms, merit essays, and fee concession waivers that maximize your profile visibility and ease your overall tuition expenses.',
-    leadContext: 'Scholarship Guidance Request',
+      'Studying medicine abroad can be made affordable with merit-based, state, and institutional medical scholarships; we identify all financial grants you are eligible for.',
+    leadContext: 'Scholarship Guidance Inquiry',
   },
   {
     id: 9,
     setIndex: 2,
     stageNumber: '09',
-    stageTag: 'Finance',
+    stageTag: 'Banking',
     title: 'Education Loan',
     description:
-      'Our banking partners help you choose competitive nationalized or private lenders, prepare paperwork, and negotiate favorable interest rates for seamless education financing.',
+      'We partner with premier nationalized and private banking institutions to help you secure collateral and non-collateral medical education loans at competitive interest rates.',
     leadContext: 'Education Loan Assistance',
   },
 
-  // Set 4: Visas & Relocation
+  // Set 4: Visa, Travel & Settlement
   {
     id: 10,
     setIndex: 3,
     stageNumber: '10',
-    stageTag: 'Immigration',
+    stageTag: 'Embassy',
     title: 'Visa Guidance',
     description:
-      'We assist you in securing your student visa by compiling official embassy dossiers, financial proofs, apostilles, and ministry clearances to maintain our 100% visa success rate.',
+      'Our international visa wing manages your student visa documentation, financial affidavit proof, apostille verifications, and embassy submission packages with 99%+ success rate.',
     leadContext: 'Visa Guidance Inquiry',
   },
   {
@@ -138,14 +134,14 @@ export const HOW_WE_WORK_STEPS: readonly WorkflowStep[] = [
     stageTag: 'Mock Prep',
     title: 'Visa Interview',
     description:
-      'Visa consular interviews are critical for several destinations. Our specialists train you through realistic 1-on-1 mock drills to face embassy officers with complete confidence.',
-    leadContext: 'Visa Interview Training',
+      'Visa interviews can be challenging; our certified immigration specialists prepare you with real-time embassy mock question rounds so you step into the consulate with confidence.',
+    leadContext: 'Visa Interview Preparation',
   },
   {
     id: 12,
     setIndex: 3,
     stageNumber: '12',
-    stageTag: 'Settlement',
+    stageTag: 'Arrival',
     title: 'Travel & Accommodation',
     description:
       'When you are ready to depart, we provide pre-departure briefings, discounted student flights, foreign exchange cards, airport pickups, and safe campus hostel accommodations.',
@@ -155,12 +151,12 @@ export const HOW_WE_WORK_STEPS: readonly WorkflowStep[] = [
 
 @Component({
   selector: 'app-how-we-work',
-  imports: [FormsModule],
+  imports: [],
   templateUrl: './how-we-work.html',
   styleUrl: './how-we-work.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HowWeWork implements OnInit, OnDestroy {
+export class HowWeWork {
   readonly steps = HOW_WE_WORK_STEPS;
   readonly totalSets = 4;
   readonly activeSetIndex = signal(0);
@@ -172,45 +168,7 @@ export class HowWeWork implements OnInit, OnDestroy {
   readonly videoPoster = '/images/test-prep-video-placeholder.png';
   readonly videoUrl = ''; // Ready for future user video file upload
 
-  // Interactive Callback Modal State (Matching Two-Column Festive Reference Modal)
-  readonly isModalOpen = signal(false);
-  readonly isSubmitted = signal(false);
-  readonly selectedStep = signal<WorkflowStep | null>(null);
-  readonly mobileNumber = signal('');
-  readonly countryCode = signal('+91');
-  readonly isSubmitting = signal(false);
-  readonly errorMessage = signal('');
-  readonly submittedPhone = signal('');
-
-  // Toast Notification
-  readonly toastMessage = signal('');
-  readonly isToastVisible = signal(false);
-  private toastTimer: ReturnType<typeof setTimeout> | null = null;
-
-  constructor(
-    private readonly cseService: CseService,
-    @Inject(PLATFORM_ID) private readonly platformId: object
-  ) {}
-
-  ngOnInit(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      try {
-        const storedPhone = localStorage.getItem('mbbs_abroad_dream_phone');
-        if (storedPhone && storedPhone.length === 10) {
-          this.mobileNumber.set(storedPhone);
-        }
-      } catch (err) {
-        // Ignore local storage restrictions
-      }
-    }
-  }
-
-  ngOnDestroy(): void {
-    if (this.toastTimer) {
-      clearTimeout(this.toastTimer);
-      this.toastTimer = null;
-    }
-  }
+  constructor(@Inject(PLATFORM_ID) private readonly platformId: object) {}
 
   // Carousel Controls
   nextSet(): void {
@@ -238,7 +196,7 @@ export class HowWeWork implements OnInit, OnDestroy {
     return this.steps.filter((s) => s.setIndex === idx);
   }
 
-  // Video Trigger
+  // Video Trigger (toggles player if URL configured; no pop-up)
   toggleVideo(): void {
     if (this.videoUrl && this.videoElement) {
       const vid = this.videoElement.nativeElement;
@@ -249,97 +207,24 @@ export class HowWeWork implements OnInit, OnDestroy {
         vid.pause();
         this.isVideoPlaying.set(false);
       }
-    } else {
-      // If no video URL provided yet, open expert consultation modal
-      this.openModal(this.steps[0]);
     }
   }
 
-  // Modal Handlers
-  openModal(step?: WorkflowStep): void {
-    this.selectedStep.set(step ?? this.steps[0]);
-    this.isModalOpen.set(true);
-    this.isSubmitted.set(false);
-    this.errorMessage.set('');
-  }
-
-  closeModal(): void {
-    this.isModalOpen.set(false);
-  }
-
-  onMobileInput(value: string): void {
-    const digits = value.replace(/\D/g, '').slice(0, 10);
-    this.mobileNumber.set(digits);
-    if (this.errorMessage()) {
-      this.errorMessage.set('');
-    }
-  }
-
-  onSubmitLead(event?: Event): void {
-    if (event) {
-      event.preventDefault();
-    }
-
-    const raw = this.mobileNumber().trim().replace(/\D/g, '');
-    if (!raw || raw.length < 10) {
-      this.errorMessage.set('Please enter a valid 10-digit mobile number.');
-      return;
-    }
-
-    this.errorMessage.set('');
-    this.isSubmitting.set(true);
-
-    const step = this.selectedStep() ?? this.steps[0];
-    const notes = `How We Work Step Inquiry: ${step.title} (Stage ${step.stageNumber}) - ${step.leadContext}`;
-
-    // Submit lead to CSE API with source 'how we work'
-    this.cseService
-      .submitExpertLead(raw, this.countryCode(), 'how we work', notes)
-      .subscribe({
-        next: () => {
-          this.handleLeadSuccess(raw, step);
-        },
-        error: (err) => {
-          console.warn('How We Work lead submission network fallback:', err);
-          this.handleLeadSuccess(raw, step);
-        },
-      });
-  }
-
-  private handleLeadSuccess(rawPhone: string, step: WorkflowStep): void {
-    this.isSubmitting.set(false);
-    this.isSubmitted.set(true);
-    this.submittedPhone.set(rawPhone);
-
+  // Talk to Expert: Directs user to on-page expert callback consultation banner
+  onTalkToExpert(step?: WorkflowStep): void {
     if (isPlatformBrowser(this.platformId)) {
-      try {
-        localStorage.setItem('mbbs_abroad_dream_phone', rawPhone);
-      } catch (err) {
-        // Ignore storage access error
+      const target =
+        document.querySelector('app-expert-callback-banner') ||
+        document.getElementById('expert-callback');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const phoneInput = target.querySelector<HTMLInputElement>(
+          'input.phone-digits-field, input[type="tel"]'
+        );
+        if (phoneInput) {
+          setTimeout(() => phoneInput.focus(), 500);
+        }
       }
-    }
-
-    this.showToast(
-      `Consultation booked for ${step.title}! An education advisor will call you on +91 ${rawPhone} shortly.`
-    );
-  }
-
-  private showToast(msg: string): void {
-    this.toastMessage.set(msg);
-    this.isToastVisible.set(true);
-    if (this.toastTimer) {
-      clearTimeout(this.toastTimer);
-    }
-    this.toastTimer = setTimeout(() => {
-      this.isToastVisible.set(false);
-    }, 6000);
-  }
-
-  closeToast(): void {
-    this.isToastVisible.set(false);
-    if (this.toastTimer) {
-      clearTimeout(this.toastTimer);
-      this.toastTimer = null;
     }
   }
 }
