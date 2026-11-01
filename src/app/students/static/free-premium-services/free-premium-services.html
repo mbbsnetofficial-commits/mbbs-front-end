@@ -37,25 +37,6 @@
     </div>
   </header>
 
-  <!-- Sticky Quick Jump Navigation Bar -->
-  <nav class="quick-nav-bar" aria-label="Quick jump to service stages">
-    <div class="site-container">
-      <div class="quick-nav-track">
-        @for (service of services; track service.id) {
-          <button
-            type="button"
-            class="quick-jump-pill"
-            (click)="scrollToService(service.id)"
-            [attr.aria-label]="'Jump to step ' + service.stageNumber + ': ' + service.title"
-          >
-            <span class="pill-num">{{ service.stageNumber }}</span>
-            <span class="pill-name">{{ service.title }}</span>
-          </button>
-        }
-      </div>
-    </div>
-  </nav>
-
   <!-- 12 Services Detailed Catalog (Matching Images 1, 2, 3) -->
   <section id="services-catalog" class="services-catalog-section" aria-label="All 12 Medical Admission Services">
     <div class="site-container">

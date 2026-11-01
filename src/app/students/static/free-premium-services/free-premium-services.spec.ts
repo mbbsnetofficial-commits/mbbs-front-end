@@ -38,8 +38,8 @@ describe('FreePremiumServices Component', () => {
     const videoBanners = fixture.debugElement.queryAll(By.css('.service-video-banner'));
     expect(videoBanners.length).toBe(12);
 
-    const quickPills = fixture.debugElement.queryAll(By.css('.quick-jump-pill'));
-    expect(quickPills.length).toBe(12);
+    const quickNavBar = fixture.debugElement.query(By.css('.quick-nav-bar'));
+    expect(quickNavBar).toBeNull();
   });
 
   it('should render hero title and 3D team illustration matching Image 1', () => {
