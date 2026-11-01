@@ -369,6 +369,11 @@ describe('Dashboard Navigation', () => {
       const comparison2 = howWeWorkEl.nativeElement.compareDocumentPosition(expertBannerEl.nativeElement);
       expect(comparison2 & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
+
+    it('should render StudyAbroadAdvisors on the dashboard', () => {
+      const advisorsEl = fixture.debugElement.query(By.css('app-study-abroad-advisors'));
+      expect(advisorsEl).toBeTruthy();
+    });
   });
 });
 

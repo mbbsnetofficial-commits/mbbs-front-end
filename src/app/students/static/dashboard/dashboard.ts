@@ -27,6 +27,7 @@ import { MediaCoverageTicker } from './components/media-coverage-ticker/media-co
 import { AbroadDreamResources } from './components/abroad-dream-resources/abroad-dream-resources';
 import { TestPrepCurriculum } from './components/test-prep-curriculum/test-prep-curriculum';
 import { HowWeWork } from './components/how-we-work/how-we-work';
+import { StudyAbroadAdvisors } from './components/study-abroad-advisors/study-abroad-advisors';
 
 export interface MegaMenuLink {
   label: string;
@@ -59,6 +60,7 @@ export interface MegaMenuSection {
     UniversityPartnersTicker,
     MediaCoverageTicker,
     HowWeWork,
+    StudyAbroadAdvisors,
   ],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
