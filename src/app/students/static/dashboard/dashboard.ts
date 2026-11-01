@@ -24,6 +24,7 @@ import { ExpertCallbackBanner } from './components/expert-callback-banner/expert
 import { TrustMasterclassBanner } from './components/trust-masterclass-banner/trust-masterclass-banner';
 import { UniversityPartnersTicker } from './components/university-partners-ticker/university-partners-ticker';
 import { MediaCoverageTicker } from './components/media-coverage-ticker/media-coverage-ticker';
+import { AbroadDreamResources } from './components/abroad-dream-resources/abroad-dream-resources';
 
 export interface MegaMenuLink {
   label: string;
@@ -50,6 +51,7 @@ export interface MegaMenuSection {
     HospitalPartners,
     OverseasGuidance,
     ExpertCallbackBanner,
+    AbroadDreamResources,
     TrustMasterclassBanner,
     UniversityPartnersTicker,
     MediaCoverageTicker,

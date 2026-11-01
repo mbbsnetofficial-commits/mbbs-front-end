@@ -1,0 +1,165 @@
+// ===========================================================================
+// ABROAD DREAM DOWNLOADABLE RESOURCES SECTION
+// Matches Reference Design from User Image (Golden/Peach Cards with 3D Assets)
+// ===========================================================================
+
+.abroad-dream-section {
+  width: 100%;
+  background: #ffffff;
+  padding: clamp(52px, 6.5vw, 88px) 24px;
+  box-sizing: border-box;
+}
+
+.abroad-dream-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.abroad-dream-header {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto clamp(36px, 4.5vw, 54px);
+}
+
+.abroad-dream-title {
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin: 0 0 16px;
+  font-family: inherit;
+}
+
+.abroad-dream-subtitle {
+  font-size: clamp(14px, 1.05vw, 15.5px);
+  line-height: 1.65;
+  color: #4b5563;
+  margin: 0;
+  font-weight: 400;
+}
+
+// 4-Card Responsive Grid
+.abroad-dream-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(18px, 2.2vw, 26px);
+  max-width: 960px;
+  margin: 0 auto;
+  box-sizing: border-box;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 520px;
+    gap: 20px;
+  }
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+    max-width: 280px;
+    gap: 18px;
+  }
+}
+
+// Outer Golden/Peach Pill Border Card (Matching (255, 235, 189) from image)
+.resource-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffebbd;
+  border-radius: 26px;
+  padding: 8px 8px 12px 8px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 18px rgba(245, 158, 11, 0.08);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(245, 158, 11, 0.16);
+
+    .resource-card-img {
+      transform: scale(1.06);
+    }
+
+    .download-tray-icon {
+      transform: translateY(2px);
+    }
+
+    .resource-download-btn {
+      color: #c2410c;
+    }
+  }
+}
+
+// Inner Crisp White Card Box
+.resource-card-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px 14px 16px;
+  min-height: 182px;
+  box-sizing: border-box;
+}
+
+.resource-card-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #475569;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.resource-card-img-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 106px;
+  overflow: hidden;
+}
+
+.resource-card-img {
+  max-height: 94px;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.04));
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+// Bottom Download CTA Link
+.resource-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #d97757;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  padding-top: 10px;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  span {
+    line-height: 1;
+  }
+
+  .download-tray-icon {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+}

@@ -1,0 +1,54 @@
+<section class="abroad-dream-section" aria-label="Everything you need for your Abroad dream">
+  <div class="abroad-dream-container">
+    <!-- Header Block Matching User Reference Image -->
+    <header class="abroad-dream-header">
+      <h2 class="abroad-dream-title">{{ heading }}</h2>
+      <p class="abroad-dream-subtitle">{{ subtitle }}</p>
+    </header>
+
+    <!-- 4 Downloadable Guide Cards Grid -->
+    <div class="abroad-dream-grid">
+      @for (guide of guides; track guide.id) {
+        <article class="resource-card" [attr.aria-label]="guide.title + ' Guide'">
+          <div class="resource-card-inner">
+            <h3 class="resource-card-title">{{ guide.title }}</h3>
+            <div class="resource-card-img-wrap">
+              <img
+                [src]="guide.image"
+                [alt]="guide.imageAlt"
+                class="resource-card-img"
+                loading="lazy"
+              />
+            </div>
+          </div>
+          <a
+            [href]="guide.pdfUrl"
+            [download]="guide.filename"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="resource-download-btn"
+            [attr.aria-label]="'Download ' + guide.title + ' Guide (PDF)'"
+          >
+            <span>Download</span>
+            <svg
+              class="download-tray-icon"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+          </a>
+        </article>
+      }
+    </div>
+  </div>
+</section>

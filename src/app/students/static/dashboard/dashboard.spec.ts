@@ -321,6 +321,24 @@ describe('Dashboard Navigation', () => {
       const comparisonWithFaq = univTickerEl.nativeElement.compareDocumentPosition(faqEl.nativeElement);
       expect(comparisonWithFaq & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
+
+    it('should render AbroadDreamResources above TrustMasterclassBanner and LandingFaq', () => {
+      const resourcesEl = fixture.debugElement.query(By.css('app-abroad-dream-resources'));
+      const masterclassEl = fixture.debugElement.query(By.css('app-trust-masterclass-banner'));
+      const faqEl = fixture.debugElement.query(By.css('app-landing-faq'));
+
+      expect(resourcesEl).toBeTruthy();
+      expect(masterclassEl).toBeTruthy();
+      expect(faqEl).toBeTruthy();
+
+      // AbroadDreamResources -> TrustMasterclassBanner
+      const comparisonWithMasterclass = resourcesEl.nativeElement.compareDocumentPosition(masterclassEl.nativeElement);
+      expect(comparisonWithMasterclass & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+      // AbroadDreamResources -> LandingFaq
+      const comparisonWithFaq = resourcesEl.nativeElement.compareDocumentPosition(faqEl.nativeElement);
+      expect(comparisonWithFaq & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
   });
 });
 
