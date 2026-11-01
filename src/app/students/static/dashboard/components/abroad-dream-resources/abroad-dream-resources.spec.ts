@@ -14,6 +14,8 @@ describe('AbroadDreamResources Component', () => {
   let mockCseService: { submitExpertLead: ReturnType<typeof vi.fn> };
 
   beforeEach(async () => {
+    localStorage.clear();
+
     mockCseService = {
       submitExpertLead: vi.fn().mockReturnValue(
         of({ status: 'success', message: 'Lead submitted successfully' })
@@ -28,6 +30,10 @@ describe('AbroadDreamResources Component', () => {
     fixture = TestBed.createComponent(AbroadDreamResources);
     component = fixture.componentInstance;
     fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    localStorage.clear();
   });
 
   it('should create the AbroadDreamResources component', () => {
@@ -67,7 +73,7 @@ describe('AbroadDreamResources Component', () => {
     });
   });
 
-  it('should open download pop-up modal when clicking Download button on a card', () => {
+  it('should open download pop-up modal when clicking Download button on a card for the first time', () => {
     expect(component.isModalOpen()).toBe(false);
 
     const downloadBtns = fixture.debugElement.queryAll(By.css('.resource-download-btn'));
@@ -106,7 +112,7 @@ describe('AbroadDreamResources Component', () => {
     expect(mockCseService.submitExpertLead).not.toHaveBeenCalled();
   });
 
-  it('should call cseService.submitExpertLead with source "abroad dream" and trigger download on valid submission', () => {
+  it('should submit lead, remove modal immediately, trigger download, and show toast on valid submission', () => {
     const triggerSpy = vi.spyOn(component, 'triggerFileDownload').mockImplementation(() => {});
 
     component.openDownloadModal(RESOURCE_GUIDES[0]);
@@ -122,16 +128,40 @@ describe('AbroadDreamResources Component', () => {
       'abroad dream',
       'Abroad Dream Guide Download: STUDY ABROAD (MBBS_NET_Study_Medicine_Abroad_Guide.pdf)'
     );
-    expect(component.isDownloaded()).toBe(true);
+
+    // Modal must be removed from the view
+    expect(component.isModalOpen()).toBe(false);
+    expect(component.hasSubmittedNumber()).toBe(true);
     expect(triggerSpy).toHaveBeenCalledWith(RESOURCE_GUIDES[0]);
 
-    // Check success view is displayed
-    const successTitleEl = fixture.debugElement.query(By.css('.success-title'));
-    expect(successTitleEl).toBeTruthy();
-    expect(successTitleEl.nativeElement.textContent).toContain('Your download has started!');
+    // Toast notification visible
+    expect(component.isToastVisible()).toBe(true);
+    expect(component.toastMessage()).toContain('STUDY ABROAD');
   });
 
-  it('should gracefully allow guide download even if lead submission fails with a network error', () => {
+  it('should bypass input modal for subsequent downloads once the number is submitted', () => {
+    const triggerSpy = vi.spyOn(component, 'triggerFileDownload').mockImplementation(() => {});
+
+    // First download: submit number
+    component.openDownloadModal(RESOURCE_GUIDES[0]);
+    component.onMobileInput('9876543210');
+    component.onDownloadSubmit();
+    fixture.detectChanges();
+
+    expect(component.hasSubmittedNumber()).toBe(true);
+    expect(component.isModalOpen()).toBe(false);
+
+    // Second download: click "TEST PREP" card
+    component.openDownloadModal(RESOURCE_GUIDES[1]);
+    fixture.detectChanges();
+
+    // Modal must NOT open — directly triggers file download without asking for input
+    expect(component.isModalOpen()).toBe(false);
+    expect(triggerSpy).toHaveBeenCalledWith(RESOURCE_GUIDES[1]);
+    expect(component.toastMessage()).toContain('TEST PREP');
+  });
+
+  it('should gracefully allow guide download and remove modal even if network fails', () => {
     mockCseService.submitExpertLead.mockReturnValue(throwError(() => new Error('Network error')));
     const triggerSpy = vi.spyOn(component, 'triggerFileDownload').mockImplementation(() => {});
 
@@ -146,7 +176,8 @@ describe('AbroadDreamResources Component', () => {
       'abroad dream',
       'Abroad Dream Guide Download: TEST PREP (MBBS_NET_Medical_Entrance_Test_Prep_Guide.pdf)'
     );
-    expect(component.isDownloaded()).toBe(true);
+    expect(component.isModalOpen()).toBe(false);
+    expect(component.hasSubmittedNumber()).toBe(true);
     expect(triggerSpy).toHaveBeenCalledWith(RESOURCE_GUIDES[1]);
   });
 

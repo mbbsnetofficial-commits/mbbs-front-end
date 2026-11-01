@@ -412,82 +412,89 @@ input.mobile-number-input,
   }
 }
 
-// Success State
-.download-success-view {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 10px 8px 4px;
-}
-
-.success-icon-badge {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: #e2fe54;
+// Floating Toast Notification on Successful Download
+.abroad-toast-notification {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 99999;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 14px 18px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  margin-bottom: 18px;
-  box-shadow: 0 8px 20px rgba(226, 254, 84, 0.4);
-}
-
-.success-title {
-  font-size: 21px;
-  font-weight: 800;
-  color: #0f172a;
-  margin: 0 0 10px;
-  letter-spacing: -0.015em;
-}
-
-.success-subtitle {
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: #475569;
-  max-width: 390px;
-  margin: 0 0 24px;
-}
-
-.success-actions {
-  display: flex;
   gap: 12px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
+  box-shadow: 0 12px 36px -4px rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1.5px solid #e2fe54;
+  animation: toastSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: 440px;
 
-.btn-download-again {
-  background: #e2fe54;
-  color: #092b2a;
-  font-size: 14.5px;
-  font-weight: 700;
-  border: none;
-  border-radius: 9999px;
-  height: 44px;
-  padding: 0 24px;
-  cursor: pointer;
-  transition: transform 0.18s ease, background-color 0.18s ease;
+  @media (max-width: 640px) {
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+    max-width: calc(100% - 32px);
+  }
 
-  &:hover {
-    background: #d4f043;
-    transform: translateY(-1px);
+  .toast-check-bubble {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e2fe54;
+    color: #092b2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .toast-text-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: left;
+
+    .toast-title {
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .toast-desc {
+      font-family: inherit;
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.35;
+      margin: 0;
+    }
+  }
+
+  .toast-close {
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: #94a3b8;
+    cursor: pointer;
+    line-height: 1;
+    padding: 2px 4px;
+    margin-left: 6px;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: #0f172a;
+    }
   }
 }
 
-.btn-done {
-  background: #f1f5f9;
-  color: #334155;
-  font-size: 14.5px;
-  font-weight: 600;
-  border: none;
-  border-radius: 9999px;
-  height: 44px;
-  padding: 0 24px;
-  cursor: pointer;
-  transition: background-color 0.18s ease;
-
-  &:hover {
-    background: #e2e8f0;
+@keyframes toastSlideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
   }
 }
 

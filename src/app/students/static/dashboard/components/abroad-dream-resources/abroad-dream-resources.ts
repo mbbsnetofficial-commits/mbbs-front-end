@@ -4,6 +4,8 @@ import {
   Component,
   HostListener,
   inject,
+  OnDestroy,
+  OnInit,
   PLATFORM_ID,
   signal,
 } from '@angular/core';
@@ -66,7 +68,7 @@ export const RESOURCE_GUIDES: readonly ResourceGuideCard[] = [
   styleUrl: './abroad-dream-resources.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AbroadDreamResources {
+export class AbroadDreamResources implements OnInit, OnDestroy {
   private readonly cseService = inject(CseService);
   private readonly platformId = inject(PLATFORM_ID);
 
@@ -81,14 +83,47 @@ export class AbroadDreamResources {
   readonly mobileNumber = signal('');
   readonly countryCode = signal('+91');
   readonly isSubmitting = signal(false);
-  readonly isDownloaded = signal(false);
   readonly errorMessage = signal('');
-  readonly downloadedFilename = signal('');
+
+  // Lead Submission State (Once submitted, no need to be in input type anymore)
+  readonly hasSubmittedNumber = signal<boolean>(false);
+  readonly toastMessage = signal<string>('');
+  readonly isToastVisible = signal<boolean>(false);
+  private toastTimer: any = null;
+
+  ngOnInit(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      try {
+        const storedPhone = localStorage.getItem('mbbs_abroad_dream_phone');
+        if (storedPhone && storedPhone.length >= 10) {
+          this.mobileNumber.set(storedPhone);
+          this.hasSubmittedNumber.set(true);
+        }
+      } catch (err) {
+        // Ignore storage access restrictions in private modes
+      }
+    }
+  }
+
+  ngOnDestroy(): void {
+    if (this.toastTimer) {
+      clearTimeout(this.toastTimer);
+      this.toastTimer = null;
+    }
+  }
 
   openDownloadModal(guide: ResourceGuideCard): void {
     this.selectedGuide.set(guide);
+
+    // Once the number is submitted, no need to be in the input type — directly download!
+    if (this.hasSubmittedNumber()) {
+      this.triggerFileDownload(guide);
+      this.showToast(`Your ${guide.title} guide download has started!`);
+      return;
+    }
+
+    // First-time user: prompt with lead modal
     this.isModalOpen.set(true);
-    this.isDownloaded.set(false);
     this.errorMessage.set('');
   }
 
@@ -131,19 +166,35 @@ export class AbroadDreamResources {
       .submitExpertLead(raw, this.countryCode(), 'abroad dream', notes)
       .subscribe({
         next: () => {
-          this.isSubmitting.set(false);
-          this.isDownloaded.set(true);
-          this.downloadedFilename.set(guide.filename);
-          this.triggerFileDownload(guide);
+          this.handleSuccessfulSubmission(raw, guide);
         },
         error: (err) => {
           console.warn('Abroad dream lead submission network error, allowing student download:', err);
-          this.isSubmitting.set(false);
-          this.isDownloaded.set(true);
-          this.downloadedFilename.set(guide.filename);
-          this.triggerFileDownload(guide);
+          this.handleSuccessfulSubmission(raw, guide);
         },
       });
+  }
+
+  private handleSuccessfulSubmission(rawPhone: string, guide: ResourceGuideCard): void {
+    this.isSubmitting.set(false);
+    this.hasSubmittedNumber.set(true);
+
+    if (isPlatformBrowser(this.platformId)) {
+      try {
+        localStorage.setItem('mbbs_abroad_dream_phone', rawPhone);
+      } catch (err) {
+        // Ignore storage access restrictions
+      }
+    }
+
+    // Remove the modal and input form immediately
+    this.closeModal();
+
+    // Trigger instant PDF download
+    this.triggerFileDownload(guide);
+
+    // Provide friendly non-intrusive confirmation toast
+    this.showToast(`Your ${guide.title} guide download has started!`);
   }
 
   triggerFileDownload(guide: ResourceGuideCard): void {
@@ -154,17 +205,32 @@ export class AbroadDreamResources {
     const link = document.createElement('a');
     link.href = guide.pdfUrl;
     link.download = guide.filename;
-    link.target = '_blank';
     link.rel = 'noopener noreferrer';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   }
 
-  onRedownload(): void {
-    const guide = this.selectedGuide();
-    if (guide) {
-      this.triggerFileDownload(guide);
+  showToast(message: string): void {
+    this.toastMessage.set(message);
+    this.isToastVisible.set(true);
+
+    if (this.toastTimer) {
+      clearTimeout(this.toastTimer);
+    }
+
+    if (isPlatformBrowser(this.platformId)) {
+      this.toastTimer = setTimeout(() => {
+        this.isToastVisible.set(false);
+      }, 4500);
+    }
+  }
+
+  closeToast(): void {
+    this.isToastVisible.set(false);
+    if (this.toastTimer) {
+      clearTimeout(this.toastTimer);
+      this.toastTimer = null;
     }
   }
 
