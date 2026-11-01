@@ -21,12 +21,10 @@
               />
             </div>
           </div>
-          <a
-            [href]="guide.pdfUrl"
-            [download]="guide.filename"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
             class="resource-download-btn"
+            (click)="openDownloadModal(guide)"
             [attr.aria-label]="'Download ' + guide.title + ' Guide (PDF)'"
           >
             <span>Download</span>
@@ -46,9 +44,122 @@
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
-          </a>
+          </button>
         </article>
       }
     </div>
   </div>
+
+  <!-- Download Pop-up Modal (Matching User Reference Image with #e2fe54 Primary CTA) -->
+  @if (isModalOpen()) {
+    <div
+      class="download-modal-backdrop"
+      (click)="closeModal()"
+      role="presentation"
+    >
+      <div
+        class="download-modal-dialog"
+        (click)="$event.stopPropagation()"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="download-modal-title"
+      >
+        <!-- Modal Close Button (×) -->
+        <button
+          type="button"
+          class="modal-close-btn"
+          (click)="closeModal()"
+          aria-label="Close dialog"
+        >
+          &times;
+        </button>
+
+        @if (!isDownloaded()) {
+          <h3 id="download-modal-title" class="download-modal-title">
+            Share your number here<br />
+            and get instant access to your guide!
+          </h3>
+
+          <form class="download-modal-form" (submit)="onDownloadSubmit($event)">
+            <!-- Mobile Number Pill Input -->
+            <div class="mobile-input-pill" [class.has-error]="errorMessage()">
+              <span class="country-prefix">+91</span>
+              <input
+                type="tel"
+                class="mobile-number-input"
+                placeholder="Mobile Number"
+                [value]="mobileNumber()"
+                (input)="onMobileInput($any($event.target).value)"
+                maxlength="10"
+                inputmode="numeric"
+                autocomplete="tel"
+                required
+                autofocus
+                aria-label="Mobile Number"
+              />
+            </div>
+
+            @if (errorMessage()) {
+              <p class="modal-error-msg" role="alert">{{ errorMessage() }}</p>
+            }
+
+            <!-- Download Now Pill Button (#e2fe54 Primary Lime Theme) -->
+            <button
+              type="submit"
+              class="btn-download-now"
+              [disabled]="isSubmitting()"
+              aria-label="Download now"
+            >
+              @if (isSubmitting()) {
+                <span class="spinner-ring" aria-hidden="true"></span>
+                <span>Verifying...</span>
+              } @else {
+                <span>Download now</span>
+              }
+            </button>
+          </form>
+
+          <div class="modal-footer-separator" aria-hidden="true"></div>
+
+          <p class="modal-legal-note">
+            By continuing, you agree to our
+            <a href="javascript:void(0)" class="legal-link">terms</a> and
+            <a href="javascript:void(0)" class="legal-link">privacy policy</a>
+          </p>
+        } @else {
+          <!-- Post-Download Confirmation State -->
+          <div class="download-success-view">
+            <div class="success-icon-badge" aria-hidden="true">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#092B2A"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+
+            <h3 class="success-title">Your download has started!</h3>
+            <p class="success-subtitle">
+              Your <strong>{{ selectedGuide()?.title }}</strong> guide has been downloaded. Feel free to re-download if needed.
+            </p>
+
+            <div class="success-actions">
+              <button type="button" class="btn-download-again" (click)="onRedownload()">
+                <span>Download again</span>
+              </button>
+              <button type="button" class="btn-done" (click)="closeModal()">
+                <span>Close</span>
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
 </section>
