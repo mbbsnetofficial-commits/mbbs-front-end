@@ -94,11 +94,6 @@
   flex-direction: column;
   gap: clamp(12px, 1.4vw, 18px);
   width: 100%;
-
-  // Pause all rows when hovered for seamless reading
-  &:hover .univ-row-track {
-    animation-play-state: paused;
-  }
 }
 
 .univ-row-wrapper {
@@ -114,11 +109,6 @@
   width: max-content;
   will-change: transform;
   transform: translate3d(0, 0, 0);
-
-  // Individual row hover pause
-  &:hover {
-    animation-play-state: paused;
-  }
 
   &.track-left {
     animation-name: univScrollLeft;
