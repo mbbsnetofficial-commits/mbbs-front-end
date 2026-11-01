@@ -17,60 +17,12 @@
           @for (univ of row1; track $index) {
             <div class="univ-card" [title]="univ.name + ' (' + univ.countryName + ')'">
               <div class="univ-card-inner">
-                <span class="univ-emblem-box" [style.color]="univ.brandColor">
-                  @switch (univ.emblemType) {
-                    @case ('flame') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 2C16 2 9.5 9.5 9.5 17.5c0 4.4 3.6 8 8 8 1.1 0 2.2-.2 3.1-.6-2.1-1.3-3.1-3.6-2.4-6 .6-2.1 2.2-3.8 2.3-6.1 1.5 2.1 2.3 4.6 2.1 7.2 2-1.9 3-4.6 2.6-7.3C24.1 8.5 16 2 16 2z"/>
-                      </svg>
-                    }
-                    @case ('shield-lion') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 2L6 6v8c0 7.2 4.3 13.9 10 16 5.7-2.1 10-8.8 10-16V6l-10-4zm0 3.2l7 2.8v6c0 5.4-3 10.4-7 12-4-1.6-7-6.6-7-12V8l7-2.8zm-1 5.8c-1.7 0-3 1.3-3 3 0 1.2.7 2.2 1.7 2.7L13 21h6l-.7-4.3c1-.5 1.7-1.5 1.7-2.7 0-1.7-1.3-3-3-3h-1z"/>
-                      </svg>
-                    }
-                    @case ('shield-book') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 2L6 6v8c0 7.2 4.3 13.9 10 16 5.7-2.1 10-8.8 10-16V6l-10-4zm0 3.2l7 2.8v6c0 5.4-3 10.4-7 12-4-1.6-7-6.6-7-12V8l7-2.8zM11 12h4v7h-4zm6 0h4v7h-4z"/>
-                      </svg>
-                    }
-                    @case ('shield-cross') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 2L6 6v8c0 7.2 4.3 13.9 10 16 5.7-2.1 10-8.8 10-16V6l-10-4zm0 3.2l7 2.8v6c0 5.4-3 10.4-7 12-4-1.6-7-6.6-7-12V8l7-2.8zm-2 5.8h4v3h3v4h-3v3h-4v-3h-3v-4h3v-3z"/>
-                      </svg>
-                    }
-                    @case ('portico') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 4L3 11h26L16 4zm-10 9v11h3V13H6zm6 0v11h3V13h-3zm6 0v11h3V13h-3zm6 0v11h3V13h-3zM3 26h26v3H3v-3z"/>
-                      </svg>
-                    }
-                    @case ('sunburst') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 8a8 8 0 100 16 8 8 0 000-16zm0 2a6 6 0 110 12 6 6 0 010-12zm-1-8h2v5h-2V2zm0 23h2v5h-2v-5zM2 15h5v2H2v-2zm23 0h5v2h-5v-2zM5.4 6.8l3.5 3.5-1.4 1.4-3.5-3.5 1.4-1.4zm17.8 17.8l3.5 3.5-1.4 1.4-3.5-3.5 1.4-1.4zM23.2 6.8l1.4 1.4-3.5 3.5-1.4-1.4 3.5-3.5zM6.8 23.2l1.4 1.4-3.5 3.5-1.4-1.4 3.5-3.5z"/>
-                      </svg>
-                    }
-                    @case ('crest-tree') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 3c-4.4 0-8 3.6-8 8 0 3.2 1.9 6 4.6 7.2L12 28h8l-.6-9.8c2.7-1.2 4.6-4 4.6-7.2 0-4.4-3.6-8-8-8zm-2 15.8c-2.4-.7-4-2.8-4-5.3 0-3.3 2.7-6 6-6s6 2.7 6 6c0 2.5-1.6 4.6-4 5.3L16 25l-2-6.2z"/>
-                      </svg>
-                    }
-                    @default {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/>
-                        <path d="M12 9l8 7-8 7V9z"/>
-                      </svg>
-                    }
-                  }
-                </span>
-
-                <div class="univ-brand-text" [class.serif-text]="univ.isSerif">
-                  <span class="univ-brand-main" [style.color]="univ.brandColor">
-                    {{ univ.displayMain }}
-                  </span>
-                  <span class="univ-brand-sub">
-                    {{ univ.displaySub }}
-                  </span>
-                </div>
+                <img
+                  [src]="univ.logoUrl"
+                  [alt]="univ.name + ' logo'"
+                  class="univ-logo-img"
+                  loading="lazy"
+                />
               </div>
             </div>
           }
@@ -83,60 +35,12 @@
           @for (univ of row2; track $index) {
             <div class="univ-card" [title]="univ.name + ' (' + univ.countryName + ')'">
               <div class="univ-card-inner">
-                <span class="univ-emblem-box" [style.color]="univ.brandColor">
-                  @switch (univ.emblemType) {
-                    @case ('flame') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 2C16 2 9.5 9.5 9.5 17.5c0 4.4 3.6 8 8 8 1.1 0 2.2-.2 3.1-.6-2.1-1.3-3.1-3.6-2.4-6 .6-2.1 2.2-3.8 2.3-6.1 1.5 2.1 2.3 4.6 2.1 7.2 2-1.9 3-4.6 2.6-7.3C24.1 8.5 16 2 16 2z"/>
-                      </svg>
-                    }
-                    @case ('shield-lion') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 2L6 6v8c0 7.2 4.3 13.9 10 16 5.7-2.1 10-8.8 10-16V6l-10-4zm0 3.2l7 2.8v6c0 5.4-3 10.4-7 12-4-1.6-7-6.6-7-12V8l7-2.8zm-1 5.8c-1.7 0-3 1.3-3 3 0 1.2.7 2.2 1.7 2.7L13 21h6l-.7-4.3c1-.5 1.7-1.5 1.7-2.7 0-1.7-1.3-3-3-3h-1z"/>
-                      </svg>
-                    }
-                    @case ('shield-book') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 2L6 6v8c0 7.2 4.3 13.9 10 16 5.7-2.1 10-8.8 10-16V6l-10-4zm0 3.2l7 2.8v6c0 5.4-3 10.4-7 12-4-1.6-7-6.6-7-12V8l7-2.8zM11 12h4v7h-4zm6 0h4v7h-4z"/>
-                      </svg>
-                    }
-                    @case ('shield-cross') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 2L6 6v8c0 7.2 4.3 13.9 10 16 5.7-2.1 10-8.8 10-16V6l-10-4zm0 3.2l7 2.8v6c0 5.4-3 10.4-7 12-4-1.6-7-6.6-7-12V8l7-2.8zm-2 5.8h4v3h3v4h-3v3h-4v-3h-3v-4h3v-3z"/>
-                      </svg>
-                    }
-                    @case ('portico') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 4L3 11h26L16 4zm-10 9v11h3V13H6zm6 0v11h3V13h-3zm6 0v11h3V13h-3zm6 0v11h3V13h-3zM3 26h26v3H3v-3z"/>
-                      </svg>
-                    }
-                    @case ('sunburst') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 8a8 8 0 100 16 8 8 0 000-16zm0 2a6 6 0 110 12 6 6 0 010-12zm-1-8h2v5h-2V2zm0 23h2v5h-2v-5zM2 15h5v2H2v-2zm23 0h5v2h-5v-2zM5.4 6.8l3.5 3.5-1.4 1.4-3.5-3.5 1.4-1.4zm17.8 17.8l3.5 3.5-1.4 1.4-3.5-3.5 1.4-1.4zM23.2 6.8l1.4 1.4-3.5 3.5-1.4-1.4 3.5-3.5zM6.8 23.2l1.4 1.4-3.5 3.5-1.4-1.4 3.5-3.5z"/>
-                      </svg>
-                    }
-                    @case ('crest-tree') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 3c-4.4 0-8 3.6-8 8 0 3.2 1.9 6 4.6 7.2L12 28h8l-.6-9.8c2.7-1.2 4.6-4 4.6-7.2 0-4.4-3.6-8-8-8zm-2 15.8c-2.4-.7-4-2.8-4-5.3 0-3.3 2.7-6 6-6s6 2.7 6 6c0 2.5-1.6 4.6-4 5.3L16 25l-2-6.2z"/>
-                      </svg>
-                    }
-                    @default {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/>
-                        <path d="M12 9l8 7-8 7V9z"/>
-                      </svg>
-                    }
-                  }
-                </span>
-
-                <div class="univ-brand-text" [class.serif-text]="univ.isSerif">
-                  <span class="univ-brand-main" [style.color]="univ.brandColor">
-                    {{ univ.displayMain }}
-                  </span>
-                  <span class="univ-brand-sub">
-                    {{ univ.displaySub }}
-                  </span>
-                </div>
+                <img
+                  [src]="univ.logoUrl"
+                  [alt]="univ.name + ' logo'"
+                  class="univ-logo-img"
+                  loading="lazy"
+                />
               </div>
             </div>
           }
@@ -149,60 +53,12 @@
           @for (univ of row3; track $index) {
             <div class="univ-card" [title]="univ.name + ' (' + univ.countryName + ')'">
               <div class="univ-card-inner">
-                <span class="univ-emblem-box" [style.color]="univ.brandColor">
-                  @switch (univ.emblemType) {
-                    @case ('flame') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 2C16 2 9.5 9.5 9.5 17.5c0 4.4 3.6 8 8 8 1.1 0 2.2-.2 3.1-.6-2.1-1.3-3.1-3.6-2.4-6 .6-2.1 2.2-3.8 2.3-6.1 1.5 2.1 2.3 4.6 2.1 7.2 2-1.9 3-4.6 2.6-7.3C24.1 8.5 16 2 16 2z"/>
-                      </svg>
-                    }
-                    @case ('shield-lion') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 2L6 6v8c0 7.2 4.3 13.9 10 16 5.7-2.1 10-8.8 10-16V6l-10-4zm0 3.2l7 2.8v6c0 5.4-3 10.4-7 12-4-1.6-7-6.6-7-12V8l7-2.8zm-1 5.8c-1.7 0-3 1.3-3 3 0 1.2.7 2.2 1.7 2.7L13 21h6l-.7-4.3c1-.5 1.7-1.5 1.7-2.7 0-1.7-1.3-3-3-3h-1z"/>
-                      </svg>
-                    }
-                    @case ('shield-book') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 2L6 6v8c0 7.2 4.3 13.9 10 16 5.7-2.1 10-8.8 10-16V6l-10-4zm0 3.2l7 2.8v6c0 5.4-3 10.4-7 12-4-1.6-7-6.6-7-12V8l7-2.8zM11 12h4v7h-4zm6 0h4v7h-4z"/>
-                      </svg>
-                    }
-                    @case ('shield-cross') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 2L6 6v8c0 7.2 4.3 13.9 10 16 5.7-2.1 10-8.8 10-16V6l-10-4zm0 3.2l7 2.8v6c0 5.4-3 10.4-7 12-4-1.6-7-6.6-7-12V8l7-2.8zm-2 5.8h4v3h3v4h-3v3h-4v-3h-3v-4h3v-3z"/>
-                      </svg>
-                    }
-                    @case ('portico') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 4L3 11h26L16 4zm-10 9v11h3V13H6zm6 0v11h3V13h-3zm6 0v11h3V13h-3zm6 0v11h3V13h-3zM3 26h26v3H3v-3z"/>
-                      </svg>
-                    }
-                    @case ('sunburst') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 8a8 8 0 100 16 8 8 0 000-16zm0 2a6 6 0 110 12 6 6 0 010-12zm-1-8h2v5h-2V2zm0 23h2v5h-2v-5zM2 15h5v2H2v-2zm23 0h5v2h-5v-2zM5.4 6.8l3.5 3.5-1.4 1.4-3.5-3.5 1.4-1.4zm17.8 17.8l3.5 3.5-1.4 1.4-3.5-3.5 1.4-1.4zM23.2 6.8l1.4 1.4-3.5 3.5-1.4-1.4 3.5-3.5zM6.8 23.2l1.4 1.4-3.5 3.5-1.4-1.4 3.5-3.5z"/>
-                      </svg>
-                    }
-                    @case ('crest-tree') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 3c-4.4 0-8 3.6-8 8 0 3.2 1.9 6 4.6 7.2L12 28h8l-.6-9.8c2.7-1.2 4.6-4 4.6-7.2 0-4.4-3.6-8-8-8zm-2 15.8c-2.4-.7-4-2.8-4-5.3 0-3.3 2.7-6 6-6s6 2.7 6 6c0 2.5-1.6 4.6-4 5.3L16 25l-2-6.2z"/>
-                      </svg>
-                    }
-                    @default {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/>
-                        <path d="M12 9l8 7-8 7V9z"/>
-                      </svg>
-                    }
-                  }
-                </span>
-
-                <div class="univ-brand-text" [class.serif-text]="univ.isSerif">
-                  <span class="univ-brand-main" [style.color]="univ.brandColor">
-                    {{ univ.displayMain }}
-                  </span>
-                  <span class="univ-brand-sub">
-                    {{ univ.displaySub }}
-                  </span>
-                </div>
+                <img
+                  [src]="univ.logoUrl"
+                  [alt]="univ.name + ' logo'"
+                  class="univ-logo-img"
+                  loading="lazy"
+                />
               </div>
             </div>
           }
@@ -215,60 +71,12 @@
           @for (univ of row4; track $index) {
             <div class="univ-card" [title]="univ.name + ' (' + univ.countryName + ')'">
               <div class="univ-card-inner">
-                <span class="univ-emblem-box" [style.color]="univ.brandColor">
-                  @switch (univ.emblemType) {
-                    @case ('flame') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 2C16 2 9.5 9.5 9.5 17.5c0 4.4 3.6 8 8 8 1.1 0 2.2-.2 3.1-.6-2.1-1.3-3.1-3.6-2.4-6 .6-2.1 2.2-3.8 2.3-6.1 1.5 2.1 2.3 4.6 2.1 7.2 2-1.9 3-4.6 2.6-7.3C24.1 8.5 16 2 16 2z"/>
-                      </svg>
-                    }
-                    @case ('shield-lion') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 2L6 6v8c0 7.2 4.3 13.9 10 16 5.7-2.1 10-8.8 10-16V6l-10-4zm0 3.2l7 2.8v6c0 5.4-3 10.4-7 12-4-1.6-7-6.6-7-12V8l7-2.8zm-1 5.8c-1.7 0-3 1.3-3 3 0 1.2.7 2.2 1.7 2.7L13 21h6l-.7-4.3c1-.5 1.7-1.5 1.7-2.7 0-1.7-1.3-3-3-3h-1z"/>
-                      </svg>
-                    }
-                    @case ('shield-book') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 2L6 6v8c0 7.2 4.3 13.9 10 16 5.7-2.1 10-8.8 10-16V6l-10-4zm0 3.2l7 2.8v6c0 5.4-3 10.4-7 12-4-1.6-7-6.6-7-12V8l7-2.8zM11 12h4v7h-4zm6 0h4v7h-4z"/>
-                      </svg>
-                    }
-                    @case ('shield-cross') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 2L6 6v8c0 7.2 4.3 13.9 10 16 5.7-2.1 10-8.8 10-16V6l-10-4zm0 3.2l7 2.8v6c0 5.4-3 10.4-7 12-4-1.6-7-6.6-7-12V8l7-2.8zm-2 5.8h4v3h3v4h-3v3h-4v-3h-3v-4h3v-3z"/>
-                      </svg>
-                    }
-                    @case ('portico') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 4L3 11h26L16 4zm-10 9v11h3V13H6zm6 0v11h3V13h-3zm6 0v11h3V13h-3zm6 0v11h3V13h-3zM3 26h26v3H3v-3z"/>
-                      </svg>
-                    }
-                    @case ('sunburst') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 8a8 8 0 100 16 8 8 0 000-16zm0 2a6 6 0 110 12 6 6 0 010-12zm-1-8h2v5h-2V2zm0 23h2v5h-2v-5zM2 15h5v2H2v-2zm23 0h5v2h-5v-2zM5.4 6.8l3.5 3.5-1.4 1.4-3.5-3.5 1.4-1.4zm17.8 17.8l3.5 3.5-1.4 1.4-3.5-3.5 1.4-1.4zM23.2 6.8l1.4 1.4-3.5 3.5-1.4-1.4 3.5-3.5zM6.8 23.2l1.4 1.4-3.5 3.5-1.4-1.4 3.5-3.5z"/>
-                      </svg>
-                    }
-                    @case ('crest-tree') {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <path d="M16 3c-4.4 0-8 3.6-8 8 0 3.2 1.9 6 4.6 7.2L12 28h8l-.6-9.8c2.7-1.2 4.6-4 4.6-7.2 0-4.4-3.6-8-8-8zm-2 15.8c-2.4-.7-4-2.8-4-5.3 0-3.3 2.7-6 6-6s6 2.7 6 6c0 2.5-1.6 4.6-4 5.3L16 25l-2-6.2z"/>
-                      </svg>
-                    }
-                    @default {
-                      <svg viewBox="0 0 32 32" class="univ-emblem-svg" fill="currentColor" aria-hidden="true">
-                        <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/>
-                        <path d="M12 9l8 7-8 7V9z"/>
-                      </svg>
-                    }
-                  }
-                </span>
-
-                <div class="univ-brand-text" [class.serif-text]="univ.isSerif">
-                  <span class="univ-brand-main" [style.color]="univ.brandColor">
-                    {{ univ.displayMain }}
-                  </span>
-                  <span class="univ-brand-sub">
-                    {{ univ.displaySub }}
-                  </span>
-                </div>
+                <img
+                  [src]="univ.logoUrl"
+                  [alt]="univ.name + ' logo'"
+                  class="univ-logo-img"
+                  loading="lazy"
+                />
               </div>
             </div>
           }

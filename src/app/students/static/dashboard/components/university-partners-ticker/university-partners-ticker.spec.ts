@@ -80,21 +80,16 @@ describe('UniversityPartnersTicker Component', () => {
     expect(rightMask).toBeTruthy();
   });
 
-  it('should render university logo cards with emblem SVG and brand typography matching reference design', () => {
+  it('should render university logo cards with authentic logo images matching reference design', () => {
     const cards = fixture.debugElement.queryAll(By.css('.univ-card'));
     expect(cards.length).toBeGreaterThan(100);
 
-    const firstCard = cards[0];
-    const emblemEl = firstCard.query(By.css('.univ-emblem-box'));
-    const svgEl = firstCard.query(By.css('.univ-emblem-svg'));
-    const brandMainEl = firstCard.query(By.css('.univ-brand-main'));
-    const brandSubEl = firstCard.query(By.css('.univ-brand-sub'));
+    const logoImgs = fixture.debugElement.queryAll(By.css('.univ-logo-img'));
+    expect(logoImgs.length).toBeGreaterThan(100);
 
-    expect(emblemEl).toBeTruthy();
-    expect(svgEl).toBeTruthy();
-    expect(brandMainEl).toBeTruthy();
-    expect(brandMainEl.nativeElement.textContent.trim().length).toBeGreaterThan(0);
-    expect(brandSubEl).toBeTruthy();
-    expect(brandSubEl.nativeElement.textContent.trim().length).toBeGreaterThan(0);
+    const firstImg = logoImgs[0].nativeElement as HTMLImageElement;
+    expect(firstImg.src).toContain('/images/universities/');
+    expect(firstImg.alt).toBeTruthy();
+    expect(firstImg.getAttribute('loading')).toBe('lazy');
   });
 });
