@@ -387,6 +387,24 @@ describe('Dashboard Navigation', () => {
       const comparison2 = advisorsEl.nativeElement.compareDocumentPosition(expertBannerEl.nativeElement);
       expect(comparison2 & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
+
+    it('should render ContactLocationMap directly above site-footer with id="contact"', () => {
+      const faqEl = fixture.debugElement.query(By.css('app-landing-faq'));
+      const contactMapEl = fixture.debugElement.query(By.css('app-contact-location-map'));
+      const footerEl = fixture.debugElement.query(By.css('.site-footer'));
+
+      expect(contactMapEl).toBeTruthy();
+      expect(contactMapEl.nativeElement.getAttribute('id')).toBe('contact');
+      expect(footerEl).toBeTruthy();
+
+      // FAQ -> ContactLocationMap
+      const comparison1 = faqEl.nativeElement.compareDocumentPosition(contactMapEl.nativeElement);
+      expect(comparison1 & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+      // ContactLocationMap -> site-footer
+      const comparison2 = contactMapEl.nativeElement.compareDocumentPosition(footerEl.nativeElement);
+      expect(comparison2 & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
   });
 });
 

@@ -28,6 +28,7 @@ import { AbroadDreamResources } from './components/abroad-dream-resources/abroad
 import { TestPrepCurriculum } from './components/test-prep-curriculum/test-prep-curriculum';
 import { HowWeWork } from './components/how-we-work/how-we-work';
 import { StudyAbroadAdvisors } from './components/study-abroad-advisors/study-abroad-advisors';
+import { ContactLocationMap } from './components/contact-location-map/contact-location-map';
 
 export interface MegaMenuLink {
   label: string;
@@ -61,6 +62,7 @@ export interface MegaMenuSection {
     MediaCoverageTicker,
     HowWeWork,
     StudyAbroadAdvisors,
+    ContactLocationMap,
   ],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
