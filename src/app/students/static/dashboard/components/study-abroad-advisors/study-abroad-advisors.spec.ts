@@ -40,9 +40,9 @@ describe('StudyAbroadAdvisors Component', () => {
   it('should render verified tick badge and portrait image on each card', () => {
     const images = fixture.debugElement.queryAll(By.css('.advisor-photo'));
     expect(images.length).toBe(3);
-    expect(images[0].nativeElement.getAttribute('src')).toBe('/images/counselors/sanjay.png');
-    expect(images[1].nativeElement.getAttribute('src')).toBe('/images/counselors/ajay.png');
-    expect(images[2].nativeElement.getAttribute('src')).toBe('/images/counselors/swethaa.png');
+    expect(images[0].nativeElement.getAttribute('src')).toBe('/images/counselors/advisor-sanjay-ai.jpg');
+    expect(images[1].nativeElement.getAttribute('src')).toBe('/images/counselors/advisor-ajay-ai.jpg');
+    expect(images[2].nativeElement.getAttribute('src')).toBe('/images/counselors/advisor-swethaa-ai.jpg');
 
     const ticks = fixture.debugElement.queryAll(By.css('.verified-tick-icon'));
     expect(ticks.length).toBe(3);

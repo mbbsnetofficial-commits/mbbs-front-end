@@ -23,7 +23,7 @@ export class StudyAbroadAdvisors {
       id: 'sanjay',
       name: 'SANJAY',
       role: 'Senior Medical Admissions Advisor',
-      image: '/images/counselors/sanjay.png',
+      image: '/images/counselors/advisor-sanjay-ai.jpg',
       whatsappUrl:
         'https://wa.me/917810028959?text=Hi%20MBBS.net,%20I%20would%20like%20to%20chat%20with%20SANJAY%20for%20study%20abroad%20guidance',
     },
@@ -31,7 +31,7 @@ export class StudyAbroadAdvisors {
       id: 'ajay',
       name: 'AJAY',
       role: 'Overseas University Specialist',
-      image: '/images/counselors/ajay.png',
+      image: '/images/counselors/advisor-ajay-ai.jpg',
       whatsappUrl:
         'https://wa.me/917810028959?text=Hi%20MBBS.net,%20I%20would%20like%20to%20chat%20with%20AJAY%20for%20study%20abroad%20guidance',
     },
@@ -39,7 +39,7 @@ export class StudyAbroadAdvisors {
       id: 'swethaa',
       name: 'SWETHAA',
       role: 'International Admissions Consultant',
-      image: '/images/counselors/swethaa.png',
+      image: '/images/counselors/advisor-swethaa-ai.jpg',
       whatsappUrl:
         'https://wa.me/917810028959?text=Hi%20MBBS.net,%20I%20would%20like%20to%20chat%20with%20SWETHAA%20for%20study%20abroad%20guidance',
     },
