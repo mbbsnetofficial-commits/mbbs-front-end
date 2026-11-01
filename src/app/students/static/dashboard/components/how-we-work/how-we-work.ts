@@ -3,14 +3,11 @@ import {
   Component,
   ElementRef,
   Inject,
-  OnDestroy,
-  OnInit,
   PLATFORM_ID,
   ViewChild,
   signal,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { CseService } from '../../../../../shared/services/cse.service';
 
 export interface WorkflowStep {
   readonly id: number;
@@ -20,6 +17,11 @@ export interface WorkflowStep {
   readonly title: string;
   readonly description: string;
   readonly leadContext: string;
+}
+
+export interface StepSet {
+  readonly setIndex: number;
+  readonly steps: readonly WorkflowStep[];
 }
 
 export const HOW_WE_WORK_STEPS: readonly WorkflowStep[] = [
@@ -159,183 +161,126 @@ export const HOW_WE_WORK_STEPS: readonly WorkflowStep[] = [
   styleUrl: './how-we-work.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HowWeWork implements OnInit, OnDestroy {
+export class HowWeWork {
   readonly steps = HOW_WE_WORK_STEPS;
   readonly totalSets = 4;
   readonly activeSetIndex = signal(0);
-  readonly showAllGrid = signal(false);
 
-  // Video State
+  // Grouped Sets (4 sets of 3 cards, matching GoStudy layout)
+  readonly stepSets: readonly StepSet[] = [
+    { setIndex: 0, steps: HOW_WE_WORK_STEPS.slice(0, 3) },
+    { setIndex: 1, steps: HOW_WE_WORK_STEPS.slice(3, 6) },
+    { setIndex: 2, steps: HOW_WE_WORK_STEPS.slice(6, 9) },
+    { setIndex: 3, steps: HOW_WE_WORK_STEPS.slice(9, 12) },
+  ];
+
+  // Video State (Clean solid play disc, no glassmorphism - Image 2)
   @ViewChild('workVideoElement') videoElement?: ElementRef<HTMLVideoElement>;
+  @ViewChild('scrollTrack') scrollTrack?: ElementRef<HTMLDivElement>;
+
   readonly isVideoPlaying = signal(false);
-  readonly videoPoster = '/images/test-prep-video-placeholder.png';
-  readonly videoUrl = ''; // Ready for future user video file upload
+  readonly videoPoster = '/images/how-it-works-thumbnail.webp';
+  readonly videoUrl = 'https://www.go.study/assets/our-free-services.mp4';
+  readonly viewAllExternalUrl = 'https://www.go.study/free-premium-services';
 
-  // Reference Pop-up Modal State (Matching User Reference Image: Save big on application fees)
-  readonly isModalOpen = signal(false);
-  readonly isSubmitted = signal(false);
-  readonly mobileNumber = signal('');
-  readonly countryCode = signal('+91');
-  readonly isSubmitting = signal(false);
-  readonly errorMessage = signal('');
-  readonly submittedPhone = signal('');
-
-  // Floating Toast Notification
-  readonly toastMessage = signal('');
-  readonly isToastVisible = signal(false);
-  private toastTimer: ReturnType<typeof setTimeout> | null = null;
-
-  constructor(
-    private readonly cseService: CseService,
-    @Inject(PLATFORM_ID) private readonly platformId: object
-  ) {}
-
-  ngOnInit(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      try {
-        const storedPhone = localStorage.getItem('mbbs_abroad_dream_phone');
-        if (storedPhone && storedPhone.length === 10) {
-          this.mobileNumber.set(storedPhone);
-        }
-      } catch (err) {
-        // Ignore local storage restrictions
-      }
-    }
-  }
-
-  ngOnDestroy(): void {
-    if (this.toastTimer) {
-      clearTimeout(this.toastTimer);
-      this.toastTimer = null;
-    }
-  }
-
-  // Carousel Controls
-  nextSet(): void {
-    const next = (this.activeSetIndex() + 1) % this.totalSets;
-    this.activeSetIndex.set(next);
-  }
-
-  prevSet(): void {
-    const prev = (this.activeSetIndex() - 1 + this.totalSets) % this.totalSets;
-    this.activeSetIndex.set(prev);
-  }
-
-  goToSet(index: number): void {
-    if (index >= 0 && index < this.totalSets) {
-      this.activeSetIndex.set(index);
-    }
-  }
-
-  toggleShowAll(): void {
-    this.showAllGrid.update((val) => !val);
-  }
-
-  get currentSetSteps(): WorkflowStep[] {
-    const idx = this.activeSetIndex();
-    return this.steps.filter((s) => s.setIndex === idx);
-  }
+  constructor(@Inject(PLATFORM_ID) private readonly platformId: object) {}
 
   // Video Trigger
   toggleVideo(): void {
-    if (this.videoUrl && this.videoElement) {
+    if (this.videoElement) {
       const vid = this.videoElement.nativeElement;
       if (vid.paused) {
-        vid.play().catch(() => {});
+        try {
+          const res = vid.play();
+          if (res && typeof res.catch === 'function') {
+            res.catch(() => {});
+          }
+        } catch (err) {
+          // Ignore media error in non-browser env
+        }
         this.isVideoPlaying.set(true);
       } else {
         vid.pause();
         this.isVideoPlaying.set(false);
       }
-    } else {
-      // If no video URL provided yet, open reference callback pop-up
-      this.openModal();
     }
   }
 
-  // Modal Handlers (1:1 identical to reference image pop-up)
-  openModal(): void {
-    this.isModalOpen.set(true);
-    this.isSubmitted.set(false);
-    this.errorMessage.set('');
-  }
-
-  closeModal(): void {
-    this.isModalOpen.set(false);
-  }
-
-  onMobileInput(value: string): void {
-    const digits = value.replace(/\D/g, '').slice(0, 10);
-    this.mobileNumber.set(digits);
-    if (this.errorMessage()) {
-      this.errorMessage.set('');
-    }
-  }
-
-  onSubmitLead(event?: Event): void {
-    if (event) {
-      event.preventDefault();
-    }
-
-    const raw = this.mobileNumber().trim().replace(/\D/g, '');
-    if (!raw || raw.length < 10) {
-      this.errorMessage.set('Please enter a valid 10-digit mobile number.');
-      return;
-    }
-
-    this.errorMessage.set('');
-    this.isSubmitting.set(true);
-
-    const notes = 'Callback Request: How We Work Guided Consultation Roadmap';
-
-    // Submit lead to CSE API with source 'how we work'
-    this.cseService
-      .submitExpertLead(raw, this.countryCode(), 'how we work', notes)
-      .subscribe({
-        next: () => {
-          this.handleLeadSuccess(raw);
-        },
-        error: (err) => {
-          console.warn('How We Work lead submission network fallback:', err);
-          this.handleLeadSuccess(raw);
-        },
-      });
-  }
-
-  private handleLeadSuccess(rawPhone: string): void {
-    this.isSubmitting.set(false);
-    this.isSubmitted.set(true);
-    this.submittedPhone.set(rawPhone);
-
-    if (isPlatformBrowser(this.platformId)) {
-      try {
-        localStorage.setItem('mbbs_abroad_dream_phone', rawPhone);
-      } catch (err) {
-        // Ignore storage access error
+  // GoStudy Horizontal Scroll Controls
+  scrollLeft(): void {
+    if (this.scrollTrack) {
+      const el = this.scrollTrack.nativeElement;
+      const amount = el.clientWidth > 1000 ? 1000 : (el.clientWidth || 320) * 0.85;
+      if (typeof el.scrollBy === 'function') {
+        el.scrollBy({ left: -amount, behavior: 'smooth' });
+      } else {
+        el.scrollLeft -= amount;
       }
     }
-
-    this.showToast(
-      `Consultation booked! An education advisor will call you on +91 ${rawPhone} shortly.`
-    );
   }
 
-  private showToast(msg: string): void {
-    this.toastMessage.set(msg);
-    this.isToastVisible.set(true);
-    if (this.toastTimer) {
-      clearTimeout(this.toastTimer);
+  scrollRight(): void {
+    if (this.scrollTrack) {
+      const el = this.scrollTrack.nativeElement;
+      const amount = el.clientWidth > 1000 ? 1000 : (el.clientWidth || 320) * 0.85;
+      if (typeof el.scrollBy === 'function') {
+        el.scrollBy({ left: amount, behavior: 'smooth' });
+      } else {
+        el.scrollLeft += amount;
+      }
     }
-    this.toastTimer = setTimeout(() => {
-      this.isToastVisible.set(false);
-    }, 6000);
   }
 
-  closeToast(): void {
-    this.isToastVisible.set(false);
-    if (this.toastTimer) {
-      clearTimeout(this.toastTimer);
-      this.toastTimer = null;
+  scrollToSet(setIndex: number): void {
+    if (this.scrollTrack) {
+      const el = this.scrollTrack.nativeElement;
+      const setEls = el.querySelectorAll<HTMLElement>('.card-sets');
+      if (setEls[setIndex]) {
+        const targetPos = setEls[setIndex].offsetLeft - el.offsetLeft;
+        if (typeof el.scrollTo === 'function') {
+          el.scrollTo({
+            left: targetPos,
+            behavior: 'smooth',
+          });
+        } else {
+          el.scrollLeft = targetPos;
+        }
+        this.activeSetIndex.set(setIndex);
+      }
+    }
+  }
+
+  onTrackScroll(): void {
+    if (this.scrollTrack) {
+      const el = this.scrollTrack.nativeElement;
+      const setEls = el.querySelectorAll<HTMLElement>('.card-sets');
+      const scrollPos = el.scrollLeft + 60;
+      for (let i = setEls.length - 1; i >= 0; i--) {
+        if (scrollPos >= setEls[i].offsetLeft - el.offsetLeft) {
+          if (this.activeSetIndex() !== i) {
+            this.activeSetIndex.set(i);
+          }
+          break;
+        }
+      }
+    }
+  }
+
+  // Talk to Expert: Smoothly scrolls to the on-page consultation form (app-expert-callback-banner)
+  onTalkToExpert(step?: WorkflowStep): void {
+    if (isPlatformBrowser(this.platformId)) {
+      const target =
+        document.querySelector('app-expert-callback-banner') ||
+        document.getElementById('expert-callback');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const phoneInput = target.querySelector<HTMLInputElement>(
+          'input.phone-digits-field, input[type="tel"]'
+        );
+        if (phoneInput) {
+          setTimeout(() => phoneInput.focus(), 600);
+        }
+      }
     }
   }
 }
