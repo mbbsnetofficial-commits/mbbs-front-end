@@ -23,6 +23,11 @@ describe('FreePremiumServices Component', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should not render breadcrumb navigation in the UI', () => {
+    const breadcrumb = fixture.debugElement.query(By.css('.breadcrumb-container'));
+    expect(breadcrumb).toBeNull();
+  });
+
   it('should render 12 services in the catalog and navigation', () => {
     expect(FREE_PREMIUM_SERVICES.length).toBe(12);
     expect(component.services.length).toBe(12);

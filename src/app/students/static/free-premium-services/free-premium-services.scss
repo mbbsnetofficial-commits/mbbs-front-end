@@ -19,54 +19,13 @@
 }
 
 // ---------------------------------------------------------------------------
-// 1. Breadcrumb Navigation
-// ---------------------------------------------------------------------------
-.breadcrumb-container {
-  width: 100%;
-  background: #d1f1df;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  padding: 12px 0 0 0;
-}
-
-.breadcrumb-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-sans, 'Satoshi', sans-serif);
-  font-size: 13.5px;
-  color: #475569;
-
-  .breadcrumb-link {
-    color: #334155;
-    text-decoration: none;
-    transition: color 0.18s ease;
-
-    &:hover {
-      color: #092b2a;
-    }
-  }
-
-  .breadcrumb-separator {
-    color: #64748b;
-  }
-
-  .breadcrumb-current {
-    color: #092b2a;
-    font-weight: 700;
-  }
-}
-
-// ---------------------------------------------------------------------------
-// 2. Hero Section (Image 1: #d1f1df Mint Green with 3D Character Illustration)
+// 1. Hero Section (Image 1: #d1f1df Mint Green with 3D Character Illustration)
 // ---------------------------------------------------------------------------
 .services-hero-section {
   position: relative;
   background: #d1f1df;
   color: #092b2a;
-  padding: clamp(24px, 3.2vw, 40px) 0 0 0;
+  padding: clamp(36px, 4.5vw, 60px) 0 0 0;
   overflow: hidden;
 }
 
