@@ -14,13 +14,11 @@ import {
   ServiceFaq,
 } from './free-premium-services.data';
 
-import { StudyAbroadAdvisors } from '../dashboard/components/study-abroad-advisors/study-abroad-advisors';
-
 export { FREE_PREMIUM_SERVICES, type ServiceDetail, type ServiceFaq } from './free-premium-services.data';
 
 @Component({
   selector: 'app-free-premium-services',
-  imports: [RouterLink, SlicePipe, StudyAbroadAdvisors],
+  imports: [RouterLink, SlicePipe],
   templateUrl: './free-premium-services.html',
   styleUrl: './free-premium-services.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

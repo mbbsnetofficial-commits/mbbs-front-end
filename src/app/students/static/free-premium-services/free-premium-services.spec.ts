@@ -162,16 +162,8 @@ describe('FreePremiumServices Component', () => {
     expect(component.callbackSubmitted()).toBe(true);
   });
 
-  it('should render StudyAbroadAdvisors section with 3 counselors (SANJAY, AJAY, SWETHAA)', () => {
+  it('should not render StudyAbroadAdvisors section on free-premium-services URL', () => {
     const advisorsEl = fixture.debugElement.query(By.css('app-study-abroad-advisors'));
-    expect(advisorsEl).toBeTruthy();
-
-    const heading = advisorsEl.query(By.css('.advisors-section-heading'));
-    expect(heading.nativeElement.textContent?.trim()).toBe('We can help you study abroad');
-
-    const names = advisorsEl
-      .queryAll(By.css('.advisor-name'))
-      .map((el) => el.nativeElement.textContent?.trim());
-    expect(names).toEqual(['SANJAY', 'AJAY', 'SWETHAA']);
+    expect(advisorsEl).toBeNull();
   });
 });
