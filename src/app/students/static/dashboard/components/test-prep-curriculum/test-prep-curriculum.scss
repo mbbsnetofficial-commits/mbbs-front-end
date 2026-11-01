@@ -12,15 +12,18 @@
 }
 
 .test-prep-curriculum-section {
+  position: relative;
   width: 100%;
   background: #ffffff;
-  padding: clamp(56px, 6vw, 84px) 24px;
+  padding: clamp(36px, 4vw, 56px) 0 clamp(44px, 4.5vw, 68px) 0;
   box-sizing: border-box;
 }
 
 .test-prep-container {
-  max-width: 1320px;
+  width: 100%;
+  max-width: 1440px;
   margin: 0 auto;
+  padding: 0 clamp(20px, 3vw, 48px);
   box-sizing: border-box;
 }
 
@@ -105,12 +108,16 @@
 }
 
 // ---------------------------------------------------------------------------
-// Main Showcase Card (Signature #e2fe54 Primary Lime Theme - Balanced Height)
+// Main Showcase Card (Signature #e2fe54 Primary Lime Theme - Matched Alignment)
 // ---------------------------------------------------------------------------
 .test-prep-showcase-card {
+  position: relative;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
   background: #e2fe54;
-  border-radius: clamp(26px, 3.2vw, 38px);
-  padding: clamp(38px, 4vw, 54px) clamp(32px, 4.2vw, 60px);
+  border-radius: clamp(28px, 3vw, 38px);
+  padding: clamp(38px, 4vw, 54px) clamp(34px, 4.4vw, 68px);
   box-sizing: border-box;
   min-height: 460px;
   display: flex;
@@ -244,9 +251,13 @@
 // ---------------------------------------------------------------------------
 .card-video-col {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
   width: 100%;
+
+  @media (max-width: 900px) {
+    justify-content: center;
+  }
 }
 
 .video-card-container {
