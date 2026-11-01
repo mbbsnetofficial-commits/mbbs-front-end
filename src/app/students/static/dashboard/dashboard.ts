@@ -25,6 +25,7 @@ import { TrustMasterclassBanner } from './components/trust-masterclass-banner/tr
 import { UniversityPartnersTicker } from './components/university-partners-ticker/university-partners-ticker';
 import { MediaCoverageTicker } from './components/media-coverage-ticker/media-coverage-ticker';
 import { AbroadDreamResources } from './components/abroad-dream-resources/abroad-dream-resources';
+import { TestPrepCurriculum } from './components/test-prep-curriculum/test-prep-curriculum';
 
 export interface MegaMenuLink {
   label: string;
@@ -51,6 +52,7 @@ export interface MegaMenuSection {
     HospitalPartners,
     OverseasGuidance,
     ExpertCallbackBanner,
+    TestPrepCurriculum,
     AbroadDreamResources,
     TrustMasterclassBanner,
     UniversityPartnersTicker,

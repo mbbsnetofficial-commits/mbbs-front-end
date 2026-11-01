@@ -1,0 +1,228 @@
+<section class="test-prep-curriculum-section" aria-label="Test Prep Curriculum">
+  <div class="test-prep-container">
+    
+    <!-- Section Title (Matching User Reference Image) -->
+    <header class="test-prep-header">
+      <h2 class="test-prep-title">{{ sectionHeading }}</h2>
+    </header>
+
+    <!-- Floating Filter Tabs Pill Bar (NEET, UCAT, MCAT) -->
+    <nav class="test-prep-tabs-nav" aria-label="Test Prep Courses">
+      <div class="test-prep-tabs-pill-bar" role="tablist">
+        @for (course of courses; track course.id) {
+          <button
+            type="button"
+            role="tab"
+            class="tab-course-btn"
+            [class.active]="activeCourseId() === course.id"
+            [attr.aria-selected]="activeCourseId() === course.id"
+            (click)="selectCourse(course.id)"
+          >
+            <span>{{ course.code }}</span>
+          </button>
+        }
+      </div>
+    </nav>
+
+    <!-- Main Mint Green Content Card (Matching Reference Design #ccffd3) -->
+    <div class="test-prep-showcase-card">
+      <div class="card-grid">
+
+        <!-- Left Column: Course Curriculum Content -->
+        <div class="card-content-col">
+          <!-- Course Header Badge (e.g. NEET | NEET) -->
+          <div class="course-brand-badge" aria-label="Course identifier">
+            <span class="badge-code">{{ activeCourse.code }}</span>
+            <span class="badge-separator" aria-hidden="true">|</span>
+            <span class="badge-wordmark">{{ activeCourse.code }}</span>
+          </div>
+
+          <!-- Description Paragraphs -->
+          <p class="course-para course-para-primary">
+            {{ activeCourse.paragraph1 }}
+          </p>
+
+          <p class="course-para course-para-secondary">
+            {{ activeCourse.paragraph2 }}
+          </p>
+
+          <!-- Book a FREE Demo CTA Button (Black Pill matching Reference Design) -->
+          <div class="card-cta-wrap">
+            <button
+              type="button"
+              class="btn-demo-pill"
+              (click)="openDemoModal()"
+              [attr.aria-label]="'Book a FREE Demo for ' + activeCourse.code"
+            >
+              <span>Book a FREE Demo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Video Showcase / Placeholder Frame -->
+        <div class="card-video-col">
+          <div
+            class="video-card-container"
+            (click)="onVideoPlaceholderClick()"
+            role="button"
+            tabindex="0"
+            [attr.aria-label]="'Watch ' + activeCourse.code + ' Demo Video'"
+          >
+            @if (activeCourse.videoUrl) {
+              <video
+                #videoElement
+                [src]="activeCourse.videoUrl"
+                [poster]="activeCourse.poster"
+                controls
+                playsinline
+                class="actual-video-player"
+              ></video>
+            } @else {
+              <!-- Empty Place for Video (Ready for Video File Upload) -->
+              <div class="video-placeholder-frame">
+                <img
+                  [src]="activeCourse.poster"
+                  [alt]="activeCourse.code + ' Demo Class Video Preview'"
+                  class="video-poster-img"
+                  loading="lazy"
+                />
+
+                <!-- Glassmorphism Play Button Overlay -->
+                <div class="video-play-overlay" aria-hidden="true">
+                  <div class="play-glass-disc">
+                    <svg
+                      class="play-triangle-svg"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <polygon points="7,4 20,12 7,20" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Interactive Demo Booking Pop-up Modal -->
+  @if (isDemoModalOpen()) {
+    <div
+      class="demo-modal-backdrop"
+      (click)="closeDemoModal()"
+      role="presentation"
+    >
+      <div
+        class="demo-modal-dialog"
+        (click)="$event.stopPropagation()"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="demo-modal-title"
+      >
+        <button
+          type="button"
+          class="modal-close-btn"
+          (click)="closeDemoModal()"
+          aria-label="Close dialog"
+        >
+          &times;
+        </button>
+
+        <div class="modal-badge-chip">FREE 1-ON-1 DEMO</div>
+
+        <h3 id="demo-modal-title" class="demo-modal-title">
+          Book your FREE Demo Class<br />
+          for <strong>{{ activeCourse.name }}</strong>
+        </h3>
+
+        <p class="demo-modal-desc">
+          Get live access to our senior faculty, study materials, and customized exam strategy.
+        </p>
+
+        <form class="demo-modal-form" (submit)="onDemoSubmit($event)">
+          <!-- Seamless Phone Input Pill (NO inner box!) -->
+          <div class="mobile-input-pill" [class.has-error]="errorMessage()">
+            <span class="country-prefix">+91</span>
+            <input
+              type="tel"
+              class="mobile-number-input"
+              placeholder="Mobile Number"
+              [value]="mobileNumber()"
+              (input)="onMobileInput($any($event.target).value)"
+              maxlength="10"
+              inputmode="numeric"
+              autocomplete="tel"
+              required
+              autofocus
+              aria-label="Mobile Number"
+            />
+          </div>
+
+          @if (errorMessage()) {
+            <p class="modal-error-msg" role="alert">{{ errorMessage() }}</p>
+          }
+
+          <!-- Submit Button (#e2fe54 Primary Theme) -->
+          <button
+            type="submit"
+            class="btn-demo-submit"
+            [disabled]="isSubmitting()"
+            aria-label="Confirm Demo Booking"
+          >
+            @if (isSubmitting()) {
+              <span class="spinner-ring" aria-hidden="true"></span>
+              <span>Scheduling Demo...</span>
+            } @else {
+              <span>Confirm Demo Booking</span>
+            }
+          </button>
+        </form>
+
+        <div class="modal-footer-separator" aria-hidden="true"></div>
+
+        <p class="modal-legal-note">
+          By continuing, you agree to our
+          <a href="javascript:void(0)" class="legal-link">terms</a> and
+          <a href="javascript:void(0)" class="legal-link">privacy policy</a>
+        </p>
+      </div>
+    </div>
+  }
+
+  <!-- Floating Confirmation Toast -->
+  @if (isToastVisible()) {
+    <div class="demo-toast-notification" role="status" aria-live="polite">
+      <div class="toast-check-bubble" aria-hidden="true">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#092B2A"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
+      <div class="toast-text-wrap">
+        <span class="toast-title">Demo Session Requested!</span>
+        <span class="toast-desc">{{ toastMessage() }}</span>
+      </div>
+      <button
+        type="button"
+        class="toast-close"
+        (click)="closeToast()"
+        aria-label="Dismiss notification"
+      >
+        &times;
+      </button>
+    </div>
+  }
+</section>

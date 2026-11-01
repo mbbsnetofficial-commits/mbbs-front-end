@@ -339,6 +339,18 @@ describe('Dashboard Navigation', () => {
       const comparisonWithFaq = resourcesEl.nativeElement.compareDocumentPosition(faqEl.nativeElement);
       expect(comparisonWithFaq & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
+
+    it('should render TestPrepCurriculum directly above AbroadDreamResources', () => {
+      const testPrepEl = fixture.debugElement.query(By.css('app-test-prep-curriculum'));
+      const resourcesEl = fixture.debugElement.query(By.css('app-abroad-dream-resources'));
+
+      expect(testPrepEl).toBeTruthy();
+      expect(resourcesEl).toBeTruthy();
+
+      // TestPrepCurriculum -> AbroadDreamResources
+      const comparison = testPrepEl.nativeElement.compareDocumentPosition(resourcesEl.nativeElement);
+      expect(comparison & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
   });
 });
 
