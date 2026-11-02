@@ -191,22 +191,16 @@ describe('EducationLoan Component', () => {
     });
   });
 
-  describe('Simple 4-Step Loan Application Journey & Video Section', () => {
-    it('should render all 4 steps from LOAN_PROCESS_STEPS', () => {
-      const stepCards = fixture.debugElement.queryAll(By.css('.step-card'));
-      expect(stepCards.length).toBe(LOAN_PROCESS_STEPS.length);
-      expect(stepCards.length).toBe(4);
+  describe('Cinema Video Banner Section (Landing Page Style)', () => {
+    it('should render cinema video banner with heading and play button', () => {
+      const cinemaBanner = fixture.debugElement.query(By.css('.how-we-work-cinema-banner'));
+      expect(cinemaBanner).toBeTruthy();
 
-      const firstStepTitle = fixture.debugElement.query(By.css('.step-title'));
-      expect(firstStepTitle.nativeElement.textContent).toContain('Profile Assessment');
-    });
-
-    it('should render "How it works?" video heading and play button', () => {
-      const videoHeading = fixture.debugElement.query(By.css('.steps-video-h3'));
+      const videoHeading = fixture.debugElement.query(By.css('.cinema-video-heading'));
       expect(videoHeading).toBeTruthy();
-      expect(videoHeading.nativeElement.textContent).toContain('How it works?');
+      expect(videoHeading.nativeElement.textContent).toContain('How we');
 
-      const playBtn = fixture.debugElement.query(By.css('#play-button'));
+      const playBtn = fixture.debugElement.query(By.css('.cinema-play-triangle'));
       expect(playBtn).toBeTruthy();
     });
 
@@ -219,18 +213,18 @@ describe('EducationLoan Component', () => {
     });
   });
 
-  describe('University Partners & Consultants', () => {
-    it('should render 4 rows of university partners marquee', () => {
-      const scrollers = fixture.debugElement.queryAll(By.css('.icons-scroller'));
-      expect(scrollers.length).toBe(4);
-    });
+  describe('Study Abroad Advisors Section (Matching Image 3)', () => {
+    it('should render 3 advisors (SANJAY, AJAY, SWETHAA) with verified badges and WhatsApp chat buttons', () => {
+      const cards = fixture.debugElement.queryAll(By.css('.advisor-card'));
+      expect(cards.length).toBe(3);
 
-    it('should render 5 consultants with "Chat with me" buttons', () => {
-      const cards = fixture.debugElement.queryAll(By.css('.gs-consultants-cards-child'));
-      expect(cards.length).toBe(5);
+      const names = fixture.debugElement.queryAll(By.css('.advisor-name'));
+      expect(names[0].nativeElement.textContent.trim()).toBe('SANJAY');
+      expect(names[1].nativeElement.textContent.trim()).toBe('AJAY');
+      expect(names[2].nativeElement.textContent.trim()).toBe('SWETHAA');
 
-      const firstCardName = fixture.debugElement.query(By.css('.gs-consultant-name-info'));
-      expect(firstCardName.nativeElement.textContent).toBe('Ajith');
+      const chatBtns = fixture.debugElement.queryAll(By.css('.chat-with-me-btn'));
+      expect(chatBtns.length).toBe(3);
     });
   });
 

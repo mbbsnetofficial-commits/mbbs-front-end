@@ -16,6 +16,14 @@ export interface GoStudyConsultant {
   tag2: string;
 }
 
+export interface StudyAbroadAdvisor {
+  readonly id: string;
+  readonly name: string;
+  readonly role: string;
+  readonly image: string;
+  readonly whatsappUrl: string;
+}
+
 export interface LoanStep {
   stepNumber: string;
   title: string;
@@ -246,6 +254,33 @@ export const LOAN_PROCESS_STEPS: LoanStep[] = [
     description:
       'Funds are wired directly to your overseas medical university bank account for tuition fees, with maintenance and living allowances credited to your student account.',
     timeline: 'Day 7 • Wire Complete',
+  },
+];
+
+export const STUDY_ABROAD_ADVISORS: readonly StudyAbroadAdvisor[] = [
+  {
+    id: 'sanjay',
+    name: 'SANJAY',
+    role: 'Senior Medical Admissions Advisor',
+    image: '/images/counselors/advisor-sanjay-ai.jpg',
+    whatsappUrl:
+      'https://wa.me/917810028959?text=Hi%20MBBS.net,%20I%20would%20like%20to%20chat%20with%20SANJAY%20for%20study%20abroad%20guidance',
+  },
+  {
+    id: 'ajay',
+    name: 'AJAY',
+    role: 'Overseas University Specialist',
+    image: '/images/counselors/advisor-ajay-ai.jpg',
+    whatsappUrl:
+      'https://wa.me/917810028959?text=Hi%20MBBS.net,%20I%20would%20like%20to%20chat%20with%20AJAY%20for%20study%20abroad%20guidance',
+  },
+  {
+    id: 'swethaa',
+    name: 'SWETHAA',
+    role: 'International Admissions Consultant',
+    image: '/images/counselors/advisor-swethaa-ai.jpg',
+    whatsappUrl:
+      'https://wa.me/917810028959?text=Hi%20MBBS.net,%20I%20would%20like%20to%20chat%20with%20SWETHAA%20for%20study%20abroad%20guidance',
   },
 ];
 

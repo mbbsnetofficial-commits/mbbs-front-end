@@ -11,18 +11,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
   GOSTUDY_BANK_CARDS,
-  GOSTUDY_CONSULTANTS,
   GOSTUDY_FAQS,
   GoStudyBankCard,
-  GoStudyConsultant,
   GoStudyFaq,
-  LOAN_PROCESS_STEPS,
-  LoanStep,
   MEDIA_LOGOS,
-  UNIVERSITY_LOGOS_ROW1,
-  UNIVERSITY_LOGOS_ROW2,
-  UNIVERSITY_LOGOS_ROW3,
-  UNIVERSITY_LOGOS_ROW4,
+  STUDY_ABROAD_ADVISORS,
+  StudyAbroadAdvisor,
 } from './education-loan.data';
 
 @Component({
@@ -39,14 +33,14 @@ export class EducationLoan {
 
   // Data Collections
   public readonly bankCards: readonly GoStudyBankCard[] = GOSTUDY_BANK_CARDS;
-  public readonly processSteps: readonly LoanStep[] = LOAN_PROCESS_STEPS;
-  public readonly consultantsList: readonly GoStudyConsultant[] = GOSTUDY_CONSULTANTS;
+  public readonly advisorsList: readonly StudyAbroadAdvisor[] = STUDY_ABROAD_ADVISORS;
+  public readonly consultantsList = this.advisorsList;
   public readonly faqsList: readonly GoStudyFaq[] = GOSTUDY_FAQS;
   public readonly mediaLogos = MEDIA_LOGOS;
-  public readonly uniRow1 = UNIVERSITY_LOGOS_ROW1;
-  public readonly uniRow2 = UNIVERSITY_LOGOS_ROW2;
-  public readonly uniRow3 = UNIVERSITY_LOGOS_ROW3;
-  public readonly uniRow4 = UNIVERSITY_LOGOS_ROW4;
+
+  // Video Banner (Cinema Video matching Landing Page)
+  public readonly videoPoster = '/images/how-it-works-thumbnail.webp';
+  public readonly videoUrl = 'https://www.go.study/assets/our-free-services.mp4';
 
   // Selected Bank Highlight Card
   public readonly selectedBankId = signal<string>('avanse_card');
@@ -193,6 +187,14 @@ export class EducationLoan {
       }
       this.isVideoPlaying.set(true);
     }
+  }
+
+  public onVideoPause(): void {
+    this.isVideoPlaying.set(false);
+  }
+
+  public onVideoEnded(): void {
+    this.isVideoPlaying.set(false);
   }
 
   // FAQ Toggle

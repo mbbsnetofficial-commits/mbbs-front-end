@@ -474,142 +474,105 @@
     </div>
   </section>
 
-  <!-- 6. THE 4-STEP LOAN PROCESS & VIDEO -->
-  <section class="process-section limitwidth" id="how-it-works" aria-label="Loan Application Process">
-    <div class="process-header-block">
-      <span class="process-sub-badge">Simple 4-Step Journey</span>
-      <h2 class="process-main-title">How It Works: From Application to University Wire</h2>
-      <p class="process-main-subtitle">
-        Our streamlined 4-step digital process removes bureaucracy, securing official pre-visa loan sanction letters in days.
-      </p>
-    </div>
+  <!-- 6. VIDEO SHOWCASE (HOW WE WORK CINEMA BANNER - MATCHING LANDING PAGE) -->
+  <section class="how-we-work-video-section limitwidth" id="how-it-works" aria-label="Education Loan Process Video">
+    <div
+      class="how-we-work-cinema-banner"
+      (click)="toggleVideo()"
+      role="button"
+      tabindex="0"
+      (keydown.enter)="toggleVideo()"
+      (keydown.space)="toggleVideo()"
+      aria-label="Play How We Work Video"
+    >
+      <video
+        #videoPlayer
+        id="howitworksvideo"
+        [src]="videoUrl"
+        [poster]="videoPoster"
+        playsinline
+        class="background-cinema-video"
+        [attr.controls]="isVideoPlaying() ? true : null"
+        (pause)="onVideoPause()"
+        (ended)="onVideoEnded()"
+      >
+        Your browser does not support the video tag.
+      </video>
 
-    <div class="process-steps-grid">
-      @for (step of processSteps; track step.stepNumber) {
-        <div class="step-card">
-          <div class="step-card-header">
-            <span class="step-number-tag">{{ step.stepNumber }}</span>
-            <span class="step-timeline-badge">{{ step.timeline }}</span>
-          </div>
-          <h3 class="step-title">{{ step.title }}</h3>
-          <span class="step-subtitle">{{ step.subtitle }}</span>
-          <p class="step-desc">{{ step.description }}</p>
+      @if (!isVideoPlaying()) {
+        <div class="cinema-video-overlay">
+          <img
+            [src]="videoPoster"
+            alt="How we work video poster"
+            class="cinema-poster-fallback"
+            loading="lazy"
+          />
+          <h2 class="cinema-video-heading">
+            How we<br />work?
+          </h2>
+          <img
+            src="/images/gs-play-button.webp"
+            alt="Play Video"
+            class="cinema-play-triangle"
+          />
         </div>
       }
     </div>
-
-    <!-- Video Showcase Banner -->
-    <div class="gs-video-steps-process-container landing-gs-video-steps-process">
-      <div class="gs-our-free-service">
-        <h3 class="steps-video-h3">How it works?</h3>
-        <div class="video-overlay">
-          <video
-            #videoPlayer
-            id="howitworksvideo"
-            preload="none"
-            class="background-video for-web-video"
-            (click)="toggleVideo()"
-            src="https://www.go.study/assets/our-free-services.mp4"
-            playsinline
-          >
-            Your browser does not support the video tag.
-          </video>
-        </div>
-        @if (!isVideoPlaying()) {
-          <img
-            loading="lazy"
-            id="play-button"
-            class="play-button"
-            src="/assets/education-loan/gs-play-button.png"
-            alt="Play Button"
-            (click)="toggleVideo()"
-          >
-        }
-      </div>
-    </div>
   </section>
 
-  <!-- 7. UNIVERSITY PARTNERS MARQUEE -->
-  <section class="gs-univ-partners-scroll-container landing-gs-univ-partners-scroll-container">
-    <h2>Our University Partners</h2>
-    <div class="uni-main">
-      <div class="uni-top-shadow"></div>
-      <div class="uni-bottom-shadow"></div>
-
-      <!-- Scroller Row 1 -->
-      <div class="icons-scroller" id="icons_scroller_1">
-        <ul id="university_content_1" class="university-scroll-one">
-          @for (u of uniRow1; track $index) {
-            <li><img loading="lazy" [src]="'/assets/education-loan/universities/' + u" alt="University Logo"></li>
-          }
-          @for (u of uniRow1; track $index) {
-            <li><img loading="lazy" [src]="'/assets/education-loan/universities/' + u" alt="University Logo"></li>
-          }
-        </ul>
+  <!-- 7. STUDY ABROAD ADVISORS (MATCHING IMAGE 3) -->
+  <section class="study-abroad-advisors-section" aria-label="Study Abroad Admissions Advisors">
+    <div class="site-container">
+      <div class="section-header-wrap">
+        <h2 class="advisors-section-heading">We can help you study abroad</h2>
       </div>
 
-      <!-- Scroller Row 2 -->
-      <div class="icons-scroller" id="icons_scroller_2">
-        <ul id="university_content_2" class="university-scroll-two">
-          @for (u of uniRow2; track $index) {
-            <li><img loading="lazy" [src]="'/assets/education-loan/universities/' + u" alt="University Logo"></li>
-          }
-          @for (u of uniRow2; track $index) {
-            <li><img loading="lazy" [src]="'/assets/education-loan/universities/' + u" alt="University Logo"></li>
-          }
-        </ul>
-      </div>
+      <div class="advisors-cards-track" role="list">
+        @for (advisor of advisorsList; track advisor.id) {
+          <article class="advisor-card" role="listitem">
+            <!-- Portrait photo -->
+            <img
+              [src]="advisor.image"
+              [alt]="advisor.name + ' - ' + advisor.role"
+              class="advisor-photo"
+              loading="eager"
+            />
 
-      <!-- Scroller Row 3 -->
-      <div class="icons-scroller" id="icons_scroller_3">
-        <ul id="university_content_3" class="university-scroll-three">
-          @for (u of uniRow3; track $index) {
-            <li><img loading="lazy" [src]="'/assets/education-loan/universities/' + u" alt="University Logo"></li>
-          }
-          @for (u of uniRow3; track $index) {
-            <li><img loading="lazy" [src]="'/assets/education-loan/universities/' + u" alt="University Logo"></li>
-          }
-        </ul>
-      </div>
-
-      <!-- Scroller Row 4 -->
-      <div class="icons-scroller" id="icons_scroller_4">
-        <ul id="university_content_4" class="university-scroll-four">
-          @for (u of uniRow4; track $index) {
-            <li><img loading="lazy" [src]="'/assets/education-loan/universities/' + u" alt="University Logo"></li>
-          }
-          @for (u of uniRow4; track $index) {
-            <li><img loading="lazy" [src]="'/assets/education-loan/universities/' + u" alt="University Logo"></li>
-          }
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. CONSULTANTS INFO CARDS -->
-  <section class="gs-consultants-info-cards consultants-info-home-view landing-gs-consultants-info-cards">
-    <p class="gs-info-card-headig">We can help you study abroad</p>
-    <div class="gs-consultants-cards-main">
-      <div class="gs-consultants-cards">
-        @for (c of consultantsList; track c.name) {
-          <div class="gs-consultants-cards-child consultants-img">
-            <img [src]="c.image" [alt]="c.name" class="consultant-bg-image" loading="lazy">
-            <div class="gs-consultant-name-tag">
-              <div class="gs-consultant-info-tag">
-                <p class="gs-consultant-name-info">{{ c.name }}</p>
-                <img loading="lazy" src="/assets/education-loan/gs-verified-green-tick.png" class="gs-green-tick" alt="Verified">
+            <!-- Bottom gradient overlay containing name, verified check and WhatsApp CTA -->
+            <div class="advisor-info-overlay">
+              <div class="advisor-name-tag">
+                <span class="advisor-name">{{ advisor.name }}</span>
+                <svg
+                  class="verified-tick-icon"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  aria-label="Verified Expert"
+                >
+                  <circle cx="12" cy="12" r="10" fill="#16a34a" />
+                  <path
+                    d="M7.5 12l3 3 6-6"
+                    stroke="#ffffff"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
               </div>
-              <div class="gs-info-card-content">
-                <p class="gs-info-card-content-firstpara">{{ c.p1 }}</p>
-                <p class="gs-info-card-content-secondpara">{{ c.p2 }}</p>
-                <div class="gs-info-course-selection">
-                  <span>{{ c.tag1 }}</span>
-                  <span>{{ c.tag2 }}</span>
-                </div>
-              </div>
-              <button type="button" (click)="openEnquiryModal()">Chat with me</button>
+
+              <!-- Chat with me WhatsApp Button -->
+              <a
+                [href]="advisor.whatsappUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="chat-with-me-btn"
+                [attr.aria-label]="'Chat with ' + advisor.name + ' on WhatsApp'"
+              >
+                <span>Chat with me</span>
+              </a>
             </div>
-          </div>
+          </article>
         }
       </div>
     </div>
