@@ -1,619 +1,410 @@
-export interface BankingPartner {
+export interface GoStudyBankCard {
   id: string;
   name: string;
   shortName: string;
-  category: 'psu' | 'private' | 'nbfc' | 'international';
-  categoryLabel: string;
-  logoText: string;
-  badge?: string;
-  maxAmount: string;
-  interestRate: string;
-  collateralReq: string;
-  processingTime: string;
-  tenure: string;
-  features: string[];
-  description: string;
+  question: string;
+  benefits: string[];
+  ctaText: string;
 }
 
-export interface LoanComparisonItem {
-  feature: string;
-  mbbsNet: string;
-  directBank: string;
-  isHighlight?: boolean;
-}
-
-export interface LoanStep {
-  stepNumber: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  icon: string;
-  timeline: string;
-}
-
-export interface LoanAdvisor {
+export interface GoStudyConsultant {
   name: string;
-  title: string;
-  experience: string;
-  avatar: string;
-  languages: string;
-  specialty: string;
-  rating: string;
-  reviewsCount: number;
-  phone: string;
-  whatsappMessage: string;
+  image: string;
+  p1: string;
+  p2: string;
+  tag1: string;
+  tag2: string;
 }
 
-export interface StudentSuccessStory {
+export interface GoStudyStory {
   id: string;
-  studentName: string;
-  program: string;
-  university: string;
-  country: string;
-  flag: string;
-  sanctionedAmount: string;
-  lendingBank: string;
+  name: string;
+  academics: string;
   quote: string;
-  avatarText: string;
-  rating: number;
-  avatarBg: string;
+  image: string;
 }
 
-export interface LoanFaq {
+export interface GoStudyFaq {
   question: string;
   answer: string;
-  category: 'rates' | 'eligibility' | 'documents' | 'repayment';
 }
 
-export const BANKING_PARTNERS: BankingPartner[] = [
+export const GOSTUDY_BANK_CARDS: GoStudyBankCard[] = [
   {
-    id: 'sbi',
-    name: 'State Bank of India (SBI)',
-    shortName: 'SBI',
-    category: 'psu',
-    categoryLabel: 'Public Sector (Govt Bank)',
-    logoText: 'SBI',
-    badge: 'Lowest Interest Rate',
-    maxAmount: 'Up to ₹1.5 Crore',
-    interestRate: 'From 8.85% p.a.',
-    collateralReq: 'Tangible Collateral / Property',
-    processingTime: '7 - 12 Working Days',
-    tenure: 'Up to 15 Years',
-    features: [
-      'Lowest public sector interest rates in India',
-      '0.50% special concession for female students',
-      'Full 1-year moratorium after course completion',
-      '100% tax exemption on interest under Section 80E',
-      'Zero pre-payment penalties on early closure',
+    id: 'avanse_card',
+    name: 'Avanse',
+    shortName: 'Avanse',
+    question: 'Benefits of choosing Avanse Education Loan through MBBS.net?',
+    benefits: [
+      'Complete loan processing in 4 to 10 working days',
+      'Get Pre Approved loan approval up to ₹60 lakhs within 5 days',
+      'Access funds with no collateral required',
+      'Partial Simple Interest Rs. 2,000 to Rs. 5,000/month',
+      'Loans are available even with CIBIL deviations',
     ],
-    description:
-      'SBI Global Ed-Vantage provides subsidized, long-tenure overseas education financing with the lowest interest margins in India.',
+    ctaText: 'Talk to an our expert',
   },
   {
-    id: 'hdfc-credila',
-    name: 'HDFC Credila Financial Services',
-    shortName: 'HDFC Credila',
-    category: 'nbfc',
-    categoryLabel: 'Specialized Education NBFC',
-    logoText: 'Credila',
-    badge: 'Most Popular',
-    maxAmount: 'Up to ₹1.5 Crore+',
-    interestRate: 'From 9.50% p.a.',
-    collateralReq: 'Collateral & Non-Collateral Options',
-    processingTime: '3 - 5 Working Days',
-    tenure: 'Up to 15 Years',
-    features: [
-      'No upper limit on loan amount for premier institutions',
-      'Pre-visa sanction letter issued in under 48 hours',
-      'Accepted across 1,000+ top global universities',
-      'Covers 100% tuition, living expenses, and equipment',
-      'Eligible for income tax deduction under Section 80E',
+    id: 'hdfc_card',
+    name: 'Credila',
+    shortName: 'Credila',
+    question: 'Benefits of choosing Credila through MBBS.net?',
+    benefits: [
+      'Partial Simple Interest of Rs. 5,000 per month',
+      'Collateral-Free Loan Up to Upto 60 Lakhs',
+      'Loans are disbursed within 4 to 10 working days',
+      'Eligible for tax claims under the Income Tax Act',
+      'Secure loans even before admission',
     ],
-    description:
-      'India’s first dedicated overseas education lender offering flexible collateral terms and rapid turnaround for visa approval.',
+    ctaText: 'Talk to an our expert',
   },
   {
-    id: 'bank-of-baroda',
+    id: 'axis_card',
+    name: 'Axis Bank',
+    shortName: 'Axis',
+    question: 'Benefits of choosing Axis education loan through MBBS.net?',
+    benefits: [
+      'Repayment options: moratorium for the course plus 1 year',
+      'Secure up to ₹75 lakhs without any collaterals',
+      'Interest rates begin at 9.99%, with competitive fees offered',
+      'Loans are processed within 15 days',
+      'Eligible for tax benefits under the Income Tax Act',
+    ],
+    ctaText: 'Talk to an our expert',
+  },
+  {
+    id: 'bob_card',
     name: 'Bank of Baroda',
     shortName: 'Bank of Baroda',
-    category: 'psu',
-    categoryLabel: 'Public Sector (Govt Bank)',
-    logoText: 'BOB',
-    badge: 'Govt. Subsidized',
-    maxAmount: 'Up to ₹1.5 Crore (Secured) / ₹40 Lakhs (Unsecured)',
-    interestRate: 'From 9.15% p.a.',
-    collateralReq: 'Flexible (Unsecured up to ₹40 Lakhs)',
-    processingTime: '6 - 10 Working Days',
-    tenure: 'Up to 15 Years',
-    features: [
-      'Baroda Scholar scheme for top-ranked global universities',
-      'Unsecured non-collateral sanction up to ₹40 Lakhs',
-      'Concessional interest rate for premier medical colleges',
-      'Pre-admission sanction letters available',
-      'Transparent govt banking norms with no hidden charges',
+    question: 'Benefits of choosing Bank of Baroda through MBBS.net?',
+    benefits: [
+      'Repayment period ranges from 10 to 15 years',
+      'Offers up to ₹1.5 crore with collateral for students',
+      'Interest rates start from BRLLR + 1.75%',
+      'No processing fees for loans up to ₹7.50 lakhs',
+      'Loans are processed and disbursed within 15 working days',
     ],
-    description:
-      'Trusted PSU institution offering attractive Baroda Scholar rates with both collateralized and uncollateralized options.',
+    ctaText: 'Talk to an our expert',
   },
   {
-    id: 'avanse',
-    name: 'Avanse Financial Services',
-    shortName: 'Avanse',
-    category: 'nbfc',
-    categoryLabel: 'Specialized Education NBFC',
-    logoText: 'Avanse',
-    badge: 'Fast Approval',
-    maxAmount: 'Up to ₹75 Lakhs (Non-Collateral) / ₹1.5 Cr+ (Collateral)',
-    interestRate: 'From 10.25% p.a.',
-    collateralReq: 'Non-Collateral up to ₹75 Lakhs',
-    processingTime: '3 - 4 Working Days',
-    tenure: 'Up to 15 Years',
-    features: [
-      '100% cost of education covered with no margin money',
-      'High non-collateral limits up to ₹75 Lakhs',
-      'Living expenses, laptop, flights, and insurance funded',
-      'Flexible repayment with simple interest during study',
-      'Pre-visa disbursement to foreign university escrow',
+    id: 'icici_card',
+    name: 'ICICI',
+    shortName: 'ICICI',
+    question: 'Benefits of choosing ICICI Education Loan through MBBS.net?',
+    benefits: [
+      'Repayment tenure ranges from 10 to 14 years',
+      'Up to ₹3 crore without collateral for students',
+      'No margin requirement for loans to students',
+      'Easy and hassle-free digital process, with no branch visits required',
+      'Tailored educational loan products',
     ],
-    description:
-      'Leading education-focused NBFC delivering end-to-end funding with generous unsecured limits and fast digital sanctions.',
+    ctaText: 'Talk to an our expert',
   },
   {
-    id: 'axis-bank',
-    name: 'Axis Bank Education Loan',
-    shortName: 'Axis Bank',
-    category: 'private',
-    categoryLabel: 'Private Sector Bank',
-    logoText: 'Axis',
-    badge: 'Quick Disbursement',
-    maxAmount: 'Up to ₹75 Lakhs (Unsecured) / ₹1 Crore+ (Secured)',
-    interestRate: 'From 10.50% p.a.',
-    collateralReq: 'Non-collateral available for select lists',
-    processingTime: '4 - 7 Working Days',
-    tenure: 'Up to 15 Years',
-    features: [
-      'Prime institution list with unsecured loans up to ₹75 Lakhs',
-      'Doorstep document collection and verification',
-      'Multi-currency foreign exchange solutions integrated',
-      'Comprehensive coverage of tuition and hostel fees',
-      'Section 80E tax deduction certificate provided',
-    ],
-    description:
-      'Premier private bank offering fast sanctions, high unsecured limits, and comprehensive multi-currency student forex.',
-  },
-  {
-    id: 'icici-bank',
-    name: 'ICICI Bank Education Loans',
-    shortName: 'ICICI Bank',
-    category: 'private',
-    categoryLabel: 'Private Sector Bank',
-    logoText: 'ICICI',
-    badge: 'Instant Sanction',
-    maxAmount: 'Up to ₹1 Crore+ (Secured) / ₹50 Lakhs (Unsecured)',
-    interestRate: 'From 9.85% p.a.',
-    collateralReq: 'Zero collateral for select institutions',
-    processingTime: '3 - 5 Working Days',
-    tenure: 'Up to 12 Years',
-    features: [
-      'Instant digital provisional sanction for visa filings',
-      'Preferential foreign exchange rates and student forex card',
-      'Covers living costs, exam fees, and travel expenses',
-      'No collateral needed for top-tier international universities',
-      'End-to-end digital tracking via mobile banking',
-    ],
-    description:
-      'Seamless digital application process with prompt pre-visa sanction letters and competitive interest brackets.',
-  },
-  {
-    id: 'auxilo',
-    name: 'Auxilo Finserve',
+    id: 'auxilo_card',
+    name: 'Auxilo',
     shortName: 'Auxilo',
-    category: 'nbfc',
-    categoryLabel: 'Specialized Education NBFC',
-    logoText: 'Auxilo',
-    badge: '100% Financing',
-    maxAmount: 'Up to 100% Total Cost (No Upper Cap)',
-    interestRate: 'From 10.50% p.a.',
-    collateralReq: 'Collateral & Non-Collateral Tailored',
-    processingTime: '3 - 5 Working Days',
-    tenure: 'Up to 12 Years',
-    features: [
-      '100% cost of study financing including all living costs',
-      'Customized solutions for medical, clinical, and PG programs',
-      'Pre-admission loan sanctions before university confirmation',
-      'Doorstep executive assistance throughout the application',
-      'Multiple co-borrower options accepted',
+    question: 'Benefits of choosing Auxilo through MBBS.net?',
+    benefits: [
+      'Various repayment options to fit your financial situation',
+      'Up to 100% financing available without collateral',
+      'Benefit from competitive interest rates starting at 11.5%',
+      'Fast loan processing and disbursal to ensure timely access',
+      'Provides additional perks such as pre-visa disbursement',
     ],
-    description:
-      'Custom-tailored student loans built for high-demand professional healthcare and master’s programs worldwide.',
+    ctaText: 'Talk to an our expert',
   },
   {
-    id: 'idfc-first',
-    name: 'IDFC FIRST Bank',
-    shortName: 'IDFC FIRST',
-    category: 'private',
-    categoryLabel: 'Private Sector Bank',
-    logoText: 'IDFC',
-    badge: '100% Digital',
-    maxAmount: 'Up to ₹75 Lakhs (Unsecured)',
-    interestRate: 'From 10.25% p.a.',
-    collateralReq: 'Zero Collateral Required',
-    processingTime: '3 - 4 Working Days',
-    tenure: 'Up to 10 Years',
-    features: [
-      'Zero physical paperwork with 100% digital journey',
-      'High unsecured limit up to ₹75 Lakhs with no property',
-      'No prepayment charges after initial lock-in',
-      'Transparent interest calculation and flexible EMI dates',
-      'Pre-visa sanction letters delivered digitally',
+    id: 'idfc_card',
+    name: 'IDFC First',
+    shortName: 'IDFC',
+    question: 'Benefits of choosing IDFC Education Loan through MBBS.net?',
+    benefits: [
+      'Repayment tenure ranges from 10 to 14 years',
+      'Up to 75 lakhs without collateral for category-based institutions',
+      'Offers up to 100% of the Education Cost with collateral',
+      'Easy and hassle-free digital process, with no branch visits required',
+      'Provides education loans across most parts of India',
     ],
-    description:
-      'Modern digital private banking experience with zero collateral demands for accredited study destinations.',
+    ctaText: 'Talk to an our expert',
   },
   {
-    id: 'incred',
-    name: 'InCred Financial Services',
-    shortName: 'InCred',
-    category: 'nbfc',
-    categoryLabel: 'Education NBFC',
-    logoText: 'InCred',
-    badge: 'Flexible Terms',
-    maxAmount: 'Up to ₹80 Lakhs (Non-Collateral)',
-    interestRate: 'From 10.75% p.a.',
-    collateralReq: 'Zero Collateral for Prime Universities',
-    processingTime: '3 - 5 Working Days',
-    tenure: 'Up to 12 Years',
-    features: [
-      'Flexible evaluation based on student potential and academics',
-      'Non-collateral loans up to ₹80 Lakhs',
-      'Wider co-applicant acceptance (parents, siblings, relatives)',
-      'Pre-visa loan sanction confirmation for embassy interviews',
-      'Direct disbursement to university international accounts',
+    id: 'incred_card',
+    name: 'INCRED',
+    shortName: 'INCRED',
+    question: 'Benefits of choosing INCRED Education Loan through MBBS.net?',
+    benefits: [
+      'No Upper-Limit in the Loan Amount',
+      'Best Interest Rates in the Market',
+      'Minimal documentation for Collateral Loans',
+      'Loan Processing on Priority basis',
+      'Customized Loan Packages and Services',
     ],
-    description:
-      'Agile NBFC providing accessible non-collateral funding with flexible co-applicant acceptance criteria.',
+    ctaText: 'Talk to an our expert',
   },
   {
-    id: 'prodigy',
-    name: 'Prodigy Finance',
+    id: 'mpower_card',
+    name: 'MPower',
+    shortName: 'MPower',
+    question: 'Benefits of choosing MPower Education Loan through MBBS.net?',
+    benefits: [
+      'Low interest-rate Loans with High Limit',
+      '6-month post graduation grace period',
+      'Completely Online and Hassle-free Process',
+      'All your expenses covered under one roof',
+      'No CIBIL Score criteria',
+    ],
+    ctaText: 'Talk to an our expert',
+  },
+  {
+    id: 'prodigy_card',
+    name: 'Prodigy',
     shortName: 'Prodigy',
-    category: 'international',
-    categoryLabel: 'International Borderless Lender',
-    logoText: 'Prodigy',
-    badge: 'No Co-signer Needed',
-    maxAmount: 'Up to 100% Cost of Attendance ($USD / €EUR / £GBP)',
-    interestRate: 'Competitive Global Floating APR',
-    collateralReq: 'Zero Collateral, Zero Indian Co-signer',
-    processingTime: '5 - 8 Working Days',
-    tenure: 'Up to 20 Years',
-    features: [
-      'No collateral, no property mortgage, no Indian co-signer',
-      'Loan assessed entirely on your future earning capability',
-      'Direct remittance in USD, EUR, or GBP to university',
-      'Long repayment tenure up to 20 years for low monthly EMIs',
-      'Repay after you graduate and start your global career',
+    question: 'Benefits of choosing Prodigy Education Loan through MBBS.net?',
+    benefits: [
+      'Cheapest Interest Rate',
+      'No Penalty for Early Payment',
+      'Covers Entire Study Expenses',
+      'No Marginal Cost',
+      'Acceptance Document not needed for Collateral free Loans',
     ],
-    description:
-      'International fintech funding global medical and postgrad students without requiring parental property or co-signers.',
+    ctaText: 'Talk to an our expert',
   },
   {
-    id: 'mpower',
-    name: 'MPOWER Financing',
-    shortName: 'MPOWER',
-    category: 'international',
-    categoryLabel: 'International Borderless Lender',
-    logoText: 'MPOWER',
-    badge: 'Fixed Rate USD',
-    maxAmount: 'Up to $100,000 USD (Approx. ₹84 Lakhs)',
-    interestRate: 'Fixed International APR',
-    collateralReq: 'Zero Collateral, Zero Co-signer',
-    processingTime: '4 - 7 Working Days',
-    tenure: 'Up to 10 Years',
-    features: [
-      'No Indian co-signer or collateral required',
-      'Fixed interest rates so your payment never increases',
-      'Official visa support letter issued for embassy filings',
-      'Builds US credit history from your very first payment',
-      'Direct tuition payout to partner universities in US & Canada',
+    id: 'sbi_card',
+    name: 'SBI',
+    shortName: 'SBI',
+    question: 'Benefits of choosing SBI Education Loan through MBBS.net?',
+    benefits: [
+      'Repayment period ranges from 10 to 15 years',
+      'Offers up to ₹1.5 crore with collateral for students',
+      'Loans are disbursed within 30 working days',
+      'SBI offers pre-admission sanction letters based on the student’s profile',
+      'Loan sanction before i20/CAS/Visa',
     ],
-    description:
-      'Fixed-rate US Dollar education loans enabling students to study abroad entirely independent of parental collateral.',
+    ctaText: 'Talk to an our expert',
   },
   {
-    id: 'tata-capital',
-    name: 'Tata Capital Financial Services',
+    id: 'tata_card',
+    name: 'Tata Capital',
     shortName: 'Tata Capital',
-    category: 'nbfc',
-    categoryLabel: 'Education NBFC',
-    logoText: 'Tata',
-    badge: 'Trusted Heritage',
-    maxAmount: 'Up to ₹75 Lakhs (Unsecured) / ₹1.5 Cr (Secured)',
-    interestRate: 'From 10.50% p.a.',
-    collateralReq: 'Flexible Collateral & Non-Collateral',
-    processingTime: '4 - 6 Working Days',
-    tenure: 'Up to 12 Years',
-    features: [
-      'Backed by the trusted Tata heritage of integrity',
-      'Transparent documentation and fee structure',
-      'Doorstep guidance by dedicated relationship managers',
-      'Pre-visa sanction with quick turnaround',
-      'Flexible moratorium options during academic years',
+    question: 'Benefits of choosing Tata Capital Through MBBS.net?',
+    benefits: [
+      'Cover the rising costs of quality education',
+      'Flexible, customized financing options are available',
+      'Access specialized overseas study loan schemes',
+      'Enjoy tax benefits on interest payments',
+      'Benefit from Post-Study Moratorium Period',
     ],
-    description:
-      'Reliable institutional education finance with customer-centric terms, doorstep support, and fair interest margins.',
+    ctaText: 'Talk to an our expert',
+  },
+  {
+    id: 'yes_card',
+    name: 'Yes Bank',
+    shortName: 'Yes Bank',
+    question: 'Benefits of choosing Yes Bank through MBBS.net?',
+    benefits: [
+      'No Collateral Required for Loan Approval',
+      'Flexible Repayment Options',
+      '1-Minute In-Principle Loan Approval',
+      'Quick Loan Disbursal for Immediate Needs',
+      'Competitive interest rates',
+    ],
+    ctaText: 'Talk to an our expert',
   },
 ];
 
-export const LOAN_COMPARISON_ITEMS: LoanComparisonItem[] = [
+export const GOSTUDY_CONSULTANTS: GoStudyConsultant[] = [
   {
-    feature: 'Service & Advisory Fee',
-    mbbsNet: '100% FREE (Zero service charges or processing fees)',
-    directBank: 'Third-party brokers charge ₹10,000 - ₹30,000 upfront',
-    isHighlight: true,
+    name: 'Ajith',
+    image: '/assets/education-loan/consultants/ajith.png',
+    p1: 'With 7 years of innovative expertise, Ajith is a trusted educational loan specialist offering expert financial support.',
+    p2: 'His commitment to finding the best financial solutions makes him an invaluable resource.',
+    tag1: 'Loan Specialist',
+    tag2: 'Strategist',
   },
   {
-    feature: 'Bank Options Compared',
-    mbbsNet: '14+ Public, Private, NBFC & Global Lenders compared simultaneously',
-    directBank: 'You must apply to 1 bank at a time with separate branch visits',
-    isHighlight: true,
+    name: 'Bharath',
+    image: '/assets/education-loan/consultants/bharath.png',
+    p1: 'With 4 years of experience, Bharath specialises in securing essential approvals for educational loans.',
+    p2: 'He provides tailored guidance to align your profile with your financial needs.',
+    tag1: 'Approval Expert',
+    tag2: 'Focused',
   },
   {
-    feature: 'Average Sanction Time',
-    mbbsNet: '3 to 7 Working Days (Fast-tracked priority channel)',
-    directBank: '3 to 6 Weeks with frequent delays and paperwork rejections',
-    isHighlight: true,
+    name: 'Kamalanathan M',
+    image: '/assets/education-loan/consultants/kamal.png',
+    p1: 'With over 20 years of experience, Kamalanathan expertly guides students through securing educational loans.',
+    p2: 'His unwavering dedication ensures top-notch support throughout the entire process.',
+    tag1: 'Industry Pro',
+    tag2: 'Experienced',
   },
   {
-    feature: 'Non-Collateral Unsecured Loans',
-    mbbsNet: 'Up to ₹75 Lakhs - ₹80 Lakhs without property mortgage',
-    directBank: 'Rigid property collateral demanded for amounts over ₹7.5 Lakhs',
+    name: 'Karthik SP',
+    image: '/assets/education-loan/consultants/karthick.png',
+    p1: 'With four years of student-focused experience, Karthick efficiently addresses and resolves educational loan queries.',
+    p2: 'His expertise ensures you receive tailored solutions for securing your financial aid.',
+    tag1: 'Loan guide',
+    tag2: 'Problem Solver',
   },
   {
-    feature: 'Application Journey',
-    mbbsNet: '100% Paperless & Doorstep Document Pickup assistance',
-    directBank: 'Multiple in-person branch visits, physical submissions & legal vetting',
-  },
-  {
-    feature: 'Pre-Visa Loan Sanction',
-    mbbsNet: 'Guaranteed pre-visa sanction letters accepted by embassies',
-    directBank: 'Often demands visa approval before sanctioning loan funds',
-  },
-  {
-    feature: 'Expenses Covered',
-    mbbsNet: '100% Tuition + Living Expenses + Flights + Laptop + Health Insurance',
-    directBank: 'Often restricts disbursement to university tuition fees only',
-  },
-  {
-    feature: 'Tax Benefits & Advisory',
-    mbbsNet: 'Complete guidance on Section 80E unlimited interest deduction',
-    directBank: 'No dedicated advisory on tax rebates or optimal repayment structure',
-  },
-  {
-    feature: 'Dedicated Loan Specialist',
-    mbbsNet: 'Personal dedicated loan manager assigned via WhatsApp & Call',
-    directBank: 'Unassigned call center queue with long wait times',
-    isHighlight: true,
+    name: 'Naveen Santhosh',
+    image: '/assets/education-loan/consultants/santhosh.png',
+    p1: 'With years of expertise in managing student loans, Naveen provides exceptional support with confidence and positivity.',
+    p2: 'His remarkable assurance helps students navigate the loan process smoothly and successfully.',
+    tag1: 'Expert handling',
+    tag2: 'Reliable',
   },
 ];
 
-export const LOAN_PROCESS_STEPS: LoanStep[] = [
+export const GOSTUDY_STORIES: GoStudyStory[] = [
   {
-    stepNumber: '01',
-    title: 'Profile Assessment & Lender Matching',
-    subtitle: '10-minute digital evaluation',
-    description:
-      'Submit your academic profile, university admission letter, and co-applicant details. Our loan specialist analyzes your profile and matches you with top 3 lenders offering the lowest interest rates.',
-    icon: 'user-check',
-    timeline: 'Day 1',
+    id: 'student_1',
+    name: 'Mathews Jomy',
+    academics: 'MSc in PM - ESLSCA Business School',
+    quote:
+      "I had an exceptional experience with MBBS.net, which played a pivotal role in helping me achieve my dream of pursuing a master's degree in Paris, France. The process was smooth and well-organized, thanks to their expert guidance at every step. A special mention goes to Riya, whose unwavering support and personalized assistance made the entire journey stress-free. She was always available to answer my questions, help with the paperwork, and offer invaluable advice. Thanks to Riya and the dedicated team at MBBS.net, I am now studying in one of the most beautiful cities in the world.",
+    image: '/assets/education-loan/mathews-jomy.jpg',
   },
   {
-    stepNumber: '02',
-    title: 'Document Collection & Digital Verification',
-    subtitle: 'Zero branch visits needed',
-    description:
-      'Upload your academic transcripts, KYC, ITR, and financial proofs digitally. We arrange free doorstep pickup for physical verification and perform instant pre-checks to prevent bank rejections.',
-    icon: 'file-text',
-    timeline: 'Day 2 - 3',
+    id: 'student_2',
+    name: 'Chandraleka Viswanaath Santhamani',
+    academics: 'MEngSc in Chemical Engineering - UCD',
+    quote:
+      "I want to express my heartfelt thanks to my counselor, Thiru, for his outstanding support throughout my application process. His guidance and expertise played a crucial role in helping me secure an offer from University College Dublin (UCD) in Ireland. I am also thrilled to share that I received a €10,000 scholarship, which would not have been possible without Thiru's diligent efforts. A special thanks to Nagendran, who assisted me with the visa process. His thorough knowledge and prompt help ensured that I received my visa approval smoothly and without any hassle. I am incredibly grateful to both Thiru and Nagendran for their invaluable assistance.",
+    image: '/assets/education-loan/chandraleka-viswanaath-santhamani.jpg',
   },
   {
-    stepNumber: '03',
-    title: 'Fast-Track Sanction Letter',
-    subtitle: 'Official embassy-approved letter',
-    description:
-      'Our priority desk expedites bank credit committee approval to secure your official Pre-Visa Loan Sanction letter within 3 to 7 working days, fulfilling strict visa financial proof criteria.',
-    icon: 'award',
-    timeline: 'Day 4 - 6',
+    id: 'student_3',
+    name: 'Abhishek Pawar',
+    academics: 'MSc Data Analytics - National College of Ireland',
+    quote:
+      'I had an outstanding experience with MBBS.net and Mateen. They took care of everything, from preparing for English proficiency exams to selecting courses and finding excellent accommodation. As a working professional, I was struggling to find time for the visa and admission process, but MBBS.net and Mateen handled everything with expertise, making the entire process incredibly smooth for me. Mateen supported me at every stage of this journey. I truly believe they are the best in the market, and I would give them a 10 out of 10 for their service and support.',
+    image: '/assets/education-loan/abhishek-pawar.jpg',
   },
   {
-    stepNumber: '04',
-    title: 'Disbursement & University Remittance',
-    subtitle: 'Direct international wire transfer',
-    description:
-      'Upon visa approval, the loan funds are disbursed directly to your overseas university in their local currency (EUR/USD/GBP) at best institutional forex rates, with living funds credited to your student account.',
-    icon: 'send',
-    timeline: 'Day 7 & Pre-Travel',
+    id: 'student_4',
+    name: 'Anand Mathew',
+    academics: 'MSc in International Management - UOG',
+    quote:
+      'I recently applied for an overseas student visa through MBBS.net, and I must say the entire process was exceptionally smooth. I want to extend my heartfelt thanks to Riya from the Chennai branch, who handled my visa application with utmost professionalism. Riya provided a clear picture of the entire process and guided me every step of the way. Her expertise and assistance were invaluable, and I am incredibly grateful for her support. I also want to thank Vineetha for her help. Riya truly stands out as an excellent counselor, and I’m thankful for her guidance throughout this journey.',
+    image: '/assets/education-loan/anand-mathew.jpg',
+  },
+  {
+    id: 'student_5',
+    name: 'Kevin Jones',
+    academics: 'MSc in Project Management - ESLSCA Business School',
+    quote:
+      'I want to express my heartfelt gratitude to Riya ma’am and the entire team at MBBS.net for their exceptional assistance in securing my visa for Masters in Project Management in France. Riya’s dedication, attention to detail, and prompt communication made the entire process seamless and stress-free. Her professionalism and willingness to go the extra mile were truly commendable, and I could not have done it without her support. I highly recommend MBBS.net to anyone in need of visa assistance or study abroad loan services.',
+    image: '/assets/education-loan/kevin_jones.jpg',
+  },
+  {
+    id: 'student_6',
+    name: 'Kusuma Kotteti',
+    academics: 'MSc Software Engineering - ESIGELEC',
+    quote:
+      'I had the best experience with RIYA and Sundhari for my application process through this consultancy, and I must say their guidance was invaluable. Both are incredibly knowledgeable and provided exceptional support every step of the way. Riya handled my visa process seamlessly, ensuring a smooth and successful application. Thanks to their expertise and dedication, I am now on my way to pursuing my master’s in France. I highly recommend this consultancy and the entire team for their outstanding service!',
+    image: '/assets/education-loan/kusuma-kotteti.jpg',
+  },
+  {
+    id: 'student_7',
+    name: 'Monica Mani Subramanian',
+    academics: 'MSc in Business Analytics - DBS',
+    quote:
+      'Ramya is my consultant in MBBS.net. She is a super helper! I am happy to say that I got the best consultant. She made everything so easy for me. From day one she has been giving excellent guidance for applying to the college, loan process and other essential documents. She always came up with the best solutions when I was stuck on any kind of issue. Whenever I had questions, she was always there to help, no matter what time it was. She is one of the main reasons that I am here today because of her kindness and support.',
+    image: '/assets/education-loan/monica-mani-subramanian.jpg',
+  },
+  {
+    id: 'student_8',
+    name: 'Siddharth Ratheesh',
+    academics: 'MSc in Computer Science - EPITA',
+    quote:
+      'I had an outstanding experience with MBBS.net while planning my master’s in Ireland. Sundari was incredibly efficient, quickly providing me with a tailored list of courses and guiding me seamlessly through the application process. After receiving an offer, Mr. Vigneshwar N expertly handled the visa process, offering clear guidance on documentation and cover letters. Their prompt responses and attention to detail made the entire journey smooth and stress-free. I’m deeply grateful for their support.',
+    image: '/assets/education-loan/siddharth-ratheesh.jpg',
+  },
+  {
+    id: 'student_9',
+    name: 'Niveditha Vudhayagiri',
+    academics: 'MSc in Financial Data Science - UCD',
+    quote:
+      'It was very helpful from consulting about courses in France up until obtaining the visa. Highly recommend MBBS.net to all who are aspiring for abroad studies. Especially my consultant Riya who has been with me in every step of the process. Her expertise in overseas education loans made our application journey effortless and quick.',
+    image: '/assets/education-loan/niveditha-vudhayagiri.jpg',
   },
 ];
 
-export const LOAN_ADVISORS: LoanAdvisor[] = [
+export const GOSTUDY_FAQS: GoStudyFaq[] = [
   {
-    name: 'Ajay Suresh',
-    title: 'Chief Financial & Admissions Strategist',
-    experience: '8+ Years Exp',
-    avatar: '/images/counselors/advisor-ajay-ai.jpg',
-    languages: 'English, Tamil, Hindi',
-    specialty: 'PSU Govt Loans & Large Sanctions',
-    rating: '4.98',
-    reviewsCount: 342,
-    phone: '+917810028959',
-    whatsappMessage: 'Hi Ajay, I need expert guidance for my overseas education loan.',
-  },
-  {
-    name: 'Sanjay M',
-    title: 'Senior Education Loan Specialist',
-    experience: '7+ Years Exp',
-    avatar: '/images/counselors/advisor-sanjay-ai.jpg',
-    languages: 'English, Tamil, Malayalam',
-    specialty: 'Non-Collateral & Fast Visa Sanctions',
-    rating: '4.95',
-    reviewsCount: 289,
-    phone: '+917810028959',
-    whatsappMessage: 'Hi Sanjay, I want to check my eligibility for a non-collateral loan.',
-  },
-  {
-    name: 'Dr. Swethaa',
-    title: 'Medical Education Financial Advisor',
-    experience: '6+ Years Exp',
-    avatar: '/images/counselors/advisor-swethaa-ai.jpg',
-    languages: 'English, Tamil, Telugu',
-    specialty: 'MBBS Overseas Loans & Section 80E',
-    rating: '4.97',
-    reviewsCount: 318,
-    phone: '+917810028959',
-    whatsappMessage: 'Hi Dr. Swethaa, I need advice on MBBS education loans and living expenses.',
-  },
-];
-
-export const STUDENT_SUCCESS_STORIES: StudentSuccessStory[] = [
-  {
-    id: 'mathews-jomy',
-    studentName: 'Mathews Jomy',
-    program: 'MSc in Project Management',
-    university: 'ESLSCA Business School',
-    country: 'France',
-    flag: '🇫🇷',
-    sanctionedAmount: '₹32,50,000',
-    lendingBank: 'Avanse Financial Services',
-    quote:
-      'Getting a non-collateral loan seemed impossible with traditional banks. The MBBS.net loan team matched me with Avanse and got my pre-visa sanction in 4 days without any hassle. Zero service fee charged!',
-    avatarText: 'MJ',
-    avatarBg: '#092B2A',
-    rating: 5,
-  },
-  {
-    id: 'chandraleka-s',
-    studentName: 'Chandraleka Viswanaath',
-    program: 'MEngSc in Chemical Engineering',
-    university: 'University College Dublin (UCD)',
-    country: 'Ireland',
-    flag: '🇮🇪',
-    sanctionedAmount: '₹42,00,000',
-    lendingBank: 'HDFC Credila',
-    quote:
-      'The advisors at MBBS.net handled my entire paperwork, comparison, and bank liaison. Credila sanctioned the complete tuition plus living expenses. Truly transparent and deeply professional guidance.',
-    avatarText: 'CV',
-    avatarBg: '#006a44',
-    rating: 5,
-  },
-  {
-    id: 'abhishek-pawar',
-    studentName: 'Abhishek Pawar',
-    program: 'MBBS Medical Studies',
-    university: 'Charles University, First Faculty',
-    country: 'Czech Republic',
-    flag: '🇨🇿',
-    sanctionedAmount: '₹58,00,000',
-    lendingBank: 'State Bank of India (SBI)',
-    quote:
-      'SBI Baroda Scholar and Ed-Vantage schemes offer the lowest interest rate. MBBS.net fast-tracked my SBI medical education loan in just 9 days with full living expense disbursement!',
-    avatarText: 'AP',
-    avatarBg: '#1e3a8a',
-    rating: 5,
-  },
-  {
-    id: 'kevin-jones',
-    studentName: 'Kevin Jones',
-    program: 'MBBS Overseas Medicine',
-    university: 'St. George’s University School of Medicine',
-    country: 'Caribbean',
-    flag: '🏝️',
-    sanctionedAmount: '₹75,00,000',
-    lendingBank: 'ICICI Bank',
-    quote:
-      'Medical programs in the Caribbean have specific semester billing schedules. ICICI Bank structured my disbursements seamlessly with MBBS.net overseeing every milestone.',
-    avatarText: 'KJ',
-    avatarBg: '#065f46',
-    rating: 5,
-  },
-  {
-    id: 'kusuma-kotteti',
-    studentName: 'Kusuma Kotteti',
-    program: 'MSc Software Engineering',
-    university: 'ESIGELEC',
-    country: 'France',
-    flag: '🇫🇷',
-    sanctionedAmount: '₹28,00,000',
-    lendingBank: 'Bank of Baroda',
-    quote:
-      'The loan comparison tool showed me that Bank of Baroda had an unbeatable rate for female students. My advisor walked me through every step until visa approval!',
-    avatarText: 'KK',
-    avatarBg: '#831843',
-    rating: 5,
-  },
-  {
-    id: 'monica-mani',
-    studentName: 'Monica Mani Subramanian',
-    program: 'MSc in Business Analytics',
-    university: 'Dublin Business School',
-    country: 'Ireland',
-    flag: '🇮🇪',
-    sanctionedAmount: '₹36,00,000',
-    lendingBank: 'IDFC FIRST Bank',
-    quote:
-      'Completely paperless process! IDFC First approved my non-collateral loan digitally in 3 days. MBBS.net made my overseas study journey smooth and stress-free.',
-    avatarText: 'MM',
-    avatarBg: '#134e4a',
-    rating: 5,
-  },
-];
-
-export const EDUCATION_LOAN_FAQS: LoanFaq[] = [
-  {
-    category: 'rates',
     question: 'What interest rates are applicable for educational loans?',
     answer:
-      'Overseas education loan interest rates typically range from 8.85% to 12.50% per annum depending on whether you choose a Public Sector Bank (PSU), Private Bank, or specialized NBFC. Public sector banks like SBI and Bank of Baroda offer the lowest rates (starting at 8.85% - 9.15% with a 0.50% concession for girl students), while private lenders and NBFCs (such as HDFC Credila, Avanse, and Axis Bank) start around 9.50% - 10.50% with faster turnaround and higher non-collateral thresholds.',
+      'Interest rates vary depending on the lender, loan type, and financial profile. We will help you understand the rates available and find the most favourable terms.',
   },
   {
-    category: 'eligibility',
-    question: 'Can I get an education loan without collateral or property mortgage?',
-    answer:
-      'Yes, absolutely! Through our partner NBFCs and private banks (including Avanse, HDFC Credila, Axis Bank, and IDFC First), students can secure non-collateral (unsecured) education loans up to ₹75 Lakhs - ₹80 Lakhs. Additionally, international lenders like Prodigy Finance and MPOWER Financing provide up to 100% cost of attendance in USD/EUR without any Indian collateral or co-signer. Eligibility depends on your academic record, chosen university ranking, course employability, and co-applicant income.',
-  },
-  {
-    category: 'eligibility',
     question: 'How long does it take to get an educational loan approved?',
     answer:
-      'Through MBBS.net’s direct partner channels, NBFCs and private banks can issue a provisional pre-visa sanction letter within 3 to 5 working days. Public sector banks (SBI, Bank of Baroda) generally take 7 to 10 working days. If you have an urgent visa interview deadline, our expedited desk ensures priority processing.',
+      'The approval time varies based on the lender and the completeness of your application. Typically, it takes a few weeks. We will keep you informed throughout the process to ensure timely approval.',
   },
   {
-    category: 'eligibility',
-    question: 'What are the basic eligibility criteria for an overseas education loan?',
+    question: 'What are the eligibility criteria for an educational loan?',
     answer:
-      'To be eligible, the student must be an Indian citizen with a confirmed admission or conditional offer letter from a recognized overseas university or medical college. You also need an eligible co-applicant (parent, sibling, spouse, or legal guardian) who has a steady source of income (salaried or self-employed) and a healthy CIBIL score (typically 685+). For international non-cosigner loans, eligibility is based on your university and future earning potential.',
+      'Eligibility typically depends on factors such as the course of study, the chosen institution, academic record, and financial need. Specific criteria may vary, so we’ll help you out with it.',
   },
   {
-    category: 'documents',
     question: 'What documents are required to apply for an educational loan?',
     answer:
-      'Key documents include: (1) Student academic records (10th, 12th marksheets, Degree certificates), (2) Standardized test scores (NEET, IELTS, TOEFL, GRE if applicable), (3) University Admission / Offer letter with fee breakdown, (4) KYC documents for student and co-applicant (PAN card, Aadhaar card, Passport copy), (5) Co-applicant income proofs (Last 3 months salary slips, 2 years Form 16 / ITR, 6 months bank statements), and (6) Property documents only if applying for a secured collateral loan.',
+      'Commonly required documents include proof of admission, academic records, identification proof, income statements, and details of the co-signer. We will provide a detailed checklist.',
   },
   {
-    category: 'repayment',
-    question: 'What expenses are covered under the educational loan?',
+    question: 'What is the loan repayment process and tenure?',
     answer:
-      'Overseas education loans cover 100% of your academic and living expenses: university tuition fees, hostel and accommodation charges, travel/flight tickets, laptop and study equipment, books and library fees, student health insurance, and examination/lab expenses. Certain lenders also cover visa fees and pre-departure expenses.',
+      'Loan repayment terms vary depending on the lender and loan type. Typically, repayments start after a grace period following course completion.',
   },
-  {
-    category: 'repayment',
-    question: 'What is a moratorium period and how does repayment work?',
-    answer:
-      'A moratorium period (repayment holiday) is the time during which you are not required to pay the full monthly EMI. It covers your entire course duration plus 6 months to 1 year after graduation (or 6 months after securing employment, whichever is earlier). During the moratorium, you may choose to pay simple interest, partial interest, or zero interest depending on the bank. Full EMI repayment starts only after the moratorium ends, with tenures stretching up to 15 years.',
-  },
-  {
-    category: 'repayment',
-    question: 'Can I get tax benefits on my education loan repayment under Section 80E?',
-    answer:
-      'Yes! Under Section 80E of the Indian Income Tax Act, the co-applicant or student can claim a 100% tax deduction on the entire interest paid towards the education loan. There is NO upper limit on the deduction amount, and the benefit can be claimed for up to 8 consecutive financial years starting from the year repayment begins. This significantly reduces the effective interest rate of your loan by 20% to 30% depending on your tax bracket.',
-  },
+];
+
+export const MEDIA_LOGOS = [
+  { name: 'Times Now', src: '/assets/education-loan/media/times-now-black.png' },
+  { name: 'CNBC', src: '/assets/education-loan/media/cnbc-black.png' },
+  { name: 'Economic Times', src: '/assets/education-loan/media/economic-times-black.png' },
+  { name: 'Outlook', src: '/assets/education-loan/media/outlook-black.png' },
+  { name: 'Republic', src: '/assets/education-loan/media/republic-black.png' },
+  { name: 'The Hindu', src: '/assets/education-loan/media/the-hindu-black.png' },
+];
+
+export const UNIVERSITY_LOGOS_ROW1 = [
+  '3is.webp',
+  'Aivancity.webp',
+  'American-College-Dublin.webp',
+  'Athlone-Institute-of-Technology.webp',
+  'Atlantic-Technological-University.webp',
+  'audencia.webp',
+  'BHMS-Switzerland.webp',
+];
+
+export const UNIVERSITY_LOGOS_ROW2 = [
+  'Brescia-University-College.webp',
+  'Burgundy-School-of-Business.webp',
+  'CCT-College-Dublin.webp',
+  'CY-Tech.webp',
+  'Coventry-University.webp',
+  'DBS.webp',
+  'DCU.webp',
+];
+
+export const UNIVERSITY_LOGOS_ROW3 = [
+  'Dorset-College.webp',
+  'Dundalk-Institute-of-Technology.webp',
+  'EAE.webp',
+  'EDC.webp',
+  'EM-Normandie.webp',
+  'epita.webp',
+  'galway.webp',
+];
+
+export const UNIVERSITY_LOGOS_ROW4 = [
+  'griffith.webp',
+  'Heriot-Watt-University.webp',
+  'Lancaster-University.webp',
+  'limerick.webp',
+  'maynooth.webp',
+  'UCC.webp',
+  'UCd.webp',
 ];

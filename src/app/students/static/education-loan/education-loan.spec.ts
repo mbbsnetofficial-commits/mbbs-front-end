@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { By } from '@angular/platform-browser';
 import { EducationLoan } from './education-loan';
-import { BANKING_PARTNERS, EDUCATION_LOAN_FAQS } from './education-loan.data';
+import { GOSTUDY_BANK_CARDS, GOSTUDY_FAQS, GOSTUDY_STORIES } from './education-loan.data';
 
 describe('EducationLoan Component', () => {
   let component: EducationLoan;
@@ -23,130 +23,163 @@ describe('EducationLoan Component', () => {
     expect(component).toBeTruthy();
   });
 
-  describe('Hero Section', () => {
-    it('should render the hero title and key value proposition', () => {
-      const heroTitle = fixture.debugElement.query(By.css('.hero-title'));
+  describe('Hero Section (.loan-banner)', () => {
+    it('should render the exact GoStudy hero title and loan tag', () => {
+      const heroTag = fixture.debugElement.query(By.css('.loan-tittle'));
+      expect(heroTag).toBeTruthy();
+      expect(heroTag.nativeElement.textContent.trim()).toBe('EDUCATIONAL LOAN');
+
+      const heroTitle = fixture.debugElement.query(By.css('.article-heading-one'));
       expect(heroTitle).toBeTruthy();
       expect(heroTitle.nativeElement.textContent).toContain('Finance won’t hold back your dreams anymore!');
-
-      const heroBadge = fixture.debugElement.query(By.css('.hero-badge'));
-      expect(heroBadge.nativeElement.textContent).toContain('100% Free Guidance');
     });
 
-    it('should render trust metrics pills', () => {
-      const trustPills = fixture.debugElement.queryAll(By.css('.trust-metric-pill'));
-      expect(trustPills.length).toBeGreaterThanOrEqual(4);
-      expect(trustPills[0].nativeElement.textContent).toContain('4.9 / 5');
-      expect(trustPills[1].nativeElement.textContent).toContain('10,000+');
+    it('should render Google reviews badge and floating spheres', () => {
+      const reviewBadge = fixture.debugElement.query(By.css('.testprep-google-review'));
+      expect(reviewBadge).toBeTruthy();
+      expect(reviewBadge.nativeElement.textContent).toContain('4.9/5');
+      expect(reviewBadge.nativeElement.textContent).toContain('Google reviews');
+
+      const spheres = fixture.debugElement.queryAll(By.css('.sphere-img'));
+      expect(spheres.length).toBe(3);
+    });
+
+    it('should trigger modal on "Enquire now" button click', () => {
+      const enquireBtn = fixture.debugElement.query(By.css('.test-prep-enroll-btn'));
+      expect(enquireBtn).toBeTruthy();
+      enquireBtn.nativeElement.click();
+      fixture.detectChanges();
+
+      expect(component.isEnquiryModalOpen()).toBe(true);
     });
   });
 
-  describe('Banking Partners & Filtering', () => {
-    it('should render all 12 banking partners by default', () => {
-      expect(component.allBanks.length).toBe(12);
-      expect(component.filteredBanks().length).toBe(12);
+  describe('Media Partners Ticker', () => {
+    it('should render media logos marquee with Times Now, CNBC, etc.', () => {
+      const mediaTrack = fixture.debugElement.query(By.css('.media-track'));
+      expect(mediaTrack).toBeTruthy();
 
-      const bankCards = fixture.debugElement.queryAll(By.css('.bank-card'));
-      expect(bankCards.length).toBe(12);
-    });
-
-    it('should filter banking partners when category is changed', () => {
-      // Filter by PSU (SBI & Bank of Baroda)
-      component.setCategory('psu');
-      fixture.detectChanges();
-
-      expect(component.filteredBanks().length).toBe(2);
-      expect(component.filteredBanks().every((b) => b.category === 'psu')).toBe(true);
-
-      const psuCards = fixture.debugElement.queryAll(By.css('.bank-card'));
-      expect(psuCards.length).toBe(2);
-
-      // Filter by NBFC (Credila, Avanse, Auxilo, InCred, Tata Capital)
-      component.setCategory('nbfc');
-      fixture.detectChanges();
-      expect(component.filteredBanks().length).toBe(5);
-
-      // Filter by International / No Co-signer (Prodigy, MPOWER)
-      component.setCategory('international');
-      fixture.detectChanges();
-      expect(component.filteredBanks().length).toBe(2);
-
-      // Reset to all
-      component.setCategory('all');
-      fixture.detectChanges();
-      expect(component.filteredBanks().length).toBe(12);
+      const mediaLogos = fixture.debugElement.queryAll(By.css('.media-logo'));
+      expect(mediaLogos.length).toBeGreaterThanOrEqual(component.mediaLogos.length);
     });
   });
 
-  describe('EMI & Amortization Calculator', () => {
-    it('should calculate monthly EMI and totals correctly for default values', () => {
-      // Default: P=30,00,000, rate=10.25%, tenure=10 yrs (120 months)
-      expect(component.loanAmount()).toBe(3000000);
-      expect(component.interestRate()).toBe(10.25);
-      expect(component.tenureYears()).toBe(10);
+  describe('Bank Highlights Cards & Bottom Pill Carousel', () => {
+    it('should initialize with Avanse as default selected bank', () => {
+      expect(component.selectedBankId()).toBe('avanse_card');
+      expect(component.activeBank().name).toBe('Avanse');
 
-      const emi = component.monthlyEmi();
-      expect(emi).toBeGreaterThan(0);
-      // For 30L at 10.25% for 10 years, EMI is approximately ₹40,049
-      expect(emi).toBeCloseTo(40049, -2);
-
-      const totalInterest = component.totalInterest();
-      expect(totalInterest).toBeGreaterThan(0);
-      expect(component.totalPayable()).toBe(component.loanAmount() + totalInterest);
-
-      const emiDisplay = fixture.debugElement.query(By.css('.emi-value'));
-      expect(emiDisplay).toBeTruthy();
-      expect(emiDisplay.nativeElement.textContent.trim()).toBe(component.formatCurrency(emi).replace('₹', '').trim());
+      const activeCard = fixture.debugElement.query(By.css('.country-card:not(.hide)'));
+      expect(activeCard).toBeTruthy();
+      expect(activeCard.nativeElement.textContent).toContain('Avanse');
     });
 
-    it('should dynamically update EMI when loan parameters change', () => {
-      // Change to 50 Lakhs at 8.85% for 15 years (180 months)
-      component.loanAmount.set(5000000);
-      component.interestRate.set(8.85);
-      component.tenureYears.set(15);
+    it('should switch selected bank when a bank pill is clicked', () => {
+      component.selectBank('hdfc_card');
       fixture.detectChanges();
 
-      const emi = component.monthlyEmi();
-      // For 50L at 8.85% for 15 years, EMI is approximately ₹50,296
-      expect(emi).toBeCloseTo(50296, -2);
-      expect(component.principalPercent() + component.interestPercent()).toBe(100);
+      expect(component.selectedBankId()).toBe('hdfc_card');
+      expect(component.activeBank().name).toBe('Credila');
+
+      const activeCard = fixture.debugElement.query(By.css('.country-card:not(.hide)'));
+      expect(activeCard).toBeTruthy();
+      expect(activeCard.nativeElement.textContent).toContain('Credila');
+    });
+
+    it('should support slidePrev and slideNext on carousel without throwing', () => {
+      expect(() => {
+        component.slideNext();
+        component.slidePrev();
+      }).not.toThrow();
     });
   });
 
-  describe('Comparison Table & 4-Step Process', () => {
-    it('should render the comparison table with all key parameters', () => {
-      const rows = fixture.debugElement.queryAll(By.css('.comparison-table tbody tr'));
-      expect(rows.length).toBe(component.comparisonItems.length);
-      expect(rows[0].nativeElement.textContent).toContain('100% FREE');
+  describe('Why MBBS.net Comparison Section', () => {
+    it('should default active side to left (MBBS.net)', () => {
+      expect(component.activeComparisonSide()).toBe('left');
+
+      const leftContainer = fixture.debugElement.query(By.css('#comparison_left'));
+      expect(leftContainer.nativeElement.classList).toContain('active');
     });
 
-    it('should render 4 steps of the loan process', () => {
-      const stepCards = fixture.debugElement.queryAll(By.css('.step-card'));
-      expect(stepCards.length).toBe(4);
-      expect(stepCards[0].nativeElement.textContent).toContain('Profile Assessment');
+    it('should toggle active side to right (Others) when requested', () => {
+      component.setComparisonSide('right');
+      fixture.detectChanges();
+
+      expect(component.activeComparisonSide()).toBe('right');
+      const rightContainer = fixture.debugElement.query(By.css('#comparison_right'));
+      expect(rightContainer.nativeElement.classList).toContain('active');
+    });
+
+    it('should render 8 comparison points on both sides', () => {
+      const truePoints = fixture.debugElement.queryAll(By.css('.gostudy-comparison-true li'));
+      expect(truePoints.length).toBe(8);
+
+      const otherPoints = fixture.debugElement.queryAll(By.css('.gostudy-comparison-other li'));
+      expect(otherPoints.length).toBe(8);
     });
   });
 
-  describe('Advisors & Testimonials', () => {
-    it('should render 3 dedicated loan specialists with WhatsApp contact options', () => {
-      const advisorCards = fixture.debugElement.queryAll(By.css('.advisor-card'));
-      expect(advisorCards.length).toBe(3);
+  describe('Video Section', () => {
+    it('should render "How it works?" video heading and play button', () => {
+      const videoHeading = fixture.debugElement.query(By.css('.steps-video-h3'));
+      expect(videoHeading).toBeTruthy();
+      expect(videoHeading.nativeElement.textContent).toContain('How it works?');
 
-      const waBtns = fixture.debugElement.queryAll(By.css('.whatsapp-advisor-btn'));
-      expect(waBtns.length).toBe(3);
-      expect(waBtns[0].nativeElement.getAttribute('href')).toContain('wa.me');
+      const playBtn = fixture.debugElement.query(By.css('#play-button'));
+      expect(playBtn).toBeTruthy();
     });
 
-    it('should render student success stories with sanctioned amounts', () => {
-      const storyCards = fixture.debugElement.queryAll(By.css('.story-card'));
-      expect(storyCards.length).toBe(6);
-      expect(storyCards[0].nativeElement.textContent).toContain('₹32,50,000');
+    it('should toggle video playback state on toggleVideo()', () => {
+      expect(component.isVideoPlaying()).toBe(false);
+      component.toggleVideo();
+      expect(component.isVideoPlaying()).toBe(true);
+      component.toggleVideo();
+      expect(component.isVideoPlaying()).toBe(false);
+    });
+  });
+
+  describe('University Partners & Consultants', () => {
+    it('should render 4 rows of university partners marquee', () => {
+      const scrollers = fixture.debugElement.queryAll(By.css('.icons-scroller'));
+      expect(scrollers.length).toBe(4);
+    });
+
+    it('should render 5 consultants with "Chat with me" buttons', () => {
+      const cards = fixture.debugElement.queryAll(By.css('.gs-consultants-cards-child'));
+      expect(cards.length).toBe(5);
+
+      const firstCardName = fixture.debugElement.query(By.css('.gs-consultant-name-info'));
+      expect(firstCardName.nativeElement.textContent).toBe('Ajith');
+    });
+  });
+
+  describe('Success Stories Section', () => {
+    it('should initialize with Mathews Jomy (student_1)', () => {
+      expect(component.selectedStoryId()).toBe('student_1');
+      expect(component.activeStory().name).toBe('Mathews Jomy');
+
+      const activeBio = fixture.debugElement.query(By.css('.stories-bio.active'));
+      expect(activeBio).toBeTruthy();
+      expect(activeBio.nativeElement.textContent).toContain('Mathews Jomy');
+    });
+
+    it('should switch active story when a student thumbnail is clicked', () => {
+      component.selectStory('student_2');
+      fixture.detectChanges();
+
+      expect(component.selectedStoryId()).toBe('student_2');
+      expect(component.activeStory().name).toBe('Chandraleka Viswanaath Santhamani');
+
+      const activeBio = fixture.debugElement.query(By.css('.stories-bio.active'));
+      expect(activeBio.nativeElement.textContent).toContain('Chandraleka Viswanaath Santhamani');
     });
   });
 
   describe('FAQ Accordion', () => {
-    it('should render all FAQs and toggle open state', () => {
-      expect(component.faqs.length).toBe(EDUCATION_LOAN_FAQS.length);
+    it('should render all 5 GoStudy FAQs and toggle open state', () => {
+      const qandas = fixture.debugElement.queryAll(By.css('.gs-qanda'));
+      expect(qandas.length).toBe(GOSTUDY_FAQS.length);
 
       // Default index 0 is open
       expect(component.openFaqIndex()).toBe(0);
@@ -163,23 +196,19 @@ describe('EducationLoan Component', () => {
     });
   });
 
-  describe('Enquiry Modal & Form Validation', () => {
-    it('should not render modal by default', () => {
+  describe('Enquiry Callback Modal & Form Submission', () => {
+    it('should be closed by default and open when triggered', () => {
       expect(component.isEnquiryModalOpen()).toBe(false);
-      const modal = fixture.debugElement.query(By.css('.loan-modal-backdrop'));
-      expect(modal).toBeFalsy();
-    });
 
-    it('should open modal when openEnquiryModal is called', () => {
       component.openEnquiryModal();
       fixture.detectChanges();
 
       expect(component.isEnquiryModalOpen()).toBe(true);
-      const modal = fixture.debugElement.query(By.css('.loan-modal-backdrop'));
+      const modal = fixture.debugElement.query(By.css('.trigger-popup-container.show-modal'));
       expect(modal).toBeTruthy();
     });
 
-    it('should close modal on close button or Escape key', () => {
+    it('should close modal on Escape key press or close button', () => {
       component.openEnquiryModal();
       fixture.detectChanges();
 
@@ -189,11 +218,11 @@ describe('EducationLoan Component', () => {
       expect(component.isEnquiryModalOpen()).toBe(false);
     });
 
-    it('should validate form and show error for empty name or invalid mobile', () => {
+    it('should validate full name and phone number on submit', () => {
       component.openEnquiryModal();
       fixture.detectChanges();
 
-      const fakeEvent = new SubmitEvent('submit');
+      const fakeEvent = new Event('submit');
       component.studentName.set('');
       component.mobileNumber.set('');
       component.submitEnquiry(fakeEvent);
@@ -202,31 +231,20 @@ describe('EducationLoan Component', () => {
       expect(component.enquirySubmitted()).toBe(false);
       expect(component.enquiryError()).toBe('Please enter your full name');
 
-      component.studentName.set('Rahul Sharma');
-      component.mobileNumber.set('123'); // short
+      component.studentName.set('Ajay Suresh');
+      component.mobileNumber.set('12345'); // invalid length
       component.submitEnquiry(fakeEvent);
       fixture.detectChanges();
 
       expect(component.enquirySubmitted()).toBe(false);
       expect(component.enquiryError()).toBe('Please enter a valid 10-digit mobile number');
-    });
 
-    it('should show confirmation screen on valid submission', () => {
-      component.openEnquiryModal();
-      fixture.detectChanges();
-
-      const fakeEvent = new SubmitEvent('submit');
-      component.studentName.set('Rahul Sharma');
       component.mobileNumber.set('9876543210');
       component.submitEnquiry(fakeEvent);
       fixture.detectChanges();
 
       expect(component.enquirySubmitted()).toBe(true);
       expect(component.enquiryError()).toBe('');
-
-      const successTitle = fixture.debugElement.query(By.css('.success-title'));
-      expect(successTitle).toBeTruthy();
-      expect(successTitle.nativeElement.textContent).toContain('Application Submitted Successfully!');
     });
   });
 });
