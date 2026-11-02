@@ -62,10 +62,11 @@
 
 html {
   min-width: 320px;
-  background: var(--canvas);
+  background: #08090a;
   scroll-behavior: smooth;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  overscroll-behavior-y: none;
 
   &::-webkit-scrollbar {
     display: none;
@@ -79,7 +80,7 @@ body {
   min-height: 100vh;
   margin: 0;
   color: var(--ink);
-  background: var(--canvas);
+  background: #08090a;
   font-family: var(--font-sans);
   font-size: var(--type-body);
   line-height: 1.5;
@@ -87,12 +88,22 @@ body {
   text-rendering: optimizeLegibility;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  overscroll-behavior-y: none;
 
   &::-webkit-scrollbar {
     display: none;
     width: 0;
     height: 0;
   }
+}
+
+app-root {
+  display: block;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
 }
 
 button,
