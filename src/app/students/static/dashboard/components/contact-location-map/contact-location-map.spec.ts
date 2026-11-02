@@ -73,4 +73,30 @@ describe('ContactLocationMap', () => {
     expect(iframeEl.nativeElement.getAttribute('src')).toContain('maps.google.com/maps');
     expect(iframeEl.nativeElement.getAttribute('src')).toContain('Madras+Engineering+College');
   });
+
+  it('should render phone number +91 78100 28959 in the contact channels bar with tel: link', () => {
+    const phonePill = fixture.debugElement.query(By.css('.channel-chip.phone-chip'));
+    expect(phonePill).toBeTruthy();
+    expect(phonePill.nativeElement.textContent).toContain('+91 78100 28959');
+    expect(phonePill.nativeElement.getAttribute('href')).toBe('tel:+917810028959');
+  });
+
+  it('should render WhatsApp channel chip linking to +91 78100 28959', () => {
+    const whatsappPill = fixture.debugElement.query(By.css('.channel-chip.whatsapp-chip'));
+    expect(whatsappPill).toBeTruthy();
+    expect(whatsappPill.nativeElement.textContent).toContain('+91 78100 28959');
+    expect(whatsappPill.nativeElement.getAttribute('href')).toContain('wa.me/917810028959');
+  });
+
+  it('should render phone number and direct call button inside the floating place card', () => {
+    const cardPhoneLink = fixture.debugElement.query(By.css('.card-phone-link'));
+    expect(cardPhoneLink).toBeTruthy();
+    expect(cardPhoneLink.nativeElement.textContent?.trim()).toBe('+91 78100 28959');
+    expect(cardPhoneLink.nativeElement.getAttribute('href')).toBe('tel:+917810028959');
+
+    const cardCallBtn = fixture.debugElement.query(By.css('.map-floating-card .btn-call'));
+    expect(cardCallBtn).toBeTruthy();
+    expect(cardCallBtn.nativeElement.getAttribute('href')).toBe('tel:+917810028959');
+  });
 });
+

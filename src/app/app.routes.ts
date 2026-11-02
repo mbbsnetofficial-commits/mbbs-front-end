@@ -37,6 +37,16 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
+    path: 'contact',
+    redirectTo: '/#contact',
+    pathMatch: 'full',
+  },
+  {
+    path: 'contact-us',
+    redirectTo: '/#contact',
+    pathMatch: 'full',
+  },
+  {
     path: 'free-premium-services',
     loadComponent: () =>
       import('./layouts/static-layout/static-layout').then(

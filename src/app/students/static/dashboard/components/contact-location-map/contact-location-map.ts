@@ -15,6 +15,12 @@ export class ContactLocationMap {
   readonly locationAddress =
     'Tambaram Road, Vellarai (Chennai Metropolitan Area), Tamil Nadu - 602105, India';
 
+  readonly phoneNumber = '+91 78100 28959';
+  readonly phoneRaw = '+917810028959';
+  readonly whatsappUrl =
+    'https://wa.me/917810028959?text=Hi%20MBBS.net,%20I%20would%20like%20to%20connect%20with%20an%20admissions%20advisor';
+  readonly emailAddress = 'support@mbbs.net';
+
   readonly placeName = 'Madras Engineering College';
   readonly placeAddress =
     'Tambaram Road, Vellarai (Chennai Metropolitan Area Sriperumbudur Taluk, Vellarai, Tamil Nadu 602105';
