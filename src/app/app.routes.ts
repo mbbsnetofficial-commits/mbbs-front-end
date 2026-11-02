@@ -56,11 +56,11 @@ export const routes: Routes = [
       {
         path: '',
         pathMatch: 'full',
-        title: 'Education Loan Assistance | MBBS.NET',
+        title: 'Education Loan for Overseas Studies | MBBS.NET',
         loadComponent: () =>
-          import(
-            './students/static/free-premium-services/free-premium-services'
-          ).then((m) => m.FreePremiumServices),
+          import('./students/static/education-loan/education-loan').then(
+            (m) => m.EducationLoan
+          ),
       },
     ],
   },

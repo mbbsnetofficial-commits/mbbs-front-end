@@ -1,0 +1,957 @@
+<div class="education-loan-page">
+  <!-- 1. HERO SECTION -->
+  <section class="loan-hero-section" aria-label="Education Loan Overview">
+    <div class="hero-container">
+      <!-- Breadcrumb -->
+      <nav class="hero-breadcrumb" aria-label="Breadcrumb">
+        <a routerLink="/" class="breadcrumb-link">Home</a>
+        <span class="breadcrumb-separator" aria-hidden="true">/</span>
+        <span class="breadcrumb-current">Education Loan</span>
+      </nav>
+
+      <div class="hero-content-grid">
+        <!-- Hero Left Column: Core Pitch -->
+        <div class="hero-text-col">
+          <div class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span class="badge-text">100% Free Guidance • 14+ Banking Partners • Zero Service Fees</span>
+          </div>
+
+          <h1 class="hero-title">
+            Finance won’t hold back your dreams anymore!
+          </h1>
+
+          <p class="hero-subhead">
+            Secure overseas education loans with the lowest interest rates starting from <strong>8.85% p.a.</strong>, non-collateral options up to <strong>₹80 Lakhs</strong>, and pre-visa sanction letters delivered in just <strong>3 to 7 working days</strong>.
+          </p>
+
+          <!-- Trust Proof Metrics Strip -->
+          <div class="hero-trust-metrics">
+            <div class="trust-metric-pill">
+              <span class="metric-star" aria-hidden="true">★</span>
+              <span class="metric-val">4.9 / 5</span>
+              <span class="metric-lbl">Google Rating (12k+ reviews)</span>
+            </div>
+            <div class="trust-metric-pill">
+              <span class="metric-val">10,000+</span>
+              <span class="metric-lbl">Students Funded</span>
+            </div>
+            <div class="trust-metric-pill">
+              <span class="metric-val">Up to ₹1.5 Cr</span>
+              <span class="metric-lbl">Collateral & Non-Collateral</span>
+            </div>
+            <div class="trust-metric-pill">
+              <span class="metric-val">100% Cost</span>
+              <span class="metric-lbl">Tuition + Living + Travel</span>
+            </div>
+          </div>
+
+          <!-- Hero Action CTAs -->
+          <div class="hero-cta-group">
+            <button
+              type="button"
+              class="primary-btn hero-primary-btn"
+              (click)="openEnquiryModal()"
+            >
+              <span>Check Loan Eligibility</span>
+              <app-icon name="arrow-right" [size]="16" />
+            </button>
+
+            <button
+              type="button"
+              class="secondary-btn hero-secondary-btn"
+              (click)="scrollToSection('calculator')"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                <line x1="8" y1="6" x2="16" y2="6"></line>
+                <line x1="16" y1="14" x2="16" y2="18"></line>
+                <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"></path>
+              </svg>
+              <span>Calculate Monthly EMI</span>
+            </button>
+
+            <button
+              type="button"
+              class="ghost-link hero-banks-link"
+              (click)="scrollToSection('banks')"
+            >
+              <span>Compare 14+ Banks</span>
+              <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Right Column: Fast-Track Eligibility Estimator Card -->
+        <div class="hero-card-col">
+          <div class="hero-estimator-card">
+            <div class="estimator-header">
+              <div class="card-icon-wrap" aria-hidden="true">
+                <app-icon name="graduation-cap" [size]="22" />
+              </div>
+              <div class="header-text-wrap">
+                <h2 class="estimator-title">Quick Loan Rate Finder</h2>
+                <p class="estimator-subtitle">Match with the top 3 lowest-interest lenders</p>
+              </div>
+            </div>
+
+            <form class="estimator-form" (submit)="submitEnquiry($event)">
+              <div class="form-row">
+                <label for="hero-destination" class="form-label">Study Destination</label>
+                <div class="select-wrap">
+                  <select
+                    id="hero-destination"
+                    class="form-select"
+                    [value]="targetCountry()"
+                    (change)="targetCountry.set($any($event.target).value)"
+                  >
+                    @for (country of targetCountries; track country) {
+                      <option [value]="country">{{ country }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label for="hero-amount" class="form-label">Expected Loan Amount</label>
+                <div class="select-wrap">
+                  <select
+                    id="hero-amount"
+                    class="form-select"
+                    [value]="loanAmountRequested()"
+                    (change)="loanAmountRequested.set($any($event.target).value)"
+                  >
+                    @for (range of loanAmountRanges; track range) {
+                      <option [value]="range">{{ range }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label class="form-label">Do you have property/FD for collateral?</label>
+                <div class="radio-toggle-group">
+                  <button
+                    type="button"
+                    class="toggle-btn"
+                    [class.active]="collateralAvailable() === 'no'"
+                    (click)="collateralAvailable.set('no')"
+                  >
+                    No (Unsecured)
+                  </button>
+                  <button
+                    type="button"
+                    class="toggle-btn"
+                    [class.active]="collateralAvailable() === 'yes'"
+                    (click)="collateralAvailable.set('yes')"
+                  >
+                    Yes (Secured)
+                  </button>
+                  <button
+                    type="button"
+                    class="toggle-btn"
+                    [class.active]="collateralAvailable() === 'undecided'"
+                    (click)="collateralAvailable.set('undecided')"
+                  >
+                    Not Sure
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label for="hero-mobile" class="form-label">Mobile Number</label>
+                <div class="input-with-prefix">
+                  <span class="prefix-box">+91</span>
+                  <input
+                    type="tel"
+                    id="hero-mobile"
+                    class="form-input"
+                    placeholder="Enter 10-digit number"
+                    maxlength="10"
+                    [value]="mobileNumber()"
+                    (input)="mobileNumber.set($any($event.target).value)"
+                  />
+                </div>
+              </div>
+
+              <button type="submit" class="estimator-submit-btn">
+                <span>Find My Lowest Rates</span>
+                <app-icon name="arrow-right" [size]="16" />
+              </button>
+
+              <p class="form-disclaimer">
+                🔒 We respect your privacy. No spam. 100% Free consultation.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PARTNER BANKS TICKER STRIP -->
+  <section class="banks-ticker-section" aria-label="Banking Partners Ticker">
+    <div class="ticker-inner">
+      <span class="ticker-label">Official Lending Partners:</span>
+      <div class="ticker-pills-row">
+        <span class="bank-pill">State Bank of India</span>
+        <span class="bank-pill">HDFC Credila</span>
+        <span class="bank-pill">Bank of Baroda</span>
+        <span class="bank-pill">Avanse</span>
+        <span class="bank-pill">ICICI Bank</span>
+        <span class="bank-pill">Axis Bank</span>
+        <span class="bank-pill">Auxilo</span>
+        <span class="bank-pill">IDFC FIRST Bank</span>
+        <span class="bank-pill">InCred</span>
+        <span class="bank-pill">Prodigy Finance</span>
+        <span class="bank-pill">MPOWER</span>
+        <span class="bank-pill">Tata Capital</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. BANKING PARTNERS SHOWCASE SECTION -->
+  <section class="banking-partners-section" id="banks" aria-label="Compare Banking Partners">
+    <div class="section-container">
+      <div class="section-header-block">
+        <span class="section-sub-badge">All Major Financial Institutions</span>
+        <h2 class="section-title">Compare Top Overseas Education Loan Partners</h2>
+        <p class="section-subtitle">
+          Evaluate interest rates, non-collateral loan limits, and tenure options across government public sector banks, top private banks, and specialized NBFCs.
+        </p>
+
+        <!-- Category Filter Tabs -->
+        <div class="category-filter-bar" role="tablist" aria-label="Filter Banks by Type">
+          <button
+            type="button"
+            class="filter-tab-btn"
+            role="tab"
+            [class.active]="activeCategory() === 'all'"
+            [attr.aria-selected]="activeCategory() === 'all'"
+            (click)="setCategory('all')"
+          >
+            All Partners ({{ allBanks.length }})
+          </button>
+          <button
+            type="button"
+            class="filter-tab-btn"
+            role="tab"
+            [class.active]="activeCategory() === 'psu'"
+            [attr.aria-selected]="activeCategory() === 'psu'"
+            (click)="setCategory('psu')"
+          >
+            Govt. PSU Banks
+          </button>
+          <button
+            type="button"
+            class="filter-tab-btn"
+            role="tab"
+            [class.active]="activeCategory() === 'private'"
+            [attr.aria-selected]="activeCategory() === 'private'"
+            (click)="setCategory('private')"
+          >
+            Private Banks
+          </button>
+          <button
+            type="button"
+            class="filter-tab-btn"
+            role="tab"
+            [class.active]="activeCategory() === 'nbfc'"
+            [attr.aria-selected]="activeCategory() === 'nbfc'"
+            (click)="setCategory('nbfc')"
+          >
+            Education NBFCs
+          </button>
+          <button
+            type="button"
+            class="filter-tab-btn"
+            role="tab"
+            [class.active]="activeCategory() === 'international'"
+            [attr.aria-selected]="activeCategory() === 'international'"
+            (click)="setCategory('international')"
+          >
+            No Co-Signer / Global
+          </button>
+        </div>
+      </div>
+
+      <!-- Bank Cards Grid -->
+      <div class="banks-grid">
+        @for (bank of filteredBanks(); track bank.id) {
+          <div class="bank-card" [id]="'bank-' + bank.id">
+            <div class="bank-card-top-row">
+              <div class="bank-logo-wrap">
+                <span class="bank-logo-glyph">{{ bank.logoText }}</span>
+              </div>
+              @if (bank.badge) {
+                <span class="bank-highlight-badge">{{ bank.badge }}</span>
+              }
+            </div>
+
+            <div class="bank-title-wrap">
+              <h3 class="bank-name">{{ bank.name }}</h3>
+              <span class="bank-category-tag">{{ bank.categoryLabel }}</span>
+            </div>
+
+            <!-- Key Metrics Grid -->
+            <div class="bank-metrics-grid">
+              <div class="metric-item">
+                <span class="metric-title">Interest Rate</span>
+                <span class="metric-value accent-rate">{{ bank.interestRate }}</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-title">Max Loan Amount</span>
+                <span class="metric-value">{{ bank.maxAmount }}</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-title">Collateral</span>
+                <span class="metric-value">{{ bank.collateralReq }}</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-title">Sanction Time</span>
+                <span class="metric-value">{{ bank.processingTime }}</span>
+              </div>
+            </div>
+
+            <p class="bank-card-desc">{{ bank.description }}</p>
+
+            <!-- Features Checklist -->
+            <ul class="bank-features-list" role="list">
+              @for (feat of bank.features; track feat) {
+                <li class="bank-feature-item">
+                  <span class="check-icon" aria-hidden="true">✓</span>
+                  <span>{{ feat }}</span>
+                </li>
+              }
+            </ul>
+
+            <!-- Card Bottom Action -->
+            <div class="bank-card-footer">
+              <button
+                type="button"
+                class="apply-bank-btn"
+                (click)="openEnquiryModal(bank)"
+              >
+                <span>Apply via MBBS.net</span>
+                <app-icon name="arrow-right" [size]="14" />
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE LOAN EMI & AMORTIZATION CALCULATOR -->
+  <section class="calculator-section" id="calculator" aria-label="Education Loan EMI Calculator">
+    <div class="section-container">
+      <div class="section-header-block">
+        <span class="section-sub-badge">Financial Planning Tool</span>
+        <h2 class="section-title">Education Loan EMI & Repayment Calculator</h2>
+        <p class="section-subtitle">
+          Estimate your monthly EMI, total interest liability, and overall repayment timeline with real-time calculations.
+        </p>
+      </div>
+
+      <div class="calculator-card-layout">
+        <!-- Sliders Controls Column -->
+        <div class="calc-sliders-col">
+          <!-- 1. Loan Amount Slider -->
+          <div class="calc-control-group">
+            <div class="control-header">
+              <label for="loan-amount-slider" class="control-label">Loan Amount Needed</label>
+              <span class="control-value-badge">{{ formatCurrency(loanAmount()) }}</span>
+            </div>
+            <input
+              type="range"
+              id="loan-amount-slider"
+              class="calc-slider"
+              min="500000"
+              max="15000000"
+              step="100000"
+              [value]="loanAmount()"
+              (input)="onAmountChange($event)"
+            />
+            <div class="slider-bounds">
+              <span>₹5 Lakhs</span>
+              <span>₹75 Lakhs</span>
+              <span>₹1.50 Crore</span>
+            </div>
+            <!-- Quick Chips -->
+            <div class="quick-preset-chips">
+              <button type="button" class="preset-chip" (click)="loanAmount.set(2000000)">₹20 Lakhs</button>
+              <button type="button" class="preset-chip" (click)="loanAmount.set(3500000)">₹35 Lakhs</button>
+              <button type="button" class="preset-chip" (click)="loanAmount.set(5000000)">₹50 Lakhs</button>
+              <button type="button" class="preset-chip" (click)="loanAmount.set(7500000)">₹75 Lakhs</button>
+              <button type="button" class="preset-chip" (click)="loanAmount.set(10000000)">₹1 Crore</button>
+            </div>
+          </div>
+
+          <!-- 2. Interest Rate Slider -->
+          <div class="calc-control-group">
+            <div class="control-header">
+              <label for="interest-rate-slider" class="control-label">Interest Rate (% p.a.)</label>
+              <span class="control-value-badge accent">{{ interestRate() }}%</span>
+            </div>
+            <input
+              type="range"
+              id="interest-rate-slider"
+              class="calc-slider"
+              min="8.5"
+              max="15.0"
+              step="0.05"
+              [value]="interestRate()"
+              (input)="onRateChange($event)"
+            />
+            <div class="slider-bounds">
+              <span>8.5% (Govt. PSU)</span>
+              <span>11.5% (Average)</span>
+              <span>15.0% (Unsecured)</span>
+            </div>
+            <!-- Quick Chips -->
+            <div class="quick-preset-chips">
+              <button type="button" class="preset-chip" (click)="interestRate.set(8.85)">8.85% (SBI)</button>
+              <button type="button" class="preset-chip" (click)="interestRate.set(9.15)">9.15% (BOB)</button>
+              <button type="button" class="preset-chip" (click)="interestRate.set(9.85)">9.85% (ICICI)</button>
+              <button type="button" class="preset-chip" (click)="interestRate.set(10.25)">10.25% (Avanse)</button>
+            </div>
+          </div>
+
+          <!-- 3. Tenure Slider -->
+          <div class="calc-control-group">
+            <div class="control-header">
+              <label for="tenure-slider" class="control-label">Repayment Tenure</label>
+              <span class="control-value-badge">{{ tenureYears() }} Years ({{ tenureYears() * 12 }} Months)</span>
+            </div>
+            <input
+              type="range"
+              id="tenure-slider"
+              class="calc-slider"
+              min="1"
+              max="15"
+              step="1"
+              [value]="tenureYears()"
+              (input)="onTenureChange($event)"
+            />
+            <div class="slider-bounds">
+              <span>1 Year</span>
+              <span>7 Years</span>
+              <span>15 Years</span>
+            </div>
+            <!-- Quick Chips -->
+            <div class="quick-preset-chips">
+              <button type="button" class="preset-chip" (click)="tenureYears.set(5)">5 Years</button>
+              <button type="button" class="preset-chip" (click)="tenureYears.set(7)">7 Years</button>
+              <button type="button" class="preset-chip" (click)="tenureYears.set(10)">10 Years</button>
+              <button type="button" class="preset-chip" (click)="tenureYears.set(15)">15 Years</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculated Output Column -->
+        <div class="calc-results-col">
+          <div class="results-card">
+            <div class="result-emi-block">
+              <span class="emi-label">Monthly EMI Payable</span>
+              <div class="emi-amount-wrap">
+                <span class="emi-currency">₹</span>
+                <span class="emi-value">{{ formatCurrency(monthlyEmi()).replace('₹', '') }}</span>
+                <span class="emi-period">/ month</span>
+              </div>
+              <p class="emi-note">
+                *Repayment typically commences 6 to 12 months after graduation (moratorium period).
+              </p>
+            </div>
+
+            <!-- Visual Breakdown Bar -->
+            <div class="amortization-bar-wrap">
+              <div class="amortization-bar">
+                <div class="bar-principal" [style.width.%]="principalPercent()"></div>
+                <div class="bar-interest" [style.width.%]="interestPercent()"></div>
+              </div>
+              <div class="amortization-legend">
+                <span class="legend-item">
+                  <span class="legend-dot dot-principal" aria-hidden="true"></span>
+                  <span>Principal ({{ principalPercent() }}%)</span>
+                </span>
+                <span class="legend-item">
+                  <span class="legend-dot dot-interest" aria-hidden="true"></span>
+                  <span>Interest ({{ interestPercent() }}%)</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Financial Summary Rows -->
+            <div class="summary-breakdown-list">
+              <div class="summary-row">
+                <span class="row-label">Principal Amount</span>
+                <span class="row-value">{{ formatCurrency(loanAmount()) }}</span>
+              </div>
+              <div class="summary-row">
+                <span class="row-label">Total Interest Payable</span>
+                <span class="row-value accent-interest">{{ formatCurrency(totalInterest()) }}</span>
+              </div>
+              <div class="summary-row total-row">
+                <span class="row-label">Total Payment (Principal + Interest)</span>
+                <span class="row-value total-val">{{ formatCurrency(totalPayable()) }}</span>
+              </div>
+            </div>
+
+            <!-- Tax Tip Callout -->
+            <div class="tax-benefit-banner">
+              <span class="tax-icon" aria-hidden="true">💡</span>
+              <div class="tax-text">
+                <strong>Section 80E Tax Deduction:</strong> You can claim 100% deduction on the entire {{ formatCurrency(totalInterest()) }} interest paid with no upper limit for 8 consecutive years!
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="calc-apply-btn"
+              (click)="openEnquiryModal()"
+            >
+              <span>Get Sanction for {{ formatIndianCompact(loanAmount()) }}</span>
+              <app-icon name="arrow-right" [size]="16" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. WHY CHOOSE MBBS.NET COMPARISON TABLE -->
+  <section class="comparison-section" id="why-us" aria-label="Why Choose MBBS.net">
+    <div class="section-container">
+      <div class="section-header-block">
+        <span class="section-sub-badge">Unmatched Transparency</span>
+        <h2 class="section-title">Why Apply via MBBS.net vs Direct Bank Applications?</h2>
+        <p class="section-subtitle">
+          Applying directly to local branches often results in weeks of administrative delays, rigid property demands, and endless paperwork. See how MBBS.net transforms your financing.
+        </p>
+      </div>
+
+      <div class="comparison-table-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th scope="col" class="th-feature">Key Parameter</th>
+              <th scope="col" class="th-mbbs">
+                <div class="brand-th-wrap">
+                  <span class="brand-name-tag">With MBBS.net</span>
+                  <span class="badge-recommended">Recommended</span>
+                </div>
+              </th>
+              <th scope="col" class="th-direct">Direct Bank Visits</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of comparisonItems; track item.feature) {
+              <tr [class.highlight-row]="item.isHighlight">
+                <td class="td-feature">
+                  <strong>{{ item.feature }}</strong>
+                </td>
+                <td class="td-mbbs">
+                  <div class="mbbs-content-cell">
+                    <span class="check-glyph" aria-hidden="true">✓</span>
+                    <span>{{ item.mbbsNet }}</span>
+                  </div>
+                </td>
+                <td class="td-direct">
+                  <div class="direct-content-cell">
+                    <span class="cross-glyph" aria-hidden="true">✗</span>
+                    <span>{{ item.directBank }}</span>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. HOW IT WORKS 4-STEP PROCESS -->
+  <section class="process-section" id="how-it-works" aria-label="Loan Application Process">
+    <div class="section-container">
+      <div class="section-header-block">
+        <span class="section-sub-badge">Simple 4-Step Journey</span>
+        <h2 class="section-title">How It Works: From Application to University Wire</h2>
+        <p class="section-subtitle">
+          Our streamlined 4-step digital process removes bureaucracy, securing official pre-visa loan sanction letters in days.
+        </p>
+      </div>
+
+      <div class="process-steps-grid">
+        @for (step of processSteps; track step.stepNumber) {
+          <div class="step-card">
+            <div class="step-number-tag">{{ step.stepNumber }}</div>
+            <div class="step-timeline-badge">{{ step.timeline }}</div>
+            <h3 class="step-title">{{ step.title }}</h3>
+            <span class="step-subtitle">{{ step.subtitle }}</span>
+            <p class="step-desc">{{ step.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. DEDICATED LOAN ADVISORS & SPECIALISTS -->
+  <section class="advisors-section" id="advisors" aria-label="Education Loan Advisors">
+    <div class="section-container">
+      <div class="section-header-block">
+        <span class="section-sub-badge">1-on-1 Personalized Advisory</span>
+        <h2 class="section-title">Talk to Our Dedicated Loan Specialists</h2>
+        <p class="section-subtitle">
+          No generic call centers. Get direct WhatsApp and phone access to seasoned financial advisors specializing in overseas medical and postgraduate student funding.
+        </p>
+      </div>
+
+      <div class="advisors-grid">
+        @for (advisor of advisors; track advisor.name) {
+          <div class="advisor-card">
+            <div class="advisor-photo-wrap">
+              <img [src]="advisor.avatar" [alt]="advisor.name" class="advisor-photo" />
+              <span class="verified-badge" title="Verified Specialist">✓</span>
+            </div>
+
+            <div class="advisor-info-wrap">
+              <h3 class="advisor-name">{{ advisor.name }}</h3>
+              <p class="advisor-role">{{ advisor.title }}</p>
+
+              <div class="advisor-meta-pills">
+                <span class="meta-pill exp-pill">{{ advisor.experience }}</span>
+                <span class="meta-pill rating-pill">★ {{ advisor.rating }} ({{ advisor.reviewsCount }} reviews)</span>
+              </div>
+
+              <div class="advisor-details-list">
+                <div class="detail-row">
+                  <span class="detail-lbl">Specialty:</span>
+                  <span class="detail-val">{{ advisor.specialty }}</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-lbl">Languages:</span>
+                  <span class="detail-val">{{ advisor.languages }}</span>
+                </div>
+              </div>
+
+              <!-- Advisor Actions -->
+              <div class="advisor-action-buttons">
+                <a
+                  [href]="'https://wa.me/917810028959?text=' + advisor.whatsappMessage"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="whatsapp-advisor-btn"
+                >
+                  <app-icon name="chat" [size]="16" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+
+                <button
+                  type="button"
+                  class="callback-advisor-btn"
+                  (click)="openEnquiryModal()"
+                >
+                  <span>Request Callback</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. STUDENT SUCCESS STORIES & TESTIMONIALS -->
+  <section class="testimonials-section" id="success-stories" aria-label="Student Success Stories">
+    <div class="section-container">
+      <div class="section-header-block">
+        <span class="section-sub-badge">Proven Student Outcomes</span>
+        <h2 class="section-title">Success Stories: Students Living Their Overseas Dreams</h2>
+        <p class="section-subtitle">
+          Over 10,000 students have funded their MBBS and international degrees with zero financial stress.
+        </p>
+      </div>
+
+      <div class="stories-grid">
+        @for (story of successStories; track story.id) {
+          <div class="story-card">
+            <div class="story-card-top">
+              <div class="student-avatar-wrap" [style.background-color]="story.avatarBg">
+                <span class="avatar-initials">{{ story.avatarText }}</span>
+              </div>
+              <div class="student-meta-block">
+                <h3 class="student-name">{{ story.studentName }}</h3>
+                <span class="student-program">{{ story.program }}</span>
+                <span class="student-uni">{{ story.university }}, {{ story.country }} {{ story.flag }}</span>
+              </div>
+            </div>
+
+            <!-- Sanction Badge -->
+            <div class="sanction-highlight-box">
+              <div class="sanction-col">
+                <span class="sanction-lbl">Sanctioned Amount</span>
+                <span class="sanction-val">{{ story.sanctionedAmount }}</span>
+              </div>
+              <div class="sanction-col">
+                <span class="sanction-lbl">Lending Partner</span>
+                <span class="sanction-bank">{{ story.lendingBank }}</span>
+              </div>
+            </div>
+
+            <!-- Quote Text -->
+            <blockquote class="story-quote">
+              “{{ story.quote }}”
+            </blockquote>
+
+            <div class="story-rating-stars">
+              ★★★★★ <span class="verified-review">Verified Student</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FREQUENTLY ASKED QUESTIONS (ACCORDION) -->
+  <section class="faqs-section" id="faqs" aria-label="Frequently Asked Questions">
+    <div class="section-container">
+      <div class="section-header-block">
+        <span class="section-sub-badge">Clear Answers to Your Doubts</span>
+        <h2 class="section-title">Frequently Asked Questions on Overseas Education Loans</h2>
+        <p class="section-subtitle">
+          Understand everything from non-collateral eligibility to Section 80E tax deductions and moratorium periods.
+        </p>
+      </div>
+
+      <div class="faqs-accordion-wrapper">
+        @for (faq of faqs; track $index) {
+          <div class="faq-accordion-item" [class.is-open]="openFaqIndex() === $index">
+            <button
+              type="button"
+              class="faq-question-btn"
+              [attr.aria-expanded]="openFaqIndex() === $index"
+              (click)="toggleFaq($index)"
+            >
+              <span class="faq-question-text">{{ faq.question }}</span>
+              <span class="faq-toggle-glyph" aria-hidden="true">
+                {{ openFaqIndex() === $index ? '−' : '+' }}
+              </span>
+            </button>
+
+            @if (openFaqIndex() === $index) {
+              <div class="faq-answer-panel" role="region">
+                <p class="faq-answer-text">{{ faq.answer }}</p>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. BOTTOM HIGH-CONVERSION CTA BANNER -->
+  <section class="bottom-cta-section" aria-label="Ready to Apply">
+    <div class="cta-inner-container">
+      <div class="cta-content-wrap">
+        <span class="cta-mini-tag">100% FREE ADVISORY</span>
+        <h2 class="cta-title">Ready to secure your education loan with the lowest rates?</h2>
+        <p class="cta-desc">
+          Compare 14+ banks in minutes. Receive your pre-visa loan sanction letter in 3 to 7 working days with zero service charges.
+        </p>
+
+        <div class="cta-buttons-row">
+          <button
+            type="button"
+            class="cta-primary-btn"
+            (click)="openEnquiryModal()"
+          >
+            <span>Apply for Education Loan</span>
+            <app-icon name="arrow-right" [size]="16" />
+          </button>
+
+          <a
+            href="https://wa.me/917810028959?text=Hi%2C%20I%20would%20like%20to%20get%20free%20guidance%20for%20my%20overseas%20education%20loan."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-whatsapp-btn"
+          >
+            <app-icon name="chat" [size]="16" />
+            <span>Chat with Loan Advisor on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. FAST-TRACK ENQUIRY MODAL -->
+  @if (isEnquiryModalOpen()) {
+    <div
+      class="loan-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-heading"
+      (click)="closeEnquiryModal()"
+    >
+      <div class="loan-modal-card" (click)="$event.stopPropagation()">
+        <button
+          type="button"
+          class="modal-close-btn"
+          aria-label="Close dialog"
+          (click)="closeEnquiryModal()"
+        >
+          ✕
+        </button>
+
+        @if (!enquirySubmitted()) {
+          <div class="modal-header-block">
+            <span class="modal-badge">100% Free Consultation</span>
+            <h2 id="modal-heading" class="modal-title">
+              @if (selectedBankForEnquiry()) {
+                Apply for {{ selectedBankForEnquiry()?.name }}
+              } @else {
+                Fast-Track Education Loan Application
+              }
+            </h2>
+            <p class="modal-subtitle">
+              Fill in your details below. Our senior loan specialist will evaluate your profile and contact you within 2 business hours.
+            </p>
+          </div>
+
+          <form class="modal-form" (submit)="submitEnquiry($event)">
+            @if (enquiryError()) {
+              <div class="form-error-banner" role="alert">
+                {{ enquiryError() }}
+              </div>
+            }
+
+            <div class="form-field-group">
+              <label for="modal-name" class="modal-label">Student Full Name *</label>
+              <input
+                type="text"
+                id="modal-name"
+                class="modal-input"
+                placeholder="e.g. Rahul Sharma"
+                [value]="studentName()"
+                (input)="studentName.set($any($event.target).value)"
+                required
+              />
+            </div>
+
+            <div class="form-field-group">
+              <label for="modal-phone" class="modal-label">10-Digit Mobile Number *</label>
+              <div class="modal-phone-group">
+                <span class="prefix">+91</span>
+                <input
+                  type="tel"
+                  id="modal-phone"
+                  class="modal-input-phone"
+                  placeholder="e.g. 9876543210"
+                  maxlength="10"
+                  [value]="mobileNumber()"
+                  (input)="mobileNumber.set($any($event.target).value)"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-field-group">
+              <label for="modal-email" class="modal-label">Email Address (Optional)</label>
+              <input
+                type="email"
+                id="modal-email"
+                class="modal-input"
+                placeholder="e.g. rahul@example.com"
+                [value]="email()"
+                (input)="email.set($any($event.target).value)"
+              />
+            </div>
+
+            <div class="form-field-group">
+              <label for="modal-dest" class="modal-label">Preferred Study Destination</label>
+              <select
+                id="modal-dest"
+                class="modal-select"
+                [value]="targetCountry()"
+                (change)="targetCountry.set($any($event.target).value)"
+              >
+                @for (c of targetCountries; track c) {
+                  <option [value]="c">{{ c }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="form-field-group">
+              <label for="modal-amt" class="modal-label">Estimated Loan Amount</label>
+              <select
+                id="modal-amt"
+                class="modal-select"
+                [value]="loanAmountRequested()"
+                (change)="loanAmountRequested.set($any($event.target).value)"
+              >
+                @for (r of loanAmountRanges; track r) {
+                  <option [value]="r">{{ r }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="form-field-group">
+              <label class="modal-label">Collateral Available?</label>
+              <div class="modal-toggle-row">
+                <button
+                  type="button"
+                  class="modal-toggle-btn"
+                  [class.active]="collateralAvailable() === 'no'"
+                  (click)="collateralAvailable.set('no')"
+                >
+                  No Collateral (Unsecured)
+                </button>
+                <button
+                  type="button"
+                  class="modal-toggle-btn"
+                  [class.active]="collateralAvailable() === 'yes'"
+                  (click)="collateralAvailable.set('yes')"
+                >
+                  Yes (House/Flat/FD)
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="modal-submit-btn">
+              <span>Submit Application for Free</span>
+              <app-icon name="arrow-right" [size]="16" />
+            </button>
+          </form>
+        } @else {
+          <!-- Confirmation Screen -->
+          <div class="modal-success-screen">
+            <div class="success-icon-badge" aria-hidden="true">✓</div>
+            <h2 class="success-title">Application Submitted Successfully!</h2>
+            <p class="success-desc">
+              Thank you, <strong>{{ studentName() }}</strong>. Our senior education loan specialist is reviewing your profile and will connect with you at <strong>+91 {{ mobileNumber() }}</strong> within 2 hours.
+            </p>
+
+            <div class="success-actions-box">
+              <a
+                href="https://wa.me/917810028959?text=Hi%2C%20I%20just%20submitted%20my%20loan%20application%20on%20MBBS.net%20and%20would%20like%20immediate%20assistance."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="whatsapp-fast-btn"
+              >
+                <app-icon name="chat" [size]="16" />
+                <span>Fast-Track on WhatsApp</span>
+              </a>
+
+              <button
+                type="button"
+                class="done-btn"
+                (click)="closeEnquiryModal()"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

@@ -179,6 +179,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     name: 'Croatia',
     shortName: 'Croatia',
     title: 'CROATIA',
+    titleImg: 'assets/destinations/croatia-title.png',
     flag: '🇭🇷',
     subtitle: 'Benefits of Studying in Croatia',
     benefits: [
@@ -192,12 +193,14 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     btnVariant: 'red',
     themeClass: 'theme-croatia',
     landmarkType: 'croatia',
+    landmarkImg: 'assets/destinations/croatia-landmark.png',
   },
   {
     id: 'cyprus',
     name: 'Cyprus',
     shortName: 'Cyprus',
     title: 'CYPRUS',
+    titleImg: 'assets/destinations/cyprus-title.png',
     flag: '🇨🇾',
     subtitle: 'Benefits of Studying in Cyprus',
     benefits: [
@@ -211,6 +214,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     btnVariant: 'dark',
     themeClass: 'theme-cyprus',
     landmarkType: 'cyprus',
+    landmarkImg: 'assets/destinations/cyprus-landmark.png',
   },
   {
     id: 'czech-republic',

@@ -122,6 +122,8 @@ describe('DestinationsShowcase Component', () => {
       { name: 'Austria', img: 'assets/destinations/austria-landmark.png', titleImg: 'assets/destinations/austria-title.png', theme: 'theme-austria' },
       { name: 'Bulgaria', img: 'assets/destinations/bulgaria-landmark.png', titleImg: 'assets/destinations/bulgaria-title.png', theme: 'theme-bulgaria' },
       { name: 'Caribbean', img: 'assets/destinations/caribbean-landmark.png', titleImg: 'assets/destinations/caribbean-title.png', theme: 'theme-caribbean' },
+      { name: 'Croatia', img: 'assets/destinations/croatia-landmark.png', titleImg: 'assets/destinations/croatia-title.png', theme: 'theme-croatia' },
+      { name: 'Cyprus', img: 'assets/destinations/cyprus-landmark.png', titleImg: 'assets/destinations/cyprus-title.png', theme: 'theme-cyprus' },
     ];
 
     for (const item of countriesWithCutouts) {
