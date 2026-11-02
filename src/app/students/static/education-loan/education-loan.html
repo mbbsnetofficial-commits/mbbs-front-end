@@ -85,128 +85,142 @@
     <!-- Bank Pills Carousel -->
     <div class="country-list-scroll">
       <p class="desc">Choose your best product</p>
-      <img
-        loading="lazy"
-        class="move-backward"
-        id="prev-country"
-        (click)="slidePrev()"
-        src="/assets/education-loan/left-arrow.png"
-        alt="Previous Bank"
-      >
-      <div #slideContainer id="country_slide_container" class="country-slide-container">
-        <!-- Slide 1 -->
-        <ul id="country-slide" class="country-slide">
-          <li
-            class="country-cards"
-            [class.active]="selectedBankId() === 'avanse_card'"
-            (click)="selectBank('avanse_card')"
+      <div class="country-slider-wrapper">
+        <div class="country-glass-tray">
+          <button
+            type="button"
+            class="slide-arrow-btn prev-arrow"
+            id="prev-country"
+            [class.hidden]="!canSlidePrev()"
+            (click)="slidePrev()"
+            aria-label="Previous Banks"
           >
-            <p>Avanse</p>
-          </li>
-          <li
-            class="country-cards"
-            [class.active]="selectedBankId() === 'hdfc_card'"
-            (click)="selectBank('hdfc_card')"
-          >
-            <p>Credila</p>
-          </li>
-          <li
-            class="country-cards"
-            [class.active]="selectedBankId() === 'axis_card'"
-            (click)="selectBank('axis_card')"
-          >
-            <p>Axis</p>
-          </li>
-          <li
-            class="country-cards"
-            [class.active]="selectedBankId() === 'bob_card'"
-            (click)="selectBank('bob_card')"
-          >
-            <p>Bank of Baroda</p>
-          </li>
-          <li
-            class="country-cards"
-            [class.active]="selectedBankId() === 'icici_card'"
-            (click)="selectBank('icici_card')"
-          >
-            <p>ICICI</p>
-          </li>
-        </ul>
+            <svg width="8" height="12" viewBox="0 0 8 12" fill="none">
+              <path d="M6.5 1.5L2 6L6.5 10.5" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
 
-        <!-- Slide 2 -->
-        <ul id="country-slide-one" class="country-slide">
-          <li
-            class="country-cards"
-            [class.active]="selectedBankId() === 'auxilo_card'"
-            (click)="selectBank('auxilo_card')"
-          >
-            <p>Auxilo</p>
-          </li>
-          <li
-            class="country-cards"
-            [class.active]="selectedBankId() === 'idfc_card'"
-            (click)="selectBank('idfc_card')"
-          >
-            <p>IDFC</p>
-          </li>
-          <li
-            class="country-cards"
-            [class.active]="selectedBankId() === 'sbi_card'"
-            (click)="selectBank('sbi_card')"
-          >
-            <p>SBI</p>
-          </li>
-          <li
-            class="country-cards"
-            [class.active]="selectedBankId() === 'incred_card'"
-            (click)="selectBank('incred_card')"
-          >
-            <p>INCRED</p>
-          </li>
-          <li
-            class="country-cards"
-            [class.active]="selectedBankId() === 'mpower_card'"
-            (click)="selectBank('mpower_card')"
-          >
-            <p>MPower</p>
-          </li>
-        </ul>
+          <div #slideContainer id="country_slide_container" class="country-slide-container" (scroll)="onSlideScroll()">
+            <!-- Slide 1 -->
+            <ul id="country-slide" class="country-slide">
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'avanse_card'"
+                (click)="selectBank('avanse_card')"
+              >
+                <p>Avanse</p>
+              </li>
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'hdfc_card'"
+                (click)="selectBank('hdfc_card')"
+              >
+                <p>Credila</p>
+              </li>
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'axis_card'"
+                (click)="selectBank('axis_card')"
+              >
+                <p>Axis</p>
+              </li>
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'bob_card'"
+                (click)="selectBank('bob_card')"
+              >
+                <p>Bank of Baroda</p>
+              </li>
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'icici_card'"
+                (click)="selectBank('icici_card')"
+              >
+                <p>ICICI</p>
+              </li>
+            </ul>
 
-        <!-- Slide 3 -->
-        <ul id="country-slide-two" class="country-slide">
-          <li
-            class="country-cards"
-            [class.active]="selectedBankId() === 'prodigy_card'"
-            (click)="selectBank('prodigy_card')"
+            <!-- Slide 2 -->
+            <ul id="country-slide-one" class="country-slide">
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'auxilo_card'"
+                (click)="selectBank('auxilo_card')"
+              >
+                <p>Auxilo</p>
+              </li>
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'idfc_card'"
+                (click)="selectBank('idfc_card')"
+              >
+                <p>IDFC</p>
+              </li>
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'sbi_card'"
+                (click)="selectBank('sbi_card')"
+              >
+                <p>SBI</p>
+              </li>
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'incred_card'"
+                (click)="selectBank('incred_card')"
+              >
+                <p>INCRED</p>
+              </li>
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'mpower_card'"
+                (click)="selectBank('mpower_card')"
+              >
+                <p>MPower</p>
+              </li>
+            </ul>
+
+            <!-- Slide 3 -->
+            <ul id="country-slide-two" class="country-slide">
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'prodigy_card'"
+                (click)="selectBank('prodigy_card')"
+              >
+                <p>Prodigy</p>
+              </li>
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'tata_card'"
+                (click)="selectBank('tata_card')"
+              >
+                <p>Tata Capital</p>
+              </li>
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'yes_card'"
+                (click)="selectBank('yes_card')"
+              >
+                <p>Yes Bank</p>
+              </li>
+              <li class="country-cards none"></li>
+              <li class="country-cards none"></li>
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            class="slide-arrow-btn next-arrow"
+            id="next-country"
+            [class.hidden]="!canSlideNext()"
+            (click)="slideNext()"
+            aria-label="Next Banks"
           >
-            <p>Prodigy</p>
-          </li>
-          <li
-            class="country-cards"
-            [class.active]="selectedBankId() === 'tata_card'"
-            (click)="selectBank('tata_card')"
-          >
-            <p>Tata Capital</p>
-          </li>
-          <li
-            class="country-cards"
-            [class.active]="selectedBankId() === 'yes_card'"
-            (click)="selectBank('yes_card')"
-          >
-            <p>Yes Bank</p>
-          </li>
-          <li class="country-cards none"></li>
-          <li class="country-cards none"></li>
-        </ul>
+            <svg width="8" height="12" viewBox="0 0 8 12" fill="none">
+              <path d="M1.5 1.5L6 6L1.5 10.5" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
       </div>
-      <img
-        loading="lazy"
-        class="move-forward"
-        id="next-country"
-        (click)="slideNext()"
-        src="/assets/education-loan/left-arrow.png"
-        alt="Next Bank"
-      >
     </div>
   </section>
 

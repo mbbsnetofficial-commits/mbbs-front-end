@@ -86,11 +86,26 @@ describe('EducationLoan Component', () => {
       expect(activeCard.nativeElement.textContent).toContain('Credila');
     });
 
-    it('should support slidePrev and slideNext on carousel without throwing', () => {
-      expect(() => {
-        component.slideNext();
-        component.slidePrev();
-      }).not.toThrow();
+    it('should support slidePrev and slideNext on carousel with pagination tracking', () => {
+      expect(component.slideIndex()).toBe(0);
+      expect(component.canSlidePrev()).toBe(false);
+      expect(component.canSlideNext()).toBe(true);
+
+      component.slideNext();
+      expect(component.slideIndex()).toBe(1);
+      expect(component.canSlidePrev()).toBe(true);
+      expect(component.canSlideNext()).toBe(true);
+
+      component.slideNext();
+      expect(component.slideIndex()).toBe(2);
+      expect(component.canSlidePrev()).toBe(true);
+      expect(component.canSlideNext()).toBe(false);
+
+      component.slidePrev();
+      expect(component.slideIndex()).toBe(1);
+
+      component.slidePrev();
+      expect(component.slideIndex()).toBe(0);
     });
   });
 

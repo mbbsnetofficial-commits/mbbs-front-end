@@ -114,30 +114,49 @@ export class EducationLoan {
   public readonly enquirySubmitted = signal<boolean>(false);
   public readonly enquiryError = signal<string>('');
 
+  // Carousel Slide State (Slide 0: 5 banks, Slide 1: 5 banks, Slide 2: 3 banks)
+  public readonly slideIndex = signal<number>(0);
+  public readonly canSlidePrev = computed<boolean>(() => this.slideIndex() > 0);
+  public readonly canSlideNext = computed<boolean>(() => this.slideIndex() < 2);
+
   // Switch Bank in Country Highlights
   public selectBank(bankId: string): void {
     this.selectedBankId.set(bankId);
   }
 
-  // Slide Bank Pills Carousel
+  // Slide Bank Pills Carousel (Slides 1 full set of 5 pills at a time)
   public slideNext(): void {
+    const nextIdx = Math.min(2, this.slideIndex() + 1);
+    this.slideIndex.set(nextIdx);
     const el = this.slideContainer?.nativeElement;
     if (el) {
-      if (typeof el.scrollBy === 'function') {
-        el.scrollBy({ left: 350, behavior: 'smooth' });
+      if (typeof el.scrollTo === 'function') {
+        el.scrollTo({ left: nextIdx * el.clientWidth, behavior: 'smooth' });
       } else {
-        el.scrollLeft += 350;
+        el.scrollLeft = nextIdx * el.clientWidth;
       }
     }
   }
 
   public slidePrev(): void {
+    const prevIdx = Math.max(0, this.slideIndex() - 1);
+    this.slideIndex.set(prevIdx);
     const el = this.slideContainer?.nativeElement;
     if (el) {
-      if (typeof el.scrollBy === 'function') {
-        el.scrollBy({ left: -350, behavior: 'smooth' });
+      if (typeof el.scrollTo === 'function') {
+        el.scrollTo({ left: prevIdx * el.clientWidth, behavior: 'smooth' });
       } else {
-        el.scrollLeft -= 350;
+        el.scrollLeft = prevIdx * el.clientWidth;
+      }
+    }
+  }
+
+  public onSlideScroll(): void {
+    const el = this.slideContainer?.nativeElement;
+    if (el && el.clientWidth > 0) {
+      const idx = Math.round(el.scrollLeft / el.clientWidth);
+      if (idx !== this.slideIndex() && idx >= 0 && idx <= 2) {
+        this.slideIndex.set(idx);
       }
     }
   }

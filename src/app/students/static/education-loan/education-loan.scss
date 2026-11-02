@@ -305,49 +305,38 @@
     font-size: 19px;
     font-weight: 700;
     line-height: 1.5;
-    color: #e2fe54;
-    margin: 0 0 22px 0;
+    color: #ffffff;
+    margin: 0 0 20px 0;
   }
 
   ul {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 32px 0;
+    list-style: disc;
+    padding-left: 20px;
+    margin: 0 0 28px 0;
     max-width: 560px;
-    color: rgba(255, 255, 255, 0.95);
-    font-size: 15.5px;
+    color: #ffffff;
+    font-size: 15px;
     line-height: 1.85;
 
     li {
-      position: relative;
-      padding-left: 28px;
       margin-bottom: 6px;
-
-      &::before {
-        content: '✓';
-        position: absolute;
-        left: 0;
-        color: #e2fe54;
-        font-weight: 900;
-        font-size: 16px;
-      }
     }
   }
 
   .cta-country-specific {
-    border-radius: 25px;
-    background: #e2fe54;
-    color: #092b2a;
+    border-radius: 24px;
+    background: #9f2033;
+    color: #ffffff;
     padding: 12px 30px;
     font-size: 16px;
     font-weight: 700;
     border: none;
     cursor: pointer;
     transition: all 0.25s ease;
-    box-shadow: 0 4px 14px rgba(226, 254, 84, 0.3);
+    box-shadow: 0 4px 14px rgba(159, 32, 51, 0.4);
 
     &:hover {
-      background: #ffffff;
+      background: #ba233b;
       transform: translateY(-2px);
     }
   }
@@ -358,59 +347,83 @@
   position: absolute;
   bottom: 28px;
   left: 0;
+  right: 0;
+  padding: 0 75px;
+  box-sizing: border-box;
   z-index: 3;
 
   .desc {
     font-size: 19px;
     font-weight: 600;
     color: #ffffff;
-    margin: 0 0 12px 75px;
+    margin: 0 0 14px 4px;
+  }
+}
+
+.country-slider-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.country-glass-tray {
+  position: relative;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 8px 10px;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.slide-arrow-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: all 0.2s ease;
+  padding: 0;
+
+  &:hover {
+    transform: translateY(-50%) scale(1.15);
+    background: #f7f7f7;
   }
 
-  .move-backward {
-    position: absolute;
-    bottom: 34px;
-    left: 22px;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    cursor: pointer;
-    transform: rotate(180deg);
-    filter: invert(1);
-    z-index: 4;
-    transition: transform 0.2s ease;
-
-    &:hover {
-      transform: rotate(180deg) scale(1.15);
-    }
+  &.prev-arrow {
+    left: 18px;
   }
 
-  .move-forward {
-    position: absolute;
-    bottom: 34px;
-    right: 22px;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    cursor: pointer;
-    filter: invert(1);
-    z-index: 4;
-    transition: transform 0.2s ease;
+  &.next-arrow {
+    right: 18px;
+  }
 
-    &:hover {
-      transform: scale(1.15);
-    }
+  &.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 }
 
 .country-slide-container {
   width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  overflow-x: auto;
+  overflow-x: hidden;
   scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
   display: flex;
-  gap: 15px;
   scrollbar-width: none;
 
   &::-webkit-scrollbar {
@@ -419,40 +432,53 @@
 }
 
 .country-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  box-sizing: border-box;
+  scroll-snap-align: start;
   display: flex;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(10px);
-  padding: 10px 14px;
-  border-radius: 24px;
+  gap: 10px;
+  background: transparent;
+  padding: 0;
+  border: none;
   list-style: none;
   margin: 0;
-  flex-shrink: 0;
 }
 
 .country-cards {
-  padding: 12px 24px;
+  flex: 1;
+  height: 52px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.14);
+  background: #292929;
   cursor: pointer;
   transition: all 0.2s ease;
-  border: 1.5px solid transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  text-align: center;
 
   p {
     color: #ffffff;
     font-size: 15.5px;
-    font-weight: 600;
+    font-weight: 500;
     margin: 0;
     white-space: nowrap;
   }
 
-  &.active,
   &:hover {
-    background: #092b2a;
-    border-color: #e2fe54;
+    background: #38383c;
+  }
+
+  &.active {
+    background: #000000;
+    border: none;
 
     p {
-      color: #e2fe54;
+      color: #ffffff;
+      font-weight: 700;
     }
   }
 
