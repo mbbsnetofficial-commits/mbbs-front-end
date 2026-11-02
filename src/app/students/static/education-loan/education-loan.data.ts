@@ -16,12 +16,12 @@ export interface GoStudyConsultant {
   tag2: string;
 }
 
-export interface GoStudyStory {
-  id: string;
-  name: string;
-  academics: string;
-  quote: string;
-  image: string;
+export interface LoanStep {
+  stepNumber: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  timeline: string;
 }
 
 export interface GoStudyFaq {
@@ -214,6 +214,41 @@ export const GOSTUDY_BANK_CARDS: GoStudyBankCard[] = [
   },
 ];
 
+export const LOAN_PROCESS_STEPS: LoanStep[] = [
+  {
+    stepNumber: '01',
+    title: 'Profile Assessment',
+    subtitle: 'Academic & Financial Evaluation',
+    description:
+      'We evaluate your NEET score, university admission letter, destination country, and co-applicant financial standing to shortlist the top pre-approved lenders.',
+    timeline: 'Day 1 • 30 Mins',
+  },
+  {
+    stepNumber: '02',
+    title: 'Lender & Rate Matching',
+    subtitle: 'Competitive Interest Rate Discovery',
+    description:
+      'We compare 13+ partner banks and NBFCs simultaneously to secure the lowest interest rate and maximum non-collateral limit without multiple credit enquiries.',
+    timeline: 'Day 2 • 24 Hours',
+  },
+  {
+    stepNumber: '03',
+    title: 'Pre-Visa Sanction Letter',
+    subtitle: 'Official Financial Guarantee',
+    description:
+      'Get your official sanction letter delivered digitally in 3 to 5 business days, fulfilling the mandatory embassy visa proof of funds and tuition requirements.',
+    timeline: 'Days 3 - 5 • Sanction Issued',
+  },
+  {
+    stepNumber: '04',
+    title: 'University Fee Disbursal',
+    subtitle: 'Direct International Wire',
+    description:
+      'Funds are wired directly to your overseas medical university bank account for tuition fees, with maintenance and living allowances credited to your student account.',
+    timeline: 'Day 7 • Wire Complete',
+  },
+];
+
 export const GOSTUDY_CONSULTANTS: GoStudyConsultant[] = [
   {
     name: 'Ajith',
@@ -257,106 +292,31 @@ export const GOSTUDY_CONSULTANTS: GoStudyConsultant[] = [
   },
 ];
 
-export const GOSTUDY_STORIES: GoStudyStory[] = [
-  {
-    id: 'student_1',
-    name: 'Mathews Jomy',
-    academics: 'MSc in PM - ESLSCA Business School',
-    quote:
-      "I had an exceptional experience with MBBS.net, which played a pivotal role in helping me achieve my dream of pursuing a master's degree in Paris, France. The process was smooth and well-organized, thanks to their expert guidance at every step. A special mention goes to Riya, whose unwavering support and personalized assistance made the entire journey stress-free. She was always available to answer my questions, help with the paperwork, and offer invaluable advice. Thanks to Riya and the dedicated team at MBBS.net, I am now studying in one of the most beautiful cities in the world.",
-    image: '/assets/education-loan/mathews-jomy.jpg',
-  },
-  {
-    id: 'student_2',
-    name: 'Chandraleka Viswanaath Santhamani',
-    academics: 'MEngSc in Chemical Engineering - UCD',
-    quote:
-      "I want to express my heartfelt thanks to my counselor, Thiru, for his outstanding support throughout my application process. His guidance and expertise played a crucial role in helping me secure an offer from University College Dublin (UCD) in Ireland. I am also thrilled to share that I received a €10,000 scholarship, which would not have been possible without Thiru's diligent efforts. A special thanks to Nagendran, who assisted me with the visa process. His thorough knowledge and prompt help ensured that I received my visa approval smoothly and without any hassle. I am incredibly grateful to both Thiru and Nagendran for their invaluable assistance.",
-    image: '/assets/education-loan/chandraleka-viswanaath-santhamani.jpg',
-  },
-  {
-    id: 'student_3',
-    name: 'Abhishek Pawar',
-    academics: 'MSc Data Analytics - National College of Ireland',
-    quote:
-      'I had an outstanding experience with MBBS.net and Mateen. They took care of everything, from preparing for English proficiency exams to selecting courses and finding excellent accommodation. As a working professional, I was struggling to find time for the visa and admission process, but MBBS.net and Mateen handled everything with expertise, making the entire process incredibly smooth for me. Mateen supported me at every stage of this journey. I truly believe they are the best in the market, and I would give them a 10 out of 10 for their service and support.',
-    image: '/assets/education-loan/abhishek-pawar.jpg',
-  },
-  {
-    id: 'student_4',
-    name: 'Anand Mathew',
-    academics: 'MSc in International Management - UOG',
-    quote:
-      'I recently applied for an overseas student visa through MBBS.net, and I must say the entire process was exceptionally smooth. I want to extend my heartfelt thanks to Riya from the Chennai branch, who handled my visa application with utmost professionalism. Riya provided a clear picture of the entire process and guided me every step of the way. Her expertise and assistance were invaluable, and I am incredibly grateful for her support. I also want to thank Vineetha for her help. Riya truly stands out as an excellent counselor, and I’m thankful for her guidance throughout this journey.',
-    image: '/assets/education-loan/anand-mathew.jpg',
-  },
-  {
-    id: 'student_5',
-    name: 'Kevin Jones',
-    academics: 'MSc in Project Management - ESLSCA Business School',
-    quote:
-      'I want to express my heartfelt gratitude to Riya ma’am and the entire team at MBBS.net for their exceptional assistance in securing my visa for Masters in Project Management in France. Riya’s dedication, attention to detail, and prompt communication made the entire process seamless and stress-free. Her professionalism and willingness to go the extra mile were truly commendable, and I could not have done it without her support. I highly recommend MBBS.net to anyone in need of visa assistance or study abroad loan services.',
-    image: '/assets/education-loan/kevin_jones.jpg',
-  },
-  {
-    id: 'student_6',
-    name: 'Kusuma Kotteti',
-    academics: 'MSc Software Engineering - ESIGELEC',
-    quote:
-      'I had the best experience with RIYA and Sundhari for my application process through this consultancy, and I must say their guidance was invaluable. Both are incredibly knowledgeable and provided exceptional support every step of the way. Riya handled my visa process seamlessly, ensuring a smooth and successful application. Thanks to their expertise and dedication, I am now on my way to pursuing my master’s in France. I highly recommend this consultancy and the entire team for their outstanding service!',
-    image: '/assets/education-loan/kusuma-kotteti.jpg',
-  },
-  {
-    id: 'student_7',
-    name: 'Monica Mani Subramanian',
-    academics: 'MSc in Business Analytics - DBS',
-    quote:
-      'Ramya is my consultant in MBBS.net. She is a super helper! I am happy to say that I got the best consultant. She made everything so easy for me. From day one she has been giving excellent guidance for applying to the college, loan process and other essential documents. She always came up with the best solutions when I was stuck on any kind of issue. Whenever I had questions, she was always there to help, no matter what time it was. She is one of the main reasons that I am here today because of her kindness and support.',
-    image: '/assets/education-loan/monica-mani-subramanian.jpg',
-  },
-  {
-    id: 'student_8',
-    name: 'Siddharth Ratheesh',
-    academics: 'MSc in Computer Science - EPITA',
-    quote:
-      'I had an outstanding experience with MBBS.net while planning my master’s in Ireland. Sundari was incredibly efficient, quickly providing me with a tailored list of courses and guiding me seamlessly through the application process. After receiving an offer, Mr. Vigneshwar N expertly handled the visa process, offering clear guidance on documentation and cover letters. Their prompt responses and attention to detail made the entire journey smooth and stress-free. I’m deeply grateful for their support.',
-    image: '/assets/education-loan/siddharth-ratheesh.jpg',
-  },
-  {
-    id: 'student_9',
-    name: 'Niveditha Vudhayagiri',
-    academics: 'MSc in Financial Data Science - UCD',
-    quote:
-      'It was very helpful from consulting about courses in France up until obtaining the visa. Highly recommend MBBS.net to all who are aspiring for abroad studies. Especially my consultant Riya who has been with me in every step of the process. Her expertise in overseas education loans made our application journey effortless and quick.',
-    image: '/assets/education-loan/niveditha-vudhayagiri.jpg',
-  },
-];
-
 export const GOSTUDY_FAQS: GoStudyFaq[] = [
   {
     question: 'What interest rates are applicable for educational loans?',
     answer:
-      'Interest rates vary depending on the lender, loan type, and financial profile. We will help you understand the rates available and find the most favourable terms.',
+      'Interest rates vary depending on the lender, loan type, and financial profile. We will help you understand the rates available and find the most favourable terms starting from 8.85% p.a.',
   },
   {
     question: 'How long does it take to get an educational loan approved?',
     answer:
-      'The approval time varies based on the lender and the completeness of your application. Typically, it takes a few weeks. We will keep you informed throughout the process to ensure timely approval.',
+      'The approval time varies based on the lender and documentation completeness. With our pre-vetted banking relationships, in-principle sanction letters are issued within 3 to 7 working days.',
   },
   {
     question: 'What are the eligibility criteria for an educational loan?',
     answer:
-      'Eligibility typically depends on factors such as the course of study, the chosen institution, academic record, and financial need. Specific criteria may vary, so we’ll help you out with it.',
+      'Eligibility typically depends on factors such as the MBBS course, recognized medical university, academic track record, NEET qualification, and financial standing of the co-signer.',
   },
   {
     question: 'What documents are required to apply for an educational loan?',
     answer:
-      'Commonly required documents include proof of admission, academic records, identification proof, income statements, and details of the co-signer. We will provide a detailed checklist.',
+      'Commonly required documents include university offer letter, fee structure, academic marksheets, KYC identification proof, co-applicant income statements, and ITR records.',
   },
   {
     question: 'What is the loan repayment process and tenure?',
     answer:
-      'Loan repayment terms vary depending on the lender and loan type. Typically, repayments start after a grace period following course completion.',
+      'Repayment tenures range from 7 to 15 years. Typically, repayments begin after a moratorium period (course duration plus 6 to 12 months grace period), allowing students to graduate before full EMI starts.',
   },
 ];
 

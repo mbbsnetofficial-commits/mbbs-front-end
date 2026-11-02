@@ -210,7 +210,153 @@
     </div>
   </section>
 
-  <!-- 4. WHY MBBS.NET COMPARISON -->
+  <!-- 4. INTERACTIVE EDUCATION LOAN EMI CALCULATOR (MBBS.net Section) -->
+  <section class="calculator-section limitwidth" id="calculator" aria-label="Education Loan EMI Calculator">
+    <div class="calculator-header-block">
+      <span class="calc-sub-badge">Financial Planning Tool</span>
+      <h2 class="calc-main-title">Education Loan EMI & Repayment Calculator</h2>
+      <p class="calc-main-subtitle">
+        Estimate your monthly EMI, total interest liability, and overall repayment timeline with real-time calculations.
+      </p>
+    </div>
+
+    <div class="calculator-card-layout">
+      <!-- Sliders Controls Column -->
+      <div class="calc-sliders-col">
+        <!-- 1. Loan Amount Slider -->
+        <div class="calc-control-group">
+          <div class="control-header">
+            <label for="loan-amount-slider" class="control-label">Loan Amount Needed</label>
+            <span class="control-value-badge">{{ formatCurrency(loanAmount()) }}</span>
+          </div>
+          <input
+            type="range"
+            id="loan-amount-slider"
+            class="calc-slider"
+            min="500000"
+            max="15000000"
+            step="100000"
+            [value]="loanAmount()"
+            (input)="onAmountChange($event)"
+          />
+          <div class="slider-bounds">
+            <span>₹5 Lakhs</span>
+            <span>₹75 Lakhs</span>
+            <span>₹1.50 Crore</span>
+          </div>
+          <!-- Quick Preset Chips -->
+          <div class="quick-preset-chips">
+            <button type="button" class="preset-chip" [class.active]="loanAmount() === 2000000" (click)="setLoanPreset(2000000)">₹20L</button>
+            <button type="button" class="preset-chip" [class.active]="loanAmount() === 3500000" (click)="setLoanPreset(3500000)">₹35L</button>
+            <button type="button" class="preset-chip" [class.active]="loanAmount() === 5000000" (click)="setLoanPreset(5000000)">₹50L</button>
+            <button type="button" class="preset-chip" [class.active]="loanAmount() === 7500000" (click)="setLoanPreset(7500000)">₹75L</button>
+            <button type="button" class="preset-chip" [class.active]="loanAmount() === 10000000" (click)="setLoanPreset(10000000)">₹1.0Cr</button>
+          </div>
+        </div>
+
+        <!-- 2. Interest Rate Slider -->
+        <div class="calc-control-group">
+          <div class="control-header">
+            <label for="interest-rate-slider" class="control-label">Annual Interest Rate</label>
+            <span class="control-value-badge">{{ interestRate() }}% p.a.</span>
+          </div>
+          <input
+            type="range"
+            id="interest-rate-slider"
+            class="calc-slider"
+            min="8.5"
+            max="16.0"
+            step="0.25"
+            [value]="interestRate()"
+            (input)="onRateChange($event)"
+          />
+          <div class="slider-bounds">
+            <span>8.5% (Govt PSU)</span>
+            <span>11.5% (Avg NBFC)</span>
+            <span>16.0% (Unsecured)</span>
+          </div>
+        </div>
+
+        <!-- 3. Loan Tenure Slider -->
+        <div class="calc-control-group">
+          <div class="control-header">
+            <label for="tenure-slider" class="control-label">Repayment Tenure</label>
+            <span class="control-value-badge">{{ tenureYears() }} Years ({{ tenureYears() * 12 }} Months)</span>
+          </div>
+          <input
+            type="range"
+            id="tenure-slider"
+            class="calc-slider"
+            min="3"
+            max="15"
+            step="1"
+            [value]="tenureYears()"
+            (input)="onTenureChange($event)"
+          />
+          <div class="slider-bounds">
+            <span>3 Years</span>
+            <span>10 Years</span>
+            <span>15 Years</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Summary Display Card -->
+      <div class="calc-summary-col">
+        <div class="summary-result-card">
+          <span class="result-label">Estimated Monthly EMI</span>
+          <div class="result-emi-box">
+            <span class="currency-sign">₹</span>
+            <span class="emi-value">{{ formatCurrency(monthlyEmi()).replace('₹', '').trim() }}</span>
+            <span class="per-month-text">/ month</span>
+          </div>
+
+          <div class="amortization-split-bar">
+            <div
+              class="split-segment principal-segment"
+              [style.width.%]="principalPercent()"
+              title="Principal {{ principalPercent() }}%"
+            ></div>
+            <div
+              class="split-segment interest-segment"
+              [style.width.%]="interestPercent()"
+              title="Interest {{ interestPercent() }}%"
+            ></div>
+          </div>
+
+          <div class="amortization-legend">
+            <div class="legend-item">
+              <span class="legend-dot principal-dot"></span>
+              <div class="legend-text-col">
+                <span class="legend-title">Principal Loan Amount</span>
+                <span class="legend-amount">{{ formatCurrency(loanAmount()) }} ({{ principalPercent() }}%)</span>
+              </div>
+            </div>
+
+            <div class="legend-item">
+              <span class="legend-dot interest-dot"></span>
+              <div class="legend-text-col">
+                <span class="legend-title">Total Interest Payable</span>
+                <span class="legend-amount">{{ formatCurrency(totalInterest()) }} ({{ interestPercent() }}%)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="total-payable-strip">
+            <span class="total-title">Total Repayment Amount:</span>
+            <span class="total-value">{{ formatCurrency(totalPayable()) }}</span>
+          </div>
+
+          <button type="button" class="apply-calc-btn" (click)="openEnquiryModal()">
+            <span>Apply with This Estimate</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. WHY MBBS.NET COMPARISON -->
   <section class="why-gostudy-comparison limitwidth landing-gostudy-comparison">
     <h2>
       <span>Why MBBS.net?</span>
@@ -314,37 +460,62 @@
     </div>
   </section>
 
-  <!-- 5. VIDEO SECTION -->
-  <section class="gs-video-steps-process-container landing-gs-video-steps-process">
-    <div class="gs-our-free-service limitwidth land-limitwidth">
-      <h3 class="steps-video-h3">How it works?</h3>
-      <div class="video-overlay">
-        <video
-          #videoPlayer
-          id="howitworksvideo"
-          preload="none"
-          class="background-video for-web-video"
-          (click)="toggleVideo()"
-          src="https://www.go.study/assets/our-free-services.mp4"
-          playsinline
-        >
-          Your browser does not support the video tag.
-        </video>
-      </div>
-      @if (!isVideoPlaying()) {
-        <img
-          loading="lazy"
-          id="play-button"
-          class="play-button"
-          src="/assets/education-loan/gs-play-button.png"
-          alt="Play Button"
-          (click)="toggleVideo()"
-        >
+  <!-- 6. THE 4-STEP LOAN PROCESS & VIDEO -->
+  <section class="process-section limitwidth" id="how-it-works" aria-label="Loan Application Process">
+    <div class="process-header-block">
+      <span class="process-sub-badge">Simple 4-Step Journey</span>
+      <h2 class="process-main-title">How It Works: From Application to University Wire</h2>
+      <p class="process-main-subtitle">
+        Our streamlined 4-step digital process removes bureaucracy, securing official pre-visa loan sanction letters in days.
+      </p>
+    </div>
+
+    <div class="process-steps-grid">
+      @for (step of processSteps; track step.stepNumber) {
+        <div class="step-card">
+          <div class="step-card-header">
+            <span class="step-number-tag">{{ step.stepNumber }}</span>
+            <span class="step-timeline-badge">{{ step.timeline }}</span>
+          </div>
+          <h3 class="step-title">{{ step.title }}</h3>
+          <span class="step-subtitle">{{ step.subtitle }}</span>
+          <p class="step-desc">{{ step.description }}</p>
+        </div>
       }
+    </div>
+
+    <!-- Video Showcase Banner -->
+    <div class="gs-video-steps-process-container landing-gs-video-steps-process">
+      <div class="gs-our-free-service">
+        <h3 class="steps-video-h3">How it works?</h3>
+        <div class="video-overlay">
+          <video
+            #videoPlayer
+            id="howitworksvideo"
+            preload="none"
+            class="background-video for-web-video"
+            (click)="toggleVideo()"
+            src="https://www.go.study/assets/our-free-services.mp4"
+            playsinline
+          >
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        @if (!isVideoPlaying()) {
+          <img
+            loading="lazy"
+            id="play-button"
+            class="play-button"
+            src="/assets/education-loan/gs-play-button.png"
+            alt="Play Button"
+            (click)="toggleVideo()"
+          >
+        }
+      </div>
     </div>
   </section>
 
-  <!-- 6. UNIVERSITY PARTNERS MARQUEE -->
+  <!-- 7. UNIVERSITY PARTNERS MARQUEE -->
   <section class="gs-univ-partners-scroll-container landing-gs-univ-partners-scroll-container">
     <h2>Our University Partners</h2>
     <div class="uni-main">
@@ -401,7 +572,7 @@
     </div>
   </section>
 
-  <!-- 7. CONSULTANTS INFO CARDS -->
+  <!-- 8. CONSULTANTS INFO CARDS -->
   <section class="gs-consultants-info-cards consultants-info-home-view landing-gs-consultants-info-cards">
     <p class="gs-info-card-headig">We can help you study abroad</p>
     <div class="gs-consultants-cards-main">
@@ -426,58 +597,6 @@
             </div>
           </div>
         }
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. SUCCESS STORIES SECTION -->
-  <section class="success-stories">
-    <h2 class="success-stories-heading">Success Stories</h2>
-    <div class="success-stories-main">
-      <!-- Left Big Image -->
-      <div class="stories-left">
-        <img
-          loading="lazy"
-          id="stories_img_big"
-          class="stories-img-big active"
-          [src]="activeStory().image"
-          [alt]="activeStory().name"
-        >
-      </div>
-
-      <!-- Right Bio & Thumbnails -->
-      <div class="stories-right">
-        @for (s of storiesList; track s.id) {
-          <div
-            class="stories-bio"
-            [class.active]="selectedStoryId() === s.id"
-            [id]="s.id"
-          >
-            <h3 class="story-name">{{ s.name }}</h3>
-            <h3 class="academics">{{ s.academics }}</h3>
-            <p>{{ s.quote }}</p>
-          </div>
-        }
-
-        <div class="story-scroll-container">
-          <div class="story-small-image-scroll">
-            @for (s of storiesList; track s.id) {
-              <div
-                class="student-img"
-                [class.hide]="selectedStoryId() === s.id"
-                (click)="selectStory(s.id)"
-              >
-                <img
-                  loading="lazy"
-                  class="student-scroll-img"
-                  [src]="s.image"
-                  [alt]="s.name"
-                >
-              </div>
-            }
-          </div>
-          <div class="scrolling-our-story"></div>
-        </div>
       </div>
     </div>
   </section>

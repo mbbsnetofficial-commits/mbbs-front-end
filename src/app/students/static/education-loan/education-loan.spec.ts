@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { By } from '@angular/platform-browser';
 import { EducationLoan } from './education-loan';
-import { GOSTUDY_BANK_CARDS, GOSTUDY_FAQS, GOSTUDY_STORIES } from './education-loan.data';
+import { GOSTUDY_BANK_CARDS, GOSTUDY_FAQS, LOAN_PROCESS_STEPS } from './education-loan.data';
 
 describe('EducationLoan Component', () => {
   let component: EducationLoan;
@@ -94,6 +94,62 @@ describe('EducationLoan Component', () => {
     });
   });
 
+  describe('Interactive Education Loan EMI Calculator (MBBS.net Section)', () => {
+    it('should initialize with default loan parameters and valid calculations', () => {
+      expect(component.loanAmount()).toBe(3000000);
+      expect(component.interestRate()).toBe(10.25);
+      expect(component.tenureYears()).toBe(10);
+
+      expect(component.monthlyEmi()).toBeGreaterThan(0);
+      expect(component.totalInterest()).toBeGreaterThan(0);
+      expect(component.totalPayable()).toBe(component.loanAmount() + component.totalInterest());
+      expect(component.principalPercent() + component.interestPercent()).toBe(100);
+    });
+
+    it('should update loan amount when setLoanPreset is called', () => {
+      component.setLoanPreset(5000000);
+      fixture.detectChanges();
+
+      expect(component.loanAmount()).toBe(5000000);
+      expect(component.totalPayable()).toBeGreaterThan(5000000);
+    });
+
+    it('should handle slider input changes correctly', () => {
+      const mockAmountEvent = { target: { value: '4000000' } } as unknown as Event;
+      component.onAmountChange(mockAmountEvent);
+      expect(component.loanAmount()).toBe(4000000);
+
+      const mockRateEvent = { target: { value: '11.5' } } as unknown as Event;
+      component.onRateChange(mockRateEvent);
+      expect(component.interestRate()).toBe(11.5);
+
+      const mockTenureEvent = { target: { value: '7' } } as unknown as Event;
+      component.onTenureChange(mockTenureEvent);
+      expect(component.tenureYears()).toBe(7);
+    });
+
+    it('should format currency correctly into INR format', () => {
+      const formatted = component.formatCurrency(500000);
+      expect(formatted).toContain('₹');
+      expect(formatted).toContain('5,00,000');
+    });
+
+    it('should render calculator sliders, breakdown bar, and apply button', () => {
+      const calcSection = fixture.debugElement.query(By.css('.calculator-section'));
+      expect(calcSection).toBeTruthy();
+
+      const sliders = fixture.debugElement.queryAll(By.css('.calc-slider'));
+      expect(sliders.length).toBe(3);
+
+      const applyBtn = fixture.debugElement.query(By.css('.apply-calc-btn'));
+      expect(applyBtn).toBeTruthy();
+
+      applyBtn.nativeElement.click();
+      fixture.detectChanges();
+      expect(component.isEnquiryModalOpen()).toBe(true);
+    });
+  });
+
   describe('Why MBBS.net Comparison Section', () => {
     it('should default active side to left (MBBS.net)', () => {
       expect(component.activeComparisonSide()).toBe('left');
@@ -120,7 +176,16 @@ describe('EducationLoan Component', () => {
     });
   });
 
-  describe('Video Section', () => {
+  describe('Simple 4-Step Loan Application Journey & Video Section', () => {
+    it('should render all 4 steps from LOAN_PROCESS_STEPS', () => {
+      const stepCards = fixture.debugElement.queryAll(By.css('.step-card'));
+      expect(stepCards.length).toBe(LOAN_PROCESS_STEPS.length);
+      expect(stepCards.length).toBe(4);
+
+      const firstStepTitle = fixture.debugElement.query(By.css('.step-title'));
+      expect(firstStepTitle.nativeElement.textContent).toContain('Profile Assessment');
+    });
+
     it('should render "How it works?" video heading and play button', () => {
       const videoHeading = fixture.debugElement.query(By.css('.steps-video-h3'));
       expect(videoHeading).toBeTruthy();
@@ -151,28 +216,6 @@ describe('EducationLoan Component', () => {
 
       const firstCardName = fixture.debugElement.query(By.css('.gs-consultant-name-info'));
       expect(firstCardName.nativeElement.textContent).toBe('Ajith');
-    });
-  });
-
-  describe('Success Stories Section', () => {
-    it('should initialize with Mathews Jomy (student_1)', () => {
-      expect(component.selectedStoryId()).toBe('student_1');
-      expect(component.activeStory().name).toBe('Mathews Jomy');
-
-      const activeBio = fixture.debugElement.query(By.css('.stories-bio.active'));
-      expect(activeBio).toBeTruthy();
-      expect(activeBio.nativeElement.textContent).toContain('Mathews Jomy');
-    });
-
-    it('should switch active story when a student thumbnail is clicked', () => {
-      component.selectStory('student_2');
-      fixture.detectChanges();
-
-      expect(component.selectedStoryId()).toBe('student_2');
-      expect(component.activeStory().name).toBe('Chandraleka Viswanaath Santhamani');
-
-      const activeBio = fixture.debugElement.query(By.css('.stories-bio.active'));
-      expect(activeBio.nativeElement.textContent).toContain('Chandraleka Viswanaath Santhamani');
     });
   });
 

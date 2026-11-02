@@ -13,11 +13,11 @@ import {
   GOSTUDY_BANK_CARDS,
   GOSTUDY_CONSULTANTS,
   GOSTUDY_FAQS,
-  GOSTUDY_STORIES,
   GoStudyBankCard,
   GoStudyConsultant,
   GoStudyFaq,
-  GoStudyStory,
+  LOAN_PROCESS_STEPS,
+  LoanStep,
   MEDIA_LOGOS,
   UNIVERSITY_LOGOS_ROW1,
   UNIVERSITY_LOGOS_ROW2,
@@ -39,8 +39,8 @@ export class EducationLoan {
 
   // Data Collections
   public readonly bankCards: readonly GoStudyBankCard[] = GOSTUDY_BANK_CARDS;
+  public readonly processSteps: readonly LoanStep[] = LOAN_PROCESS_STEPS;
   public readonly consultantsList: readonly GoStudyConsultant[] = GOSTUDY_CONSULTANTS;
-  public readonly storiesList: readonly GoStudyStory[] = GOSTUDY_STORIES;
   public readonly faqsList: readonly GoStudyFaq[] = GOSTUDY_FAQS;
   public readonly mediaLogos = MEDIA_LOGOS;
   public readonly uniRow1 = UNIVERSITY_LOGOS_ROW1;
@@ -58,11 +58,44 @@ export class EducationLoan {
   // Comparison Card Width Adjust (left vs right)
   public readonly activeComparisonSide = signal<'left' | 'right'>('left');
 
-  // Success Stories Selector
-  public readonly selectedStoryId = signal<string>('student_1');
-  public readonly activeStory = computed<GoStudyStory>(() => {
-    const found = this.storiesList.find((s) => s.id === this.selectedStoryId());
-    return found || this.storiesList[0];
+  // Interactive EMI Calculator Signals (MBBS.net Custom Financial Planning Tool)
+  public readonly loanAmount = signal<number>(3000000); // 30 Lakhs
+  public readonly interestRate = signal<number>(10.25); // 10.25%
+  public readonly tenureYears = signal<number>(10); // 10 years
+
+  public readonly monthlyEmi = computed<number>(() => {
+    const P = this.loanAmount();
+    const annualRate = this.interestRate();
+    const years = this.tenureYears();
+
+    if (P <= 0 || annualRate <= 0 || years <= 0) return 0;
+
+    const r = annualRate / 12 / 100;
+    const n = years * 12;
+
+    const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    return Math.round(emi);
+  });
+
+  public readonly totalInterest = computed<number>(() => {
+    const emi = this.monthlyEmi();
+    const n = this.tenureYears() * 12;
+    const totalPayment = emi * n;
+    return Math.max(0, Math.round(totalPayment - this.loanAmount()));
+  });
+
+  public readonly totalPayable = computed<number>(() => {
+    return this.loanAmount() + this.totalInterest();
+  });
+
+  public readonly principalPercent = computed<number>(() => {
+    const total = this.totalPayable();
+    if (total <= 0) return 50;
+    return Math.round((this.loanAmount() / total) * 100);
+  });
+
+  public readonly interestPercent = computed<number>(() => {
+    return Math.max(0, 100 - this.principalPercent());
   });
 
   // Video State
@@ -112,11 +145,6 @@ export class EducationLoan {
   // Comparison Interactive Toggle
   public setComparisonSide(side: 'left' | 'right'): void {
     this.activeComparisonSide.set(side);
-  }
-
-  // Success Stories Selector
-  public selectStory(storyId: string): void {
-    this.selectedStoryId.set(storyId);
   }
 
   // Video Toggle Play/Pause
@@ -188,6 +216,36 @@ export class EducationLoan {
 
     this.enquiryError.set('');
     this.enquirySubmitted.set(true);
+  }
+
+  // Currency Formatter
+  public formatCurrency(val: number): string {
+    return new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0,
+    }).format(val);
+  }
+
+  // Slider change handlers
+  public onAmountChange(e: Event): void {
+    const input = e.target as HTMLInputElement;
+    this.loanAmount.set(Number(input.value));
+  }
+
+  public onRateChange(e: Event): void {
+    const input = e.target as HTMLInputElement;
+    this.interestRate.set(Number(input.value));
+  }
+
+  public onTenureChange(e: Event): void {
+    const input = e.target as HTMLInputElement;
+    this.tenureYears.set(Number(input.value));
+  }
+
+  // Preset setter
+  public setLoanPreset(amount: number): void {
+    this.loanAmount.set(amount);
   }
 
   // Scroll smoothly to section
