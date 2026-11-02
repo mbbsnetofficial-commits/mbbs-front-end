@@ -178,9 +178,9 @@
    2. MEDIA ICONS TICKER (.gs-university-icons-container)
    ========================================================================= */
 .media-icons-container {
-  width: 92%;
-  max-width: 1224px;
-  margin: 70px auto 65px;
+  width: 100%;
+  max-width: 100%;
+  margin: 85px 0 90px;
   position: relative;
 }
 
@@ -188,14 +188,15 @@
   width: 100%;
   position: relative;
   overflow: hidden;
-  padding: 15px 0;
+  padding: 42px 0;
+  background: #ffffff;
 }
 
 .scroll-public-logo {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 120px;
+  width: 220px;
   z-index: 2;
   pointer-events: none;
 }
@@ -218,25 +219,27 @@
 .media-track {
   display: flex;
   align-items: center;
-  gap: 70px;
+  gap: 95px;
   width: max-content;
-  animation: mediaMarquee 25s linear infinite;
+  animation: mediaMarquee 28s linear infinite;
 }
 
 .media-item {
   flex-shrink: 0;
 
   .media-logo {
-    height: 30px;
+    height: 44px;
     width: auto;
+    max-width: 200px;
     object-fit: contain;
-    opacity: 0.75;
-    filter: grayscale(20%);
-    transition: opacity 0.2s ease;
+    opacity: 0.88;
+    filter: grayscale(10%);
+    transition: all 0.2s ease;
 
     &:hover {
       opacity: 1;
       filter: none;
+      transform: scale(1.05);
     }
   }
 }
@@ -258,7 +261,7 @@
 
 .country-card {
   position: relative;
-  height: 635px;
+  height: 700px;
   border-radius: 32px;
   overflow: hidden;
   background: #092b2a;
@@ -287,53 +290,54 @@
 .country-card-desc {
   position: relative;
   z-index: 2;
-  padding-top: 105px;
-  margin-left: 85px;
-  max-width: 580px;
+  padding-top: 80px;
+  margin-left: 80px;
+  max-width: 640px;
   color: #ffffff;
 
   .bank-name {
-    font-size: 58px;
-    line-height: 1.1;
+    font-size: 64px;
+    line-height: 1.08;
     font-weight: 800;
     color: #ffffff;
-    margin: 0 0 12px 0;
-    letter-spacing: -0.5px;
+    margin: 0 0 14px 0;
+    letter-spacing: -0.02em;
   }
 
   p {
-    font-size: 19px;
+    font-size: 21.5px;
     font-weight: 700;
-    line-height: 1.5;
+    line-height: 1.45;
     color: #ffffff;
     margin: 0 0 20px 0;
   }
 
   ul {
     list-style: disc;
-    padding-left: 20px;
-    margin: 0 0 28px 0;
-    max-width: 560px;
+    padding-left: 22px;
+    margin: 0 0 30px 0;
+    max-width: 620px;
     color: #ffffff;
-    font-size: 15px;
+    font-size: 17.5px;
     line-height: 1.85;
 
     li {
-      margin-bottom: 6px;
+      margin-bottom: 7px;
+      font-weight: 450;
     }
   }
 
   .cta-country-specific {
-    border-radius: 24px;
+    border-radius: 999px;
     background: #9f2033;
     color: #ffffff;
-    padding: 12px 30px;
-    font-size: 16px;
+    padding: 14px 36px;
+    font-size: 17.5px;
     font-weight: 700;
     border: none;
     cursor: pointer;
     transition: all 0.25s ease;
-    box-shadow: 0 4px 14px rgba(159, 32, 51, 0.4);
+    box-shadow: 0 6px 18px rgba(159, 32, 51, 0.45);
 
     &:hover {
       background: #ba233b;
@@ -348,15 +352,16 @@
   bottom: 28px;
   left: 0;
   right: 0;
-  padding: 0 75px;
+  padding: 0 70px;
   box-sizing: border-box;
   z-index: 3;
 
   .desc {
-    font-size: 19px;
-    font-weight: 600;
+    font-size: 22px;
+    font-weight: 700;
     color: #ffffff;
-    margin: 0 0 14px 4px;
+    margin: 0 0 14px 6px;
+    letter-spacing: -0.01em;
   }
 }
 
@@ -368,12 +373,12 @@
 .country-glass-tray {
   position: relative;
   width: 100%;
-  background: rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  padding: 8px 10px;
-  border-radius: 26px;
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 10px 12px;
+  border-radius: 30px;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
   box-sizing: border-box;
   overflow: hidden;
   display: flex;
@@ -384,8 +389,8 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 24px;
-  height: 24px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: #ffffff;
   border: none;
@@ -394,7 +399,7 @@
   align-items: center;
   justify-content: center;
   z-index: 10;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
   transition: all 0.2s ease;
   padding: 0;
 
@@ -404,11 +409,11 @@
   }
 
   &.prev-arrow {
-    left: 18px;
+    left: 20px;
   }
 
   &.next-arrow {
-    right: 18px;
+    right: 20px;
   }
 
   &.hidden {
@@ -438,7 +443,7 @@
   box-sizing: border-box;
   scroll-snap-align: start;
   display: flex;
-  gap: 10px;
+  gap: 12px;
   background: transparent;
   padding: 0;
   border: none;
@@ -448,8 +453,8 @@
 
 .country-cards {
   flex: 1;
-  height: 52px;
-  border-radius: 18px;
+  height: 64px;
+  border-radius: 20px;
   background: #292929;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -457,15 +462,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 12px;
+  padding: 0 16px;
   text-align: center;
 
   p {
     color: #ffffff;
-    font-size: 15.5px;
-    font-weight: 500;
+    font-size: 17.5px;
+    font-weight: 550;
     margin: 0;
     white-space: nowrap;
+    letter-spacing: -0.01em;
   }
 
   &:hover {
@@ -478,7 +484,8 @@
 
     p {
       color: #ffffff;
-      font-weight: 700;
+      font-weight: 800;
+      font-size: 18px;
     }
   }
 
