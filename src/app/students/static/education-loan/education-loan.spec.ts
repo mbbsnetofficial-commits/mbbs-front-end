@@ -248,7 +248,7 @@ describe('EducationLoan Component', () => {
     });
   });
 
-  describe('Enquiry Callback Modal & Form Submission', () => {
+  describe('Enquiry Callback Modal & Form Submission (Matching Image 2)', () => {
     it('should be closed by default and open when triggered', () => {
       expect(component.isEnquiryModalOpen()).toBe(false);
 
@@ -256,11 +256,28 @@ describe('EducationLoan Component', () => {
       fixture.detectChanges();
 
       expect(component.isEnquiryModalOpen()).toBe(true);
-      const modal = fixture.debugElement.query(By.css('.trigger-popup-container.show-modal'));
+      const modal = fixture.debugElement.query(By.css('.expert-modal-dialog.masterclass-modal-card'));
       expect(modal).toBeTruthy();
+
+      const bannerTitle = fixture.debugElement.query(By.css('.modal-banner-title'));
+      expect(bannerTitle.nativeElement.textContent).toContain('Save');
+      expect(bannerTitle.nativeElement.textContent).toContain('application');
+
+      const hotline = fixture.debugElement.query(By.css('.reach-number'));
+      expect(hotline.nativeElement.textContent).toContain('+91 78100 28959');
     });
 
     it('should close modal on Escape key press or close button', () => {
+      component.openEnquiryModal();
+      fixture.detectChanges();
+
+      const closeBtn = fixture.debugElement.query(By.css('.modal-close-btn'));
+      expect(closeBtn).toBeTruthy();
+      closeBtn.nativeElement.click();
+      fixture.detectChanges();
+
+      expect(component.isEnquiryModalOpen()).toBe(false);
+
       component.openEnquiryModal();
       fixture.detectChanges();
 
@@ -270,20 +287,23 @@ describe('EducationLoan Component', () => {
       expect(component.isEnquiryModalOpen()).toBe(false);
     });
 
-    it('should validate full name and phone number on submit', () => {
+    it('should sanitize phone number with onMobileInput', () => {
+      component.onMobileInput('987abc654-3210999');
+      expect(component.mobileNumber()).toBe('9876543210');
+    });
+
+    it('should validate 10-digit phone number on submit and show success card', () => {
       component.openEnquiryModal();
       fixture.detectChanges();
 
       const fakeEvent = new Event('submit');
-      component.studentName.set('');
       component.mobileNumber.set('');
       component.submitEnquiry(fakeEvent);
       fixture.detectChanges();
 
       expect(component.enquirySubmitted()).toBe(false);
-      expect(component.enquiryError()).toBe('Please enter your full name');
+      expect(component.enquiryError()).toBe('Please enter a valid 10-digit mobile number');
 
-      component.studentName.set('Ajay Suresh');
       component.mobileNumber.set('12345'); // invalid length
       component.submitEnquiry(fakeEvent);
       fixture.detectChanges();
@@ -297,6 +317,11 @@ describe('EducationLoan Component', () => {
 
       expect(component.enquirySubmitted()).toBe(true);
       expect(component.enquiryError()).toBe('');
+
+      const successCard = fixture.debugElement.query(By.css('.callback-success-card'));
+      expect(successCard).toBeTruthy();
+      expect(successCard.nativeElement.textContent).toContain('Callback Requested!');
+      expect(successCard.nativeElement.textContent).toContain('9876543210');
     });
   });
 });

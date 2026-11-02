@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import {
   GOSTUDY_BANK_CARDS,
   GOSTUDY_FAQS,
@@ -22,7 +23,7 @@ import {
 @Component({
   selector: 'app-education-loan',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './education-loan.html',
   styleUrl: './education-loan.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -209,6 +210,7 @@ export class EducationLoan {
   // Modal Open/Close
   public openEnquiryModal(bank?: GoStudyBankCard): void {
     this.selectedBankForEnquiry.set(bank || null);
+    this.mobileNumber.set('');
     this.enquirySubmitted.set(false);
     this.enquiryError.set('');
     this.isEnquiryModalOpen.set(true);
@@ -219,16 +221,18 @@ export class EducationLoan {
     this.enquiryError.set('');
   }
 
+  public onMobileInput(value: string): void {
+    const digits = (value || '').replace(/\D/g, '').slice(0, 10);
+    this.mobileNumber.set(digits);
+    if (this.enquiryError() && digits.length === 10) {
+      this.enquiryError.set('');
+    }
+  }
+
   // Form Submit
   public submitEnquiry(event: Event): void {
     event.preventDefault();
-    const name = this.studentName().trim();
     const phone = this.mobileNumber().trim().replace(/\D/g, '');
-
-    if (!name || name.length < 2) {
-      this.enquiryError.set('Please enter your full name');
-      return;
-    }
 
     if (!phone || phone.length < 10) {
       this.enquiryError.set('Please enter a valid 10-digit mobile number');
