@@ -241,13 +241,22 @@ describe('EducationLoan Component', () => {
     });
   });
 
-  describe('FAQ Accordion', () => {
+  describe('FAQ Accordion (Matching MBBS.NET Official Design)', () => {
     it('should render all 5 GoStudy FAQs and toggle open state', () => {
-      const qandas = fixture.debugElement.queryAll(By.css('.gs-qanda'));
-      expect(qandas.length).toBe(GOSTUDY_FAQS.length);
+      const cardBox = fixture.debugElement.query(By.css('.faq-card-box'));
+      expect(cardBox).toBeTruthy();
+
+      const items = fixture.debugElement.queryAll(By.css('.faq-item'));
+      expect(items.length).toBe(GOSTUDY_FAQS.length);
+
+      const toggleIcons = fixture.debugElement.queryAll(By.css('.faq-toggle-icon'));
+      expect(toggleIcons.length).toBe(GOSTUDY_FAQS.length);
 
       // Default index 0 is open
       expect(component.openFaqIndex()).toBe(0);
+      const firstAnswer = fixture.debugElement.query(By.css('.faq-answer-block'));
+      expect(firstAnswer).toBeTruthy();
+      expect(firstAnswer.nativeElement.textContent).toContain('Interest rates vary');
 
       // Click second FAQ to open it
       component.toggleFaq(1);

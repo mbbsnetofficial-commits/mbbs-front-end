@@ -634,30 +634,52 @@
     </div>
   </section>
 
-  <!-- 10. FAQ SECTION -->
-  <section class="gs-faq-container limitwidth land-limitwidth cta-padding-top faq-section-adjust-style landing-gs-faq-container">
-    <h2 class="gs-faq-h2">FAQ’s</h2>
-    <div class="gs-faq-content-container landing-gs-faq-content-container active">
-      @for (faq of faqsList; track $index) {
-        <div class="gs-qanda">
-          <div class="faq-question-toggle" (click)="toggleFaq($index)">
-            <h3>{{ faq.question }}</h3>
-            <img
-              loading="lazy"
-              [src]="openFaqIndex() === $index ? '/assets/education-loan/show-less.png' : '/assets/education-loan/show-more.png'"
-              width="20"
-              height="20"
-              alt="Toggle FAQ"
+  <!-- 10. FAQ SECTION (Matching MBBS.NET Official FAQ Design) -->
+  <section class="landing-faq-section gs-faq-container" id="faq" aria-labelledby="faq-heading">
+    <div class="faq-container">
+      <h2 id="faq-heading" class="faq-heading gs-faq-h2">FAQ’s</h2>
+
+      <div class="faq-card-box gs-faq-content-container">
+        <div class="faq-accordion" role="list">
+          @for (faq of faqsList; track $index; let idx = $index; let last = $last) {
+            <div
+              class="faq-item gs-qanda"
+              [class.is-open]="openFaqIndex() === idx"
+              [class.is-last]="last"
+              role="listitem"
             >
-          </div>
-          @if (openFaqIndex() === $index) {
-            <p class="faq-answer-block">{{ faq.answer }}</p>
+              <button
+                type="button"
+                class="faq-trigger faq-question-toggle"
+                [id]="'loan-faq-trigger-' + idx"
+                [attr.aria-expanded]="openFaqIndex() === idx"
+                [attr.aria-controls]="'loan-faq-panel-' + idx"
+                (click)="toggleFaq(idx)"
+              >
+                <span class="faq-question">{{ faq.question }}</span>
+                <span class="faq-toggle-icon" aria-hidden="true">
+                  <span class="icon-line icon-h"></span>
+                  <span
+                    class="icon-line icon-v"
+                    [class.is-hidden]="openFaqIndex() === idx"
+                  ></span>
+                </span>
+              </button>
+
+              @if (openFaqIndex() === idx) {
+                <div
+                  class="faq-body"
+                  [id]="'loan-faq-panel-' + idx"
+                  role="region"
+                  [attr.aria-labelledby]="'loan-faq-trigger-' + idx"
+                >
+                  <p class="faq-answer-block">{{ faq.answer }}</p>
+                </div>
+              }
+            </div>
           }
         </div>
-        @if ($index < faqsList.length - 1) {
-          <hr>
-        }
-      }
+      </div>
     </div>
   </section>
 
