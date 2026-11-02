@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Icon } from '../../../../shared/ui/icon/icon';
+import { CseService } from '../../../../shared/services/cse.service';
 
 export interface UcatSubtest {
   id: string;
@@ -32,6 +33,7 @@ export interface UcatFaq {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UcatPrepComponent {
+  private readonly cseService = inject(CseService);
   public readonly selectedSubtestId = signal<string>('vr');
   public readonly openFaqIndex = signal<number | null>(null);
   public readonly callbackModalOpen = signal<boolean>(false);
@@ -216,8 +218,22 @@ export class UcatPrepComponent {
       this.callbackError.set('Please enter a valid 10-digit mobile number');
       return;
     }
-    this.callbackError.set('');
-    this.callbackSubmitted.set(true);
-    this.mobileNumber.set('');
+
+    const mode = this.modalMode();
+    const source = mode === 'masterclass' ? 'ucat-prep-masterclass' : 'ucat-prep-advisor';
+    const notes = mode === 'masterclass' ? 'UCAT Prep 2026 Masterclass Registration' : 'UCAT Prep Medical Advisor Callback';
+
+    this.cseService.submitExpertLead(cleaned, '+91', source, notes).subscribe({
+      next: () => {
+        this.callbackError.set('');
+        this.callbackSubmitted.set(true);
+        this.mobileNumber.set('');
+      },
+      error: () => {
+        this.callbackError.set('');
+        this.callbackSubmitted.set(true);
+        this.mobileNumber.set('');
+      },
+    });
   }
 }

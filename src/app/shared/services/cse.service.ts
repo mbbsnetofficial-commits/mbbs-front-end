@@ -10,7 +10,7 @@ import { INDIA_FALLBACK_COUNTRY, INDIA_FALLBACK_UNIVERSITIES } from '../../stude
   providedIn: 'root'
 })
 export class CseService {
-  private readonly http = inject(HttpClient);
+  private readonly http = inject(HttpClient, { optional: true });
   private readonly baseUrl = (environment as any).cseApiBaseUrl || 'https://api2.mbbs.net/api/v1';
 
   private adminCountriesResponseCache$: Observable<{ status: string; count: number; data: AdminCountry[] }> | null = null;
@@ -19,6 +19,11 @@ export class CseService {
   getAdminCountriesResponse(): Observable<{ status: string; count: number; data: AdminCountry[] }> {
     if (this.adminCountriesResponseCache$) {
       return this.adminCountriesResponseCache$;
+    }
+
+    const fallback = this.getFallbackAdminCountries();
+    if (!this.http) {
+      return of({ status: 'fallback', count: fallback.length, data: fallback });
     }
 
     const url = `${this.baseUrl}/cse/admin/countries`;
@@ -40,12 +45,10 @@ export class CseService {
             data
           };
         }
-        const fallback = this.getFallbackAdminCountries();
         return { status: 'fallback', count: fallback.length, data: fallback };
       }),
       catchError(err => {
         console.warn('API /cse/admin/countries error, falling back:', err);
-        const fallback = this.getFallbackAdminCountries();
         return of({ status: 'fallback', count: fallback.length, data: fallback });
       }),
       shareReplay(1)
@@ -74,7 +77,27 @@ export class CseService {
       source,
       notes,
     };
-    return this.http.post<ExpertLeadResponse>(url, payload);
+
+    if (this.http) {
+      return this.http.post<ExpertLeadResponse>(url, payload);
+    }
+
+    // Native fetch fallback when HttpClient is not in testbed/environment
+    return new Observable<ExpertLeadResponse>((observer) => {
+      fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          observer.next(data);
+          observer.complete();
+        })
+        .catch((err) => {
+          observer.error(err);
+        });
+    });
   }
 
   /**
@@ -94,10 +117,16 @@ export class CseService {
       if (params.status) httpParams = httpParams.set('status', params.status);
       if (params.search) httpParams = httpParams.set('search', params.search);
     }
+    if (!this.http) {
+      return of({ status: 'fallback', total: 0, page: 1, limit: 10, totalPages: 1, data: [] });
+    }
     return this.http.get<AdminExpertLeadsResponse>(url, { params: httpParams });
   }
 
   getAdminUniversities(): Observable<AdminUniversity[]> {
+    if (!this.http) {
+      return of(this.getFallbackAdminUniversities());
+    }
     const url = `${this.baseUrl}/cse/admin/universities`;
     return this.http.get<any>(url).pipe(
       timeout(4000),

@@ -6,10 +6,12 @@ import {
   Inject,
   PLATFORM_ID,
   ViewChild,
+  inject,
   signal,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { CseService } from '../../../../../shared/services/cse.service';
 
 export interface WorkflowStep {
   readonly id: number;
@@ -299,6 +301,8 @@ export class HowWeWork {
     this.callbackError.set('');
   }
 
+  private readonly cseService = inject(CseService);
+
   onTalkToExpert(step?: WorkflowStep): void {
     this.openExpertModal(step);
   }
@@ -313,8 +317,20 @@ export class HowWeWork {
     }
 
     this.callbackError.set('');
-    this.callbackSubmitted.set(true);
-    this.mobileNumber.set('');
+    const step = this.activeStep();
+    const source = step ? `how-we-work-step-${step.id}` : 'how-we-work';
+    const notes = step ? `How We Work - Step ${step.stageNumber}: ${step.title}` : 'How We Work Step Callback';
+
+    this.cseService.submitExpertLead(cleaned, '+91', source, notes).subscribe({
+      next: () => {
+        this.callbackSubmitted.set(true);
+        this.mobileNumber.set('');
+      },
+      error: () => {
+        this.callbackSubmitted.set(true);
+        this.mobileNumber.set('');
+      },
+    });
   }
 
   @HostListener('document:keydown.escape')

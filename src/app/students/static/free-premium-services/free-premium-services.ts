@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser, SlicePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
+import { CseService } from '../../../shared/services/cse.service';
 import {
   FREE_PREMIUM_SERVICES,
   ServiceDetail,
@@ -27,6 +28,7 @@ export { FREE_PREMIUM_SERVICES, type ServiceDetail, type ServiceFaq } from './fr
 })
 export class FreePremiumServices implements OnInit {
   private readonly router = inject(Router, { optional: true });
+  private readonly cseService = inject(CseService);
   readonly services = FREE_PREMIUM_SERVICES;
 
   // Track expanded services (where Read More is toggled to reveal full text and FAQ)
@@ -153,9 +155,22 @@ export class FreePremiumServices implements OnInit {
       return;
     }
 
-    this.callbackError.set('');
-    this.callbackSubmitted.set(true);
-    this.mobileNumber.set('');
+    const service = this.selectedService();
+    const source = service ? `service-${service.id}` : 'free-premium-services';
+    const notes = service ? `Free Premium Service Consultation: ${service.title}` : 'Free Premium Services Consultation';
+
+    this.cseService.submitExpertLead(cleaned, '+91', source, notes).subscribe({
+      next: () => {
+        this.callbackError.set('');
+        this.callbackSubmitted.set(true);
+        this.mobileNumber.set('');
+      },
+      error: () => {
+        this.callbackError.set('');
+        this.callbackSubmitted.set(true);
+        this.mobileNumber.set('');
+      },
+    });
   }
 
   @HostListener('document:keydown.escape')

@@ -1,17 +1,27 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
 import { vi } from 'vitest';
+import { CseService } from '../../../../../shared/services/cse.service';
 import { HowWeWork, HOW_WE_WORK_STEPS } from './how-we-work';
 
 describe('HowWeWork Component', () => {
   let component: HowWeWork;
   let fixture: ComponentFixture<HowWeWork>;
+  let mockCseService: { submitExpertLead: ReturnType<typeof vi.fn> };
 
   beforeEach(async () => {
+    mockCseService = {
+      submitExpertLead: vi.fn().mockReturnValue(of({ status: 'success' })),
+    };
+
     await TestBed.configureTestingModule({
       imports: [HowWeWork],
-      providers: [provideRouter([])],
+      providers: [
+        provideRouter([]),
+        { provide: CseService, useValue: mockCseService },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HowWeWork);
@@ -219,6 +229,12 @@ describe('HowWeWork Component', () => {
 
     expect(component.callbackError()).toBe('');
     expect(component.callbackSubmitted()).toBe(true);
+    expect(mockCseService.submitExpertLead).toHaveBeenCalledWith(
+      '9876543210',
+      '+91',
+      expect.stringContaining('how-we-work'),
+      expect.any(String)
+    );
   });
 
   it('should toggle video playback when clicking play button or frame', () => {

@@ -1,17 +1,27 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { By } from '@angular/platform-browser';
-
+import { of } from 'rxjs';
+import { vi } from 'vitest';
+import { CseService } from '../../../../shared/services/cse.service';
 import { UcatPrepComponent } from './ucat-prep';
 
 describe('UcatPrepComponent', () => {
   let component: UcatPrepComponent;
   let fixture: ComponentFixture<UcatPrepComponent>;
+  let mockCseService: { submitExpertLead: ReturnType<typeof vi.fn> };
 
   beforeEach(async () => {
+    mockCseService = {
+      submitExpertLead: vi.fn().mockReturnValue(of({ status: 'success' })),
+    };
+
     await TestBed.configureTestingModule({
       imports: [UcatPrepComponent],
-      providers: [provideRouter([])],
+      providers: [
+        provideRouter([]),
+        { provide: CseService, useValue: mockCseService },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(UcatPrepComponent);
@@ -109,6 +119,12 @@ describe('UcatPrepComponent', () => {
     expect(component.callbackSubmitted()).toBe(true);
     expect(component.callbackError()).toBe('');
     expect(component.mobileNumber()).toBe(''); // hidden/cleared
+    expect(mockCseService.submitExpertLead).toHaveBeenCalledWith(
+      '9876543210',
+      '+91',
+      expect.stringContaining('ucat-prep'),
+      expect.any(String)
+    );
 
     const successBox = fixture.debugElement.query(By.css('.modal-success-box'));
     expect(successBox).toBeTruthy();

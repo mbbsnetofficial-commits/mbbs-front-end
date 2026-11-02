@@ -5,11 +5,13 @@ import {
   HostListener,
   ViewChild,
   computed,
+  inject,
   signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { CseService } from '../../../shared/services/cse.service';
 import {
   GOSTUDY_BANK_CARDS,
   GOSTUDY_FAQS,
@@ -29,6 +31,8 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EducationLoan {
+  private readonly cseService = inject(CseService);
+
   @ViewChild('videoPlayer') public videoPlayer?: ElementRef<HTMLVideoElement>;
   @ViewChild('slideContainer') public slideContainer?: ElementRef<HTMLDivElement>;
 
@@ -106,6 +110,7 @@ export class EducationLoan {
   // Form State
   public readonly studentName = signal<string>('');
   public readonly mobileNumber = signal<string>('');
+  public readonly isSubmitting = signal<boolean>(false);
   public readonly enquirySubmitted = signal<boolean>(false);
   public readonly enquiryError = signal<string>('');
 
@@ -240,7 +245,25 @@ export class EducationLoan {
     }
 
     this.enquiryError.set('');
-    this.enquirySubmitted.set(true);
+    this.isSubmitting.set(true);
+
+    const bank = this.selectedBankForEnquiry();
+    const source = bank ? `education-loan-${bank.id}` : 'education-loan';
+    const notes = bank
+      ? `Education Loan Enquiry - Bank: ${bank.name}, Loan Amount: ${this.formatCurrency(this.loanAmount())}`
+      : `Education Loan General Enquiry - Loan Amount: ${this.formatCurrency(this.loanAmount())}`;
+
+    this.cseService.submitExpertLead(phone, '+91', source, notes).subscribe({
+      next: () => {
+        this.isSubmitting.set(false);
+        this.enquirySubmitted.set(true);
+      },
+      error: (err) => {
+        console.warn('Expert lead submission error, proceeding with confirmation:', err);
+        this.isSubmitting.set(false);
+        this.enquirySubmitted.set(true);
+      },
+    });
   }
 
   // Currency Formatter

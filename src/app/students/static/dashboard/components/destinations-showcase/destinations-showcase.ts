@@ -3,11 +3,13 @@ import {
   Component,
   ElementRef,
   HostListener,
+  inject,
   signal,
   viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { CseService } from '../../../../../shared/services/cse.service';
 
 export type DestinationLandmarkType =
   | 'uk'
@@ -454,6 +456,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DestinationsShowcase {
+  private readonly cseService = inject(CseService);
   readonly countries: readonly DestinationCountry[] = DESTINATION_COUNTRIES;
 
   readonly selectedCountryIndex = signal(0);
@@ -538,9 +541,22 @@ export class DestinationsShowcase {
       return;
     }
 
-    this.callbackError.set('');
-    this.callbackSubmitted.set(true);
-    this.mobileNumber.set('');
+    const country = this.selectedCountry();
+    const source = country ? `destination-${country.id}` : 'destinations-showcase';
+    const notes = country ? `Destination Specialist Request: ${country.name}` : 'Destination General Request';
+
+    this.cseService.submitExpertLead(cleaned, '+91', source, notes).subscribe({
+      next: () => {
+        this.callbackError.set('');
+        this.callbackSubmitted.set(true);
+        this.mobileNumber.set('');
+      },
+      error: () => {
+        this.callbackError.set('');
+        this.callbackSubmitted.set(true);
+        this.mobileNumber.set('');
+      },
+    });
   }
 
   @HostListener('document:keydown.escape')

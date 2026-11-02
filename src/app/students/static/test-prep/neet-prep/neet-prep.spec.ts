@@ -1,17 +1,27 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { By } from '@angular/platform-browser';
-
+import { of } from 'rxjs';
+import { vi } from 'vitest';
+import { CseService } from '../../../../shared/services/cse.service';
 import { NeetPrepComponent } from './neet-prep';
 
 describe('NeetPrepComponent', () => {
   let component: NeetPrepComponent;
   let fixture: ComponentFixture<NeetPrepComponent>;
+  let mockCseService: { submitExpertLead: ReturnType<typeof vi.fn> };
 
   beforeEach(async () => {
+    mockCseService = {
+      submitExpertLead: vi.fn().mockReturnValue(of({ status: 'success' })),
+    };
+
     await TestBed.configureTestingModule({
       imports: [NeetPrepComponent],
-      providers: [provideRouter([])],
+      providers: [
+        provideRouter([]),
+        { provide: CseService, useValue: mockCseService },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(NeetPrepComponent);
@@ -103,6 +113,12 @@ describe('NeetPrepComponent', () => {
     expect(component.callbackSubmitted()).toBe(true);
     expect(component.callbackError()).toBe('');
     expect(component.mobileNumber()).toBe(''); // hidden/cleared
+    expect(mockCseService.submitExpertLead).toHaveBeenCalledWith(
+      '9876543210',
+      '+91',
+      expect.stringContaining('neet-prep'),
+      expect.any(String)
+    );
 
     const successBox = fixture.debugElement.query(By.css('.modal-success-box'));
     expect(successBox).toBeTruthy();

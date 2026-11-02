@@ -759,8 +759,12 @@
                 <p class="form-error-msg" role="alert">{{ enquiryError() }}</p>
               }
 
-              <button type="submit" class="callback-submit-btn">
-                <span>Request Callback</span>
+              <button type="submit" class="callback-submit-btn" [disabled]="isSubmitting()">
+                @if (isSubmitting()) {
+                  <span>Submitting...</span>
+                } @else {
+                  <span>Request Callback</span>
+                }
               </button>
             </form>
           } @else {

@@ -1,17 +1,30 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { By } from '@angular/platform-browser';
+import { of } from 'rxjs';
+import { vi } from 'vitest';
 import { EducationLoan } from './education-loan';
+import { CseService } from '../../../shared/services/cse.service';
 import { GOSTUDY_BANK_CARDS, GOSTUDY_FAQS, LOAN_PROCESS_STEPS } from './education-loan.data';
 
 describe('EducationLoan Component', () => {
   let component: EducationLoan;
   let fixture: ComponentFixture<EducationLoan>;
+  let mockCseService: { submitExpertLead: ReturnType<typeof vi.fn> };
 
   beforeEach(async () => {
+    mockCseService = {
+      submitExpertLead: vi.fn().mockReturnValue(
+        of({ status: 'success', message: 'Callback requested successfully' })
+      ),
+    };
+
     await TestBed.configureTestingModule({
       imports: [EducationLoan],
-      providers: [provideRouter([])],
+      providers: [
+        provideRouter([]),
+        { provide: CseService, useValue: mockCseService },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(EducationLoan);
@@ -317,6 +330,12 @@ describe('EducationLoan Component', () => {
 
       expect(component.enquirySubmitted()).toBe(true);
       expect(component.enquiryError()).toBe('');
+      expect(mockCseService.submitExpertLead).toHaveBeenCalledWith(
+        '9876543210',
+        '+91',
+        expect.any(String),
+        expect.any(String)
+      );
 
       const successCard = fixture.debugElement.query(By.css('.callback-success-card'));
       expect(successCard).toBeTruthy();

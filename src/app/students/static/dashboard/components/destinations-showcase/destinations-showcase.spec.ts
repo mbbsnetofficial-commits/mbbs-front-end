@@ -2,6 +2,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { By } from '@angular/platform-browser';
 
+import { of } from 'rxjs';
+import { vi } from 'vitest';
+import { CseService } from '../../../../../shared/services/cse.service';
 import {
   DestinationsShowcase,
   DESTINATION_COUNTRIES,
@@ -10,11 +13,19 @@ import {
 describe('DestinationsShowcase Component', () => {
   let component: DestinationsShowcase;
   let fixture: ComponentFixture<DestinationsShowcase>;
+  let mockCseService: { submitExpertLead: ReturnType<typeof vi.fn> };
 
   beforeEach(async () => {
+    mockCseService = {
+      submitExpertLead: vi.fn().mockReturnValue(of({ status: 'success' })),
+    };
+
     await TestBed.configureTestingModule({
       imports: [DestinationsShowcase],
-      providers: [provideRouter([])],
+      providers: [
+        provideRouter([]),
+        { provide: CseService, useValue: mockCseService },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(DestinationsShowcase);
@@ -230,6 +241,12 @@ describe('DestinationsShowcase Component', () => {
 
       expect(component.callbackSubmitted()).toBe(true);
       expect(component.callbackError()).toBe('');
+      expect(mockCseService.submitExpertLead).toHaveBeenCalledWith(
+        '9876543210',
+        '+91',
+        expect.stringContaining('destination'),
+        expect.any(String)
+      );
 
       const successCard = fixture.debugElement.query(By.css('.callback-success-card'));
       expect(successCard).toBeTruthy();

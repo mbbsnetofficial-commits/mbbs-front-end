@@ -1,17 +1,27 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
 import { vi } from 'vitest';
+import { CseService } from '../../../shared/services/cse.service';
 import { FreePremiumServices, FREE_PREMIUM_SERVICES } from './free-premium-services';
 
 describe('FreePremiumServices Component', () => {
   let component: FreePremiumServices;
   let fixture: ComponentFixture<FreePremiumServices>;
+  let mockCseService: { submitExpertLead: ReturnType<typeof vi.fn> };
 
   beforeEach(async () => {
+    mockCseService = {
+      submitExpertLead: vi.fn().mockReturnValue(of({ status: 'success' })),
+    };
+
     await TestBed.configureTestingModule({
       imports: [FreePremiumServices],
-      providers: [provideRouter([])],
+      providers: [
+        provideRouter([]),
+        { provide: CseService, useValue: mockCseService },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(FreePremiumServices);
@@ -160,6 +170,12 @@ describe('FreePremiumServices Component', () => {
 
     expect(component.callbackError()).toBe('');
     expect(component.callbackSubmitted()).toBe(true);
+    expect(mockCseService.submitExpertLead).toHaveBeenCalledWith(
+      '9876543210',
+      '+91',
+      expect.stringContaining('free-premium-services'),
+      expect.any(String)
+    );
   });
 
   it('should not render StudyAbroadAdvisors section on free-premium-services URL', () => {

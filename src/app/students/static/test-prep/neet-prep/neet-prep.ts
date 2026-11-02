@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Icon } from '../../../../shared/ui/icon/icon';
+import { CseService } from '../../../../shared/services/cse.service';
 
 export interface NeetChapter {
   name: string;
@@ -27,6 +28,7 @@ export interface NeetFaq {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NeetPrepComponent {
+  private readonly cseService = inject(CseService);
   public readonly activeSubject = signal<'all' | 'biology' | 'chemistry' | 'physics'>('all');
   public readonly openFaqIndex = signal<number | null>(null);
   public readonly callbackModalOpen = signal<boolean>(false);
@@ -142,8 +144,22 @@ export class NeetPrepComponent {
       this.callbackError.set('Please enter a valid 10-digit mobile number');
       return;
     }
-    this.callbackError.set('');
-    this.callbackSubmitted.set(true);
-    this.mobileNumber.set('');
+
+    const mode = this.modalMode();
+    const source = mode === 'masterclass' ? 'neet-prep-masterclass' : 'neet-prep-advisor';
+    const notes = mode === 'masterclass' ? 'NEET Prep 2026 Masterclass Registration' : 'NEET Prep Medical Advisor Callback';
+
+    this.cseService.submitExpertLead(cleaned, '+91', source, notes).subscribe({
+      next: () => {
+        this.callbackError.set('');
+        this.callbackSubmitted.set(true);
+        this.mobileNumber.set('');
+      },
+      error: () => {
+        this.callbackError.set('');
+        this.callbackSubmitted.set(true);
+        this.mobileNumber.set('');
+      },
+    });
   }
 }
