@@ -1331,86 +1331,208 @@
 }
 
 /* =========================================================================
-   9. FINAL TRUST CTA (.gs-final-cta-trust)
+   9. TRUST US / FREE MASTERCLASS BANNER (#e2fe54 Primary Lime Theme - Matching Image 2)
    ========================================================================= */
-.gs-final-cta-trust {
-  height: 420px;
-  border-radius: 36px;
-  background: #092b2a;
+.trust-masterclass-section {
   position: relative;
-  overflow: hidden;
+  width: 100%;
+  margin-bottom: clamp(60px, 6vw, 95px);
+  box-sizing: border-box;
+}
+
+.trust-masterclass-card {
+  position: relative;
+  width: 100%;
+  background: #e2fe54;
+  background: linear-gradient(135deg, #e2fe54 0%, #dbfa38 52%, #cbf223 100%);
+  border-radius: clamp(22px, 2.8vw, 36px);
+  padding: clamp(36px, 4vw, 56px) clamp(20px, 3.2vw, 48px) 0 clamp(20px, 3.2vw, 48px);
+  box-sizing: border-box;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
-  margin-bottom: 95px;
+  overflow: hidden;
+  border: 1.5px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 16px 44px -10px rgba(226, 254, 84, 0.45), 0 4px 18px rgba(9, 43, 42, 0.06);
 
-  .content {
-    position: relative;
-    z-index: 3;
-    max-width: 650px;
+  @media (max-width: 1024px) {
+    padding: 38px 24px 0 24px;
+    border-radius: 26px;
   }
 
-  .gs-final-cta-para {
-    font-size: 42px;
-    line-height: 1.25;
-    font-weight: 800;
-    color: #ffffff;
-    margin: 0 0 28px 0;
+  @media (max-width: 640px) {
+    border-radius: 20px;
+    padding: 28px 16px 0 16px;
   }
 
-  .gs-final-cta-button {
-    border-radius: 30px;
-    background: #e2fe54;
-    color: #092b2a;
-    font-weight: 700;
-    font-size: 18px;
-    padding: 14px 44px;
-    border: none;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    box-shadow: 0 6px 18px rgba(226, 254, 84, 0.35);
+  @media (max-width: 380px) {
+    border-radius: 16px;
+    padding: 22px 12px 0 12px;
+  }
+}
 
-    &:hover {
-      background: #ffffff;
-      transform: translateY(-2px);
+.card-decor {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+
+  &.decor-top-left {
+    top: 0;
+    left: 0;
+
+    svg {
+      width: clamp(38px, 4.5vw, 68px);
+      height: clamp(38px, 4.5vw, 68px);
+      display: block;
     }
   }
 
-  .gs-final-cta-group-img {
-    position: absolute;
-    right: 50px;
+  &.decor-bottom-left {
     bottom: 0;
-    height: 290px;
-    z-index: 2;
-    pointer-events: none;
+    left: 0;
+
+    svg {
+      width: clamp(34px, 4vw, 58px);
+      height: clamp(34px, 4vw, 58px);
+      display: block;
+    }
   }
 
-  .gs-final-cta-triangle-img {
-    position: absolute;
-    left: 65px;
-    top: 45px;
-    width: 65px;
-    z-index: 1;
-    pointer-events: none;
+  &.decor-right {
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+
+    svg {
+      width: clamp(32px, 3.8vw, 60px);
+      height: clamp(52px, 6vw, 96px);
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      display: none;
+    }
   }
 
-  .gs-final-cta-halfround-img {
-    position: absolute;
-    left: 120px;
-    bottom: 35px;
-    width: 90px;
-    z-index: 1;
-    pointer-events: none;
+  @media (max-width: 360px) {
+    opacity: 0.5;
+  }
+}
+
+.trust-masterclass-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.trust-masterclass-title {
+  font-family: var(--font-display, 'Cabinet Grotesk', 'Satoshi', sans-serif);
+  font-size: clamp(22px, 3.2vw, 42px);
+  font-weight: 900;
+  line-height: 1.18;
+  color: #092b2a;
+  letter-spacing: -0.025em;
+  margin: 0 0 clamp(14px, 1.8vw, 22px) 0;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.4);
+
+  @media (max-width: 1024px) {
+    font-size: clamp(22px, 2.9vw, 32px);
+    line-height: 1.22;
   }
 
-  .gs-final-cta-cutx-img {
-    position: absolute;
-    right: 290px;
-    top: 40px;
-    width: 45px;
-    z-index: 1;
-    pointer-events: none;
+  @media (max-width: 640px) {
+    font-size: clamp(19px, 5.2vw, 24px);
+    line-height: 1.24;
+    letter-spacing: -0.015em;
+  }
+
+  @media (max-width: 380px) {
+    font-size: 18px;
+    line-height: 1.25;
+  }
+}
+
+.btn-masterclass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #111827;
+  color: #ffffff;
+  border-radius: 999px;
+  min-height: 48px;
+  padding: 13px clamp(24px, 3vw, 36px);
+  font-family: var(--font-sans, 'Satoshi', sans-serif);
+  font-size: clamp(14.5px, 1.4vw, 16px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 18px rgba(17, 24, 39, 0.28);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    background: #000000;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.99);
+  }
+
+  @media (max-width: 640px) {
+    min-height: 46px;
+    padding: 12px 28px;
+    font-size: 14.5px;
+  }
+
+  @media (max-width: 380px) {
+    width: 100%;
+    max-width: 270px;
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+}
+
+.trust-faculty-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 960px;
+  margin: clamp(16px, 2.6vw, 36px) auto 0 auto;
+  line-height: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.trust-faculty-img {
+  width: 100%;
+  height: auto;
+  max-height: clamp(230px, 26vw, 360px);
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 14px 28px rgba(9, 43, 42, 0.14));
+  display: block;
+
+  @media (max-width: 1024px) {
+    max-height: clamp(190px, 22vw, 270px);
+  }
+
+  @media (max-width: 640px) {
+    max-height: clamp(150px, 36vw, 200px);
+  }
+
+  @media (max-width: 380px) {
+    max-height: 135px;
   }
 }
 
@@ -2340,16 +2462,6 @@
       }
     }
   }
-
-  .gs-final-cta-trust {
-    height: auto;
-    padding: 60px 24px;
-
-    .gs-final-cta-group-img {
-      display: none;
-    }
-  }
-
 }
 
 @media (max-width: 640px) {
@@ -2394,8 +2506,7 @@
   }
 
   .why-gostudy-comparison h2,
-  .gs-faq-container .gs-faq-h2,
-  .gs-final-cta-para {
+  .gs-faq-container .gs-faq-h2 {
     font-size: 32px;
   }
 
