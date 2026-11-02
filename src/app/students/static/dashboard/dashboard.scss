@@ -481,25 +481,27 @@ $mbbs-deep-80: rgba(9, 43, 42, 0.82);
 // Destinations Dropdown (Matching user reference image with white box and #e2fe54 pill)
 .destinations-dropdown-card {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 10px);
   left: 0;
   width: 250px;
-  max-height: min(480px, 80vh);
+  max-height: calc(100vh - 100px);
   overflow-y: auto;
   overflow-x: hidden;
   background: #ffffff;
-  border: 1px solid rgba(9, 43, 42, 0.08);
-  border-radius: 20px;
-  padding: 10px 8px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  border-radius: 28px;
+  padding: 24px 14px;
   box-sizing: border-box;
   box-shadow:
-    0 20px 48px -6px rgba(0, 0, 0, 0.18),
-    0 6px 20px rgba(0, 0, 0, 0.08);
+    0 24px 60px -10px rgba(9, 43, 42, 0.18),
+    0 8px 24px -4px rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   z-index: 125;
   animation: testPrepCardFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 
   // Invisible hover bridge between button and dropdown card to prevent premature close
   &::before {
@@ -512,21 +514,8 @@ $mbbs-deep-80: rgba(9, 43, 42, 0.82);
     background: transparent;
   }
 
-  /* Custom thin sleek scrollbar */
   &::-webkit-scrollbar {
-    width: 6px;
-  }
-  &::-webkit-scrollbar-track {
-    background: transparent;
-    margin: 8px 0;
-  }
-  &::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 9999px;
-
-    &:hover {
-      background: #94a3b8;
-    }
+    display: none;
   }
 
   a {
@@ -540,9 +529,9 @@ $mbbs-deep-80: rgba(9, 43, 42, 0.82);
     text-shadow: none !important;
     background: transparent !important;
     font-family: var(--font-sans, 'Satoshi', sans-serif);
-    font-size: 16px !important;
+    font-size: 17.5px !important;
     font-weight: 550 !important;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.01em;
     text-decoration: none;
     line-height: 1.2;
     white-space: nowrap;
@@ -552,7 +541,7 @@ $mbbs-deep-80: rgba(9, 43, 42, 0.82);
     &.active-country {
       background: $mbbs-lime !important;
       color: #092B2A !important;
-      font-weight: 750 !important;
+      font-weight: 800 !important;
       border-radius: 14px !important;
     }
 
