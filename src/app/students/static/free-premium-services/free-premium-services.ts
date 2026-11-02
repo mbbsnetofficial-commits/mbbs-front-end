@@ -3,11 +3,13 @@ import {
   Component,
   HostListener,
   Inject,
+  inject,
+  OnInit,
   PLATFORM_ID,
   signal,
 } from '@angular/core';
 import { isPlatformBrowser, SlicePipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import {
   FREE_PREMIUM_SERVICES,
   ServiceDetail,
@@ -23,7 +25,8 @@ export { FREE_PREMIUM_SERVICES, type ServiceDetail, type ServiceFaq } from './fr
   styleUrl: './free-premium-services.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class FreePremiumServices {
+export class FreePremiumServices implements OnInit {
+  private readonly router = inject(Router, { optional: true });
   readonly services = FREE_PREMIUM_SERVICES;
 
   // Track expanded services (where Read More is toggled to reveal full text and FAQ)
@@ -43,6 +46,12 @@ export class FreePremiumServices {
   readonly callbackError = signal('');
 
   constructor(@Inject(PLATFORM_ID) private readonly platformId: object) {}
+
+  ngOnInit(): void {
+    if (isPlatformBrowser(this.platformId) && this.router?.url.includes('education-loan')) {
+      setTimeout(() => this.scrollToService(9), 300);
+    }
+  }
 
   scrollToService(serviceId: number): void {
     if (isPlatformBrowser(this.platformId)) {

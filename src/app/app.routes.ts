@@ -47,6 +47,29 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
+    path: 'education-loan',
+    loadComponent: () =>
+      import('./layouts/static-layout/static-layout').then(
+        ({ StaticLayout }) => StaticLayout
+      ),
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        title: 'Education Loan Assistance | MBBS.NET',
+        loadComponent: () =>
+          import(
+            './students/static/free-premium-services/free-premium-services'
+          ).then((m) => m.FreePremiumServices),
+      },
+    ],
+  },
+  {
+    path: 'education-loans',
+    redirectTo: '/education-loan',
+    pathMatch: 'full',
+  },
+  {
     path: 'free-premium-services',
     loadComponent: () =>
       import('./layouts/static-layout/static-layout').then(

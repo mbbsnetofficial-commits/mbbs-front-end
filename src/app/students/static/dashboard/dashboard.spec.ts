@@ -109,6 +109,32 @@ describe('Dashboard Navigation', () => {
   });
 
 
+  it('should render Education Loan link in the header navigation and not render Contact in the header', () => {
+    const desktopNavLinks = fixture.debugElement
+      .queryAll(By.css('.desktop-nav a'))
+      .map((el) => el.nativeElement.textContent?.trim());
+
+    expect(desktopNavLinks).toContain('Education Loan');
+    expect(desktopNavLinks).not.toContain('Contact');
+
+    const educationLoanEl = fixture.debugElement
+      .queryAll(By.css('.desktop-nav a'))
+      .find((el) => el.nativeElement.textContent?.trim() === 'Education Loan');
+    expect(educationLoanEl?.nativeElement.getAttribute('href')).toBe('/education-loan');
+  });
+
+  it('should render Education Loan in the mobile nav drawer', () => {
+    (component as any).mobileNavOpen.set(true);
+    fixture.detectChanges();
+
+    const mobileLinks = fixture.debugElement
+      .queryAll(By.css('.mobile-nav-links a'))
+      .map((el) => el.nativeElement.textContent?.trim());
+
+    expect(mobileLinks).toContain('Education Loan');
+    expect(mobileLinks).not.toContain('Contact');
+  });
+
   it('should not render the removed informed choice section in the DOM', () => {
     const section = fixture.debugElement.query(By.css('.informed-choice-section'));
     expect(section).toBeFalsy();
