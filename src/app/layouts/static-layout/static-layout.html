@@ -22,7 +22,7 @@
           <div class="destinations-dropdown-card" role="menu" (mouseenter)="cancelCloseDropdown()"
             (mouseleave)="scheduleCloseDropdown()">
             @for (country of destinationCountries; track country) {
-            <a routerLink="/" fragment="destinations" role="menuitem"
+            <a routerLink="/" fragment="destinations" [queryParams]="{ destination: country }" role="menuitem"
               [class.active-country]="selectedCountry() === country"
               (click)="onSelectCountry(country)">{{ country }}</a>
             }

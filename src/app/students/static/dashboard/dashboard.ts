@@ -12,9 +12,10 @@ import {
   viewChild,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Icon } from '../../../shared/ui/icon/icon';
 import { CseService } from '../../../shared/services/cse.service';
+import { MBBS_DESTINATION_COUNTRIES } from '../../../shared/constants/destinations.constant';
 import { GroupedCountryUniversities } from '../../../shared/models/admin-university.model';
 import { DestinationsShowcase } from './components/destinations-showcase/destinations-showcase';
 import { LandingFaq } from './components/landing-faq/landing-faq';
@@ -78,6 +79,7 @@ export class Dashboard implements OnDestroy {
   protected readonly heroVideo = viewChild<ElementRef<HTMLVideoElement>>('heroVideo');
   private readonly platformId = inject(PLATFORM_ID);
   private readonly cseService = inject(CseService);
+  private readonly route = inject(ActivatedRoute, { optional: true });
   private videoInitialized = false;
 
   protected readonly isScrolled = signal(false);
@@ -93,6 +95,16 @@ export class Dashboard implements OnDestroy {
       afterNextRender(() => {
         this.initHeroVideo();
         this.loadGroupedUniversities();
+        this.route?.queryParams.subscribe((params) => {
+          const dest = params['destination'] || params['country'];
+          if (dest) {
+            this.destinationsShowcase()?.selectCountryByName(dest);
+            const destEl = document.getElementById('destinations');
+            if (destEl && typeof destEl.scrollIntoView === 'function') {
+              destEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        });
       });
     }
   }
@@ -244,28 +256,7 @@ export class Dashboard implements OnDestroy {
     },
   };
 
-  protected readonly destinationCountries: string[] = [
-    'Australia',
-    'Austria',
-    'Bulgaria',
-    'Caribbean',
-    'Croatia',
-    'Cyprus',
-    'Czech Republic',
-    'Estonia',
-    'Greece',
-    'Hungary',
-    'Ireland',
-    'Latvia',
-    'Lithuania',
-    'Malaysia',
-    'Malta',
-    'New Zealand',
-    'Poland',
-    'Romania',
-    'Slovakia',
-    'UK',
-  ];
+  protected readonly destinationCountries = MBBS_DESTINATION_COUNTRIES;
 
   private dropdownCloseTimer: ReturnType<typeof setTimeout> | null = null;
 

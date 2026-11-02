@@ -1,7 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
+import { By } from '@angular/platform-browser';
 import { StaticLayout } from './static-layout';
+import { MBBS_DESTINATION_COUNTRIES } from '../../shared/constants/destinations.constant';
 
 describe('StaticLayout', () => {
   let component: StaticLayout;
@@ -20,5 +22,41 @@ describe('StaticLayout', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should render all 20 destination countries matching mbbs.net landing page in Destinations dropdown', () => {
+    expect(component.destinationCountries.length).toBe(20);
+    expect(component.destinationCountries).toEqual(MBBS_DESTINATION_COUNTRIES);
+
+    component.openDestinations();
+    fixture.detectChanges();
+
+    const dropdownCard = fixture.debugElement.query(By.css('.destinations-dropdown-card'));
+    expect(dropdownCard).toBeTruthy();
+
+    const countryLinks = dropdownCard.queryAll(By.css('a'));
+    expect(countryLinks.length).toBe(20);
+
+    const countryNames = countryLinks.map((l) => l.nativeElement.textContent?.trim());
+    expect(countryNames).toContain('Australia');
+    expect(countryNames).toContain('Austria');
+    expect(countryNames).toContain('Bulgaria');
+    expect(countryNames).toContain('Caribbean');
+    expect(countryNames).toContain('Croatia');
+    expect(countryNames).toContain('Cyprus');
+    expect(countryNames).toContain('Czech Republic');
+    expect(countryNames).toContain('Estonia');
+    expect(countryNames).toContain('Greece');
+    expect(countryNames).toContain('Hungary');
+    expect(countryNames).toContain('Ireland');
+    expect(countryNames).toContain('Latvia');
+    expect(countryNames).toContain('Lithuania');
+    expect(countryNames).toContain('Malaysia');
+    expect(countryNames).toContain('Malta');
+    expect(countryNames).toContain('New Zealand');
+    expect(countryNames).toContain('Poland');
+    expect(countryNames).toContain('Romania');
+    expect(countryNames).toContain('Slovakia');
+    expect(countryNames).toContain('UK');
   });
 });
