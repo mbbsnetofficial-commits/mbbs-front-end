@@ -62,6 +62,9 @@ export class StudyInUk implements OnInit {
   readonly selectedCategory = signal<'all' | 'medicine' | 'bachelors' | 'masters' | 'mba' | 'phd'>('all');
   readonly selectedBranchId = signal<string>('chennai');
   readonly openFaqIndices = signal<Set<number>>(new Set([0])); // First open by default
+  readonly showAllPrograms = signal<boolean>(false);
+  readonly showAllUniversities = signal<boolean>(false);
+  readonly showAllMasters = signal<boolean>(false);
 
   // Lead Generation Forms State
   readonly inlinePhone = signal<string>('');
@@ -133,6 +136,18 @@ export class StudyInUk implements OnInit {
 
   setProgramCategory(cat: 'all' | 'medicine' | 'bachelors' | 'masters' | 'mba' | 'phd'): void {
     this.selectedCategory.set(cat);
+  }
+
+  toggleShowAllPrograms(): void {
+    this.showAllPrograms.update((v) => !v);
+  }
+
+  toggleShowAllUniversities(): void {
+    this.showAllUniversities.update((v) => !v);
+  }
+
+  toggleShowAllMasters(): void {
+    this.showAllMasters.update((v) => !v);
   }
 
   selectBranch(branchId: string): void {
