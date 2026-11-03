@@ -20,8 +20,6 @@
         </a>
 
         <nav class="desktop-nav" aria-label="Primary navigation">
-          <a href="#guidance">Guidance</a>
-
           <div class="nav-dropdown-wrap" (mouseenter)="cancelCloseDropdown()" (mouseleave)="scheduleCloseDropdown()">
             <button type="button" (click)="toggleDestinations()" (mouseenter)="openDestinations()"
               (focus)="openDestinations()" [class.active]="activeMegaMenu() === 'destinations'"
@@ -54,6 +52,7 @@
           </div>
 
           <a routerLink="/education-loan">Education Loan</a>
+          <a routerLink="/free-premium-services">Our Services</a>
         </nav>
 
         <div class="header-actions">
@@ -158,11 +157,11 @@
       @if (mobileNavOpen()) {
       <div class="mobile-nav-drawer" aria-label="Mobile Navigation">
         <nav class="mobile-nav-links">
-          <a href="#guidance" (click)="closeMobileNav()">Guidance</a>
           <a href="#destinations" (click)="closeMobileNav()">Destinations</a>
           <a routerLink="/test-prep/neet" (click)="closeMobileNav()">NEET</a>
           <a routerLink="/test-prep/ucat" (click)="closeMobileNav()">UCAT</a>
           <a routerLink="/education-loan" (click)="closeMobileNav()">Education Loan</a>
+          <a routerLink="/free-premium-services" (click)="closeMobileNav()">Our Services</a>
         </nav>
 
         @if (groupedUniversities().length > 0) {
@@ -386,10 +385,10 @@
         <!-- Col 2: PLATFORM -->
         <div class="footer-nav-col">
           <h4 class="footer-col-title">PLATFORM</h4>
-          <a href="#guidance">Guidance</a>
           <a href="#destinations">Universities</a>
           <a href="#destinations">Destinations</a>
           <a href="#faq">FAQs</a>
+          <a routerLink="/free-premium-services">Our Services</a>
         </div>
 
         <!-- Col 3: ACCOUNT -->

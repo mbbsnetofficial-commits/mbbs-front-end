@@ -10,8 +10,6 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
-        <a routerLink="/" fragment="guidance">Guidance</a>
-
         <div class="nav-dropdown-wrap" (mouseenter)="cancelCloseDropdown()" (mouseleave)="scheduleCloseDropdown()">
           <button type="button" (click)="toggleDestinations()" (mouseenter)="openDestinations()"
             (focus)="openDestinations()" [class.active]="activeMegaMenu() === 'destinations'"
@@ -45,6 +43,7 @@
         </div>
 
         <a routerLink="/education-loan">Education Loan</a>
+        <a routerLink="/free-premium-services" routerLinkActive="active-link">Our Services</a>
       </nav>
 
       <div class="header-actions">
@@ -70,11 +69,11 @@
     @if (mobileNavOpen()) {
     <div class="mobile-nav-drawer" aria-label="Mobile Navigation">
       <nav class="mobile-nav-links">
-        <a routerLink="/" fragment="guidance" (click)="closeMobileNav()">Guidance</a>
         <a routerLink="/" fragment="destinations" (click)="closeMobileNav()">Destinations</a>
         <a routerLink="/test-prep/neet" (click)="closeMobileNav()">NEET UG Prep</a>
         <a routerLink="/test-prep/ucat" (click)="closeMobileNav()">UCAT Prep</a>
         <a routerLink="/education-loan" (click)="closeMobileNav()">Education Loan</a>
+        <a routerLink="/free-premium-services" (click)="closeMobileNav()">Our Services</a>
         <a routerLink="/university/auth/login" (click)="closeMobileNav()">University Portal</a>
         <a routerLink="/auth/login" (click)="closeMobileNav()">Log in</a>
         <a routerLink="/auth/register" class="mobile-register-link" (click)="closeMobileNav()">Create account</a>
@@ -179,11 +178,11 @@
         <!-- Col 2: PLATFORM -->
         <div class="footer-nav-col">
           <h4 class="footer-col-title">PLATFORM</h4>
-          <a routerLink="/" fragment="guidance">Guidance</a>
           <a routerLink="/" fragment="destinations">Universities</a>
           <a routerLink="/" fragment="destinations">Destinations</a>
           <a routerLink="/test-prep/neet">NEET Preparation</a>
           <a routerLink="/test-prep/ucat">UCAT Preparation</a>
+          <a routerLink="/free-premium-services">Our Services</a>
         </div>
 
         <!-- Col 3: ACCOUNT -->

@@ -70,6 +70,11 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
+    path: 'our-services',
+    redirectTo: '/free-premium-services',
+    pathMatch: 'full',
+  },
+  {
     path: 'free-premium-services',
     loadComponent: () =>
       import('./layouts/static-layout/static-layout').then(

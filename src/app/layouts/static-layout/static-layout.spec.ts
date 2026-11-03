@@ -59,4 +59,27 @@ describe('StaticLayout', () => {
     expect(countryNames).toContain('Slovakia');
     expect(countryNames).toContain('UK');
   });
+
+  it('should render Our Services link at the last position in header desktop nav and not render Guidance', () => {
+    const desktopNavLinks = fixture.debugElement.queryAll(By.css('.desktop-nav > a'));
+    const linkTexts = desktopNavLinks.map((l) => l.nativeElement.textContent?.trim());
+    expect(linkTexts).toContain('Our Services');
+    expect(linkTexts).not.toContain('Guidance');
+    expect(linkTexts[linkTexts.length - 1]).toBe('Our Services');
+
+    const servicesLink = desktopNavLinks.find(
+      (l) => l.nativeElement.textContent?.trim() === 'Our Services'
+    );
+    expect(servicesLink?.attributes['routerLink']).toBe('/free-premium-services');
+  });
+
+  it('should render Our Services link in mobile nav drawer when opened', () => {
+    component.toggleMobileNav();
+    fixture.detectChanges();
+
+    const mobileNavLinks = fixture.debugElement.queryAll(By.css('.mobile-nav-links a'));
+    const linkTexts = mobileNavLinks.map((l) => l.nativeElement.textContent?.trim());
+    expect(linkTexts).toContain('Our Services');
+    expect(linkTexts).not.toContain('Guidance');
+  });
 });

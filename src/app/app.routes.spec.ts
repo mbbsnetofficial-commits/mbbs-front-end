@@ -71,4 +71,9 @@ describe('App Routes', () => {
     await router.navigateByUrl('/free-premium-services');
     expect(router.url).toBe('/free-premium-services');
   });
+
+  it('should redirect /our-services to /free-premium-services', async () => {
+    await router.navigateByUrl('/our-services');
+    expect(router.url).toBe('/free-premium-services');
+  });
 });
