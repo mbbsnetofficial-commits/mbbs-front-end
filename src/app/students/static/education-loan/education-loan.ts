@@ -32,6 +32,7 @@ import {
 })
 export class EducationLoan {
   private readonly cseService = inject(CseService);
+  private readonly elementRef = inject(ElementRef);
 
   @ViewChild('videoPlayer') public videoPlayer?: ElementRef<HTMLVideoElement>;
   @ViewChild('slideContainer') public slideContainer?: ElementRef<HTMLDivElement>;
@@ -100,8 +101,8 @@ export class EducationLoan {
   // Video State
   public readonly isVideoPlaying = signal<boolean>(false);
 
-  // FAQ Accordion State
-  public readonly openFaqIndex = signal<number | null>(0);
+  // FAQ Accordion State (Initially collapsed matching MBBS.NET basic URL)
+  public readonly openFaqIndex = signal<number | null>(null);
 
   // Modal State
   public readonly isEnquiryModalOpen = signal<boolean>(false);
@@ -203,12 +204,42 @@ export class EducationLoan {
     this.isVideoPlaying.set(false);
   }
 
-  // FAQ Toggle
+  // FAQ State & Keyboard Navigation (Matching Landing Page FAQ)
+  public isFaqOpen(index: number): boolean {
+    return this.openFaqIndex() === index;
+  }
+
   public toggleFaq(index: number): void {
-    if (this.openFaqIndex() === index) {
-      this.openFaqIndex.set(null);
-    } else {
-      this.openFaqIndex.set(index);
+    this.openFaqIndex.update((current) => (current === index ? null : index));
+  }
+
+  public onFaqTriggerKeyDown(event: KeyboardEvent, currentIndex: number): void {
+    const triggers = Array.from(
+      this.elementRef.nativeElement.querySelectorAll('.faq-trigger')
+    ) as HTMLElement[];
+
+    if (!triggers.length) return;
+
+    let targetIndex = -1;
+
+    switch (event.key) {
+      case 'ArrowDown':
+        targetIndex = (currentIndex + 1) % triggers.length;
+        break;
+      case 'ArrowUp':
+        targetIndex = (currentIndex - 1 + triggers.length) % triggers.length;
+        break;
+      case 'Home':
+        targetIndex = 0;
+        break;
+      case 'End':
+        targetIndex = triggers.length - 1;
+        break;
+    }
+
+    if (targetIndex >= 0) {
+      event.preventDefault();
+      triggers[targetIndex]?.focus();
     }
   }
 

@@ -1537,43 +1537,54 @@
 }
 
 /* =========================================================================
-   10. FAQ ACCORDION (Matching MBBS.NET Official FAQ Design)
+/* =========================================================================
+   10. FAQ ACCORDION (Exact MBBS.NET Landing Page FAQ Design & Smooth Transition)
    ========================================================================= */
-.landing-faq-section.gs-faq-container {
+$faq-deep: #092b2a;
+$faq-card-bg: #f8faf8;
+$faq-card-border: rgba(9, 43, 42, 0.08);
+$faq-border-divider: #e4ebe5;
+$faq-text-black: #111827;
+$faq-text-body: #374151;
+
+.landing-faq-section {
+  position: relative;
   width: 100%;
   background-color: #ffffff;
-  padding: clamp(60px, 6.5vw, 100px) 0 clamp(80px, 8vw, 120px);
-  margin-bottom: 0;
+  padding: clamp(84px, 8.5vw, 136px) 0 clamp(84px, 9vw, 140px);
+  color: $faq-text-black;
   box-sizing: border-box;
+  overflow: hidden;
 
   .faq-container {
+    position: relative;
     width: 100%;
     max-width: 1340px;
     margin: 0 auto;
-    padding: 0 max(4vw, 24px);
+    padding: 0 max(4vw, 28px);
     box-sizing: border-box;
   }
 
-  .faq-heading,
-  .gs-faq-h2 {
+  .faq-heading {
+    margin: 0 auto clamp(28px, 3.2vw, 38px);
     font-size: clamp(38px, 4.5vw, 54px);
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -0.03em;
-    color: #092b2a;
+    color: #000000;
     text-align: center;
-    margin: 0 auto clamp(32px, 3.5vw, 48px);
   }
 }
 
-.faq-card-box.gs-faq-content-container {
+.faq-card-box {
   width: 100%;
   max-width: 1160px;
+  min-height: 520px;
   margin: 0 auto;
-  background-color: #f8faf8;
-  border: 1px solid rgba(9, 43, 42, 0.08);
+  background-color: $faq-card-bg;
+  border: 1px solid $faq-card-border;
   border-radius: 32px;
-  padding: clamp(36px, 4.4vw, 56px) clamp(32px, 4.8vw, 64px);
+  padding: clamp(38px, 4.4vw, 62px) clamp(34px, 4.8vw, 68px);
   box-sizing: border-box;
   box-shadow: 0 6px 28px -3px rgba(0, 0, 0, 0.03);
 
@@ -1584,24 +1595,23 @@
     box-sizing: border-box;
   }
 
-  .faq-item.gs-qanda {
+  .faq-item {
     width: 100%;
-    border-bottom: 1.5px solid #e4ebe5;
+    border-bottom: 1.5px solid $faq-border-divider;
     box-sizing: border-box;
 
-    &.is-last,
-    &:last-child {
+    &.is-last {
       border-bottom: none;
     }
   }
 
-  .faq-trigger.faq-question-toggle {
+  .faq-trigger {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
     width: 100%;
-    padding: clamp(24px, 2.6vw, 32px) 0;
+    padding: clamp(26px, 2.8vw, 36px) 0;
     border: none;
     background: transparent;
     color: inherit;
@@ -1612,7 +1622,7 @@
     user-select: none;
 
     &:focus-visible {
-      outline: 2px solid #092b2a;
+      outline: 2px solid $faq-deep;
       outline-offset: 4px;
       border-radius: 8px;
     }
@@ -1623,18 +1633,18 @@
     font-size: clamp(17.5px, 1.25vw, 20.5px);
     font-weight: 600;
     line-height: 1.48;
-    color: #111827;
+    color: $faq-text-black;
     letter-spacing: -0.012em;
     flex: 1;
     min-width: 0;
     transition: color 180ms ease;
 
     .faq-trigger:hover & {
-      color: #092b2a;
+      color: $faq-deep;
     }
 
     .is-open & {
-      color: #092b2a;
+      color: $faq-deep;
       font-weight: 700;
     }
   }
@@ -1647,12 +1657,12 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    color: #111827;
+    color: #374151;
   }
 
   .icon-line {
     position: absolute;
-    background-color: #111827;
+    background-color: #374151;
     border-radius: 1px;
     transition:
       transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -1660,47 +1670,83 @@
       background-color 200ms ease;
 
     .is-open & {
-      background-color: #092b2a;
+      background-color: $faq-deep;
+    }
+
+    &.icon-h {
+      width: 16px;
+      height: 2px;
+    }
+
+    &.icon-v {
+      width: 2px;
+      height: 16px;
+
+      &.is-hidden {
+        transform: scaleY(0);
+        opacity: 0;
+      }
     }
   }
 
-  .icon-h {
-    width: 16px;
-    height: 2px;
-  }
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+    opacity: 0;
+    visibility: hidden;
 
-  .icon-v {
-    width: 2px;
-    height: 16px;
-
-    &.is-hidden {
-      opacity: 0;
-      transform: rotate(90deg);
+    &.is-expanded {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
     }
   }
 
-  .faq-body {
-    padding-bottom: clamp(20px, 2.2vw, 28px);
-    animation: faqBodyFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  .faq-answer-inner {
+    overflow: hidden;
+  }
 
-    .faq-answer-block {
-      font-size: 16px;
-      line-height: 1.68;
-      color: #4b5563;
-      margin: 0;
-      max-width: 96%;
-    }
+  .faq-answer-text {
+    margin: 0;
+    padding: 0 0 clamp(28px, 3vw, 40px) 0;
+    font-size: clamp(15.5px, 1.1vw, 17px);
+    line-height: 1.82;
+    color: $faq-text-body;
+    max-width: 100ch;
+    white-space: pre-line;
   }
 }
 
-@keyframes faqBodyFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
+@media (max-width: 860px) {
+  .landing-faq-section {
+    padding: clamp(56px, 7vw, 84px) 0;
+
+    .faq-container {
+      padding: 0 18px;
+    }
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  .faq-card-box {
+    border-radius: 24px;
+    min-height: auto;
+    padding: 24px 22px;
+
+    .faq-trigger {
+      padding: 20px 0;
+      gap: 16px;
+    }
+
+    .faq-question {
+      font-size: 16px;
+      line-height: 1.42;
+    }
+
+    .faq-answer-text {
+      font-size: 14.5px;
+      line-height: 1.7;
+      padding-bottom: 22px;
+    }
   }
 }
 
@@ -2616,8 +2662,7 @@
     margin-left: 24px;
   }
 
-  .why-gostudy-comparison h2,
-  .gs-faq-container .gs-faq-h2 {
+  .why-gostudy-comparison h2 {
     font-size: 32px;
   }
 
@@ -2636,9 +2681,5 @@
 
   .summary-result-card .result-emi-box .emi-value {
     font-size: 36px;
-  }
-
-  .gs-faq-content-container {
-    padding: 24px;
   }
 }

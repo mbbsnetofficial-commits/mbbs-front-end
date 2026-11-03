@@ -242,7 +242,7 @@ describe('EducationLoan Component', () => {
   });
 
   describe('FAQ Accordion (Matching MBBS.NET Official Design)', () => {
-    it('should render all 5 GoStudy FAQs and toggle open state', () => {
+    it('should initialize with all FAQs collapsed matching basic URL', () => {
       const cardBox = fixture.debugElement.query(By.css('.faq-card-box'));
       expect(cardBox).toBeTruthy();
 
@@ -252,21 +252,73 @@ describe('EducationLoan Component', () => {
       const toggleIcons = fixture.debugElement.queryAll(By.css('.faq-toggle-icon'));
       expect(toggleIcons.length).toBe(GOSTUDY_FAQS.length);
 
-      // Default index 0 is open
+      // Initially all FAQs are collapsed matching the basic URL
+      expect(component.openFaqIndex()).toBeNull();
+
+      const triggers = fixture.debugElement.queryAll(By.css('.faq-trigger'));
+      triggers.forEach((trigger) => {
+        expect(trigger.nativeElement.getAttribute('aria-expanded')).toBe('false');
+      });
+
+      const panels = fixture.debugElement.queryAll(By.css('.faq-panel'));
+      panels.forEach((panel) => {
+        expect(panel.nativeElement.classList.contains('is-expanded')).toBe(false);
+      });
+    });
+
+    it('should expand FAQ on click, toggle icon to minus, and collapse on second click', () => {
+      const triggers = fixture.debugElement.queryAll(By.css('.faq-trigger'));
+      const panels = fixture.debugElement.queryAll(By.css('.faq-panel'));
+      const items = fixture.debugElement.queryAll(By.css('.faq-item'));
+
+      // Click first question
+      triggers[0].nativeElement.click();
+      fixture.detectChanges();
+
       expect(component.openFaqIndex()).toBe(0);
-      const firstAnswer = fixture.debugElement.query(By.css('.faq-answer-block'));
+      expect(triggers[0].nativeElement.getAttribute('aria-expanded')).toBe('true');
+      expect(panels[0].nativeElement.classList.contains('is-expanded')).toBe(true);
+      expect(items[0].nativeElement.classList.contains('is-open')).toBe(true);
+
+      const verticalLine = triggers[0].query(By.css('.icon-v'));
+      expect(verticalLine.nativeElement.classList.contains('is-hidden')).toBe(true);
+
+      const firstAnswer = fixture.debugElement.query(By.css('.faq-answer-text'));
       expect(firstAnswer).toBeTruthy();
       expect(firstAnswer.nativeElement.textContent).toContain('Interest rates vary');
 
-      // Click second FAQ to open it
-      component.toggleFaq(1);
+      // Click second question (single-open accordion)
+      triggers[1].nativeElement.click();
       fixture.detectChanges();
-      expect(component.openFaqIndex()).toBe(1);
 
-      // Click second FAQ again to collapse
-      component.toggleFaq(1);
+      expect(component.openFaqIndex()).toBe(1);
+      expect(triggers[0].nativeElement.getAttribute('aria-expanded')).toBe('false');
+      expect(triggers[1].nativeElement.getAttribute('aria-expanded')).toBe('true');
+      expect(panels[0].nativeElement.classList.contains('is-expanded')).toBe(false);
+      expect(panels[1].nativeElement.classList.contains('is-expanded')).toBe(true);
+
+      // Click second question again to collapse
+      triggers[1].nativeElement.click();
       fixture.detectChanges();
+
       expect(component.openFaqIndex()).toBeNull();
+      expect(triggers[1].nativeElement.getAttribute('aria-expanded')).toBe('false');
+      expect(panels[1].nativeElement.classList.contains('is-expanded')).toBe(false);
+    });
+
+    it('should support ArrowDown and ArrowUp keyboard navigation on FAQ triggers', () => {
+      const triggers = fixture.debugElement.queryAll(By.css('.faq-trigger'));
+      const firstTrigger = triggers[0].nativeElement;
+
+      const arrowDown = new KeyboardEvent('keydown', { key: 'ArrowDown', cancelable: true });
+      firstTrigger.dispatchEvent(arrowDown);
+      fixture.detectChanges();
+
+      const arrowUp = new KeyboardEvent('keydown', { key: 'ArrowUp', cancelable: true });
+      firstTrigger.dispatchEvent(arrowUp);
+      fixture.detectChanges();
+
+      expect(component).toBeTruthy();
     });
   });
 

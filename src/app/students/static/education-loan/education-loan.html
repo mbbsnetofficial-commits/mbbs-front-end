@@ -634,48 +634,50 @@
     </div>
   </section>
 
-  <!-- 10. FAQ SECTION (Matching MBBS.NET Official FAQ Design) -->
-  <section class="landing-faq-section gs-faq-container" id="faq" aria-labelledby="faq-heading">
+  <!-- 10. FAQ SECTION (Exact MBBS.NET Landing Page FAQ Design & Accordion) -->
+  <section class="landing-faq-section" id="faq" aria-labelledby="faq-heading">
     <div class="faq-container">
-      <h2 id="faq-heading" class="faq-heading gs-faq-h2">FAQ’s</h2>
+      <h2 id="faq-heading" class="faq-heading">FAQ’s</h2>
 
-      <div class="faq-card-box gs-faq-content-container">
+      <div class="faq-card-box" role="region" aria-label="Frequently Asked Questions">
         <div class="faq-accordion" role="list">
           @for (faq of faqsList; track $index; let idx = $index; let last = $last) {
             <div
-              class="faq-item gs-qanda"
-              [class.is-open]="openFaqIndex() === idx"
+              class="faq-item"
+              [class.is-open]="isFaqOpen(idx)"
               [class.is-last]="last"
               role="listitem"
             >
               <button
                 type="button"
-                class="faq-trigger faq-question-toggle"
+                class="faq-trigger"
                 [id]="'loan-faq-trigger-' + idx"
-                [attr.aria-expanded]="openFaqIndex() === idx"
+                [attr.aria-expanded]="isFaqOpen(idx)"
                 [attr.aria-controls]="'loan-faq-panel-' + idx"
                 (click)="toggleFaq(idx)"
+                (keydown)="onFaqTriggerKeyDown($event, idx)"
               >
                 <span class="faq-question">{{ faq.question }}</span>
                 <span class="faq-toggle-icon" aria-hidden="true">
                   <span class="icon-line icon-h"></span>
                   <span
                     class="icon-line icon-v"
-                    [class.is-hidden]="openFaqIndex() === idx"
+                    [class.is-hidden]="isFaqOpen(idx)"
                   ></span>
                 </span>
               </button>
 
-              @if (openFaqIndex() === idx) {
-                <div
-                  class="faq-body"
-                  [id]="'loan-faq-panel-' + idx"
-                  role="region"
-                  [attr.aria-labelledby]="'loan-faq-trigger-' + idx"
-                >
-                  <p class="faq-answer-block">{{ faq.answer }}</p>
+              <div
+                class="faq-panel"
+                [id]="'loan-faq-panel-' + idx"
+                role="region"
+                [attr.aria-labelledby]="'loan-faq-trigger-' + idx"
+                [class.is-expanded]="isFaqOpen(idx)"
+              >
+                <div class="faq-answer-inner">
+                  <p class="faq-answer-text">{{ faq.answer }}</p>
                 </div>
-              }
+              </div>
             </div>
           }
         </div>
