@@ -243,6 +243,9 @@ export class StudyInUk implements OnInit {
       event.preventDefault();
     }
     const phone = this.modalPhone().trim().replace(/\D/g, '');
+    const name = this.modalName().trim();
+    const email = this.modalEmail().trim();
+
     if (!phone || phone.length < 10) {
       this.modalError.set('Please enter a valid 10-digit mobile number.');
       return;
@@ -251,7 +254,7 @@ export class StudyInUk implements OnInit {
     this.modalLoading.set(true);
 
     const topic = this.modalCourse() || 'Study in UK - Medical Consultation';
-    const notes = `Study in UK Modal Lead: ${topic}`;
+    const notes = `Study in UK Modal Lead: Name: ${name || 'N/A'}, Email: ${email || 'N/A'}, Topic: ${topic}`;
 
     this.cseService
       .submitExpertLead(phone, '+91', 'study-in-uk-modal', notes)
@@ -260,12 +263,16 @@ export class StudyInUk implements OnInit {
           this.modalLoading.set(false);
           this.modalSubmitted.set(true);
           this.modalPhone.set('');
+          this.modalName.set('');
+          this.modalEmail.set('');
           this.showToast('Callback requested! Our UK Medical Admissions specialist will call you shortly.');
         },
         error: () => {
           this.modalLoading.set(false);
           this.modalSubmitted.set(true);
           this.modalPhone.set('');
+          this.modalName.set('');
+          this.modalEmail.set('');
           this.showToast('Callback requested! An admissions counselor will reach out shortly.');
         },
       });

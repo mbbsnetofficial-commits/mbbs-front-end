@@ -431,8 +431,8 @@
             </div>
             <div class="univ-row-right">
               <span class="univ-row-fee">{{ u.tuitionFeeRange }}</span>
-              <button type="button" class="univ-action-btn" (click)="openExpertModal('Inquire: ' + u.name + ' - ' + u.popularCourse)">
-                Inquire &gt;
+              <button type="button" class="univ-action-btn" (click)="openExpertModal('University Details: ' + u.name + ' - ' + u.popularCourse)">
+                View Details &gt;
               </button>
             </div>
           </div>
@@ -458,7 +458,7 @@
         </p>
       </div>
       <div class="banner-action-side">
-        <button type="button" class="gs-btn-dark" (click)="openExpertModal('Top UK Medical School Assistance')">
+        <button type="button" class="gs-btn-banner-talk" (click)="openExpertModal('Top UK Medical School Assistance')">
           Talk to Expert
         </button>
         <span class="banner-sub-proof">25,000+ medical aspirants have trusted us with their career</span>
@@ -486,7 +486,7 @@
     <!-- 2-Column Mint Striped Scholarships Table Card -->
     <div class="mint-table-card">
       <div class="table-card-head two-col-head">
-        <span class="col-head-title">Scholarship Program &amp; Eligibility</span>
+        <span class="col-head-title">Scholarship Program</span>
         <span class="col-head-fee">Coverage / Grant Value</span>
       </div>
 
@@ -495,7 +495,6 @@
           <div class="mint-table-row two-col-row">
             <div class="sch-left-col">
               <span class="sch-name-bold">{{ s.name }}</span>
-              <span class="sch-elig-sub">{{ s.eligibility }}</span>
             </div>
             <div class="sch-right-col">
               <span class="sch-value-badge">{{ s.amount }}</span>
@@ -727,18 +726,45 @@
 
           @if (!modalSubmitted()) {
             <form class="callback-form" (submit)="submitExpertModalLead($event)">
+              <div class="modal-input-field-wrap">
+                <input
+                  type="text"
+                  class="modal-text-input"
+                  placeholder="Full Name"
+                  name="name"
+                  [ngModel]="modalName()"
+                  (ngModelChange)="modalName.set($event)"
+                  autocomplete="name"
+                  aria-label="Full Name"
+                />
+              </div>
+
               <div class="phone-input-group" [class.has-error]="modalError()">
                 <span class="country-prefix-pill">+91</span>
                 <input
                   type="tel"
                   class="mobile-input-field"
-                  placeholder="Mobile Number"
+                  placeholder="10-digit Mobile Number *"
                   maxlength="10"
                   name="mobile"
                   [ngModel]="modalPhone()"
                   (ngModelChange)="modalPhone.set($event)"
                   autocomplete="tel"
                   aria-label="Mobile Number"
+                  required
+                />
+              </div>
+
+              <div class="modal-input-field-wrap">
+                <input
+                  type="email"
+                  class="modal-text-input"
+                  placeholder="Email Address"
+                  name="email"
+                  [ngModel]="modalEmail()"
+                  (ngModelChange)="modalEmail.set($event)"
+                  autocomplete="email"
+                  aria-label="Email Address"
                 />
               </div>
 
@@ -800,87 +826,180 @@
 }
 
 <!-- =========================================================================
-     MODAL 2: DOWNLOAD UK GUIDE MODAL
+     MODAL 2: DOWNLOAD UK GUIDE MODAL (Matching Previous UI Dual-Column MBBS Pop-up)
      ========================================================================= -->
 @if (isGuideModalOpen()) {
-  <div class="modal-backdrop" (click)="closeGuideModal()">
-    <div class="modal-dialog-box" (click)="$event.stopPropagation()">
-      <button type="button" class="modal-close-btn" (click)="closeGuideModal()" aria-label="Close">✕</button>
+  <div
+    class="expert-modal-backdrop"
+    (click)="closeGuideModal()"
+    role="presentation"
+  >
+    <div
+      class="expert-modal-dialog"
+      (click)="$event.stopPropagation()"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="guide-modal-heading"
+    >
+      <button
+        type="button"
+        class="modal-close-btn"
+        (click)="closeGuideModal()"
+        aria-label="Close dialog"
+      >
+        &times;
+      </button>
 
-      @if (!guideSubmitted()) {
-        <div class="modal-header">
-          <span class="modal-flag">📥</span>
-          <h2>Download UK Medical &amp; University Admissions Guide (2026-27)</h2>
-          <p>Enter your details to receive instant access to the complete 48-page PDF blueprint.</p>
-        </div>
-
-        <form class="modal-form" (ngSubmit)="submitGuideDownloadLead()">
-          <div class="form-group">
-            <label for="gName">Full Name</label>
-            <input
-              type="text"
-              id="gName"
-              placeholder="Enter your name"
-              name="guideName"
-              [ngModel]="guideName()"
-              (ngModelChange)="guideName.set($event)"
-            />
+      <div class="modal-grid">
+        <!-- LEFT BANNER: Celebration Column with 3D Cap -->
+        <div class="modal-banner-col">
+          <div class="confetti-container" aria-hidden="true">
+            <span class="confetti c1"></span>
+            <span class="confetti c2"></span>
+            <span class="confetti c3"></span>
+            <span class="confetti c4"></span>
+            <span class="confetti c5"></span>
+            <span class="confetti c6"></span>
+            <span class="confetti c7"></span>
+            <span class="confetti c8"></span>
           </div>
 
-          <div class="form-group">
-            <label for="gPhone">Mobile Number (to receive download link) *</label>
-            <div class="phone-input-row">
-              <span class="phone-code">+91</span>
-              <input
-                type="tel"
-                id="gPhone"
-                placeholder="10-digit mobile number"
-                name="guidePhone"
-                [ngModel]="guidePhone()"
-                (ngModelChange)="guidePhone.set($event)"
-                maxlength="10"
-                required
+          <h2 class="modal-banner-title">
+            Download<br />
+            Free UK<br />
+            Medical<br />
+            Guide!
+          </h2>
+
+          <div class="grad-cap-art" aria-hidden="true">
+            <img
+              src="/images/grad-cap-3d-clean.png"
+              alt="Graduation celebration"
+              class="grad-cap-3d-img"
+            />
+          </div>
+        </div>
+
+        <!-- RIGHT FORM: White Form Column -->
+        <div class="modal-form-col">
+          <div class="modal-brand-header">
+            <div class="modal-brand-logo">
+              <img
+                src="/images/app-logo.png"
+                alt="MBBS Logo"
+                class="modal-brand-logo-img"
               />
+              <span class="brand-text">Mbbs<span class="brand-dot">.net</span></span>
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="gEmail">Email Address</label>
-            <input
-              type="email"
-              id="gEmail"
-              placeholder="student@example.com"
-              name="guideEmail"
-              [ngModel]="guideEmail()"
-              (ngModelChange)="guideEmail.set($event)"
-            />
-          </div>
+          <h3 id="guide-modal-heading" class="modal-lead-heading">
+            Download UK Medical &amp; University <strong>Admissions Guide (2026-27)</strong>
+          </h3>
 
-          @if (guideError()) {
-            <p class="modal-error-msg">{{ guideError() }}</p>
+          @if (!guideSubmitted()) {
+            <form class="callback-form" (ngSubmit)="submitGuideDownloadLead()">
+              <div class="modal-input-field-wrap">
+                <input
+                  type="text"
+                  class="modal-text-input"
+                  placeholder="Full Name"
+                  name="guideName"
+                  [ngModel]="guideName()"
+                  (ngModelChange)="guideName.set($event)"
+                  autocomplete="name"
+                  aria-label="Full Name"
+                />
+              </div>
+
+              <div class="phone-input-group" [class.has-error]="guideError()">
+                <span class="country-prefix-pill">+91</span>
+                <input
+                  type="tel"
+                  class="mobile-input-field"
+                  placeholder="10-digit Mobile Number *"
+                  maxlength="10"
+                  name="guidePhone"
+                  [ngModel]="guidePhone()"
+                  (ngModelChange)="guidePhone.set($event)"
+                  autocomplete="tel"
+                  aria-label="Mobile Number"
+                  required
+                />
+              </div>
+
+              <div class="modal-input-field-wrap">
+                <input
+                  type="email"
+                  class="modal-text-input"
+                  placeholder="Email Address"
+                  name="guideEmail"
+                  [ngModel]="guideEmail()"
+                  (ngModelChange)="guideEmail.set($event)"
+                  autocomplete="email"
+                  aria-label="Email Address"
+                />
+              </div>
+
+              @if (guideError()) {
+                <p class="form-error-msg" role="alert">{{ guideError() }}</p>
+              }
+
+              <button type="submit" class="callback-submit-btn" [disabled]="guideLoading()">
+                {{ guideLoading() ? 'Generating PDF...' : 'Download Free Guide Now' }}
+              </button>
+            </form>
+          } @else {
+            <div class="callback-success-card">
+              <div class="success-icon-wrap" aria-hidden="true">&#10003;</div>
+              <h4 class="success-title">Guide Ready For Download!</h4>
+              <p class="success-desc">
+                Your UK Medical Admissions Guide has been generated and dispatched to your contact details.
+              </p>
+              <a
+                href="/destinations/uk.png"
+                download="UK-Medical-Study-Guide-MBBS-NET.png"
+                class="modal-download-direct-btn"
+                (click)="closeGuideModal()"
+                style="margin-top: 14px; display: inline-block;"
+              >
+                Click to Download PDF Now ⬇
+              </a>
+            </div>
           }
 
-          <button type="submit" class="modal-submit-btn" [disabled]="guideLoading()">
-            {{ guideLoading() ? 'Generating PDF...' : 'Download Free Guide Now' }}
-          </button>
-        </form>
-      } @else {
-        <div class="modal-success-view">
-          <div class="success-glyph">📥</div>
-          <h3>Guide Ready For Download!</h3>
-          <p>
-            Your UK Medical Admissions Guide has been generated. A copy has been dispatched to your mobile number and email.
+          <!-- Secondary Contact Section (Scan to Chat + Hotline) -->
+          <div class="secondary-contact-wrap">
+            <div class="scan-chat-block">
+              <span class="chat-label">SCAN TO CHAT</span>
+              <a
+                href="https://wa.me/917810028959?text=Hi%20MBBS.net%20advisors,%20I%20would%20like%20guidance%20for%20studying%20medicine%20in%20the%20UK"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="qr-code-link"
+                aria-label="Scan or click QR code to chat with an admissions specialist on WhatsApp (+91 78100 28959)"
+                title="Click or scan to chat on WhatsApp (+91 78100 28959)"
+              >
+                <svg viewBox="0 0 29 29" class="qr-svg" shape-rendering="crispEdges" aria-hidden="true">
+                  <path fill="#ffffff" d="M0 0h29v29H0z"/>
+                  <path stroke="#000000" stroke-width="1" d="M2 2.5h7m4 0h1m1 0h2m3 0h7M2 3.5h1m5 0h1m1 0h1m7 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m2 0h1m1 0h4m3 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m2 0h3m1 0h1m2 0h1m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 9.5h1m3 0h1M2 10.5h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m7 0h1m2 0h1M3 11.5h1m1 0h1m3 0h2m8 0h2m5 0h1M2 12.5h1m2 0h1m1 0h2m2 0h1m2 0h2m2 0h1m1 0h2m2 0h3M5 13.5h1m1 0h1m5 0h1m3 0h1m7 0h1M2 14.5h2m1 0h1m2 0h2m4 0h2m4 0h2m1 0h1m1 0h2M3 15.5h1m2 0h1m2 0h2m1 0h3m1 0h2m1 0h2m2 0h1m2 0h1M2 16.5h1m2 0h2m1 0h1m1 0h1m1 0h3m4 0h1m1 0h1m2 0h3M3 17.5h3m1 0h1m2 0h2m2 0h2m2 0h3m1 0h1m2 0h1M2 18.5h1m2 0h1m1 0h2m4 0h1m2 0h8M10 19.5h4m3 0h2m3 0h2m1 0h2M2 20.5h7m3 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2M2 21.5h1m5 0h1m4 0h1m3 0h2m3 0h2m1 0h2M2 22.5h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h6m1 0h1M2 23.5h1m1 0h3m1 0h1m2 0h1m1 0h3m5 0h5M2 24.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m3 0h1m3 0h1M2 25.5h1m5 0h1m3 0h1m1 0h5m1 0h1m1 0h2m1 0h1M2 26.5h7m1 0h4m2 0h6m3 0h2"/>
+                </svg>
+              </a>
+            </div>
+
+            <div class="phone-reach-block">
+              <span class="reach-label">You can always reach us on</span>
+              <a href="tel:+917810028959" class="reach-number">+91 78100 28959</a>
+            </div>
+          </div>
+
+          <p class="modal-legal-copy">
+            By continuing, you agree to our
+            <a routerLink="/terms-and-conditions" (click)="closeGuideModal()">terms</a> and
+            <a routerLink="/privacy-policy" (click)="closeGuideModal()">privacy policy</a>
           </p>
-          <a
-            href="/destinations/uk.png"
-            download="UK-Medical-Study-Guide-MBBS-NET.png"
-            class="modal-download-direct-btn"
-            (click)="closeGuideModal()"
-          >
-            Click to Download PDF Now ⬇
-          </a>
         </div>
-      }
+      </div>
     </div>
   </div>
 }
