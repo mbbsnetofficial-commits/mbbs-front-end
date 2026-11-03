@@ -41,7 +41,7 @@
         </button>
 
         <div class="hero-action-box">
-          <button type="button" class="gs-btn-green" (click)="openExpertModal('Study in UK - Hero Callback')">
+          <button type="button" class="gs-btn-primary" (click)="openExpertModal('Study in UK - Hero Callback')">
             Request Callback
           </button>
         </div>
@@ -153,13 +153,21 @@
       <div class="trust-marquee-track">
         @for (u of universities; track $index) {
           <div class="trust-univ-item">
-            <span class="univ-crest-icon">🏛️</span>
+            @if (u.logo) {
+              <img [src]="u.logo" [alt]="u.name" class="trust-univ-logo-img" loading="lazy" />
+            } @else {
+              <span class="univ-crest-icon">🏛️</span>
+            }
             <span class="univ-crest-name">{{ u.name }}</span>
           </div>
         }
         @for (u of universities; track $index) {
           <div class="trust-univ-item">
-            <span class="univ-crest-icon">🏛️</span>
+            @if (u.logo) {
+              <img [src]="u.logo" [alt]="u.name" class="trust-univ-logo-img" loading="lazy" />
+            } @else {
+              <span class="univ-crest-icon">🏛️</span>
+            }
             <span class="univ-crest-name">{{ u.name }}</span>
           </div>
         }
@@ -230,7 +238,7 @@
           </div>
 
           <p class="dream-download-text">
-            Download free study abroad guides curated by our experts need for your UK Dream
+            Download free UK medical admissions guides curated by our senior expert doctors and counselors.
           </p>
 
           <!-- GoStudy White Rounded Input Pill -->
@@ -421,88 +429,99 @@
   </section>
 
   <!-- =========================================================================
-       8. STUDY MASTERS IN THE UK & UNIVERSITIES MINT TABLE
+       8. TOP MEDICAL UNIVERSITIES TO STUDY MEDICINE & MBBS IN THE UK
        ========================================================================= -->
   <section class="gs-masters-section limitwidth" id="universities-table">
     <h2 class="section-bold-title">
-      Study Masters in the UK
+      Top Medical Universities to Study Medicine &amp; MBBS in the UK
     </h2>
 
     <div class="masters-intro-text">
       <p>
-        Studying for a <b>Master’s degree in the UK</b> typically takes just one year, offering a more efficient path compared to the two-year programs found elsewhere. Renowned for their research excellence and academic reputation, top UK universities attract some of the brightest minds globally. The UK’s diverse master’s programs range from specialized medical courses to comprehensive research opportunities, allowing students to explore and combine different fields of study. With <b>tuition fees starting at £12,000</b>, students benefit from a world-class education in a globally recognized academic environment.
+        The UK is home to prestigious medical faculties recognized globally by the <b>General Medical Council (GMC)</b>, the <b>National Medical Commission (NMC)</b>, the <b>World Health Organization (WHO)</b>, and <b>ECFMG</b>. British primary medical qualifications (MBBS, MBChB, BMBS) feature clinical anatomy dissection, patient-facing hospital placements from Year 1, and direct entry into the <b>2-Year NHS Foundation Training Programme (FY1 &amp; FY2)</b>.
       </p>
       <p>
-        For further information or personalized assistance, please refer to the table below or contact us directly.
+        Explore verified UK medical university programs below, complete with 12th board eligibility benchmarks, UCAT admission testing, and annual international tuition fees in GBP.
       </p>
     </div>
 
-    <!-- 2-Column Mint Striped Table Card -->
+    <!-- 2-Column Striped Table Card -->
     <div class="mint-table-card">
       <div class="table-card-head two-col-head">
-        <span class="col-head-title">Top Universities for Masters in UK</span>
-        <span class="col-head-fee">Tuition fee for MS in UK (GBP)</span>
+        <span class="col-head-title">Top UK Medical Universities (GMC &amp; WHO Accredited)</span>
+        <span class="col-head-fee">Degree &amp; Annual Tuition Fee (GBP)</span>
       </div>
 
       <div class="mint-rows-container">
-        @for (u of (showAllMasters() ? universities : universities.slice(0, 6)); track u.name) {
+        @for (u of (showAllMasters() ? universities : universities.slice(0, 8)); track u.name) {
           <div class="mint-table-row two-col-row">
-            <span class="univ-row-name">{{ u.name }}</span>
-            <span class="univ-row-fee">{{ u.tuitionFeeRange }}</span>
+            <div class="univ-row-left">
+              <span class="univ-row-name">{{ u.name }}</span>
+              <span class="univ-row-sub">{{ u.city }} · <span class="course-pill">{{ u.popularCourse }}</span></span>
+            </div>
+            <div class="univ-row-right">
+              <span class="univ-row-fee">{{ u.tuitionFeeRange }}</span>
+              <button type="button" class="row-action-link" (click)="openExpertModal('Inquire: ' + u.name + ' - ' + u.popularCourse)">
+                Inquire &gt;
+              </button>
+            </div>
           </div>
         }
       </div>
 
       <div class="table-card-footer">
         <button type="button" class="show-more-pill-btn" (click)="toggleShowAllMasters()">
-          {{ showAllMasters() ? 'Show Fewer Universities ⌃' : 'Show 10+ Universities ⌵' }}
+          {{ showAllMasters() ? 'Show Fewer Universities ⌃' : 'Show All 40+ UK Medical Universities ⌵' }}
         </button>
       </div>
     </div>
   </section>
 
   <!-- =========================================================================
-       9. MID-PAGE CONSULTATION BANNER 1 (TOP UNIVERSITIES PRIORITY)
+       9. MID-PAGE CONSULTATION BANNER 1 (TOP MEDICAL SCHOOLS PRIORITY)
        ========================================================================= -->
   <section class="gs-mid-banner-section limitwidth">
     <div class="top-univ-peach-card">
       <div class="banner-text-side">
         <p class="banner-pitch">
-          <b>Top Universities are your priority? It's ours too!</b> Get free assistance in University shortlisting, SOP editing, application &amp; Visa
+          <b>Top GMC-Accredited UK Medical Schools are your priority? It's ours too!</b> Get 100% free expert guidance for UCAT coaching, UCAS personal statement editing, university shortlisting &amp; Tier 4 Student Visa.
         </p>
       </div>
       <div class="banner-action-side">
-        <button type="button" class="gs-btn-dark" (click)="openExpertModal('Top University Assistance')">
+        <button type="button" class="gs-btn-dark" (click)="openExpertModal('Top UK Medical School Assistance')">
           Talk to Expert
         </button>
-        <span class="banner-sub-proof">25,000+ students have trusted us with their career</span>
+        <span class="banner-sub-proof">25,000+ medical aspirants have trusted us with their career</span>
       </div>
     </div>
   </section>
 
   <!-- =========================================================================
-       10. STUDY PhD IN THE UK
+       10. POSTGRADUATE MEDICAL TRAINING & FOUNDATION PATHWAYS IN THE UK
        ========================================================================= -->
   <section class="gs-phd-section limitwidth">
     <h2 class="section-bold-title">
-      Study PhD in the UK
+      Postgraduate Medical Training &amp; Specialisation in the UK
     </h2>
 
     <div class="phd-intro-text">
       <p>
-        A <b>PhD in the UK</b> typically takes three years full-time or six years part-time, with tuition fees starting at <b>£6,000 per year</b>. <b>Top UK PhD programs</b> are research-focused, encouraging active debate and discussions, particularly in <b>Clinical Medicine, Oncology, Immunology, Healthcare Management, Data Science, and Public Health</b>. These programs are designed to develop expertise and foster innovation in your chosen area of study.
+        Upon completing your <b>primary medical degree (MBBS / MBChB)</b> in the UK, international graduates gain direct entry into the <b>2-Year NHS Foundation Training Programme (FY1 &amp; FY2)</b> with a competitive salaried post and provisional GMC registration. Following FY2, doctors progress into <b>Core Specialty Training (CST / CMT)</b> or residency pathways in <b>Surgery, Cardiology, Oncology, Pediatrics, and General Practice</b> leading to full CCT (Certificate of Completion of Training) and NHS Consultant status.
+      </p>
+      <p>
+        For clinical researchers and academicians, top Russell Group medical schools offer funded <b>Clinical MD and PhD Doctorates</b> with UKRI stipends and full tuition fee waivers.
       </p>
     </div>
   </section>
 
   <!-- =========================================================================
-       11. MID-PAGE CONSULTATION BANNER 2 (ANY COUNTRY, ANY COURSE)
+       11. MID-PAGE CONSULTATION BANNER 2 (AIMING FOR UK MBBS)
        ========================================================================= -->
   <section class="gs-mid-banner-section limitwidth" id="mid-callback">
     <div class="any-course-peach-card">
       <div class="banner-text-side">
         <p class="banner-pitch-large">
-          Any country, any course - we've got you covered. Let our country experts guide you to your perfect match. Call now!
+          Aiming to practice as a GMC-registered doctor in the UK or globally? Speak with our senior medical admissions director for a free 1-on-1 profile evaluation.
         </p>
       </div>
       <div class="banner-form-side">
@@ -745,7 +764,7 @@
 
         <button
           type="button"
-          class="gs-btn-green branch-action-btn"
+          class="gs-btn-primary branch-action-btn"
           (click)="openExpertModal('In-Person Walk-In Appointment: ' + activeBranch().city)"
         >
           Book In-Person Appointment

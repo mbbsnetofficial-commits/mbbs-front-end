@@ -246,8 +246,8 @@
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.8px;
-      color: #34d399;
-      background: rgba(16, 185, 129, 0.2);
+      color: #092b2a;
+      background: #e2fe54;
       padding: 3px 8px;
       border-radius: 6px;
     }
@@ -302,7 +302,7 @@
 }
 
 .explore-country-guide-link {
-  color: #ffffff;
+  color: #e2fe54;
   font-weight: 700;
   font-size: 15px;
   text-decoration: underline;
@@ -311,6 +311,7 @@
 
   &:hover {
     opacity: 0.85;
+    color: #ffffff;
   }
 }
 

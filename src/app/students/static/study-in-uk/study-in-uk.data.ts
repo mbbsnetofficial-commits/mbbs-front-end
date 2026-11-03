@@ -169,7 +169,7 @@ export const UK_PROGRAMS: UkProgram[] = [
 export const UK_UNIVERSITIES: UkUniversity[] = [
   {
     name: 'University of Oxford',
-    logo: '/images/universities/partners/University-of-Oxford.png',
+    logo: '/images/mbbs-logo.png',
     city: 'Oxford, England',
     worldRank: '#3 (QS World 2026)',
     medicalRank: '#1 in UK for Medicine',
@@ -180,7 +180,7 @@ export const UK_UNIVERSITIES: UkUniversity[] = [
   },
   {
     name: 'University of Cambridge',
-    logo: '/images/universities/partners/University-of-Cambridge.png',
+    logo: '/images/mbbs-logo.png',
     city: 'Cambridge, England',
     worldRank: '#5 (QS World 2026)',
     medicalRank: '#2 in UK for Clinical Medicine',
