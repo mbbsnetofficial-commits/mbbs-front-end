@@ -14,6 +14,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { CseService } from '../../../shared/services/cse.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { ContactLocationMap } from '../dashboard/components/contact-location-map/contact-location-map';
 import { StudyAbroadAdvisors } from '../dashboard/components/study-abroad-advisors/study-abroad-advisors';
 import {
   UK_BRANCHES,
@@ -36,7 +37,7 @@ import {
 @Component({
   selector: 'app-study-in-uk',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, StudyAbroadAdvisors],
+  imports: [CommonModule, FormsModule, RouterLink, StudyAbroadAdvisors, ContactLocationMap],
   templateUrl: './study-in-uk.html',
   styleUrl: './study-in-uk.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
