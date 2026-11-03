@@ -400,7 +400,7 @@ export const UK_UNIVERSITIES: UkUniversity[] = [
   },
   {
     name: 'University College London',
-    logo: '/images/universities/partners/university-college-london.svg',
+    logo: '/images/universities/partners/university-college-london.png',
     city: 'London, England',
     worldRank: 'GMC & WHO Recognized',
     medicalRank: 'Accreditation: GMC',
@@ -422,7 +422,7 @@ export const UK_UNIVERSITIES: UkUniversity[] = [
   },
   {
     name: 'University of Lancashire',
-    logo: '/images/universities/partners/university-of-lancashire.svg',
+    logo: '/images/universities/partners/university-of-lancashire.png',
     city: 'United Kingdom',
     worldRank: 'GMC & WHO Recognized',
     medicalRank: 'Accreditation: GMC',

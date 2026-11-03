@@ -155,8 +155,6 @@
           <div class="trust-univ-item">
             @if (u.logo) {
               <img [src]="u.logo" [alt]="u.name" class="trust-univ-logo-img" loading="lazy" />
-            } @else {
-              <span class="univ-crest-icon">🏛️</span>
             }
             <span class="univ-crest-name">{{ u.name }}</span>
           </div>
@@ -165,8 +163,6 @@
           <div class="trust-univ-item">
             @if (u.logo) {
               <img [src]="u.logo" [alt]="u.name" class="trust-univ-logo-img" loading="lazy" />
-            } @else {
-              <span class="univ-crest-icon">🏛️</span>
             }
             <span class="univ-crest-name">{{ u.name }}</span>
           </div>
@@ -276,32 +272,9 @@
   </section>
 
   <!-- =========================================================================
-       5. WE CAN HELP YOU STUDY ABROAD (CONSULTANTS SECTION)
+       5. WE CAN HELP YOU STUDY ABROAD (STANDARD MBBS.NET ADVISORS)
        ========================================================================= -->
-  <section class="gs-counselors-section limitwidth">
-    <h2 class="section-bold-title">
-      We can help you study abroad
-    </h2>
-
-    <div class="counselors-portrait-grid">
-      @for (c of consultants; track $index) {
-        <div class="counselor-portrait-card">
-          <img [src]="c.photo" [alt]="c.name" class="counselor-bw-photo" loading="lazy" />
-          <div class="counselor-gradient-overlay">
-            <h3 class="counselor-white-name">{{ c.name }}</h3>
-            <p class="counselor-white-role">{{ c.title }}</p>
-            <button
-              type="button"
-              class="gs-chat-btn"
-              (click)="openExpertModal('Chat with ' + c.name)"
-            >
-              Chat with me
-            </button>
-          </div>
-        </div>
-      }
-    </div>
-  </section>
+  <app-study-abroad-advisors></app-study-abroad-advisors>
 
   <!-- =========================================================================
        6. TOP PROGRAMS TO STUDY IN UK (2-COLUMN MINT TABLES)
@@ -627,29 +600,44 @@
        15. FREQUENTLY ASKED QUESTIONS
        ========================================================================= -->
   <section class="gs-faq-section limitwidth" id="faq">
-    <h2 class="section-bold-title">
-      Frequently Asked Questions
-    </h2>
+    <h2 class="faq-heading">Frequently Asked Questions</h2>
 
-    <div class="faq-list-container">
-      @for (faq of faqs; track $index) {
-        <div class="faq-item-card" [class.open]="isFaqOpen($index)">
-          <button
-            type="button"
-            class="faq-item-btn"
-            (click)="toggleFaq($index)"
-            [attr.aria-expanded]="isFaqOpen($index)"
+    <div class="faq-card-box">
+      <div class="faq-accordion" role="list">
+        @for (faq of faqs; track $index; let last = $last) {
+          <div
+            class="faq-item"
+            [class.is-open]="isFaqOpen($index)"
+            [class.is-last]="last"
+            role="listitem"
           >
-            <span class="faq-btn-text">{{ faq.question }}</span>
-            <span class="faq-icon-glyph">{{ isFaqOpen($index) ? '−' : '+' }}</span>
-          </button>
-          @if (isFaqOpen($index)) {
-            <div class="faq-item-answer">
-              <p>{{ faq.answer }}</p>
+            <button
+              type="button"
+              class="faq-trigger"
+              [attr.aria-expanded]="isFaqOpen($index)"
+              (click)="toggleFaq($index)"
+            >
+              <span class="faq-question">{{ faq.question }}</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
+                <span class="icon-line icon-h"></span>
+                <span
+                  class="icon-line icon-v"
+                  [class.is-hidden]="isFaqOpen($index)"
+                ></span>
+              </span>
+            </button>
+
+            <div
+              class="faq-panel"
+              [class.is-expanded]="isFaqOpen($index)"
+            >
+              <div class="faq-answer-inner">
+                <p class="faq-answer-text">{{ faq.answer }}</p>
+              </div>
             </div>
-          }
-        </div>
-      }
+          </div>
+        }
+      </div>
     </div>
   </section>
 
@@ -983,7 +971,12 @@
     rel="noopener noreferrer"
     class="whatsapp-pill"
   >
-    <span class="wa-icon">💬</span>
+    <svg class="wa-bubble-icon" viewBox="0 0 24 24" width="20" height="20" fill="none">
+      <path d="M12 3C6.477 3 2 6.91 2 11.732c0 2.656 1.344 5.04 3.468 6.643-.16 1.417-.678 2.766-1.528 3.867 2.052-.08 3.93-.82 5.37-2.008.86.208 1.764.322 2.69.322 5.523 0 10-3.91 10-8.732S17.523 3 12 3z" fill="#ffffff"/>
+      <circle cx="8" cy="11.5" r="1.3" fill="#092B2A"/>
+      <circle cx="12" cy="11.5" r="1.3" fill="#092B2A"/>
+      <circle cx="16" cy="11.5" r="1.3" fill="#092B2A"/>
+    </svg>
     <span class="wa-text">Chat with UK Expert</span>
   </a>
 </aside>
