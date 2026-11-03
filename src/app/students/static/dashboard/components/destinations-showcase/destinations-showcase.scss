@@ -65,7 +65,7 @@
   }
 
   &.theme-bulgaria {
-    background: linear-gradient(to right, #e82335 0%, #e82335 76.5%, #ffffff 76.5%, #ffffff 100%);
+    background: linear-gradient(to right, #e82335 0%, #e82335 76.5%, #007353 76.5%, #007353 100%);
   }
 
   &.theme-caribbean {
@@ -81,27 +81,27 @@
   }
 
   &.theme-czech {
-    background: linear-gradient(to right, #11457e 0%, #11457e 76.5%, #d7141a 76.5%, #d7141a 100%);
+    background: linear-gradient(to right, #d7141a 0%, #d7141a 76.5%, #11457e 76.5%, #11457e 100%);
   }
 
   &.theme-estonia {
-    background: linear-gradient(to right, #1f518a 0%, #1f518a 76.5%, #334155 76.5%, #334155 100%);
+    background: linear-gradient(to right, #0072ce 0%, #0072ce 76.5%, #000000 76.5%, #000000 100%);
   }
 
   &.theme-greece {
-    background: linear-gradient(to right, #0d5eaf 0%, #0d5eaf 76.5%, #0284c7 76.5%, #0284c7 100%);
+    background: linear-gradient(to right, #0d5eaf 0%, #0d5eaf 76.5%, #ffffff 76.5%, #ffffff 100%);
   }
 
   &.theme-hungary {
-    background: linear-gradient(to right, #387b47 0%, #387b47 76.5%, #ce2939 76.5%, #ce2939 100%);
+    background: linear-gradient(to right, #477050 0%, #477050 76.5%, #ce2939 76.5%, #ce2939 100%);
   }
 
   &.theme-latvia {
-    background: linear-gradient(to right, #9e3039 0%, #9e3039 76.5%, #59171e 76.5%, #59171e 100%);
+    background: linear-gradient(to right, #9d2235 0%, #9d2235 76.5%, #ffffff 76.5%, #ffffff 100%);
   }
 
   &.theme-lithuania {
-    background: linear-gradient(to right, #006a44 0%, #006a44 76.5%, #c1272d 76.5%, #c1272d 100%);
+    background: linear-gradient(to right, #006a44 0%, #006a44 76.5%, #fdb913 76.5%, #fdb913 100%);
   }
 
   &.theme-malaysia {
@@ -109,23 +109,38 @@
   }
 
   &.theme-malta {
-    background: linear-gradient(to right, #cf1020 0%, #cf1020 76.5%, #8a121d 76.5%, #8a121d 100%);
+    background: linear-gradient(to right, #cf142b 0%, #cf142b 76.5%, #ffffff 76.5%, #ffffff 100%);
   }
 
   &.theme-newzealand {
-    background: linear-gradient(to right, #00247d 0%, #00247d 76.5%, #cc142b 76.5%, #cc142b 100%);
+    background: linear-gradient(to right, #012169 0%, #012169 76.5%, #c8102e 76.5%, #c8102e 100%);
   }
 
   &.theme-poland {
-    background: linear-gradient(to right, #dc143c 0%, #dc143c 76.5%, #9f1239 76.5%, #9f1239 100%);
+    background: linear-gradient(to right, #dc143c 0%, #dc143c 76.5%, #ffffff 76.5%, #ffffff 100%);
   }
 
   &.theme-romania {
-    background: linear-gradient(to right, #002b7f 0%, #002b7f 76.5%, #ce1126 76.5%, #ce1126 100%);
+    background: linear-gradient(to right, #d9c800 0%, #d9c800 76.5%, #0046b1 76.5%, #0046b1 100%);
   }
 
   &.theme-slovakia {
-    background: linear-gradient(to right, #0b4ea2 0%, #0b4ea2 76.5%, #ee1c25 76.5%, #ee1c25 100%);
+    background: linear-gradient(to right, #ffffff 0%, #ffffff 76.5%, #254aa5 76.5%, #254aa5 100%);
+
+    .benefits-subtitle {
+      color: #092B2A;
+      text-shadow: none;
+    }
+
+    .benefit-item {
+      color: #1e293b;
+      text-shadow: none;
+
+      .bullet-dot {
+        background: #254aa5;
+        box-shadow: none;
+      }
+    }
   }
 }
 

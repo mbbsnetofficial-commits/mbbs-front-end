@@ -223,6 +223,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     name: 'Czech Republic',
     shortName: 'Czech Republic',
     title: 'CZECH REPUBLIC',
+    titleImg: 'assets/destinations/czech-title.png',
     flag: '🇨🇿',
     subtitle: 'Benefits of Studying in Czech Republic',
     benefits: [
@@ -236,12 +237,14 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     btnVariant: 'red',
     themeClass: 'theme-czech',
     landmarkType: 'czech',
+    landmarkImg: 'assets/destinations/czech-landmark.png',
   },
   {
     id: 'estonia',
     name: 'Estonia',
     shortName: 'Estonia',
     title: 'ESTONIA',
+    titleImg: 'assets/destinations/estonia-title.png',
     flag: '🇪🇪',
     subtitle: 'Benefits of Studying in Estonia',
     benefits: [
@@ -255,12 +258,14 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     btnVariant: 'dark',
     themeClass: 'theme-estonia',
     landmarkType: 'estonia',
+    landmarkImg: 'assets/destinations/estonia-landmark.png',
   },
   {
     id: 'greece',
     name: 'Greece',
     shortName: 'Greece',
     title: 'GREECE',
+    titleImg: 'assets/destinations/greece-title.png',
     flag: '🇬🇷',
     subtitle: 'Benefits of Studying in Greece',
     benefits: [
@@ -274,12 +279,14 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     btnVariant: 'emerald',
     themeClass: 'theme-greece',
     landmarkType: 'greece',
+    landmarkImg: 'assets/destinations/greece-landmark.png',
   },
   {
     id: 'hungary',
     name: 'Hungary',
     shortName: 'Hungary',
     title: 'HUNGARY',
+    titleImg: 'assets/destinations/hungary-title.png',
     flag: '🇭🇺',
     subtitle: 'Benefits of Studying in Hungary',
     benefits: [
@@ -293,12 +300,14 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     btnVariant: 'dark',
     themeClass: 'theme-hungary',
     landmarkType: 'hungary',
+    landmarkImg: 'assets/destinations/hungary-landmark.png',
   },
   {
     id: 'latvia',
     name: 'Latvia',
     shortName: 'Latvia',
     title: 'LATVIA',
+    titleImg: 'assets/destinations/latvia-title.png',
     flag: '🇱🇻',
     subtitle: 'Benefits of Studying in Latvia',
     benefits: [
@@ -312,12 +321,14 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     btnVariant: 'red',
     themeClass: 'theme-latvia',
     landmarkType: 'latvia',
+    landmarkImg: 'assets/destinations/latvia-landmark.png',
   },
   {
     id: 'lithuania',
     name: 'Lithuania',
     shortName: 'Lithuania',
     title: 'LITHUANIA',
+    titleImg: 'assets/destinations/lithuania-title.png',
     flag: '🇱🇹',
     subtitle: 'Benefits of Studying in Lithuania',
     benefits: [
@@ -331,6 +342,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     btnVariant: 'dark',
     themeClass: 'theme-lithuania',
     landmarkType: 'lithuania',
+    landmarkImg: 'assets/destinations/lithuania-landmark.png',
   },
   {
     id: 'malaysia',
@@ -356,6 +368,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     name: 'Malta',
     shortName: 'Malta',
     title: 'MALTA',
+    titleImg: 'assets/destinations/malta-title.png',
     flag: '🇲🇹',
     subtitle: 'Benefits of Studying in Malta',
     benefits: [
@@ -369,12 +382,14 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     btnVariant: 'emerald',
     themeClass: 'theme-malta',
     landmarkType: 'malta',
+    landmarkImg: 'assets/destinations/malta-landmark.png',
   },
   {
     id: 'new-zealand',
     name: 'New Zealand',
     shortName: 'New Zealand',
     title: 'NEW ZEALAND',
+    titleImg: 'assets/destinations/newzealand-title.png',
     flag: '🇳🇿',
     subtitle: 'Benefits of Studying in New Zealand',
     benefits: [
@@ -388,12 +403,14 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     btnVariant: 'dark',
     themeClass: 'theme-newzealand',
     landmarkType: 'newzealand',
+    landmarkImg: 'assets/destinations/newzealand-landmark.png',
   },
   {
     id: 'poland',
     name: 'Poland',
     shortName: 'Poland',
     title: 'POLAND',
+    titleImg: 'assets/destinations/poland-title.png',
     flag: '🇵🇱',
     subtitle: 'Benefits of Studying in Poland',
     benefits: [
@@ -407,12 +424,14 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     btnVariant: 'red',
     themeClass: 'theme-poland',
     landmarkType: 'poland',
+    landmarkImg: 'assets/destinations/poland-landmark.png',
   },
   {
     id: 'romania',
     name: 'Romania',
     shortName: 'Romania',
     title: 'ROMANIA',
+    titleImg: 'assets/destinations/romania-title.png',
     flag: '🇷🇴',
     subtitle: 'Benefits of Studying in Romania',
     benefits: [
@@ -426,12 +445,14 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     btnVariant: 'emerald',
     themeClass: 'theme-romania',
     landmarkType: 'romania',
+    landmarkImg: 'assets/destinations/romania-landmark.png',
   },
   {
     id: 'slovakia',
     name: 'Slovakia',
     shortName: 'Slovakia',
     title: 'SLOVAKIA',
+    titleImg: 'assets/destinations/slovakia-title.png',
     flag: '🇸🇰',
     subtitle: 'Benefits of Studying in Slovakia',
     benefits: [
@@ -445,6 +466,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     btnVariant: 'dark',
     themeClass: 'theme-slovakia',
     landmarkType: 'slovakia',
+    landmarkImg: 'assets/destinations/slovakia-landmark.png',
   },
 ];
 

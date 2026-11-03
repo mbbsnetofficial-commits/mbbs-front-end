@@ -126,7 +126,7 @@ describe('DestinationsShowcase Component', () => {
     expect(showcaseCard.nativeElement.classList.contains('theme-ireland')).toBe(true);
   });
 
-  it('should select country by name and render landmark image and title graphic for UK, Australia, Austria, Bulgaria, Caribbean', () => {
+  it('should select country by name and render landmark image and title graphic for all countries with cutouts', () => {
     const countriesWithCutouts = [
       { name: 'UK', img: 'assets/destinations/uk-landmark.png', titleImg: 'assets/destinations/uk-title.png', theme: 'theme-uk' },
       { name: 'Australia', img: 'assets/destinations/australia-landmark.png', titleImg: 'assets/destinations/australia-title.png', theme: 'theme-australia' },
@@ -135,6 +135,17 @@ describe('DestinationsShowcase Component', () => {
       { name: 'Caribbean', img: 'assets/destinations/caribbean-landmark.png', titleImg: 'assets/destinations/caribbean-title.png', theme: 'theme-caribbean' },
       { name: 'Croatia', img: 'assets/destinations/croatia-landmark.png', titleImg: 'assets/destinations/croatia-title.png', theme: 'theme-croatia' },
       { name: 'Cyprus', img: 'assets/destinations/cyprus-landmark.png', titleImg: 'assets/destinations/cyprus-title.png', theme: 'theme-cyprus' },
+      { name: 'Czech Republic', img: 'assets/destinations/czech-landmark.png', titleImg: 'assets/destinations/czech-title.png', theme: 'theme-czech' },
+      { name: 'Estonia', img: 'assets/destinations/estonia-landmark.png', titleImg: 'assets/destinations/estonia-title.png', theme: 'theme-estonia' },
+      { name: 'Greece', img: 'assets/destinations/greece-landmark.png', titleImg: 'assets/destinations/greece-title.png', theme: 'theme-greece' },
+      { name: 'Hungary', img: 'assets/destinations/hungary-landmark.png', titleImg: 'assets/destinations/hungary-title.png', theme: 'theme-hungary' },
+      { name: 'Latvia', img: 'assets/destinations/latvia-landmark.png', titleImg: 'assets/destinations/latvia-title.png', theme: 'theme-latvia' },
+      { name: 'Lithuania', img: 'assets/destinations/lithuania-landmark.png', titleImg: 'assets/destinations/lithuania-title.png', theme: 'theme-lithuania' },
+      { name: 'Malta', img: 'assets/destinations/malta-landmark.png', titleImg: 'assets/destinations/malta-title.png', theme: 'theme-malta' },
+      { name: 'New Zealand', img: 'assets/destinations/newzealand-landmark.png', titleImg: 'assets/destinations/newzealand-title.png', theme: 'theme-newzealand' },
+      { name: 'Poland', img: 'assets/destinations/poland-landmark.png', titleImg: 'assets/destinations/poland-title.png', theme: 'theme-poland' },
+      { name: 'Romania', img: 'assets/destinations/romania-landmark.png', titleImg: 'assets/destinations/romania-title.png', theme: 'theme-romania' },
+      { name: 'Slovakia', img: 'assets/destinations/slovakia-landmark.png', titleImg: 'assets/destinations/slovakia-title.png', theme: 'theme-slovakia' },
     ];
 
     for (const item of countriesWithCutouts) {
