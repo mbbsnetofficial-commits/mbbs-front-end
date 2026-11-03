@@ -21,11 +21,12 @@ import {
   STUDY_ABROAD_ADVISORS,
   StudyAbroadAdvisor,
 } from './education-loan.data';
+import { ContactLocationMap } from '../dashboard/components/contact-location-map/contact-location-map';
 
 @Component({
   selector: 'app-education-loan',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, ContactLocationMap],
   templateUrl: './education-loan.html',
   styleUrl: './education-loan.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

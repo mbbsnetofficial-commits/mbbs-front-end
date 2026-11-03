@@ -404,4 +404,34 @@ describe('EducationLoan Component', () => {
       expect(successCard.nativeElement.textContent).toContain('9876543210');
     });
   });
+
+  describe('Location and Contact Section (app-contact-location-map)', () => {
+    it('should render app-contact-location-map at the bottom of the education loan page', () => {
+      const contactMapEl = fixture.debugElement.query(By.css('app-contact-location-map'));
+      expect(contactMapEl).toBeTruthy();
+      expect(contactMapEl.nativeElement.getAttribute('id')).toBe('contact');
+
+      // Verify contact elements rendered inside
+      const heading = contactMapEl.query(By.css('.contact-heading'));
+      expect(heading).toBeTruthy();
+      expect(heading.nativeElement.textContent).toContain('Contact us');
+
+      const subtitle = contactMapEl.query(By.css('.location-subtitle'));
+      expect(subtitle.nativeElement.textContent).toContain('M A D R A S');
+
+      const iframe = contactMapEl.query(By.css('.map-iframe'));
+      expect(iframe).toBeTruthy();
+
+      const phoneChip = contactMapEl.query(By.css('.phone-chip'));
+      expect(phoneChip).toBeTruthy();
+      expect(phoneChip.nativeElement.textContent).toContain('+91 78100 28959');
+
+      const whatsappChip = contactMapEl.query(By.css('.whatsapp-chip'));
+      expect(whatsappChip).toBeTruthy();
+
+      const emailChip = contactMapEl.query(By.css('.email-chip'));
+      expect(emailChip).toBeTruthy();
+      expect(emailChip.nativeElement.textContent).toContain('support@mbbs.net');
+    });
+  });
 });
