@@ -30,8 +30,12 @@
             <div class="destinations-dropdown-card" role="menu" (mouseenter)="cancelCloseDropdown()"
               (mouseleave)="scheduleCloseDropdown()">
               @for (country of destinationCountries; track country) {
-              <a href="#destinations" role="menuitem"
-                (click)="onSelectCountryFromNav(country)">{{ country }}</a>
+                @if (country === 'UK') {
+                  <a routerLink="/study-in-uk" role="menuitem" (click)="closeMegaMenu()">{{ country }}</a>
+                } @else {
+                  <a href="#destinations" role="menuitem"
+                    (click)="onSelectCountryFromNav(country)">{{ country }}</a>
+                }
               }
             </div>
             }

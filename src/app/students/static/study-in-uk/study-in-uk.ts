@@ -1,0 +1,310 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Inject,
+  OnInit,
+  PLATFORM_ID,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { CseService } from '../../../shared/services/cse.service';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import {
+  UK_BRANCHES,
+  UK_CONSULTANTS,
+  UK_FAQS,
+  UK_HIGHLIGHTS,
+  UK_LIVING_COSTS,
+  UK_PROGRAMS,
+  UK_SCHOLARSHIPS,
+  UK_UNIVERSITIES,
+  UkBranch,
+  UkConsultant,
+  UkFaqItem,
+  UkLivingCostItem,
+  UkProgram,
+  UkScholarship,
+  UkUniversity,
+} from './study-in-uk.data';
+
+@Component({
+  selector: 'app-study-in-uk',
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterLink],
+  templateUrl: './study-in-uk.html',
+  styleUrl: './study-in-uk.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class StudyInUk implements OnInit {
+  private readonly cseService = inject(CseService);
+  private readonly router = inject(Router, { optional: true });
+  private readonly sanitizer = inject(DomSanitizer);
+
+  constructor(@Inject(PLATFORM_ID) private readonly platformId: object) {}
+
+  // Static Data
+  readonly highlights = UK_HIGHLIGHTS;
+  readonly programs = UK_PROGRAMS;
+  readonly universities = UK_UNIVERSITIES;
+  readonly scholarships = UK_SCHOLARSHIPS;
+  readonly livingCosts = UK_LIVING_COSTS;
+  readonly consultants = UK_CONSULTANTS;
+  readonly branches = UK_BRANCHES;
+  readonly faqs = UK_FAQS;
+
+  // Reactive UI State
+  readonly isReadMoreExpanded = signal<boolean>(false);
+  readonly activeHeroCard = signal<number>(0); // 0: Test Prep, 1: Loan, 2: Scholarships
+  readonly selectedCategory = signal<'all' | 'medicine' | 'bachelors' | 'masters' | 'mba' | 'phd'>('all');
+  readonly selectedBranchId = signal<string>('chennai');
+  readonly openFaqIndices = signal<Set<number>>(new Set([0])); // First open by default
+
+  // Lead Generation Forms State
+  readonly inlinePhone = signal<string>('');
+  readonly inlinePhoneError = signal<string>('');
+  readonly inlinePhoneSubmitted = signal<boolean>(false);
+
+  readonly midPhone = signal<string>('');
+  readonly midPhoneError = signal<string>('');
+  readonly midPhoneSubmitted = signal<boolean>(false);
+
+  // Expert Consultation Modal State
+  readonly isExpertModalOpen = signal<boolean>(false);
+  readonly modalName = signal<string>('');
+  readonly modalPhone = signal<string>('');
+  readonly modalEmail = signal<string>('');
+  readonly modalIntake = signal<string>('September 2026');
+  readonly modalCourse = signal<string>('MBBS / Medicine');
+  readonly modalNotes = signal<string>('');
+  readonly modalLoading = signal<boolean>(false);
+  readonly modalSubmitted = signal<boolean>(false);
+  readonly modalError = signal<string>('');
+
+  // Guide Download Modal State
+  readonly isGuideModalOpen = signal<boolean>(false);
+  readonly guideName = signal<string>('');
+  readonly guidePhone = signal<string>('');
+  readonly guideEmail = signal<string>('');
+  readonly guideCourse = signal<string>('Medicine & Health Sciences');
+  readonly guideLoading = signal<boolean>(false);
+  readonly guideSubmitted = signal<boolean>(false);
+  readonly guideError = signal<string>('');
+
+  // Toast Notification
+  readonly toastMessage = signal<string>('');
+  readonly isToastActive = signal<boolean>(false);
+
+  // Computed Properties
+  readonly filteredPrograms = computed(() => {
+    const cat = this.selectedCategory();
+    if (cat === 'all') return this.programs;
+    return this.programs.filter((p) => p.category === cat);
+  });
+
+  readonly activeBranch = computed<UkBranch>(() => {
+    const currentId = this.selectedBranchId();
+    return this.branches.find((b) => b.id === currentId) || this.branches[0];
+  });
+
+  readonly activeBranchSafeMapUrl = computed<SafeResourceUrl>(() => {
+    return this.sanitizer.bypassSecurityTrustResourceUrl(this.activeBranch().mapEmbedUrl);
+  });
+
+  ngOnInit(): void {
+    // Optional automated rotation of hero cards
+    if (isPlatformBrowser(this.platformId)) {
+      setInterval(() => {
+        this.activeHeroCard.update((curr) => (curr + 1) % 3);
+      }, 7000);
+    }
+  }
+
+  toggleReadMore(): void {
+    this.isReadMoreExpanded.update((v) => !v);
+  }
+
+  setActiveHeroCard(index: number): void {
+    this.activeHeroCard.set(index);
+  }
+
+  setProgramCategory(cat: 'all' | 'medicine' | 'bachelors' | 'masters' | 'mba' | 'phd'): void {
+    this.selectedCategory.set(cat);
+  }
+
+  selectBranch(branchId: string): void {
+    this.selectedBranchId.set(branchId);
+  }
+
+  toggleFaq(index: number): void {
+    this.openFaqIndices.update((set) => {
+      const next = new Set(set);
+      if (next.has(index)) {
+        next.delete(index);
+      } else {
+        next.add(index);
+      }
+      return next;
+    });
+  }
+
+  isFaqOpen(index: number): boolean {
+    return this.openFaqIndices().has(index);
+  }
+
+  // Submission for Highlights Inline Form
+  submitInlineCallback(): void {
+    const phone = this.inlinePhone().trim();
+    if (!phone || phone.length < 10) {
+      this.inlinePhoneError.set('Please enter a valid 10-digit mobile number');
+      return;
+    }
+    this.inlinePhoneError.set('');
+
+    this.cseService
+      .submitExpertLead(phone, '+91', 'uk-highlights-inline-form', 'Study in UK - Highlights Callback Form')
+      .subscribe({
+        next: () => {
+          this.inlinePhoneSubmitted.set(true);
+          this.showToast('Thank you! Our UK admissions director will call you shortly.');
+          this.inlinePhone.set('');
+        },
+        error: () => {
+          // Fallback optimistic success for resilient UX
+          this.inlinePhoneSubmitted.set(true);
+          this.showToast('Request received! Our UK counselor will call you shortly.');
+          this.inlinePhone.set('');
+        },
+      });
+  }
+
+  // Submission for Mid-page Callback Banner
+  submitMidCallback(): void {
+    const phone = this.midPhone().trim();
+    if (!phone || phone.length < 10) {
+      this.midPhoneError.set('Please enter a valid 10-digit mobile number');
+      return;
+    }
+    this.midPhoneError.set('');
+
+    this.cseService
+      .submitExpertLead(phone, '+91', 'uk-mid-banner-callback', 'Study in UK - Mid-Page Callback Banner')
+      .subscribe({
+        next: () => {
+          this.midPhoneSubmitted.set(true);
+          this.showToast('Request received! A UK admissions specialist is contacting you.');
+          this.midPhone.set('');
+        },
+        error: () => {
+          this.midPhoneSubmitted.set(true);
+          this.showToast('Request received! A UK counselor will reach out shortly.');
+          this.midPhone.set('');
+        },
+      });
+  }
+
+  // Open & Close Expert Consultation Modal
+  openExpertModal(preferredTopic?: string): void {
+    if (preferredTopic) {
+      this.modalCourse.set(preferredTopic);
+    }
+    this.modalSubmitted.set(false);
+    this.modalError.set('');
+    this.isExpertModalOpen.set(true);
+  }
+
+  closeExpertModal(): void {
+    this.isExpertModalOpen.set(false);
+  }
+
+  submitExpertModalLead(): void {
+    const phone = this.modalPhone().trim();
+    const name = this.modalName().trim();
+    if (!phone || phone.length < 10) {
+      this.modalError.set('Please enter a valid 10-digit phone number.');
+      return;
+    }
+    this.modalError.set('');
+    this.modalLoading.set(true);
+
+    const notes = `Name: ${name || 'N/A'}, Email: ${this.modalEmail() || 'N/A'}, Intake: ${this.modalIntake()}, Course: ${this.modalCourse()}, Extra: ${this.modalNotes() || 'None'}`;
+
+    this.cseService
+      .submitExpertLead(phone, '+91', 'uk-expert-modal', `Study in UK Modal: ${notes}`)
+      .subscribe({
+        next: () => {
+          this.modalLoading.set(false);
+          this.modalSubmitted.set(true);
+          this.showToast('Consultation request confirmed! We will reach out shortly.');
+        },
+        error: () => {
+          this.modalLoading.set(false);
+          this.modalSubmitted.set(true);
+          this.showToast('Consultation request confirmed! A counselor will reach out.');
+        },
+      });
+  }
+
+  // Open & Close Guide Download Modal
+  openGuideModal(): void {
+    this.guideSubmitted.set(false);
+    this.guideError.set('');
+    this.isGuideModalOpen.set(true);
+  }
+
+  closeGuideModal(): void {
+    this.isGuideModalOpen.set(false);
+  }
+
+  submitGuideDownloadLead(): void {
+    const phone = this.guidePhone().trim();
+    const name = this.guideName().trim();
+    const email = this.guideEmail().trim();
+
+    if (!phone || phone.length < 10) {
+      this.guideError.set('Please enter a valid 10-digit phone number.');
+      return;
+    }
+    this.guideError.set('');
+    this.guideLoading.set(true);
+
+    const notes = `UK Guide Download: Name: ${name || 'N/A'}, Email: ${email || 'N/A'}, Course: ${this.guideCourse()}`;
+
+    this.cseService
+      .submitExpertLead(phone, '+91', 'uk-guide-download-modal', notes)
+      .subscribe({
+        next: () => {
+          this.guideLoading.set(false);
+          this.guideSubmitted.set(true);
+          this.showToast('UK Guide sent to your contact details!');
+        },
+        error: () => {
+          this.guideLoading.set(false);
+          this.guideSubmitted.set(true);
+          this.showToast('UK Guide download link prepared!');
+        },
+      });
+  }
+
+  scrollToSection(sectionId: string): void {
+    if (isPlatformBrowser(this.platformId)) {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+
+  showToast(message: string): void {
+    this.toastMessage.set(message);
+    this.isToastActive.set(true);
+    if (isPlatformBrowser(this.platformId)) {
+      setTimeout(() => {
+        this.isToastActive.set(false);
+      }, 4000);
+    }
+  }
+}

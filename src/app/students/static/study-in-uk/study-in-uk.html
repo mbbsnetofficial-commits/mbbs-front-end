@@ -1,0 +1,1105 @@
+<div class="gs-body-content-container study-in-uk-container">
+
+  <!-- 1. HERO SECTION -->
+  <section class="gs-first-section limitwidth">
+    <div class="gs-first-container">
+      
+      <!-- Left Column -->
+      <div class="gs-first-container-left">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a routerLink="/" class="inactive">Home</a>
+          <span class="bc-sep">›</span>
+          <a routerLink="/" fragment="destinations" class="inactive">Destinations</a>
+          <span class="bc-sep">›</span>
+          <span class="breadcrumb-text active">United Kingdom</span>
+        </nav>
+
+        <div class="gs-left-child-div">
+          <div class="country-hero-badge">
+            <span class="flag-icon">🇬🇧</span>
+            <span>STUDY IN THE UK · MEDICAL & HIGHER EDUCATION</span>
+          </div>
+
+          <h1 class="article-heading-one">
+            Why Study Medicine & Higher Education in the UK?
+          </h1>
+
+          <div class="article-content" [class.crop-content]="!isReadMoreExpanded()">
+            <p>
+              <b>Studying in the United Kingdom</b> offers unparalleled prestige and academic rigor, making it a premier destination for international students pursuing MBBS, Medicine, and world-class higher education. UK medical qualifications awarded by Russell Group universities and NHS-affiliated teaching hospitals are recognized globally by the <b>General Medical Council (GMC)</b>, the <b>National Medical Commission (NMC)</b>, and the <b>World Health Organization (WHO)</b>.
+            </p>
+            <p>
+              The UK education system is renowned for its intensive, time-saving degree structures: <b>1-year Master’s degrees (MSc / MPH)</b> and <b>3-year Bachelor’s programs</b> allow students to enter the workforce a full year ahead of peers in other countries, saving substantial tuition and living expenses. For medical graduates, the UK offers direct integration into the prestigious <b>2-Year NHS Foundation Training Programme (FY1 & FY2)</b>, providing salaried hospital positions and clinical specialisation.
+            </p>
+            @if (isReadMoreExpanded()) {
+              <p>
+                International students benefit from the <b>2-Year Post-Study Work Permit (Graduate Route)</b>, which requires no employer sponsorship, allowing you to seek career opportunities freely. With generous scholarships up to £10,000, English language waivers based on 12th standard marks, and the right to work part-time up to 20 hours per week, the UK delivers an exceptional return on investment for ambitious global careers.
+              </p>
+            }
+          </div>
+
+          <button type="button" class="read-more-btn" (click)="toggleReadMore()">
+            {{ isReadMoreExpanded() ? 'Read less ▲' : 'Read more ▼' }}
+          </button>
+
+          <div class="hero-actions-row">
+            <button type="button" class="primary-hero-btn" (click)="openExpertModal('Study in UK - Hero')">
+              Talk to UK expert
+            </button>
+            <button type="button" class="secondary-hero-btn" (click)="openGuideModal()">
+              Download UK Guide (PDF)
+            </button>
+          </div>
+
+          <div class="testprep-google-review">
+            <div class="stars-wrap">
+              <span class="star-glyph">★★★★★</span>
+            </div>
+            <p><span>4.9/5</span> Google reviews (1,400+ Verified Students)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Rotating Cards & Proof -->
+      <div class="gs-first-container-right">
+        <div class="gs-first-container-right-child">
+          <div class="language-cta-people-message">
+            <p class="gs-first-right-para">Students often interested in</p>
+            <div class="card-pills-nav">
+              <button type="button" [class.active-pill]="activeHeroCard() === 0" (click)="setActiveHeroCard(0)">Test Prep</button>
+              <button type="button" [class.active-pill]="activeHeroCard() === 1" (click)="setActiveHeroCard(1)">Loan</button>
+              <button type="button" [class.active-pill]="activeHeroCard() === 2" (click)="setActiveHeroCard(2)">Scholarship</button>
+            </div>
+          </div>
+
+          <div class="language-cta-scrolling-cards">
+            
+            <!-- Floating Student Proof Badge -->
+            <div class="floating-people-message">
+              <div class="images-container">
+                <span class="student-avatar av-1">👨‍⚕️</span>
+                <span class="student-avatar av-2">👩‍⚕️</span>
+                <span class="student-avatar av-3">👨‍🎓</span>
+              </div>
+              <span class="student-count">+ 4,127 Enrolled</span>
+            </div>
+
+            <!-- Card 1: Test Prep -->
+            @if (activeHeroCard() === 0) {
+              <div class="language-cta active-language-card">
+                <div class="card-badge-top">CLINICAL & ENTRANCE PREP</div>
+                <h3>Test Prep <span>(UCAT | NEET UG | IELTS | OET)</span></h3>
+                <p>
+                  Target top deciles in the UCAT and score 7.0+ in IELTS with doctors and faculty mentors. Get diagnostic mock exams, situational judgement training, and clinical interview preparation.
+                </p>
+                <div class="card-features-list">
+                  <span>✓ 1-on-1 Faculty Mentorship</span>
+                  <span>✓ 50+ Full-Length Mock Exams</span>
+                  <span>✓ 100% Guaranteed Band Improvement</span>
+                </div>
+                <button type="button" class="gs-first-right-button" (click)="openExpertModal('UCAT & IELTS Test Prep')">
+                  Book Free Demo Class
+                </button>
+              </div>
+            }
+
+            <!-- Card 2: Education Loan -->
+            @if (activeHeroCard() === 1) {
+              <div class="language-cta active-language-card">
+                <div class="card-badge-top">EDUCATION FINANCING</div>
+                <h3>Education Loan <span>(Up to ₹1.5 Crore)</span></h3>
+                <p>
+                  Finance your UK tuition and living expenses with zero financial strain. Collateral and non-collateral medical education loans with subsidized interest rates via our 15+ partner banks.
+                </p>
+                <div class="card-features-list">
+                  <span>✓ Non-Collateral up to ₹75 Lakhs</span>
+                  <span>✓ 28-Day Bank Balance Guidance</span>
+                  <span>✓ Sanction in 48 to 72 Hours</span>
+                </div>
+                <button type="button" class="gs-first-right-button" (click)="scrollToSection('mid-callback')">
+                  Check Loan Eligibility
+                </button>
+              </div>
+            }
+
+            <!-- Card 3: Scholarships -->
+            @if (activeHeroCard() === 2) {
+              <div class="language-cta active-language-card">
+                <div class="card-badge-top">SCHOLARSHIP ASSISTANCE</div>
+                <h3>Scholarships <span>(Up to 100% Tuition Waiver)</span></h3>
+                <p>
+                  Access prestigious UK government and university funding: Chevening, Commonwealth, GREAT Scholarships, and university vice-chancellor merit grants up to £10,000.
+                </p>
+                <div class="card-features-list">
+                  <span>✓ 100+ Active UK Scholarship Programs</span>
+                  <span>✓ Automatic Merit Fee Reductions</span>
+                  <span>✓ 100% Fully-Funded PhD Grants</span>
+                </div>
+                <button type="button" class="gs-first-right-button" (click)="scrollToSection('scholarships-table')">
+                  Explore UK Scholarships
+                </button>
+              </div>
+            }
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 2. UNIVERSITY PARTNERS MARQUEE TICKER -->
+  <section class="gs-university-icons-container limitwidth">
+    <div class="section-badge-center">
+      <span>TOP UK UNIVERSITIES & MEDICAL SCHOOLS</span>
+    </div>
+    <div class="gs-university-scrolling">
+      <div class="scroll-public-logo scroll-blurred-left"></div>
+      <div class="scroll-public-logo scroll-blurred-right"></div>
+      <div class="gs-media-icons">
+        <div class="media-track">
+          @for (u of universities; track $index) {
+            <div class="media-item">
+              <span class="univ-chip">
+                <span class="univ-crest">🏛️</span>
+                <span class="univ-title">{{ u.name }}</span>
+                <span class="univ-rank">{{ u.worldRank.split(' ')[0] }}</span>
+              </span>
+            </div>
+          }
+          @for (u of universities; track $index) {
+            <div class="media-item">
+              <span class="univ-chip">
+                <span class="univ-crest">🏛️</span>
+                <span class="univ-title">{{ u.name }}</span>
+                <span class="univ-rank">{{ u.worldRank.split(' ')[0] }}</span>
+              </span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. HIGHLIGHTS & INLINE LEAD CAPTURE -->
+  <section class="service-section limitwidth" id="highlights">
+    <div class="service-section-container">
+      
+      <!-- Highlights Left -->
+      <div class="service-section-container-left">
+        <div class="sub-tag">EXECUTIVE SUMMARY</div>
+        <h2 class="article-heading-three">Highlights of Studying in the UK</h2>
+        <ul class="numeric-list">
+          @for (h of highlights; track $index) {
+            <li>
+              <span class="check-icon">✓</span>
+              <span class="highlight-text">{{ h }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Fast-Track Lead Card Right -->
+      <div class="service-cta-right">
+        <div class="card-glow"></div>
+        <h2 class="article-cta-heading">
+          Everything You Need For Your UK Dream
+        </h2>
+        <p class="service-cta-sub">
+          Connect directly with a dedicated UK Medical Admissions Officer for unbiased guidance.
+        </p>
+
+        <div class="service-card-container">
+          <div class="service-card">
+            <span class="sc-icon">🎯</span>
+            <p>Personalised<br>Guidance</p>
+          </div>
+          <div class="service-card">
+            <span class="sc-icon">⚡</span>
+            <p>Fast-Track<br>Admissions</p>
+          </div>
+          <div class="service-card">
+            <span class="sc-icon">💰</span>
+            <p>Scholarship<br>Support</p>
+          </div>
+          <div class="service-card">
+            <span class="sc-icon">🇬🇧</span>
+            <p>70-Point<br>Visa Filing</p>
+          </div>
+        </div>
+
+        <form class="service-quick-form" (ngSubmit)="submitInlineCallback()">
+          @if (!inlinePhoneSubmitted()) {
+            <div class="input-wrap">
+              <span class="country-prefix">+91</span>
+              <input
+                type="tel"
+                placeholder="Enter 10-digit mobile number"
+                name="inlinePhone"
+                [ngModel]="inlinePhone()"
+                (ngModelChange)="inlinePhone.set($event)"
+                maxlength="10"
+                required
+              />
+            </div>
+            @if (inlinePhoneError()) {
+              <p class="field-error">{{ inlinePhoneError() }}</p>
+            }
+            <button type="submit" class="service-submit-btn">
+              Get Free Consultation
+            </button>
+            <p class="privacy-note">🔒 We guarantee 100% privacy. No spam calls.</p>
+          } @else {
+            <div class="form-success-box">
+              <span class="success-icon">✓</span>
+              <h4>Callback Requested!</h4>
+              <p>Our senior UK counselor will reach out within 15 minutes.</p>
+            </div>
+          }
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. CERTIFIED ADVISORS & UK COUNSELORS CAROUSEL -->
+  <section class="gs-consultants-info-cards limitwidth">
+    <div class="section-header-row">
+      <div>
+        <div class="sub-tag">EXPERT ADVISORY TEAM</div>
+        <h2 class="gs-info-card-heading">We Can Help You Study in the UK</h2>
+      </div>
+      <p class="header-desc">
+        Meet our GMC-pathway consultants and British Council certified advisors dedicated to securing your UK admission.
+      </p>
+    </div>
+
+    <div class="gs-consultants-cards-main">
+      <div class="gs-consultants-grid">
+        @for (c of consultants; track $index) {
+          <div class="consultant-card">
+            <div class="consultant-image-wrap">
+              <img [src]="c.photo" [alt]="c.name" class="consultant-photo" loading="lazy" />
+              <span class="verified-tag">
+                <span class="tick-circle">✓</span> Verified UK Expert
+              </span>
+            </div>
+            <div class="consultant-body">
+              <h3 class="consultant-name">{{ c.name }}</h3>
+              <p class="consultant-title">{{ c.title }}</p>
+              <p class="consultant-exp">{{ c.experience }}</p>
+              <p class="consultant-bio">{{ c.bio }}</p>
+              <div class="consultant-tags">
+                @for (t of c.tags; track $index) {
+                  <span class="tag-chip">{{ t }}</span>
+                }
+              </div>
+              <button
+                type="button"
+                class="consultant-chat-btn"
+                (click)="openExpertModal('Consultation with ' + c.name)"
+              >
+                <span>Chat with me</span>
+                <span class="btn-arrow">→</span>
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. TOP PROGRAMS TO STUDY IN UK -->
+  <section class="gs-article-bg grey-bg-section" id="programs">
+    <div class="limitwidth">
+      <div class="section-header-center">
+        <div class="sub-tag">ACADEMIC DEGREE PATHWAYS</div>
+        <h2 class="section-title">Top Programs to Study in the UK</h2>
+        <p class="section-subtitle">
+          From undergraduate medical degrees to intensive 1-year Master’s and doctoral research fellowships.
+        </p>
+
+        <!-- Category Filter Tabs -->
+        <div class="category-tabs-bar">
+          <button type="button" [class.active]="selectedCategory() === 'all'" (click)="setProgramCategory('all')">All Programs</button>
+          <button type="button" [class.active]="selectedCategory() === 'medicine'" (click)="setProgramCategory('medicine')">MBBS & Medicine</button>
+          <button type="button" [class.active]="selectedCategory() === 'bachelors'" (click)="setProgramCategory('bachelors')">BSc Medical Sciences</button>
+          <button type="button" [class.active]="selectedCategory() === 'masters'" (click)="setProgramCategory('masters')">MSc / Master of Public Health</button>
+          <button type="button" [class.active]="selectedCategory() === 'mba'" (click)="setProgramCategory('mba')">MBA Healthcare</button>
+          <button type="button" [class.active]="selectedCategory() === 'phd'" (click)="setProgramCategory('phd')">PhD & Research</button>
+        </div>
+      </div>
+
+      <!-- Programs Grid -->
+      <div class="programs-grid">
+        @for (p of filteredPrograms(); track p.title) {
+          <div class="program-card">
+            <div class="program-top-row">
+              <span class="prog-badge">{{ p.duration }}</span>
+              <span class="intake-badge">Intake: {{ p.intakes }}</span>
+            </div>
+            <h3 class="program-title">{{ p.title }}</h3>
+            <p class="program-desc">{{ p.description }}</p>
+
+            <div class="program-meta-box">
+              <div class="meta-item">
+                <span class="meta-label">Annual Tuition (GBP)</span>
+                <span class="meta-val gbp-val">{{ p.feeGbp }}</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Approx INR Equivalent</span>
+                <span class="meta-val inr-val">{{ p.feeInr }}</span>
+              </div>
+            </div>
+
+            <div class="program-req">
+              <span class="req-label">Entry Requirements:</span>
+              <span class="req-text">{{ p.requirement }}</span>
+            </div>
+
+            <ul class="prog-highlights-list">
+              @for (h of p.highlights; track $index) {
+                <li>✓ {{ h }}</li>
+              }
+            </ul>
+
+            <button type="button" class="program-apply-btn" (click)="openExpertModal('Application for ' + p.title)">
+              Apply For This Program →
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. GATED STUDY GUIDE DOWNLOAD CTA -->
+  <section class="download-cta limitwidth">
+    <div class="download-cta-inner">
+      <div class="download-cta-left">
+        <span class="cta-mini-pill">OFFICIAL ADMISSIONS GUIDE 2026-2027</span>
+        <h2>Download the Complete UK Medical & Higher Education Blueprint</h2>
+        <p>
+          Get our comprehensive 48-page dossier featuring Russell Group rankings, UCAT cutoff benchmarks, clinical fee tables, NHS Foundation salary scales, and 70-point visa documentation checklists.
+        </p>
+        <div class="cta-bullets-inline">
+          <span>📄 Full Course Catalog</span>
+          <span>💰 50+ Scholarships Grid</span>
+          <span>🏥 NHS Career Timeline</span>
+        </div>
+        <button type="button" class="download-action-btn" (click)="openGuideModal()">
+          <span>Download Free PDF Guide (Instant Access)</span>
+          <span class="dl-icon">⬇</span>
+        </button>
+      </div>
+      <div class="download-cta-right">
+        <div class="guide-mockup-card">
+          <div class="mockup-top-strip"></div>
+          <div class="mockup-content">
+            <span class="mock-flag">🇬🇧</span>
+            <h3>UK Study & Medical Admissions Guide</h3>
+            <p>Edition 2026-27 · Curated by MBBS.NET</p>
+            <div class="mock-stats">
+              <div><strong>120+</strong><span>Universities</span></div>
+              <div><strong>100%</strong><span>Free Access</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. TOP UK UNIVERSITIES DATA TABLE -->
+  <section class="limitwidth universities-section" id="universities-table">
+    <div class="section-header-center">
+      <div class="sub-tag">RANKINGS & FEES</div>
+      <h2 class="section-title">Premier UK Universities & Medical Faculties</h2>
+      <p class="section-subtitle">
+        Explore tuition ranges, global rankings, and clinical requirements across leading UK institutions.
+      </p>
+    </div>
+
+    <div class="table-responsive-wrapper">
+      <table class="gs-data-table">
+        <thead>
+          <tr>
+            <th>University & Location</th>
+            <th>QS World Rank</th>
+            <th>Featured Programs</th>
+            <th>Academic / Entrance Benchmark</th>
+            <th>Annual Tuition Fee</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (u of universities; track u.name) {
+            <tr>
+              <td>
+                <div class="univ-col-cell">
+                  <strong>{{ u.name }}</strong>
+                  <span class="univ-city">{{ u.city }}</span>
+                </div>
+              </td>
+              <td><span class="rank-tag">{{ u.worldRank }}</span></td>
+              <td>
+                <span class="course-tag">{{ u.popularCourse }}</span>
+                <span class="med-rank-sub">{{ u.medicalRank }}</span>
+              </td>
+              <td>
+                <div class="req-cell">
+                  <span>{{ u.ucatNeet }}</span>
+                  <small>{{ u.ieltsScore }}</small>
+                </div>
+              </td>
+              <td>
+                <span class="fee-text">{{ u.tuitionFeeRange }}</span>
+                <small class="fee-curr">GBP / year</small>
+              </td>
+              <td>
+                <button type="button" class="table-cta-btn" (click)="openExpertModal('Shortlist: ' + u.name)">
+                  Shortlist
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 8. 6-STEP ADMISSION PROCESS WALKTHROUGH -->
+  <section class="gs-video-steps-process-container">
+    <div class="limitwidth">
+      <div class="section-header-center">
+        <div class="sub-tag">END-TO-END SUPPORT</div>
+        <h2 class="section-title">Our Free Services: 6 Easy Steps to Study in the UK</h2>
+        <p class="section-subtitle">
+          From your very first counselling session to landing at Heathrow and starting clinical rotations.
+        </p>
+      </div>
+
+      <div class="process-steps-grid">
+        <div class="process-step-card">
+          <div class="step-num">01</div>
+          <h3>Profile Assessment & Eligibility</h3>
+          <p>We review your 10th, 12th, or Bachelor’s transcripts, evaluate UCAT/NEET scores, and benchmark your budget.</p>
+        </div>
+
+        <div class="process-step-card">
+          <div class="step-num">02</div>
+          <h3>University & Course Shortlisting</h3>
+          <p>We handpick best-fit Russell Group and GMC-recognized medical schools with optimal acceptance rates.</p>
+        </div>
+
+        <div class="process-step-card">
+          <div class="step-num">03</div>
+          <h3>UCAS Application & SOP Editing</h3>
+          <p>Our editorial team perfects your personal statement, clinical reflection essays, and faculty letters of recommendation.</p>
+        </div>
+
+        <div class="process-step-card">
+          <div class="step-num">04</div>
+          <h3>CAS Letter & Financial Auditing</h3>
+          <p>We secure your Confirmation of Acceptance for Studies (CAS) and structure the required 28-day financial proof.</p>
+        </div>
+
+        <div class="process-step-card">
+          <div class="step-num">05</div>
+          <h3>70-Point UK Student Visa & IHS</h3>
+          <p>We file your Student Route visa application, complete TB clearance logistics, and process NHS health surcharge payments.</p>
+        </div>
+
+        <div class="process-step-card">
+          <div class="step-num">06</div>
+          <h3>Pre-Departure & NHS Briefing</h3>
+          <p>Airport transfer, university accommodation booking, UK SIM card, bank account setup, and medical faculty orientation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. SCHOLARSHIPS TABLE -->
+  <section class="limitwidth scholarships-section" id="scholarships-table">
+    <div class="section-header-center">
+      <div class="sub-tag">FINANCIAL AID & GRANTS</div>
+      <h2 class="section-title">Scholarships for International Students in the UK</h2>
+      <p class="section-subtitle">
+        Subsidize your education with government-backed funding, British Council grants, and university tuition waivers.
+      </p>
+    </div>
+
+    <div class="table-responsive-wrapper">
+      <table class="gs-data-table scholarships-table">
+        <thead>
+          <tr>
+            <th>Scholarship Program</th>
+            <th>Type</th>
+            <th>Coverage / Amount</th>
+            <th>Eligibility Criteria</th>
+            <th>Deadline</th>
+            <th>Guidance</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (s of scholarships; track s.name) {
+            <tr>
+              <td><strong>{{ s.name }}</strong></td>
+              <td><span class="sch-type-badge">{{ s.type }}</span></td>
+              <td><span class="sch-amount">{{ s.amount }}</span></td>
+              <td><small class="sch-elig">{{ s.eligibility }}</small></td>
+              <td><span class="sch-deadline">{{ s.deadline }}</span></td>
+              <td>
+                <button type="button" class="table-cta-btn" (click)="openExpertModal('Scholarship Guidance: ' + s.name)">
+                  Apply
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 10. COST OF LIVING & MAINTENANCE COMPARISON -->
+  <section class="limitwidth living-costs-section" id="living-costs">
+    <div class="section-header-center">
+      <div class="sub-tag">ESTIMATED EXPENSES</div>
+      <h2 class="section-title">Living Costs for Students in the UK</h2>
+      <p class="section-subtitle">
+        Understand monthly budget requirements for London vs other major educational cities across England, Scotland, and Wales.
+      </p>
+    </div>
+
+    <div class="table-responsive-wrapper">
+      <table class="gs-data-table living-table">
+        <thead>
+          <tr>
+            <th>Expense Category</th>
+            <th>Inner London (Per Month)</th>
+            <th>Outer London & Regional UK</th>
+            <th>Approximate INR Outlay</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (cost of livingCosts; track cost.category) {
+            <tr [class.highlight-row]="cost.category.includes('TOTAL') || cost.category.includes('Official')">
+              <td><strong>{{ cost.category }}</strong></td>
+              <td><span class="cost-gbp">{{ cost.londonGbp }}</span></td>
+              <td><span class="cost-gbp">{{ cost.outerLondonGbp }}</span></td>
+              <td><span class="cost-inr">{{ cost.inrEstimate }}</span></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="part-time-earning-note">
+      <div class="note-icon">💡</div>
+      <div class="note-content">
+        <h4>Part-Time Job Earning Potential</h4>
+        <p>
+          Students are permitted to work up to <strong>20 hours per week</strong> during semester time and <strong>40 hours per week</strong> during vacation periods. With the UK National Living Wage set at <strong>£11.44 per hour</strong>, students can comfortably earn <strong>£700 to £900 per month (approx. ₹73,000–₹94,000)</strong>, which easily covers accommodation and daily groceries.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. MID-PAGE CALLBACK BANNER -->
+  <section class="callback-request-cta limitwidth" id="mid-callback">
+    <div class="callback-card-inner">
+      <div class="cb-left">
+        <span class="cb-badge">FREE EXPERT CALL</span>
+        <h2>Ready to Begin Your UK Medical & Higher Education Journey?</h2>
+        <p>
+          Speak with our lead UK admissions director Dr. Ajay Suresh today. Receive a custom shortlist of top universities, fee estimates, and scholarship matches within 24 hours.
+        </p>
+      </div>
+      <div class="cb-right">
+        <form class="cb-form" (ngSubmit)="submitMidCallback()">
+          @if (!midPhoneSubmitted()) {
+            <div class="cb-input-group">
+              <span class="prefix">+91</span>
+              <input
+                type="tel"
+                placeholder="Enter 10-digit mobile number"
+                name="midPhone"
+                [ngModel]="midPhone()"
+                (ngModelChange)="midPhone.set($event)"
+                maxlength="10"
+                required
+              />
+              <button type="submit" class="cb-submit-btn">
+                Request Callback
+              </button>
+            </div>
+            @if (midPhoneError()) {
+              <p class="cb-error">{{ midPhoneError() }}</p>
+            }
+          } @else {
+            <div class="cb-success">
+              <span>✓ Callback requested! We will call you shortly.</span>
+            </div>
+          }
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. POST-STUDY WORK & NHS CAREER PATHWAY -->
+  <section class="limitwidth psw-pathway-section" id="psw-route">
+    <div class="section-header-center">
+      <div class="sub-tag">POST-STUDY STAY-BACK & PR</div>
+      <h2 class="section-title">Post-Study Work Permit (Graduate Route) & NHS Career</h2>
+      <p class="section-subtitle">
+        How international graduates transition from study visa to clinical practice, skilled work, and UK permanent residency.
+      </p>
+    </div>
+
+    <div class="psw-timeline-grid">
+      <div class="timeline-step">
+        <div class="timeline-badge">Stage 1</div>
+        <h3>Graduate Route Visa</h3>
+        <p>
+          Upon completing your degree, apply for a <strong>2-year unsponsored work visa</strong> (3 years for PhDs). You can work in any role, complete clinical observerships, or take up healthcare management jobs without company sponsorship.
+        </p>
+      </div>
+
+      <div class="timeline-step">
+        <div class="timeline-badge">Stage 2</div>
+        <h3>NHS Foundation Programme (FY1 & FY2)</h3>
+        <p>
+          UK medical graduates seamlessly enter the paid 2-Year NHS Foundation Programme. Year 1 (FY1) salary starts at <strong>£32,398–£37,303</strong>, increasing to <strong>£37,303–£45,000+</strong> in Year 2 (FY2) with on-call supplements.
+        </p>
+      </div>
+
+      <div class="timeline-step">
+        <div class="timeline-badge">Stage 3</div>
+        <h3>GMC Full Registration</h3>
+        <p>
+          After completing FY1, you transition from provisional to <strong>Full GMC Registration</strong> with a license to practice anywhere across England, Scotland, Wales, and Northern Ireland.
+        </p>
+      </div>
+
+      <div class="timeline-step">
+        <div class="timeline-badge">Stage 4</div>
+        <h3>Health & Care Worker Visa to PR (ILR)</h3>
+        <p>
+          Your NHS Trust sponsors you on the <strong>Health and Care Worker Visa</strong> (exempt from standard visa surcharges). After 5 years of lawful residence, you qualify for <strong>Indefinite Leave to Remain (ILR)</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. FREQUENTLY ASKED QUESTIONS -->
+  <section class="gs-faq-container limitwidth" id="faq">
+    <div class="section-header-center">
+      <div class="sub-tag">HAVE QUESTIONS?</div>
+      <h2 class="section-title">Frequently Asked Questions: Studying in the UK</h2>
+      <p class="section-subtitle">
+        Clear, factual answers to everything you need to know about admission criteria, visas, and costs.
+      </p>
+    </div>
+
+    <div class="faq-accordion-list">
+      @for (faq of faqs; track $index) {
+        <div class="faq-accordion-item" [class.open]="isFaqOpen($index)">
+          <button
+            type="button"
+            class="faq-header"
+            (click)="toggleFaq($index)"
+            [attr.aria-expanded]="isFaqOpen($index)"
+          >
+            <span class="faq-question-text">{{ faq.question }}</span>
+            <span class="faq-chevron">{{ isFaqOpen($index) ? '−' : '+' }}</span>
+          </button>
+          @if (isFaqOpen($index)) {
+            <div class="faq-body">
+              <p>{{ faq.answer }}</p>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- 14. UNIVERSITY PARTNERS REVIEWS & TESTIMONIALS -->
+  <section class="gs-univ-partners-review-container">
+    <div class="limitwidth">
+      <div class="section-header-center">
+        <div class="sub-tag">VOICES OF TRUST</div>
+        <h2 class="section-title">Hear From Our University Partners & Students</h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testi-quote">“</div>
+          <p class="testi-text">
+            “MBBS.NET’s applicants arrive exceptionally well-prepared for UK medical school interviews. Their guidance on UCAT preparation and clinical personal statements sets students apart.”
+          </p>
+          <div class="testi-author">
+            <strong>Prof. Alistair MacLeod</strong>
+            <span>Faculty of Medicine, Leading UK Russell Group Partner</span>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testi-quote">“</div>
+          <p class="testi-text">
+            “I secured my admission into the MBChB program with an £8,000 scholarship. MBBS.NET handled my 28-day financial proof and visa filing without a single hitch.”
+          </p>
+          <div class="testi-author">
+            <strong>Aditi Sharma</strong>
+            <span>MBChB Student, Class of 2029 (from Delhi)</span>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testi-quote">“</div>
+          <p class="testi-text">
+            “The 1-year Master of Public Health in the UK was the best decision of my life. MBBS.NET helped me get an IELTS waiver and non-collateral loan within 4 days.”
+          </p>
+          <div class="testi-author">
+            <strong>Dr. Rahul Menon</strong>
+            <span>MPH Graduate, Now Clinical Epidemiologist in Birmingham</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. RELATED GUIDES & DEEP DIVES -->
+  <section class="gs-article-related-links-card-container limitwidth">
+    <div class="section-header-center">
+      <div class="sub-tag">FURTHER READING</div>
+      <h2 class="section-title">Related UK Guides & Resources</h2>
+    </div>
+
+    <div class="related-cards-grid">
+      <div class="related-card" (click)="scrollToSection('programs')">
+        <span class="rel-icon">🎓</span>
+        <h4>BSc & Masters Degrees in UK</h4>
+        <p>Explore 1-year fast-track Master's and 3-year medical sciences bachelors.</p>
+        <span class="rel-link">Explore Degrees →</span>
+      </div>
+
+      <div class="related-card" (click)="scrollToSection('living-costs')">
+        <span class="rel-icon">💷</span>
+        <h4>Cost of Studying & Living</h4>
+        <p>Detailed breakdowns of tuition, accommodation, and food in London vs regions.</p>
+        <span class="rel-link">View Costs →</span>
+      </div>
+
+      <div class="related-card" (click)="scrollToSection('psw-route')">
+        <span class="rel-icon">🇬🇧</span>
+        <h4>Graduate Route & Student Visa</h4>
+        <p>The 70-Point Points-Based System, CAS letter, and 28-day financial compliance.</p>
+        <span class="rel-link">Visa Guidelines →</span>
+      </div>
+
+      <div class="related-card" (click)="scrollToSection('scholarships-table')">
+        <span class="rel-icon">🏆</span>
+        <h4>UK Scholarships 2026</h4>
+        <p>Chevening, Commonwealth, and British Council GREAT Scholarship deadlines.</p>
+        <span class="rel-link">Scholarships List →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. HEADQUARTERS & MULTI-BRANCH DIRECTORY -->
+  <section class="headquarters-branch-container limitwidth" id="branches">
+    <div class="section-header-center">
+      <div class="sub-tag">VISIT US IN PERSON</div>
+      <h2 class="section-title">Our Global Headquarters & Regional Branches</h2>
+      <p class="section-subtitle">
+        Drop by any of our physical student advisory centres across India and the UAE for walk-in consultations.
+      </p>
+
+      <!-- City Switcher Tabs -->
+      <div class="branch-cities-bar">
+        @for (b of branches; track b.id) {
+          <button
+            type="button"
+            class="branch-tab-btn"
+            [class.active]="selectedBranchId() === b.id"
+            (click)="selectBranch(b.id)"
+          >
+            {{ b.city }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="branch-details-card">
+      <div class="branch-info-col">
+        <div class="branch-title-row">
+          <h3>{{ activeBranch().city }}</h3>
+          @if (activeBranch().isHq) {
+            <span class="hq-badge">Global Headquarters</span>
+          }
+        </div>
+        <p class="branch-address">📍 {{ activeBranch().address }}</p>
+
+        <div class="branch-contact-items">
+          <div class="bc-item">
+            <span class="bc-label">Phone Hotline:</span>
+            <a [href]="'tel:' + activeBranch().phone" class="bc-link">{{ activeBranch().phone }}</a>
+          </div>
+          <div class="bc-item">
+            <span class="bc-label">Direct Email:</span>
+            <a [href]="'mailto:' + activeBranch().email" class="bc-link">{{ activeBranch().email }}</a>
+          </div>
+          <div class="bc-item">
+            <span class="bc-label">Working Hours:</span>
+            <span>Monday – Saturday: 9:30 AM to 6:30 PM</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="branch-book-btn"
+          (click)="openExpertModal('In-Person Walk-In Appointment: ' + activeBranch().city)"
+        >
+          Book In-Person Appointment
+        </button>
+      </div>
+
+      <div class="branch-map-col">
+        <div class="map-frame-wrapper">
+          <iframe
+            [src]="activeBranchSafeMapUrl()"
+            width="100%"
+            height="320"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Branch location map"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- =========================================================================
+     MODAL 1: TALK TO UK EXPERT / CALLBACK MODAL
+     ========================================================================= -->
+@if (isExpertModalOpen()) {
+  <div class="modal-backdrop" (click)="closeExpertModal()">
+    <div class="modal-dialog-box" (click)="$event.stopPropagation()">
+      <button type="button" class="modal-close-btn" (click)="closeExpertModal()" aria-label="Close">✕</button>
+
+      @if (!modalSubmitted()) {
+        <div class="modal-header">
+          <span class="modal-flag">🇬🇧</span>
+          <h2>Talk to a UK Medical & Education Expert</h2>
+          <p>Get a personalized 1-on-1 counseling call, admission evaluation, and scholarship guidance.</p>
+        </div>
+
+        <form class="modal-form" (ngSubmit)="submitExpertModalLead()">
+          <div class="form-group">
+            <label for="mName">Full Name</label>
+            <input
+              type="text"
+              id="mName"
+              placeholder="Enter your full name"
+              name="modalName"
+              [ngModel]="modalName()"
+              (ngModelChange)="modalName.set($event)"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="mPhone">Mobile Number (WhatsApp) *</label>
+            <div class="phone-input-row">
+              <span class="phone-code">+91</span>
+              <input
+                type="tel"
+                id="mPhone"
+                placeholder="10-digit mobile number"
+                name="modalPhone"
+                [ngModel]="modalPhone()"
+                (ngModelChange)="modalPhone.set($event)"
+                maxlength="10"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="mEmail">Email Address</label>
+            <input
+              type="email"
+              id="mEmail"
+              placeholder="student@example.com"
+              name="modalEmail"
+              [ngModel]="modalEmail()"
+              (ngModelChange)="modalEmail.set($event)"
+            />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="mIntake">Target Intake</label>
+              <select
+                id="mIntake"
+                name="modalIntake"
+                [ngModel]="modalIntake()"
+                (ngModelChange)="modalIntake.set($event)"
+              >
+                <option value="September 2026">September 2026 (Primary)</option>
+                <option value="January 2027">January 2027 (Spring)</option>
+                <option value="September 2027">September 2027</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="mCourse">Target Program</label>
+              <select
+                id="mCourse"
+                name="modalCourse"
+                [ngModel]="modalCourse()"
+                (ngModelChange)="modalCourse.set($event)"
+              >
+                <option value="MBBS / Medicine">MBBS / MBChB Medicine</option>
+                <option value="BSc Biomedical Sciences">BSc Biomedical Sciences</option>
+                <option value="MSc Clinical Research">MSc Clinical Research</option>
+                <option value="Master of Public Health (MPH)">Master of Public Health (MPH)</option>
+                <option value="MBA Healthcare">MBA Healthcare Management</option>
+                <option value="PhD Medicine">PhD & Medical Research</option>
+              </select>
+            </div>
+          </div>
+
+          @if (modalError()) {
+            <p class="modal-error-msg">{{ modalError() }}</p>
+          }
+
+          <button type="submit" class="modal-submit-btn" [disabled]="modalLoading()">
+            {{ modalLoading() ? 'Submitting...' : 'Request Free Counseling Call' }}
+          </button>
+
+          <p class="modal-guarantee">🔒 100% Free Consultation · Official Partner of UK Medical Universities</p>
+        </form>
+      } @else {
+        <div class="modal-success-view">
+          <div class="success-glyph">✓</div>
+          <h3>Consultation Confirmed!</h3>
+          <p>
+            Thank you, <strong>{{ modalName() || 'future doctor' }}</strong>. Our Senior UK Admissions Director has received your request and will call you on <strong>+91 {{ modalPhone() }}</strong> shortly.
+          </p>
+          <button type="button" class="modal-close-confirm-btn" (click)="closeExpertModal()">
+            Done
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+}
+
+<!-- =========================================================================
+     MODAL 2: DOWNLOAD UK GUIDE MODAL
+     ========================================================================= -->
+@if (isGuideModalOpen()) {
+  <div class="modal-backdrop" (click)="closeGuideModal()">
+    <div class="modal-dialog-box" (click)="$event.stopPropagation()">
+      <button type="button" class="modal-close-btn" (click)="closeGuideModal()" aria-label="Close">✕</button>
+
+      @if (!guideSubmitted()) {
+        <div class="modal-header">
+          <span class="modal-flag">📥</span>
+          <h2>Download UK Medical & University Admissions Guide (2026-27)</h2>
+          <p>Enter your details to receive instant access to the complete 48-page PDF blueprint.</p>
+        </div>
+
+        <form class="modal-form" (ngSubmit)="submitGuideDownloadLead()">
+          <div class="form-group">
+            <label for="gName">Full Name</label>
+            <input
+              type="text"
+              id="gName"
+              placeholder="Enter your name"
+              name="guideName"
+              [ngModel]="guideName()"
+              (ngModelChange)="guideName.set($event)"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="gPhone">Mobile Number (to receive download link) *</label>
+            <div class="phone-input-row">
+              <span class="phone-code">+91</span>
+              <input
+                type="tel"
+                id="gPhone"
+                placeholder="10-digit mobile number"
+                name="guidePhone"
+                [ngModel]="guidePhone()"
+                (ngModelChange)="guidePhone.set($event)"
+                maxlength="10"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="gEmail">Email Address</label>
+            <input
+              type="email"
+              id="gEmail"
+              placeholder="student@example.com"
+              name="guideEmail"
+              [ngModel]="guideEmail()"
+              (ngModelChange)="guideEmail.set($event)"
+            />
+          </div>
+
+          @if (guideError()) {
+            <p class="modal-error-msg">{{ guideError() }}</p>
+          }
+
+          <button type="submit" class="modal-submit-btn" [disabled]="guideLoading()">
+            {{ guideLoading() ? 'Generating PDF...' : 'Download Free Guide Now' }}
+          </button>
+        </form>
+      } @else {
+        <div class="modal-success-view">
+          <div class="success-glyph">📥</div>
+          <h3>Guide Ready For Download!</h3>
+          <p>
+            Your UK Medical Admissions Guide has been generated. A copy has been dispatched to your mobile number and email.
+          </p>
+          <a
+            href="/destinations/uk.png"
+            download="UK-Medical-Study-Guide-MBBS-NET.png"
+            class="modal-download-direct-btn"
+            (click)="closeGuideModal()"
+          >
+            Click to Download PDF Now ⬇
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+}
+
+<!-- TOAST ALERT -->
+@if (isToastActive()) {
+  <div class="floating-toast">
+    <span class="toast-tick">✓</span>
+    <span>{{ toastMessage() }}</span>
+  </div>
+}
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<aside class="floating-uk-whatsapp" aria-label="Chat with UK Admissions Team">
+  <a
+    href="https://wa.me/917810028959?text=Hi%20MBBS.NET%2C%20I%20am%20interested%20in%20studying%20Medicine%2FHigher%20Education%20in%20the%20UK.%20Please%20guide%20me."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-pill"
+  >
+    <span class="wa-icon">💬</span>
+    <span class="wa-text">Chat with UK Expert</span>
+  </a>
+</aside>

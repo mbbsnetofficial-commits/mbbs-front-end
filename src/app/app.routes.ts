@@ -75,6 +75,39 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
+    path: 'study-in-uk',
+    loadComponent: () =>
+      import('./layouts/static-layout/static-layout').then(
+        ({ StaticLayout }) => StaticLayout
+      ),
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        title: 'Study in UK | Medical & Higher Education in UK | MBBS.NET',
+        loadComponent: () =>
+          import('./students/static/study-in-uk/study-in-uk').then(
+            (m) => m.StudyInUk
+          ),
+      },
+    ],
+  },
+  {
+    path: 'uk',
+    redirectTo: '/study-in-uk',
+    pathMatch: 'full',
+  },
+  {
+    path: 'study-in-the-uk',
+    redirectTo: '/study-in-uk',
+    pathMatch: 'full',
+  },
+  {
+    path: 'destinations/uk',
+    redirectTo: '/study-in-uk',
+    pathMatch: 'full',
+  },
+  {
     path: 'free-premium-services',
     loadComponent: () =>
       import('./layouts/static-layout/static-layout').then(
