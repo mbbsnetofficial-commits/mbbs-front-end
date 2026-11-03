@@ -12,7 +12,7 @@
 .destinations-showcase-section {
   position: relative;
   width: 100%;
-  padding: clamp(18px, 2vw, 28px) 0 clamp(24px, 2.5vw, 42px) 0;
+  padding: clamp(8px, 1.2vw, 16px) 0 clamp(16px, 1.8vw, 24px) 0;
   box-sizing: border-box;
   background: transparent;
 }
@@ -31,19 +31,19 @@
 .showcase-card {
   position: relative;
   width: 100%;
-  min-height: clamp(700px, 50vw, 750px);
+  min-height: clamp(480px, 36vw, 530px);
   border-radius: 32px;
   overflow: hidden;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(48px, 4vw, 58px) clamp(40px, 3.5vw, 52px) clamp(28px, 2.2vw, 36px) clamp(40px, 3.5vw, 52px);
+  padding: clamp(32px, 2.8vw, 42px) clamp(36px, 3vw, 48px) clamp(20px, 1.6vw, 26px) clamp(36px, 3vw, 48px);
   box-sizing: border-box;
   transition: background 0.4s ease;
 
   @media (max-width: 980px) {
-    padding: 36px 24px 28px 24px;
+    padding: 26px 20px 22px 20px;
     min-height: auto;
   }
 
@@ -147,12 +147,12 @@
 
 // Stylized Brush / Marker Heading (Images 1 & 2)
 .country-brush-title {
-  margin: 0 0 16px 0;
+  margin: 0 0 12px 0;
   display: flex;
   align-items: center;
   font-family: var(--font-sans, 'Satoshi', sans-serif);
   font-weight: 500;
-  font-size: clamp(38px, 4.4vw, 58px);
+  font-size: clamp(34px, 3.8vw, 48px);
   line-height: 1.05;
   letter-spacing: -0.015em;
   text-transform: uppercase;
@@ -163,12 +163,12 @@
   transition: all 0.3s ease;
 
   &.has-graphic {
-    min-height: clamp(46px, 5vw, 64px);
+    min-height: clamp(38px, 4vw, 50px);
   }
 
   .country-title-graphic {
     display: block;
-    height: clamp(46px, 5vw, 64px);
+    height: clamp(38px, 4vw, 50px);
     width: auto;
     max-width: 100%;
     object-fit: contain;
@@ -180,9 +180,9 @@
 
 // Benefits Subtitle
 .benefits-subtitle {
-  margin: 0 0 18px 0;
+  margin: 0 0 14px 0;
   font-family: var(--font-sans, 'Satoshi', sans-serif);
-  font-size: clamp(22px, 2.1vw, 26px);
+  font-size: clamp(19px, 1.8vw, 23px);
   font-weight: 700;
   color: #ffffff;
   line-height: 1.3;
@@ -193,29 +193,29 @@
 .benefits-list {
   list-style: none;
   padding: 0;
-  margin: 0 0 24px 0;
+  margin: 0 0 18px 0;
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 10px;
 
   .benefit-item {
     display: flex;
     align-items: flex-start;
-    gap: 14px;
+    gap: 12px;
     font-family: var(--font-sans, 'Satoshi', sans-serif);
-    font-size: clamp(17.5px, 1.4vw, 19.5px);
+    font-size: clamp(15px, 1.2vw, 17px);
     font-weight: 500;
-    line-height: 1.5;
+    line-height: 1.45;
     color: #ffffff;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 
     .bullet-dot {
       display: inline-block;
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: #ffffff;
-      margin-top: 9px;
+      margin-top: 8px;
       flex-shrink: 0;
       box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
     }
@@ -226,75 +226,9 @@
   }
 }
 
-// Talk to Expert Button
-.verified-programs-strip {
-  margin-top: 14px;
-  margin-bottom: 20px;
-  background: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 14px;
-  padding: 12px 16px;
-  backdrop-filter: blur(8px);
-
-  .programs-strip-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
-
-    .strip-badge {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      color: #092b2a;
-      background: #e2fe54;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-
-    .strip-hint {
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.85);
-      font-weight: 600;
-    }
-  }
-
-  .programs-chips-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-
-    .program-chip {
-      background: rgba(255, 255, 255, 0.15);
-      color: #ffffff;
-      padding: 5px 12px;
-      border-radius: 20px;
-      font-size: 12.5px;
-      font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      white-space: nowrap;
-      transition: background 0.15s ease;
-
-      &:hover {
-        background: rgba(255, 255, 255, 0.28);
-      }
-    }
-
-    .program-chip-more {
-      font-size: 12px;
-      color: #ffffff;
-      opacity: 0.8;
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 8px;
-      font-weight: 600;
-    }
-  }
-}
-
 .cta-action-row {
-  margin-top: auto;
-  margin-bottom: 20px;
+  margin-top: 6px;
+  margin-bottom: 12px;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -319,10 +253,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 15px 38px;
+  padding: 13px 32px;
   border-radius: 999px;
   font-family: var(--font-sans, 'Satoshi', sans-serif);
-  font-size: 17px;
+  font-size: 15.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
   border: 0;
@@ -384,7 +318,7 @@
   transform: translateX(-50%);
   top: 0;
   bottom: 0;
-  width: clamp(540px, 43vw, 680px);
+  width: clamp(480px, 38vw, 600px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -396,8 +330,8 @@
     left: auto;
     transform: none;
     width: 100%;
-    height: 340px;
-    margin: 20px 0;
+    height: 280px;
+    margin: 16px 0;
     bottom: 0;
   }
 }
@@ -413,7 +347,7 @@
     .landmark-img-asset {
       width: 100%;
       height: 100%;
-      max-height: clamp(590px, 44vw, 660px);
+      max-height: clamp(460px, 36vw, 530px);
       object-fit: contain;
       object-position: bottom center;
       filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.45));
@@ -425,7 +359,7 @@
   .landmark-svg {
     width: 100%;
     height: 100%;
-    max-height: 520px;
+    max-height: 440px;
     filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.45));
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
@@ -442,13 +376,13 @@
   position: relative;
   z-index: 5;
   width: 100%;
-  margin-top: clamp(24px, 2.8vw, 40px);
+  margin-top: clamp(16px, 1.8vw, 24px);
 }
 
 .selector-heading {
-  margin: 0 0 12px 4px;
+  margin: 0 0 10px 4px;
   font-family: var(--font-sans, 'Satoshi', sans-serif);
-  font-size: 17.5px;
+  font-size: 16px;
   font-weight: 700;
   color: #ffffff;
   letter-spacing: -0.01em;
@@ -463,21 +397,21 @@
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 28px;
-  padding: 14px 16px;
-  min-height: 94px;
+  border-radius: 24px;
+  padding: 10px 14px;
+  min-height: 78px;
   box-sizing: border-box;
   box-shadow: none;
 }
 
 .carousel-nav-btn {
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   border: 0;
   background: #ffffff;
   color: #1e293b;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: bold;
   line-height: 1;
   display: inline-flex;
@@ -506,7 +440,7 @@
 .pill-track {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   overflow-x: auto;
   scroll-behavior: smooth;
   scrollbar-width: none; // Firefox
@@ -520,17 +454,17 @@
 }
 
 .country-pill {
-  height: 64px;
-  width: 185px;
-  min-width: 185px;
+  height: 54px;
+  width: 168px;
+  min-width: 168px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 0 16px;
-  border-radius: 20px;
+  gap: 10px;
+  padding: 0 14px;
+  border-radius: 18px;
   font-family: var(--font-sans, 'Satoshi', sans-serif);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
@@ -543,7 +477,7 @@
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 
   .pill-flag {
-    font-size: 24px;
+    font-size: 21px;
     line-height: 1;
     display: inline-flex;
     align-items: center;
@@ -552,7 +486,7 @@
 
   .pill-name {
     line-height: 1;
-    font-size: 18px;
+    font-size: 16px;
     letter-spacing: -0.01em;
   }
 
