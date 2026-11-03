@@ -15,6 +15,9 @@
               [src]="selectedCountry().titleImg"
               [alt]="selectedCountry().title"
               class="country-title-graphic"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
             />
           } @else {
             {{ selectedCountry().title }}
@@ -59,6 +62,10 @@
               [alt]="selectedCountry().title + ' architectural landmark and flag'"
               class="landmark-img-asset"
               loading="eager"
+              decoding="async"
+              fetchpriority="high"
+              width="580"
+              height="575"
             />
           </div>
         } @else if (selectedCountry().landmarkType === 'lithuania') {

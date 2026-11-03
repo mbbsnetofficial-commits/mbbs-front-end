@@ -34,7 +34,7 @@
   min-height: clamp(700px, 50vw, 750px);
   border-radius: 32px;
   overflow: hidden;
-  box-shadow: none;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -61,7 +61,7 @@
   }
 
   &.theme-austria {
-    background: linear-gradient(to right, #e82335 0%, #e82335 76.5%, #ffffff 76.5%, #ffffff 100%);
+    background: linear-gradient(to right, #e82335 0%, #e82335 76.5%, #a81320 76.5%, #a81320 100%);
   }
 
   &.theme-bulgaria {
@@ -89,7 +89,7 @@
   }
 
   &.theme-greece {
-    background: linear-gradient(to right, #0d5eaf 0%, #0d5eaf 76.5%, #ffffff 76.5%, #ffffff 100%);
+    background: linear-gradient(to right, #0d5eaf 0%, #0d5eaf 76.5%, #0284c7 76.5%, #0284c7 100%);
   }
 
   &.theme-hungary {
@@ -97,7 +97,7 @@
   }
 
   &.theme-latvia {
-    background: linear-gradient(to right, #9d2235 0%, #9d2235 76.5%, #ffffff 76.5%, #ffffff 100%);
+    background: linear-gradient(to right, #9d2235 0%, #9d2235 76.5%, #59171e 76.5%, #59171e 100%);
   }
 
   &.theme-lithuania {
@@ -105,11 +105,11 @@
   }
 
   &.theme-malaysia {
-    background: linear-gradient(to right, #010066 0%, #010066 76.5%, #cc0000 76.5%, #cc0000 100%);
+    background: linear-gradient(to right, #000066 0%, #000066 76.5%, #ffcc00 76.5%, #ffcc00 100%);
   }
 
   &.theme-malta {
-    background: linear-gradient(to right, #cf142b 0%, #cf142b 76.5%, #ffffff 76.5%, #ffffff 100%);
+    background: linear-gradient(to right, #cf1020 0%, #cf1020 76.5%, #8a121d 76.5%, #8a121d 100%);
   }
 
   &.theme-newzealand {
@@ -117,7 +117,7 @@
   }
 
   &.theme-poland {
-    background: linear-gradient(to right, #dc143c 0%, #dc143c 76.5%, #ffffff 76.5%, #ffffff 100%);
+    background: linear-gradient(to right, #dc143c 0%, #dc143c 76.5%, #9f1239 76.5%, #9f1239 100%);
   }
 
   &.theme-romania {
@@ -125,22 +125,7 @@
   }
 
   &.theme-slovakia {
-    background: linear-gradient(to right, #ffffff 0%, #ffffff 76.5%, #254aa5 76.5%, #254aa5 100%);
-
-    .benefits-subtitle {
-      color: #092B2A;
-      text-shadow: none;
-    }
-
-    .benefit-item {
-      color: #1e293b;
-      text-shadow: none;
-
-      .bullet-dot {
-        background: #254aa5;
-        box-shadow: none;
-      }
-    }
+    background: linear-gradient(to right, #0b4ea2 0%, #0b4ea2 76.5%, #ee1c25 76.5%, #ee1c25 100%);
   }
 }
 
@@ -315,7 +300,7 @@
   left: 76.5%;
   transform: translateX(-50%);
   top: 0;
-  bottom: -6px;
+  bottom: 0;
   width: clamp(540px, 43vw, 680px);
   display: flex;
   align-items: flex-end;
@@ -349,6 +334,8 @@
       object-fit: contain;
       object-position: bottom center;
       filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.45));
+      transition: opacity 0.22s ease-in-out, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
     }
   }
 

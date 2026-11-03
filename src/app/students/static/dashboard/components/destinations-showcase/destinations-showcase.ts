@@ -3,6 +3,7 @@ import {
   Component,
   ElementRef,
   HostListener,
+  OnInit,
   inject,
   signal,
   viewChild,
@@ -349,6 +350,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     name: 'Malaysia',
     shortName: 'Malaysia',
     title: 'MALAYSIA',
+    titleImg: 'assets/destinations/malaysia-title.png',
     flag: '🇲🇾',
     subtitle: 'Benefits of Studying in Malaysia',
     benefits: [
@@ -362,6 +364,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
     btnVariant: 'red',
     themeClass: 'theme-malaysia',
     landmarkType: 'malaysia',
+    landmarkImg: 'assets/destinations/malaysia-landmark.png',
   },
   {
     id: 'malta',
@@ -477,7 +480,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
   styleUrl: './destinations-showcase.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DestinationsShowcase {
+export class DestinationsShowcase implements OnInit {
   private readonly cseService = inject(CseService);
   readonly countries: readonly DestinationCountry[] = DESTINATION_COUNTRIES;
 
@@ -493,6 +496,26 @@ export class DestinationsShowcase {
   private readonly pillTrackRef = viewChild<ElementRef<HTMLDivElement>>('pillTrack');
   readonly canScrollLeft = signal(false);
   readonly canScrollRight = signal(true);
+
+  public ngOnInit(): void {
+    this.preloadDestinationAssets();
+  }
+
+  private preloadDestinationAssets(): void {
+    if (typeof window === 'undefined') return;
+    for (const country of this.countries) {
+      if (country.titleImg) {
+        const tImg = new Image();
+        tImg.decoding = 'async';
+        tImg.src = country.titleImg;
+      }
+      if (country.landmarkImg) {
+        const lImg = new Image();
+        lImg.decoding = 'async';
+        lImg.src = country.landmarkImg;
+      }
+    }
+  }
 
   public updateScrollState(): void {
     const track = this.pillTrackRef()?.nativeElement;

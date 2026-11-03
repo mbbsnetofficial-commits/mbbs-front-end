@@ -141,6 +141,7 @@ describe('DestinationsShowcase Component', () => {
       { name: 'Hungary', img: 'assets/destinations/hungary-landmark.png', titleImg: 'assets/destinations/hungary-title.png', theme: 'theme-hungary' },
       { name: 'Latvia', img: 'assets/destinations/latvia-landmark.png', titleImg: 'assets/destinations/latvia-title.png', theme: 'theme-latvia' },
       { name: 'Lithuania', img: 'assets/destinations/lithuania-landmark.png', titleImg: 'assets/destinations/lithuania-title.png', theme: 'theme-lithuania' },
+      { name: 'Malaysia', img: 'assets/destinations/malaysia-landmark.png', titleImg: 'assets/destinations/malaysia-title.png', theme: 'theme-malaysia' },
       { name: 'Malta', img: 'assets/destinations/malta-landmark.png', titleImg: 'assets/destinations/malta-title.png', theme: 'theme-malta' },
       { name: 'New Zealand', img: 'assets/destinations/newzealand-landmark.png', titleImg: 'assets/destinations/newzealand-title.png', theme: 'theme-newzealand' },
       { name: 'Poland', img: 'assets/destinations/poland-landmark.png', titleImg: 'assets/destinations/poland-title.png', theme: 'theme-poland' },
