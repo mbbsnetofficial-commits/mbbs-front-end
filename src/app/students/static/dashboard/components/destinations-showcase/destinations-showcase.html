@@ -39,6 +39,26 @@
           }
         </ul>
 
+        <!-- Top Verified Universities Strip from Official Sheet -->
+        @if (selectedCountryPrograms().length > 0) {
+          <div class="verified-programs-strip">
+            <div class="programs-strip-header">
+              <span class="strip-badge">✓ {{ selectedCountryPrograms().length }} ACCREDITED PROGRAMS</span>
+              <span class="strip-hint">Top Medical Faculties:</span>
+            </div>
+            <div class="programs-chips-row">
+              @for (prog of selectedCountryPrograms().slice(0, 4); track $index) {
+                <span class="program-chip" [title]="prog.courseName + ' · ' + prog.fees + ' ' + prog.currency">
+                  {{ prog.university }}
+                </span>
+              }
+              @if (selectedCountryPrograms().length > 4) {
+                <span class="program-chip-more">+{{ selectedCountryPrograms().length - 4 }} more</span>
+              }
+            </div>
+          </div>
+        }
+
         <!-- Talk to Expert CTA Button -->
         <div class="cta-action-row">
           <button
@@ -49,6 +69,11 @@
           >
             {{ selectedCountry().btnLabel }}
           </button>
+          @if (selectedCountry().shortName === 'UK') {
+            <a routerLink="/study-in-uk" class="explore-country-guide-link">
+              Explore UK Medical Guide &rarr;
+            </a>
+          }
         </div>
       </div>
 

@@ -227,9 +227,91 @@
 }
 
 // Talk to Expert Button
+.verified-programs-strip {
+  margin-top: 14px;
+  margin-bottom: 20px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 12px 16px;
+  backdrop-filter: blur(8px);
+
+  .programs-strip-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+
+    .strip-badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.2);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .strip-hint {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 600;
+    }
+  }
+
+  .programs-chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    .program-chip {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      white-space: nowrap;
+      transition: background 0.15s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.28);
+      }
+    }
+
+    .program-chip-more {
+      font-size: 12px;
+      color: #ffffff;
+      opacity: 0.8;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      font-weight: 600;
+    }
+  }
+}
+
 .cta-action-row {
   margin-top: auto;
   margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.explore-country-guide-link {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: opacity 0.15s ease;
+
+  &:hover {
+    opacity: 0.85;
+  }
 }
 
 .talk-expert-btn {

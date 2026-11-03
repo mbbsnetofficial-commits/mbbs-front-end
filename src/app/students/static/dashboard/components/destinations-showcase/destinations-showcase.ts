@@ -4,6 +4,7 @@ import {
   ElementRef,
   HostListener,
   OnInit,
+  computed,
   inject,
   signal,
   viewChild,
@@ -11,6 +12,10 @@ import {
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { CseService } from '../../../../../shared/services/cse.service';
+import {
+  getProgramsByCountry,
+  SheetMedicalProgram,
+} from '../../../../../shared/data/sheet-medical-universities.data';
 
 export type DestinationLandmarkType =
   | 'uk'
@@ -486,6 +491,12 @@ export class DestinationsShowcase implements OnInit {
 
   readonly selectedCountryIndex = signal(0);
   readonly selectedCountry = signal<DestinationCountry>(DESTINATION_COUNTRIES[0]);
+
+  readonly selectedCountryPrograms = computed<SheetMedicalProgram[]>(() => {
+    const c = this.selectedCountry();
+    if (!c) return [];
+    return getProgramsByCountry(c.shortName || c.name);
+  });
 
   // Modal State (Image 3)
   readonly isExpertModalOpen = signal(false);
