@@ -41,7 +41,7 @@
         </button>
 
         <div class="hero-action-box">
-          <button type="button" class="gs-btn-primary" (click)="openExpertModal('Study in UK - Hero Callback')">
+          <button type="button" class="hero-primary-btn" (click)="openExpertModal('Study in UK - Hero Callback')">
             Request Callback
           </button>
         </div>
@@ -308,35 +308,32 @@
        ========================================================================= -->
   <section class="gs-programs-section limitwidth" id="programs">
     <h2 class="section-bold-title">
-      Top Programs to Study in UK
+      Top MBBS &amp; MD Programs to Study in the UK
     </h2>
 
     <div class="programs-intro-text">
       <p>
-        The UK offers a world-class education system with a diverse range of programs to suit your academic and career goals. From foundational courses to advanced degrees, you can explore options like Bachelor's, Master's, and Doctorate programs. Additionally, specialized clinical options provide unique opportunities for in-depth study and NHS clinical immersion.
+        MBBS.net specializes exclusively in premier medical education admissions. Explore GMC-recognized undergraduate primary medical qualifications (MBBS, MBChB, BMBS) 5-year degrees and accelerated 4-year Doctor of Medicine (MD / Graduate Entry) programs across world-renowned British medical schools.
       </p>
       <p>
-        Whether you’re interested in <b>medicine, surgery, biomedical sciences, clinical pharmacology, healthcare management, epidemiology</b>, or medical technology, the UK offers exceptional programs across various disciplines. The country’s commitment to maintaining educational and clinical excellence ensures you’ll find <b>top-tier courses</b> that align with your career goals.
+        Every featured institution is officially accredited by the <b>General Medical Council (GMC)</b>, the <b>National Medical Commission (NMC)</b>, and listed in the <b>World Directory of Medical Schools (WDOMS)</b>, qualifying graduates directly for the <b>2-Year NHS Foundation Training Programme (FY1 &amp; FY2)</b> and global clinical practice.
       </p>
       <p>
-        For personalized guidance and support in choosing the right program, call our expert consultants.
+        For personalized eligibility evaluation and interview coaching, speak with our medical admissions directors.
       </p>
     </div>
 
-    <!-- Category Filter Tabs -->
+    <!-- Category Filter Tabs (MBBS & MD Only from Master Sheet) -->
     <div class="programs-filter-row">
-      <button type="button" class="filter-tab" [class.active]="selectedCategory() === 'all'" (click)="setProgramCategory('all')">All Programs</button>
-      <button type="button" class="filter-tab" [class.active]="selectedCategory() === 'medicine'" (click)="setProgramCategory('medicine')">Medicine &amp; MBBS</button>
-      <button type="button" class="filter-tab" [class.active]="selectedCategory() === 'bachelors'" (click)="setProgramCategory('bachelors')">BSc Medical Sciences</button>
-      <button type="button" class="filter-tab" [class.active]="selectedCategory() === 'masters'" (click)="setProgramCategory('masters')">Master's (MSc / MPH)</button>
-      <button type="button" class="filter-tab" [class.active]="selectedCategory() === 'mba'" (click)="setProgramCategory('mba')">MBA Healthcare</button>
-      <button type="button" class="filter-tab" [class.active]="selectedCategory() === 'phd'" (click)="setProgramCategory('phd')">PhD &amp; Research</button>
+      <button type="button" class="filter-tab" [class.active]="selectedCategory() === 'all'" (click)="setProgramCategory('all')">All Medical Programs</button>
+      <button type="button" class="filter-tab" [class.active]="selectedCategory() === 'mbbs'" (click)="setProgramCategory('mbbs')">MBBS / MBChB (5-6 Years)</button>
+      <button type="button" class="filter-tab" [class.active]="selectedCategory() === 'md'" (click)="setProgramCategory('md')">Doctor of Medicine (MD / 4-Year Grad Entry)</button>
     </div>
 
     <!-- 2-Column Mint Striped Program Card Table -->
     <div class="mint-table-card">
       <div class="table-card-head">
-        <h3>Top Medicine, Healthcare &amp; STEM Programs in UK</h3>
+        <h3>Top GMC-Accredited MBBS &amp; MD Programs in UK</h3>
       </div>
       <div class="mint-rows-container">
         @for (p of (showAllPrograms() ? filteredPrograms() : filteredPrograms().slice(0, 5)); track p.title) {
@@ -347,7 +344,7 @@
             </div>
             <div class="row-right">
               <span class="program-fee-bold">{{ p.feeGbp }}</span>
-              <button type="button" class="row-action-link" (click)="openExpertModal('Inquire: ' + p.title)">
+              <button type="button" class="prog-action-btn" (click)="openExpertModal('Inquire: ' + p.title)">
                 View Details &gt;
               </button>
             </div>
@@ -358,7 +355,7 @@
       <!-- Toggle Button: Show More / Show Less -->
       <div class="table-card-footer">
         <button type="button" class="show-more-pill-btn" (click)="toggleShowAllPrograms()">
-          {{ showAllPrograms() ? 'Show Fewer Programs ⌃' : 'Show 20+ Programs ⌵' }}
+          {{ showAllPrograms() ? 'Show Fewer Programs ⌃' : 'Show All 20+ Medical Programs ⌵' }}
         </button>
       </div>
     </div>
@@ -461,7 +458,7 @@
             </div>
             <div class="univ-row-right">
               <span class="univ-row-fee">{{ u.tuitionFeeRange }}</span>
-              <button type="button" class="row-action-link" (click)="openExpertModal('Inquire: ' + u.name + ' - ' + u.popularCourse)">
+              <button type="button" class="univ-action-btn" (click)="openExpertModal('Inquire: ' + u.name + ' - ' + u.popularCourse)">
                 Inquire &gt;
               </button>
             </div>
@@ -497,67 +494,7 @@
   </section>
 
   <!-- =========================================================================
-       10. POSTGRADUATE MEDICAL TRAINING & FOUNDATION PATHWAYS IN THE UK
-       ========================================================================= -->
-  <section class="gs-phd-section limitwidth">
-    <h2 class="section-bold-title">
-      Postgraduate Medical Training &amp; Specialisation in the UK
-    </h2>
-
-    <div class="phd-intro-text">
-      <p>
-        Upon completing your <b>primary medical degree (MBBS / MBChB)</b> in the UK, international graduates gain direct entry into the <b>2-Year NHS Foundation Training Programme (FY1 &amp; FY2)</b> with a competitive salaried post and provisional GMC registration. Following FY2, doctors progress into <b>Core Specialty Training (CST / CMT)</b> or residency pathways in <b>Surgery, Cardiology, Oncology, Pediatrics, and General Practice</b> leading to full CCT (Certificate of Completion of Training) and NHS Consultant status.
-      </p>
-      <p>
-        For clinical researchers and academicians, top Russell Group medical schools offer funded <b>Clinical MD and PhD Doctorates</b> with UKRI stipends and full tuition fee waivers.
-      </p>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       11. MID-PAGE CONSULTATION BANNER 2 (AIMING FOR UK MBBS)
-       ========================================================================= -->
-  <section class="gs-mid-banner-section limitwidth" id="mid-callback">
-    <div class="any-course-peach-card">
-      <div class="banner-text-side">
-        <p class="banner-pitch-large">
-          Aiming to practice as a GMC-registered doctor in the UK or globally? Speak with our senior medical admissions director for a free 1-on-1 profile evaluation.
-        </p>
-      </div>
-      <div class="banner-form-side">
-        <form class="banner-pill-form" (ngSubmit)="submitMidCallback()">
-          @if (!midPhoneSubmitted()) {
-            <div class="pill-input-wrap">
-              <span class="pill-prefix">+91</span>
-              <input
-                type="tel"
-                placeholder="Mobile Number"
-                name="midPhone"
-                [ngModel]="midPhone()"
-                (ngModelChange)="midPhone.set($event)"
-                maxlength="10"
-                required
-              />
-              <button type="submit" class="pill-dark-submit">
-                Talk to expert
-              </button>
-            </div>
-            <p class="pill-policy-note">I agree to mbbs.net terms &amp; privacy policy*</p>
-            @if (midPhoneError()) {
-              <p class="pill-error-text">{{ midPhoneError() }}</p>
-            }
-          } @else {
-            <div class="pill-success-banner">
-              ✓ Request received! A UK admissions specialist will call you shortly.
-            </div>
-          }
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       12. SCHOLARSHIPS FOR INTERNATIONAL STUDENTS TO STUDY IN THE UK
+       10. SCHOLARSHIPS FOR INTERNATIONAL STUDENTS TO STUDY IN THE UK
        ========================================================================= -->
   <section class="gs-scholarships-section limitwidth" id="scholarships-table">
     <h2 class="section-bold-title">
@@ -589,7 +526,12 @@
             </div>
             <div class="sch-right-col">
               <span class="sch-value-badge">{{ s.amount }}</span>
-              <button type="button" class="row-action-link" (click)="openExpertModal('Scholarship Guidance: ' + s.name)">
+              <button
+                type="button"
+                class="sch-apply-btn"
+                (click)="openExpertModal('Scholarship Guidance: ' + s.name)"
+                aria-label="Apply for scholarship"
+              >
                 Apply &gt;
               </button>
             </div>
@@ -792,114 +734,149 @@
      MODAL 1: TALK TO UK EXPERT / CALLBACK MODAL
      ========================================================================= -->
 @if (isExpertModalOpen()) {
-  <div class="modal-backdrop" (click)="closeExpertModal()">
-    <div class="modal-dialog-box" (click)="$event.stopPropagation()">
-      <button type="button" class="modal-close-btn" (click)="closeExpertModal()" aria-label="Close">✕</button>
+  <div
+    class="expert-modal-backdrop"
+    (click)="closeExpertModal()"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="expert-modal-heading"
+  >
+    <div
+      class="expert-modal-dialog"
+      (click)="$event.stopPropagation()"
+      tabindex="-1"
+    >
+      <!-- Modal Close Button (×) -->
+      <button
+        type="button"
+        class="modal-close-btn"
+        (click)="closeExpertModal()"
+        aria-label="Close dialog"
+      >
+        &times;
+      </button>
 
-      @if (!modalSubmitted()) {
-        <div class="modal-header">
-          <span class="modal-flag">🇬🇧</span>
-          <h2>Talk to a UK Medical &amp; Education Expert</h2>
-          <p>Get a personalized 1-on-1 counseling call, admission evaluation, and scholarship guidance.</p>
+      <div class="modal-grid">
+        <!-- LEFT BANNER: Festive Green (#e2fe54) with Confetti & 3D Graduation Cap (Image 5) -->
+        <div class="modal-banner-col">
+          <!-- Falling Celebration Confetti -->
+          <div class="confetti-container" aria-hidden="true">
+            <span class="confetti c1"></span>
+            <span class="confetti c2"></span>
+            <span class="confetti c3"></span>
+            <span class="confetti c4"></span>
+            <span class="confetti c5"></span>
+            <span class="confetti c6"></span>
+            <span class="confetti c7"></span>
+            <span class="confetti c8"></span>
+          </div>
+
+          <h2 class="modal-banner-title">
+            Save<br />
+            big on your<br />
+            application<br />
+            fees!
+          </h2>
+
+          <!-- 3D Graduation Cap Art (Matching Reference Image 5) -->
+          <div class="grad-cap-art" aria-hidden="true">
+            <img
+              src="/images/grad-cap-3d-clean.png"
+              alt="Graduation celebration"
+              class="grad-cap-3d-img"
+            />
+          </div>
         </div>
 
-        <form class="modal-form" (ngSubmit)="submitExpertModalLead()">
-          <div class="form-group">
-            <label for="mName">Full Name</label>
-            <input
-              type="text"
-              id="mName"
-              placeholder="Enter your full name"
-              name="modalName"
-              [ngModel]="modalName()"
-              (ngModelChange)="modalName.set($event)"
-            />
-          </div>
-
-          <div class="form-group">
-            <label for="mPhone">Mobile Number (WhatsApp) *</label>
-            <div class="phone-input-row">
-              <span class="phone-code">+91</span>
-              <input
-                type="tel"
-                id="mPhone"
-                placeholder="10-digit mobile number"
-                name="modalPhone"
-                [ngModel]="modalPhone()"
-                (ngModelChange)="modalPhone.set($event)"
-                maxlength="10"
-                required
+        <!-- RIGHT FORM: White Form Column (Matching Reference Image 5) -->
+        <div class="modal-form-col">
+          <!-- Brand Logo -->
+          <div class="modal-brand-header">
+            <div class="modal-brand-logo">
+              <img
+                src="/images/app-logo.png"
+                alt="MBBS Logo"
+                class="modal-brand-logo-img"
               />
+              <span class="brand-text">Mbbs<span class="brand-dot">.net</span></span>
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="mEmail">Email Address</label>
-            <input
-              type="email"
-              id="mEmail"
-              placeholder="student@example.com"
-              name="modalEmail"
-              [ngModel]="modalEmail()"
-              (ngModelChange)="modalEmail.set($event)"
-            />
-          </div>
+          <!-- Main Heading -->
+          <h3 id="expert-modal-heading" class="modal-lead-heading">
+            We are just a call away from making your <strong>dreams into reality!!</strong>
+          </h3>
 
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="mIntake">Target Intake</label>
-              <select
-                id="mIntake"
-                name="modalIntake"
-                [ngModel]="modalIntake()"
-                (ngModelChange)="modalIntake.set($event)"
-              >
-                <option value="September 2026">September 2026 (Primary)</option>
-                <option value="January 2027">January 2027 (Spring)</option>
-                <option value="September 2027">September 2027</option>
-              </select>
+          @if (!modalSubmitted()) {
+            <form class="callback-form" (submit)="submitExpertModalLead($event)">
+              <div class="phone-input-group" [class.has-error]="modalError()">
+                <span class="country-prefix-pill">+91</span>
+                <input
+                  type="tel"
+                  class="mobile-input-field"
+                  placeholder="Mobile Number"
+                  maxlength="10"
+                  name="mobile"
+                  [ngModel]="modalPhone()"
+                  (ngModelChange)="modalPhone.set($event)"
+                  autocomplete="tel"
+                  aria-label="Mobile Number"
+                />
+              </div>
+
+              @if (modalError()) {
+                <p class="form-error-msg" role="alert">{{ modalError() }}</p>
+              }
+
+              <button type="submit" class="callback-submit-btn" [disabled]="modalLoading()">
+                {{ modalLoading() ? 'Requesting...' : 'Request Callback' }}
+              </button>
+            </form>
+          } @else {
+            <div class="callback-success-card">
+              <div class="success-icon-wrap" aria-hidden="true">&#10003;</div>
+              <h4 class="success-title">Callback Requested!</h4>
+              <p class="success-desc">
+                An MBBS.net <strong>UK Medical Admissions</strong> specialist will call you shortly within 15 minutes.
+              </p>
             </div>
-
-            <div class="form-group">
-              <label for="mCourse">Target Program</label>
-              <select
-                id="mCourse"
-                name="modalCourse"
-                [ngModel]="modalCourse()"
-                (ngModelChange)="modalCourse.set($event)"
-              >
-                <option value="MBBS / Medicine">MBBS / MBChB Medicine</option>
-                <option value="BSc Biomedical Sciences">BSc Biomedical Sciences</option>
-                <option value="MSc Clinical Research">MSc Clinical Research</option>
-                <option value="Master of Public Health (MPH)">Master of Public Health (MPH)</option>
-                <option value="MBA Healthcare">MBA Healthcare Management</option>
-                <option value="PhD Medicine">PhD &amp; Medical Research</option>
-              </select>
-            </div>
-          </div>
-
-          @if (modalError()) {
-            <p class="modal-error-msg">{{ modalError() }}</p>
           }
 
-          <button type="submit" class="modal-submit-btn" [disabled]="modalLoading()">
-            {{ modalLoading() ? 'Submitting...' : 'Request Free Counseling Call' }}
-          </button>
+          <!-- Secondary Contact Section (Scan to Chat + Hotline) -->
+          <div class="secondary-contact-wrap">
+            <!-- Scan to Chat QR -->
+            <div class="scan-chat-block">
+              <span class="chat-label">SCAN TO CHAT</span>
+              <a
+                href="https://wa.me/917810028959?text=Hi%20MBBS.net%20advisors,%20I%20would%20like%20guidance%20for%20studying%20medicine%20in%20the%20UK"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="qr-code-link"
+                aria-label="Scan or click QR code to chat with an admissions specialist on WhatsApp (+91 78100 28959)"
+                title="Click or scan to chat on WhatsApp (+91 78100 28959)"
+              >
+                <svg viewBox="0 0 29 29" class="qr-svg" shape-rendering="crispEdges" aria-hidden="true">
+                  <path fill="#ffffff" d="M0 0h29v29H0z"/>
+                  <path stroke="#000000" stroke-width="1" d="M2 2.5h7m4 0h1m1 0h2m3 0h7M2 3.5h1m5 0h1m1 0h1m7 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m2 0h1m1 0h4m3 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m2 0h3m1 0h1m2 0h1m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 9.5h1m3 0h1M2 10.5h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m7 0h1m2 0h1M3 11.5h1m1 0h1m3 0h2m8 0h2m5 0h1M2 12.5h1m2 0h1m1 0h2m2 0h1m2 0h2m2 0h1m1 0h2m2 0h3M5 13.5h1m1 0h1m5 0h1m3 0h1m7 0h1M2 14.5h2m1 0h1m2 0h2m4 0h2m4 0h2m1 0h1m1 0h2M3 15.5h1m2 0h1m2 0h2m1 0h3m1 0h2m1 0h2m2 0h1m2 0h1M2 16.5h1m2 0h2m1 0h1m1 0h1m1 0h3m4 0h1m1 0h1m2 0h3M3 17.5h3m1 0h1m2 0h2m2 0h2m2 0h3m1 0h1m2 0h1M2 18.5h1m2 0h1m1 0h2m4 0h1m2 0h8M10 19.5h4m3 0h2m3 0h2m1 0h2M2 20.5h7m3 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2M2 21.5h1m5 0h1m4 0h1m3 0h2m3 0h2m1 0h2M2 22.5h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h6m1 0h1M2 23.5h1m1 0h3m1 0h1m2 0h1m1 0h3m5 0h5M2 24.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m3 0h1m3 0h1M2 25.5h1m5 0h1m3 0h1m1 0h5m1 0h1m1 0h2m1 0h1M2 26.5h7m1 0h4m2 0h6m3 0h2"/>
+                </svg>
+              </a>
+            </div>
 
-          <p class="modal-guarantee">🔒 100% Free Consultation · Official Partner of UK Medical Universities</p>
-        </form>
-      } @else {
-        <div class="modal-success-view">
-          <div class="success-glyph">✓</div>
-          <h3>Consultation Confirmed!</h3>
-          <p>
-            Thank you, <strong>{{ modalName() || 'future doctor' }}</strong>. Our Senior UK Admissions Director has received your request and will call you on <strong>+91 {{ modalPhone() }}</strong> shortly.
+            <!-- Phone Reach Block -->
+            <div class="phone-reach-block">
+              <span class="reach-label">You can always reach us on</span>
+              <a href="tel:+917810028959" class="reach-number">+91 78100 28959</a>
+            </div>
+          </div>
+
+          <!-- Legal Disclaimer -->
+          <p class="modal-legal-copy">
+            By continuing, you agree to our
+            <a routerLink="/terms-and-conditions" (click)="closeExpertModal()">terms</a> and
+            <a routerLink="/privacy-policy" (click)="closeExpertModal()">privacy policy</a>
           </p>
-          <button type="button" class="modal-close-confirm-btn" (click)="closeExpertModal()">
-            Done
-          </button>
         </div>
-      }
+      </div>
     </div>
   </div>
 }

@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  HostListener,
   Inject,
   OnInit,
   PLATFORM_ID,
@@ -59,7 +60,7 @@ export class StudyInUk implements OnInit {
   // Reactive UI State
   readonly isReadMoreExpanded = signal<boolean>(false);
   readonly activeHeroCard = signal<number>(0); // 0: Test Prep, 1: Loan, 2: Scholarships
-  readonly selectedCategory = signal<'all' | 'medicine' | 'bachelors' | 'masters' | 'mba' | 'phd'>('all');
+  readonly selectedCategory = signal<'all' | 'mbbs' | 'md'>('all');
   readonly selectedBranchId = signal<string>('chennai');
   readonly openFaqIndices = signal<Set<number>>(new Set([0])); // First open by default
   readonly showAllPrograms = signal<boolean>(false);
@@ -134,7 +135,7 @@ export class StudyInUk implements OnInit {
     this.activeHeroCard.set(index);
   }
 
-  setProgramCategory(cat: 'all' | 'medicine' | 'bachelors' | 'masters' | 'mba' | 'phd'): void {
+  setProgramCategory(cat: 'all' | 'mbbs' | 'md'): void {
     this.selectedCategory.set(cat);
   }
 
@@ -235,32 +236,47 @@ export class StudyInUk implements OnInit {
     this.isExpertModalOpen.set(false);
   }
 
-  submitExpertModalLead(): void {
-    const phone = this.modalPhone().trim();
-    const name = this.modalName().trim();
+  submitExpertModalLead(event?: Event): void {
+    if (event) {
+      event.preventDefault();
+    }
+    const phone = this.modalPhone().trim().replace(/\D/g, '');
     if (!phone || phone.length < 10) {
-      this.modalError.set('Please enter a valid 10-digit phone number.');
+      this.modalError.set('Please enter a valid 10-digit mobile number.');
       return;
     }
     this.modalError.set('');
     this.modalLoading.set(true);
 
-    const notes = `Name: ${name || 'N/A'}, Email: ${this.modalEmail() || 'N/A'}, Intake: ${this.modalIntake()}, Course: ${this.modalCourse()}, Extra: ${this.modalNotes() || 'None'}`;
+    const topic = this.modalCourse() || 'Study in UK - Medical Consultation';
+    const notes = `Study in UK Modal Lead: ${topic}`;
 
     this.cseService
-      .submitExpertLead(phone, '+91', 'uk-expert-modal', `Study in UK Modal: ${notes}`)
+      .submitExpertLead(phone, '+91', 'study-in-uk-modal', notes)
       .subscribe({
         next: () => {
           this.modalLoading.set(false);
           this.modalSubmitted.set(true);
-          this.showToast('Consultation request confirmed! We will reach out shortly.');
+          this.modalPhone.set('');
+          this.showToast('Callback requested! Our UK Medical Admissions specialist will call you shortly.');
         },
         error: () => {
           this.modalLoading.set(false);
           this.modalSubmitted.set(true);
-          this.showToast('Consultation request confirmed! A counselor will reach out.');
+          this.modalPhone.set('');
+          this.showToast('Callback requested! An admissions counselor will reach out shortly.');
         },
       });
+  }
+
+  @HostListener('document:keydown.escape')
+  handleEscape(): void {
+    if (this.isExpertModalOpen()) {
+      this.closeExpertModal();
+    }
+    if (this.isGuideModalOpen()) {
+      this.closeGuideModal();
+    }
   }
 
   // Open & Close Guide Download Modal

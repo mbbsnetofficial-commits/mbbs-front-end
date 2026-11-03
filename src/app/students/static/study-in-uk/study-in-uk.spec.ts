@@ -52,13 +52,40 @@ describe('StudyInUk Component', () => {
     expect(component.isReadMoreExpanded()).toBe(false);
   });
 
-  it('should filter programs when category is changed', () => {
+  it('should filter programs when category is changed to mbbs or md', () => {
     expect(component.selectedCategory()).toBe('all');
     expect(component.filteredPrograms().length).toBe(component.programs.length);
 
-    component.setProgramCategory('medicine');
-    expect(component.selectedCategory()).toBe('medicine');
-    expect(component.filteredPrograms().every((p) => p.category === 'medicine')).toBe(true);
+    component.setProgramCategory('mbbs');
+    expect(component.selectedCategory()).toBe('mbbs');
+    expect(component.filteredPrograms().every((p) => p.category === 'mbbs')).toBe(true);
+
+    component.setProgramCategory('md');
+    expect(component.selectedCategory()).toBe('md');
+    expect(component.filteredPrograms().every((p) => p.category === 'md')).toBe(true);
+  });
+
+  it('should submit expert callback modal when valid 10-digit mobile number is entered', () => {
+    component.openExpertModal('Scholarship Guidance: Chevening');
+    component.modalPhone.set('9876543210');
+    component.submitExpertModalLead();
+
+    expect(mockCseService.submitExpertLead).toHaveBeenCalledWith(
+      '9876543210',
+      '+91',
+      'study-in-uk-modal',
+      expect.stringContaining('Chevening')
+    );
+    expect(component.modalSubmitted()).toBe(true);
+  });
+
+  it('should show error when invalid mobile number is submitted in expert modal', () => {
+    component.openExpertModal();
+    component.modalPhone.set('1234');
+    component.submitExpertModalLead();
+
+    expect(component.modalError()).toContain('valid 10-digit mobile number');
+    expect(component.modalSubmitted()).toBe(false);
   });
 
   it('should toggle FAQ accordion items', () => {
