@@ -20,13 +20,7 @@
           <div class="destinations-dropdown-card" role="menu" (mouseenter)="cancelCloseDropdown()"
             (mouseleave)="scheduleCloseDropdown()">
             @for (country of destinationCountries; track country) {
-              @if (country === 'UK') {
-                <a routerLink="/study-in-uk" role="menuitem" (click)="closeMegaMenu()">{{ country }}</a>
-              } @else {
-                <a routerLink="/" fragment="destinations" [queryParams]="{ destination: country }" role="menuitem"
-                  [class.active-country]="selectedCountry() === country"
-                  (click)="onSelectCountry(country)">{{ country }}</a>
-              }
+              <a [routerLink]="'/study-in-' + getCountrySlug(country)" role="menuitem" (click)="closeMegaMenu()">{{ country }}</a>
             }
           </div>
           }

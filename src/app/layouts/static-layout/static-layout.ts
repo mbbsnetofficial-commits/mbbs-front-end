@@ -2,7 +2,7 @@ import { Component, HostListener, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Icon } from '../../shared/ui/icon/icon';
-import { MBBS_DESTINATION_COUNTRIES } from '../../shared/constants/destinations.constant';
+import { MBBS_DESTINATION_COUNTRIES, getCountrySlug } from '../../shared/constants/destinations.constant';
 
 @Component({
   selector: 'app-static-layout',
@@ -20,6 +20,7 @@ export class StaticLayout {
   private closeDropdownTimer: any = null;
 
   public readonly destinationCountries = MBBS_DESTINATION_COUNTRIES;
+  public readonly getCountrySlug = getCountrySlug;
 
   @HostListener('window:scroll')
   public onWindowScroll(): void {

@@ -1,6 +1,17 @@
-import { Routes } from '@angular/router';
+import { Routes, UrlSegment } from '@angular/router';
 
 import { authGuard } from './students/auth/services/auth.guard';
+
+export function studyInMatcher(url: UrlSegment[]) {
+  if (url.length === 1 && url[0].path.startsWith('study-in-') && url[0].path !== 'study-in-uk') {
+    const countrySlug = url[0].path.substring('study-in-'.length);
+    return {
+      consumed: url,
+      posParams: { countrySlug: new UrlSegment(countrySlug, {}) },
+    };
+  }
+  return null;
+}
 
 export const routes: Routes = [
   {
@@ -88,6 +99,23 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./students/static/study-in-uk/study-in-uk').then(
             (m) => m.StudyInUk
+          ),
+      },
+    ],
+  },
+  {
+    matcher: studyInMatcher,
+    loadComponent: () =>
+      import('./layouts/static-layout/static-layout').then(
+        ({ StaticLayout }) => StaticLayout
+      ),
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        loadComponent: () =>
+          import('./students/static/study-destination/study-destination').then(
+            (m) => m.StudyDestinationComponent
           ),
       },
     ],

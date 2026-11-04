@@ -16,6 +16,7 @@ import {
   getProgramsByCountry,
   SheetMedicalProgram,
 } from '../../../../../shared/data/sheet-medical-universities.data';
+import { getCountrySlug } from '../../../../../shared/constants/destinations.constant';
 
 export type DestinationLandmarkType =
   | 'uk'
@@ -488,6 +489,7 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
 export class DestinationsShowcase implements OnInit {
   private readonly cseService = inject(CseService);
   readonly countries: readonly DestinationCountry[] = DESTINATION_COUNTRIES;
+  readonly getCountrySlug = getCountrySlug;
 
   readonly selectedCountryIndex = signal(0);
   readonly selectedCountry = signal<DestinationCountry>(DESTINATION_COUNTRIES[0]);

@@ -50,11 +50,9 @@
           >
             {{ selectedCountry().btnLabel }}
           </button>
-          @if (selectedCountry().shortName === 'UK') {
-            <a routerLink="/study-in-uk" class="explore-country-guide-link">
-              Explore UK Medical Guide &rarr;
-            </a>
-          }
+          <a [routerLink]="'/study-in-' + getCountrySlug(selectedCountry().shortName || selectedCountry().name)" class="explore-country-guide-link">
+            Explore {{ selectedCountry().shortName || selectedCountry().name }} Medical Guide &rarr;
+          </a>
         </div>
       </div>
 
