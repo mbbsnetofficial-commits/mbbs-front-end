@@ -1,4 +1,8 @@
-<div class="gs-body-content-container study-in-uk-container">
+<div class="gs-body-content-container study-in-uk-container"
+     [style.--dest-color]="destination().primaryColor"
+     [style.--dest-accent]="destination().accentColor"
+     [style.--dest-bg]="destination().lightBg"
+     [style.--dest-border]="destination().borderLight">
 
   <!-- =========================================================================
        1. HERO SECTION (.gs-first-section)
@@ -8,13 +12,22 @@
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a routerLink="/" class="inactive">Home</a>
       <span class="bc-sep">&gt;</span>
-      <span class="breadcrumb-text active">{{ destination().name }}</span>
+      <span class="breadcrumb-text active" [style.color]="destination().primaryColor">{{ destination().name }}</span>
     </nav>
 
     <div class="gs-first-container">
       
       <!-- Left Column: Primary Copy & Green Callback Pill -->
       <div class="gs-first-container-left">
+        <!-- Country Badge -->
+        <div class="destination-country-badge"
+             [style.background]="destination().lightBg"
+             [style.color]="destination().primaryColor"
+             [style.border-color]="destination().borderLight">
+          <span class="badge-flag">{{ destination().flag }}</span>
+          <span class="badge-country-name">OFFICIAL MEDICAL GUIDE &bull; {{ destination().name | uppercase }}</span>
+        </div>
+
         <h1 class="article-heading-one">
           {{ destination().heroTitle }}
         </h1>

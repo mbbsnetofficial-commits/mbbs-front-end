@@ -1,10 +1,35 @@
 // =============================================================================
 // MBBS.NET - UNIVERSAL STUDY DESTINATION COMPONENT STYLES
-// Reuses GoStudy Design System (#E2FE54 & #092B2A) from study-in-uk.scss
+// Reuses GoStudy Design System (#E2FE54 & #092B2A) with authentic country-themed accents
 // =============================================================================
 
 :host {
   display: block;
+}
+
+.destination-country-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--dest-border, rgba(9, 43, 42, 0.14));
+  background: var(--dest-bg, #f1f5f9);
+  color: var(--dest-color, #092b2a);
+  font-family: var(--font-sans, 'Satoshi', sans-serif);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+  width: fit-content;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+  .badge-flag {
+    font-size: 17px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+  }
 }
 
 .gs-panoramic-section {
@@ -26,6 +51,36 @@
       @media (max-width: 768px) {
         max-height: none;
       }
+    }
+  }
+}
+
+.study-in-uk-container {
+  .hero-primary-btn {
+    background: var(--dest-color, #092b2a);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    transition: all 0.2s ease;
+
+    &:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+  }
+
+  .highlights-numbered-list li::marker {
+    color: var(--dest-color, #092b2a);
+    font-weight: 800;
+  }
+
+  .dream-icons-grid .dream-icon-card {
+    border-top: 3px solid var(--dest-color, #092b2a);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      transform: translateY(-2px);
     }
   }
 }

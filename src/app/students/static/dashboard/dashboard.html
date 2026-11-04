@@ -29,8 +29,16 @@
             @if (activeMegaMenu() === 'destinations') {
             <div class="destinations-dropdown-card" role="menu" (mouseenter)="cancelCloseDropdown()"
               (mouseleave)="scheduleCloseDropdown()">
-              @for (country of destinationCountries; track country) {
-                <a [routerLink]="'/study-in-' + getCountrySlug(country)" role="menuitem" (click)="closeMegaMenu()">{{ country }}</a>
+              @for (meta of destinationsMeta; track meta.slug) {
+                <a [routerLink]="'/study-in-' + meta.slug"
+                  role="menuitem"
+                  (click)="closeMegaMenu()"
+                  class="country-dropdown-item"
+                  [attr.data-flag]="meta.flag"
+                  [attr.data-country]="meta.name"
+                  [style.--country-color]="meta.primaryColor"
+                  [style.--country-bg]="meta.lightBg"
+                  [style.--country-border]="meta.borderLight">{{ meta.name }}</a>
               }
             </div>
             }

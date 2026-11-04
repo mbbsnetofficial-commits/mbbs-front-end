@@ -15,8 +15,13 @@ import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Icon } from '../../../shared/ui/icon/icon';
 import { CseService } from '../../../shared/services/cse.service';
-import { MBBS_DESTINATION_COUNTRIES, getCountrySlug } from '../../../shared/constants/destinations.constant';
 import { GroupedCountryUniversities } from '../../../shared/models/admin-university.model';
+import {
+  MBBS_DESTINATION_COUNTRIES,
+  MBBS_DESTINATIONS_META,
+  getCountryMeta,
+  getCountrySlug,
+} from '../../../shared/constants/destinations.constant';
 import { DestinationsShowcase } from './components/destinations-showcase/destinations-showcase';
 import { LandingFaq } from './components/landing-faq/landing-faq';
 import { HospitalPartners } from './components/hospital-partners/hospital-partners';
@@ -257,7 +262,9 @@ export class Dashboard implements OnDestroy {
   };
 
   protected readonly destinationCountries = MBBS_DESTINATION_COUNTRIES;
+  protected readonly destinationsMeta = MBBS_DESTINATIONS_META;
   protected readonly getCountrySlug = getCountrySlug;
+  protected readonly getCountryMeta = getCountryMeta;
 
   private dropdownCloseTimer: ReturnType<typeof setTimeout> | null = null;
 

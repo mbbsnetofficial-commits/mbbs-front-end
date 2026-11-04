@@ -160,24 +160,29 @@ $mbbs-lime-glow: rgba(226, 254, 84, 0.35);
   left: 50%;
   transform: translateX(-50%);
   background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  border-radius: 28px;
-  padding: 24px 14px;
-  width: 250px;
-  min-width: 250px;
-  max-height: calc(100vh - 100px);
-  overflow-y: auto;
-  overflow-x: hidden;
+  border: 1px solid rgba(9, 43, 42, 0.08);
+  border-radius: 24px;
+  padding: 16px;
+  width: 500px;
+  min-width: 500px;
   box-shadow:
     0 24px 60px -10px rgba(9, 43, 42, 0.18),
     0 8px 24px -4px rgba(0, 0, 0, 0.08);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 10px;
   z-index: 120;
   animation: dropdownFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   scrollbar-width: none;
   -ms-overflow-style: none;
+
+  @media (max-width: 560px) {
+    width: min(calc(100vw - 32px), 340px);
+    min-width: unset;
+    grid-template-columns: 1fr;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+  }
 
   &::-webkit-scrollbar {
     display: none;
@@ -195,28 +200,61 @@ $mbbs-lime-glow: rgba(226, 254, 84, 0.35);
   }
 
   a {
-    height: 44px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    padding: 0 18px;
-    color: #092B2A;
+    padding: 0 12px;
+    color: #0f172a;
     font-family: var(--font-sans, 'Satoshi', system-ui, sans-serif);
-    font-size: 17.5px;
-    font-weight: 550;
+    font-size: 15px;
+    font-weight: 600;
     text-decoration: none;
-    border-radius: 14px;
+    border-radius: 12px;
     background: transparent;
-    transition: background 0.14s ease, color 0.14s ease, font-weight 0.14s ease;
+    border: 1px solid transparent;
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     white-space: nowrap;
     letter-spacing: -0.01em;
+    position: relative;
+
+    // National flag emoji
+    &::before {
+      content: attr(data-flag);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      margin-right: 10px;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+    }
+
+    // Unique country color dot indicator
+    &::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--country-color, #092b2a);
+      margin-left: auto;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      flex-shrink: 0;
+    }
 
     &:hover,
     &.active-country {
-      color: #092B2A !important;
-      background: $mbbs-lime !important;
-      font-weight: 800 !important;
-      border-radius: 14px !important;
+      color: var(--country-color, #092B2A) !important;
+      background: var(--country-bg, rgba(9, 43, 42, 0.05)) !important;
+      border-color: var(--country-border, rgba(9, 43, 42, 0.15)) !important;
+      font-weight: 700 !important;
+      transform: translateX(2px);
+
+      &::after {
+        transform: scale(1.35);
+        box-shadow: 0 0 8px var(--country-color);
+      }
     }
   }
 }

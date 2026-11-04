@@ -490,18 +490,22 @@
     letter-spacing: -0.01em;
   }
 
-  &:hover {
+  &:hover:not(.is-active) {
     background: #3c3c3c;
-    transform: translateY(-1px);
-    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1.5px);
+    border-color: var(--country-pill-color, rgba(255, 255, 255, 0.4));
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   }
 
   &.is-active {
-    background: #000000;
+    background: var(--country-pill-color, #000000);
     color: #ffffff;
     font-weight: 700;
-    border: 1.5px solid rgba(255, 255, 255, 0.35);
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    box-shadow:
+      0 6px 20px rgba(0, 0, 0, 0.45),
+      0 0 16px var(--country-pill-color, rgba(0, 0, 0, 0.3));
+    transform: translateY(-1px);
   }
 }
 

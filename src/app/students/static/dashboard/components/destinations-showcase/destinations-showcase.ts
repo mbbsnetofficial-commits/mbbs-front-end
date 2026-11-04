@@ -16,7 +16,7 @@ import {
   getProgramsByCountry,
   SheetMedicalProgram,
 } from '../../../../../shared/data/sheet-medical-universities.data';
-import { getCountrySlug } from '../../../../../shared/constants/destinations.constant';
+import { getCountrySlug, getCountryMeta } from '../../../../../shared/constants/destinations.constant';
 
 export type DestinationLandmarkType =
   | 'uk'
@@ -54,6 +54,9 @@ export interface DestinationCountry {
   themeClass: string;
   landmarkType: DestinationLandmarkType;
   landmarkImg?: string;
+  primaryColor?: string;
+  accentColor?: string;
+  lightBg?: string;
 }
 
 export const DESTINATION_COUNTRIES: DestinationCountry[] = [
@@ -479,6 +482,16 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
   },
 ];
 
+export const ENRICHED_DESTINATION_COUNTRIES: DestinationCountry[] = DESTINATION_COUNTRIES.map((c) => {
+  const meta = getCountryMeta(c.shortName || c.name);
+  return {
+    ...c,
+    primaryColor: meta.primaryColor,
+    accentColor: meta.accentColor,
+    lightBg: meta.lightBg,
+  };
+});
+
 @Component({
   selector: 'app-destinations-showcase',
   imports: [FormsModule, RouterLink],
@@ -488,11 +501,11 @@ export const DESTINATION_COUNTRIES: DestinationCountry[] = [
 })
 export class DestinationsShowcase implements OnInit {
   private readonly cseService = inject(CseService);
-  readonly countries: readonly DestinationCountry[] = DESTINATION_COUNTRIES;
+  readonly countries: readonly DestinationCountry[] = ENRICHED_DESTINATION_COUNTRIES;
   readonly getCountrySlug = getCountrySlug;
 
   readonly selectedCountryIndex = signal(0);
-  readonly selectedCountry = signal<DestinationCountry>(DESTINATION_COUNTRIES[0]);
+  readonly selectedCountry = signal<DestinationCountry>(ENRICHED_DESTINATION_COUNTRIES[0]);
 
   readonly selectedCountryPrograms = computed<SheetMedicalProgram[]>(() => {
     const c = this.selectedCountry();

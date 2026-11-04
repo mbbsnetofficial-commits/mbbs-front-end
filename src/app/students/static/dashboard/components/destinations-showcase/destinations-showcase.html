@@ -5,7 +5,12 @@
 >
   <div class="showcase-container">
     <!-- HERO DESTINATION CARD (Matching User Reference Images 1 & 2) -->
-    <div class="showcase-card" [class]="selectedCountry().themeClass">
+    <div
+      class="showcase-card"
+      [class]="selectedCountry().themeClass"
+      [style.--active-country-color]="selectedCountry().primaryColor"
+      [style.--active-country-accent]="selectedCountry().accentColor"
+    >
       <!-- Left Column: Country Benefits & Expert CTA -->
       <div class="card-content-col">
         <!-- Stylized Marker / Brush Country Title -->
@@ -761,6 +766,9 @@
                 [class.is-active]="selectedCountry().id === country.id"
                 [attr.aria-selected]="selectedCountry().id === country.id"
                 [attr.data-country-id]="country.id"
+                [style.--country-pill-color]="country.primaryColor"
+                [style.--country-pill-accent]="country.accentColor"
+                [style.--country-pill-bg]="country.lightBg"
                 (click)="selectCountry(country)"
               >
                 <span class="pill-flag" aria-hidden="true">{{ country.flag }}</span>
