@@ -62,7 +62,7 @@ describe('StudyDestinationComponent', () => {
       'Why Study Medicine & Higher Education in Australia?'
     );
     const panoImg = compiled.querySelector('.panoramic-banner-img') as HTMLImageElement;
-    expect(panoImg?.getAttribute('src')).toBe('/destinations/astralia.png');
+    expect(panoImg?.getAttribute('src')).toBe('/banner-destination/australia.png');
   });
 
   it('should toggle read more expanded state', () => {
