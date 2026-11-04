@@ -467,52 +467,6 @@
     </div>
   </section>
 
-  <!-- =========================================================================
-       10. SCHOLARSHIPS FOR INTERNATIONAL STUDENTS TO STUDY IN THE UK
-       ========================================================================= -->
-  <section class="gs-scholarships-section limitwidth" id="scholarships-table">
-    <h2 class="section-bold-title">
-      Scholarships for International Students to Study in the UK
-    </h2>
-
-    <div class="scholarships-intro-text">
-      <p>
-        Securing scholarships for international students in the UK can help you achieve your dreams, whether advancing your career, starting a new path, or developing skills. Scholarships, bursaries, and grants from universities and official bodies offer financial support based on merit or need, easing tuition and living costs so you can focus on your studies.
-      </p>
-      <p>
-        Notable options include the prestigious <b>Chevening Scholarships</b> (fully funded master's degrees), <b>Commonwealth Scholarships</b>, and <b>GREAT Scholarships</b>, alongside automatic university tuition waivers from £2,000 to £10,000.
-      </p>
-    </div>
-
-    <!-- 2-Column Mint Striped Scholarships Table Card -->
-    <div class="mint-table-card">
-      <div class="table-card-head two-col-head">
-        <span class="col-head-title">Scholarship Program</span>
-        <span class="col-head-fee">Coverage / Grant Value</span>
-      </div>
-
-      <div class="mint-rows-container">
-        @for (s of scholarships; track s.name) {
-          <div class="mint-table-row two-col-row">
-            <div class="sch-left-col">
-              <span class="sch-name-bold">{{ s.name }}</span>
-            </div>
-            <div class="sch-right-col">
-              <span class="sch-value-badge">{{ s.amount }}</span>
-              <button
-                type="button"
-                class="sch-apply-btn"
-                (click)="openExpertModal('Scholarship Guidance: ' + s.name)"
-                aria-label="Apply for scholarship"
-              >
-                Apply &gt;
-              </button>
-            </div>
-          </div>
-        }
-      </div>
-    </div>
-  </section>
 
   <!-- =========================================================================
        13. COST OF LIVING IN THE UK
