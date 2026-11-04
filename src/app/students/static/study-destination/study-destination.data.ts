@@ -22,6 +22,10 @@ export interface DestinationPageData {
   readonly name: string;
   readonly slug: string;
   readonly flag: string;
+  readonly heroLightBg?: string;
+  readonly heroPrimaryColor?: string;
+  readonly heroBorderColor?: string;
+  readonly heroCardBg?: string;
   readonly accreditationBody: string;
   readonly entranceExam: string;
   readonly heroTitle: string;
@@ -806,21 +810,174 @@ export const DESTINATION_PAGES_DATA: Record<string, DestinationPageData> = {
   },
 };
 
-export function getDestinationData(slugOrName: string): DestinationPageData {
-  if (!slugOrName) return DESTINATION_PAGES_DATA['uk'];
-  const clean = slugOrName
+export interface CountryHeroTheme {
+  readonly heroLightBg: string;
+  readonly heroPrimaryColor: string;
+  readonly heroBorderColor: string;
+  readonly heroCardBg: string;
+}
+
+export const COUNTRY_HERO_THEMES: Record<string, CountryHeroTheme> = {
+  australia: {
+    heroLightBg: '#EBF4FC',
+    heroPrimaryColor: '#0A3161',
+    heroBorderColor: 'rgba(10, 49, 97, 0.2)',
+    heroCardBg: '#EBF4FC',
+  },
+  austria: {
+    heroLightBg: '#FEE7E9',
+    heroPrimaryColor: '#C9182B',
+    heroBorderColor: 'rgba(201, 24, 43, 0.2)',
+    heroCardBg: '#FEE7E9',
+  },
+  bulgaria: {
+    heroLightBg: '#E6F8EE',
+    heroPrimaryColor: '#00845A',
+    heroBorderColor: 'rgba(0, 132, 90, 0.2)',
+    heroCardBg: '#E6F8EE',
+  },
+  caribbean: {
+    heroLightBg: '#E0F7FA',
+    heroPrimaryColor: '#0891B2',
+    heroBorderColor: 'rgba(8, 145, 178, 0.22)',
+    heroCardBg: '#E0F7FA',
+  },
+  croatia: {
+    heroLightBg: '#EEF0FF',
+    heroPrimaryColor: '#4338CA',
+    heroBorderColor: 'rgba(67, 56, 202, 0.2)',
+    heroCardBg: '#EEF0FF',
+  },
+  cyprus: {
+    heroLightBg: '#FEF3C7',
+    heroPrimaryColor: '#D97706',
+    heroBorderColor: 'rgba(217, 119, 6, 0.22)',
+    heroCardBg: '#FEF3C7',
+  },
+  'czech-republic': {
+    heroLightBg: '#E8F0FE',
+    heroPrimaryColor: '#2563EB',
+    heroBorderColor: 'rgba(37, 99, 235, 0.2)',
+    heroCardBg: '#E8F0FE',
+  },
+  estonia: {
+    heroLightBg: '#E0F2FE',
+    heroPrimaryColor: '#0284C7',
+    heroBorderColor: 'rgba(2, 132, 199, 0.2)',
+    heroCardBg: '#E0F2FE',
+  },
+  greece: {
+    heroLightBg: '#E0F2FE',
+    heroPrimaryColor: '#0D5EAF',
+    heroBorderColor: 'rgba(13, 94, 175, 0.22)',
+    heroCardBg: '#E0F2FE',
+  },
+  hungary: {
+    heroLightBg: '#E8F5E9',
+    heroPrimaryColor: '#2D6A4F',
+    heroBorderColor: 'rgba(45, 106, 79, 0.2)',
+    heroCardBg: '#E8F5E9',
+  },
+  ireland: {
+    heroLightBg: '#DCFCE7',
+    heroPrimaryColor: '#15803D',
+    heroBorderColor: 'rgba(21, 128, 61, 0.2)',
+    heroCardBg: '#DCFCE7',
+  },
+  latvia: {
+    heroLightBg: '#FFE4E6',
+    heroPrimaryColor: '#881337',
+    heroBorderColor: 'rgba(136, 19, 55, 0.2)',
+    heroCardBg: '#FFE4E6',
+  },
+  lithuania: {
+    heroLightBg: '#FEF9C3',
+    heroPrimaryColor: '#B45309',
+    heroBorderColor: 'rgba(180, 83, 9, 0.22)',
+    heroCardBg: '#FEF9C3',
+  },
+  malaysia: {
+    heroLightBg: '#EFF4FE',
+    heroPrimaryColor: '#312E81',
+    heroBorderColor: 'rgba(49, 46, 129, 0.2)',
+    heroCardBg: '#EFF4FE',
+  },
+  malta: {
+    heroLightBg: '#FEE2E2',
+    heroPrimaryColor: '#BE123C',
+    heroBorderColor: 'rgba(190, 18, 60, 0.2)',
+    heroCardBg: '#FEE2E2',
+  },
+  'new-zealand': {
+    heroLightBg: '#F1F5F9',
+    heroPrimaryColor: '#0F172A',
+    heroBorderColor: 'rgba(15, 23, 42, 0.2)',
+    heroCardBg: '#F1F5F9',
+  },
+  poland: {
+    heroLightBg: '#FFF1F2',
+    heroPrimaryColor: '#E11D48',
+    heroBorderColor: 'rgba(225, 29, 72, 0.2)',
+    heroCardBg: '#FFF1F2',
+  },
+  romania: {
+    heroLightBg: '#DBEAFE',
+    heroPrimaryColor: '#1D4ED8',
+    heroBorderColor: 'rgba(29, 78, 216, 0.2)',
+    heroCardBg: '#DBEAFE',
+  },
+  slovakia: {
+    heroLightBg: '#E0F2FE',
+    heroPrimaryColor: '#0369A1',
+    heroBorderColor: 'rgba(3, 105, 161, 0.2)',
+    heroCardBg: '#E0F2FE',
+  },
+  uk: {
+    heroLightBg: '#FFEBCC',
+    heroPrimaryColor: '#1E3A8A',
+    heroBorderColor: 'rgba(255, 179, 102, 0.35)',
+    heroCardBg: '#FFEBCC',
+  },
+};
+
+export function getCountryHeroTheme(countryNameOrSlug: string): CountryHeroTheme {
+  if (!countryNameOrSlug) return COUNTRY_HERO_THEMES['uk'];
+  const clean = countryNameOrSlug
     .toLowerCase()
     .replace(/^study-in-/, '')
     .trim()
     .replace(/\s+/g, '-');
-  if (DESTINATION_PAGES_DATA[clean]) {
-    return DESTINATION_PAGES_DATA[clean];
-  }
-  // Search by name
-  for (const key of Object.keys(DESTINATION_PAGES_DATA)) {
-    if (DESTINATION_PAGES_DATA[key].name.toLowerCase() === slugOrName.toLowerCase()) {
-      return DESTINATION_PAGES_DATA[key];
+  if (COUNTRY_HERO_THEMES[clean]) return COUNTRY_HERO_THEMES[clean];
+  if (clean === 'czech') return COUNTRY_HERO_THEMES['czech-republic'];
+  if (clean === 'united-kingdom') return COUNTRY_HERO_THEMES['uk'];
+  return COUNTRY_HERO_THEMES['uk'];
+}
+
+export function getDestinationData(slugOrName: string): DestinationPageData {
+  let base: DestinationPageData = DESTINATION_PAGES_DATA['uk'];
+  if (slugOrName) {
+    const clean = slugOrName
+      .toLowerCase()
+      .replace(/^study-in-/, '')
+      .trim()
+      .replace(/\s+/g, '-');
+    if (DESTINATION_PAGES_DATA[clean]) {
+      base = DESTINATION_PAGES_DATA[clean];
+    } else {
+      for (const key of Object.keys(DESTINATION_PAGES_DATA)) {
+        if (DESTINATION_PAGES_DATA[key].name.toLowerCase() === slugOrName.toLowerCase()) {
+          base = DESTINATION_PAGES_DATA[key];
+          break;
+        }
+      }
     }
   }
-  return DESTINATION_PAGES_DATA['uk'];
+  const theme = getCountryHeroTheme(base.slug || base.name);
+  return {
+    ...base,
+    heroLightBg: theme.heroLightBg,
+    heroPrimaryColor: theme.heroPrimaryColor,
+    heroBorderColor: theme.heroBorderColor,
+    heroCardBg: theme.heroCardBg,
+  };
 }

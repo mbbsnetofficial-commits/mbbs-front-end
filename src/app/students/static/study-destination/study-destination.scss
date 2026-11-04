@@ -1,10 +1,62 @@
 // =============================================================================
 // MBBS.NET - UNIVERSAL STUDY DESTINATION COMPONENT STYLES
 // Reuses GoStudy Design System (#E2FE54 & #092B2A) from study-in-uk.scss
+// with authentic light unique country colors in the hero section
 // =============================================================================
 
 :host {
   display: block;
+}
+
+// Light Unique Color Badge in Hero
+.hero-country-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--hero-border-color, rgba(9, 43, 42, 0.12));
+  background: var(--hero-light-bg, #f1f5f9);
+  color: var(--hero-primary-color, #092b2a);
+  font-family: var(--font-sans, 'Satoshi', sans-serif);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+  width: fit-content;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+
+  .hero-badge-flag {
+    font-size: 16px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .hero-badge-text {
+    line-height: 1.2;
+  }
+}
+
+// Highlight country name in Hero Heading
+.country-hero-highlight {
+  display: inline-block;
+  padding: 2px 14px;
+  border-radius: 14px;
+  margin: 0 2px;
+  border: 1px solid var(--hero-border-color, transparent);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+
+// Subtle ambient glow in hero section
+.gs-first-section {
+  position: relative;
+  background: radial-gradient(circle at 100% 0%, var(--hero-light-bg, transparent) 0%, transparent 40%),
+              radial-gradient(circle at 0% 100%, var(--hero-light-bg, transparent) 0%, transparent 35%);
+  border-radius: 28px;
+  padding-top: 10px;
+  transition: background 0.3s ease;
 }
 
 .gs-panoramic-section {

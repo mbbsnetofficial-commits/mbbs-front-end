@@ -371,6 +371,47 @@ $color-border-gray: #e2e8e8;
   }
 }
 
+// Light Unique Color Badge in Hero
+.hero-country-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(9, 43, 42, 0.12);
+  background: #f1f5f9;
+  color: #092b2a;
+  font-family: var(--font-sans, 'Satoshi', sans-serif);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+  width: fit-content;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+
+  .hero-badge-flag {
+    font-size: 16px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .hero-badge-text {
+    line-height: 1.2;
+  }
+}
+
+// Highlight country name in Hero Heading
+.country-hero-highlight {
+  display: inline-block;
+  padding: 2px 14px;
+  border-radius: 14px;
+  margin: 0 2px;
+  border: 1px solid transparent;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+
 // Right Column: Rotating Peach Card
 .gs-first-container-right {
   display: flex;

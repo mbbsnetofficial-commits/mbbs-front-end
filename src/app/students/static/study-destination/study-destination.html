@@ -1,4 +1,8 @@
-<div class="gs-body-content-container study-in-uk-container">
+<div class="gs-body-content-container study-in-uk-container"
+     [style.--hero-light-bg]="destination().heroLightBg"
+     [style.--hero-primary-color]="destination().heroPrimaryColor"
+     [style.--hero-border-color]="destination().heroBorderColor"
+     [style.--hero-card-bg]="destination().heroCardBg">
 
   <!-- =========================================================================
        1. HERO SECTION (.gs-first-section)
@@ -8,15 +12,27 @@
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a routerLink="/" class="inactive">Home</a>
       <span class="bc-sep">&gt;</span>
-      <span class="breadcrumb-text active">{{ destination().name }}</span>
+      <span class="breadcrumb-text active" [style.color]="destination().heroPrimaryColor">{{ destination().name }}</span>
     </nav>
 
     <div class="gs-first-container">
       
       <!-- Left Column: Primary Copy & Green Callback Pill -->
       <div class="gs-first-container-left">
+        <!-- Light Unique Color Country Highlight Badge -->
+        <div class="hero-country-badge"
+             [style.background]="destination().heroLightBg"
+             [style.color]="destination().heroPrimaryColor"
+             [style.border-color]="destination().heroBorderColor">
+          <span class="hero-badge-flag">{{ destination().flag }}</span>
+          <span class="hero-badge-text">STUDY MEDICINE IN {{ destination().name | uppercase }}</span>
+        </div>
+
         <h1 class="article-heading-one">
-          {{ destination().heroTitle }}
+          Why Study Medicine &amp; Higher Education in <span class="country-hero-highlight"
+            [style.background]="destination().heroLightBg"
+            [style.color]="destination().heroPrimaryColor"
+            [style.border-color]="destination().heroBorderColor">{{ destination().name }}</span>?
         </h1>
 
         <div class="article-content" [class.crop-content]="!isReadMoreExpanded()">
@@ -58,8 +74,10 @@
           </div>
         </div>
 
-        <!-- Peach Card Container -->
-        <div class="hero-peach-card">
+        <!-- Peach / Country Light Unique Color Card Container -->
+        <div class="hero-peach-card"
+             [style.background-color]="destination().heroCardBg"
+             [style.border]="'1px solid ' + destination().heroBorderColor">
           
           <!-- Slide 0: Test Prep -->
           @if (activeHeroCard() === 0) {
