@@ -2,7 +2,6 @@ import {
   SHEET_MEDICAL_PROGRAMS,
   SheetMedicalProgram,
 } from '../../../shared/data/sheet-medical-universities.data';
-import { getCountryMeta } from '../../../shared/constants/destinations.constant';
 import {
   UK_BRANCHES,
   UK_CONSULTANTS,
@@ -23,10 +22,6 @@ export interface DestinationPageData {
   readonly name: string;
   readonly slug: string;
   readonly flag: string;
-  readonly primaryColor?: string;
-  readonly accentColor?: string;
-  readonly lightBg?: string;
-  readonly borderLight?: string;
   readonly accreditationBody: string;
   readonly entranceExam: string;
   readonly heroTitle: string;
@@ -812,30 +807,20 @@ export const DESTINATION_PAGES_DATA: Record<string, DestinationPageData> = {
 };
 
 export function getDestinationData(slugOrName: string): DestinationPageData {
-  let base: DestinationPageData = DESTINATION_PAGES_DATA['uk'];
-  if (slugOrName) {
-    const clean = slugOrName
-      .toLowerCase()
-      .replace(/^study-in-/, '')
-      .trim()
-      .replace(/\s+/g, '-');
-    if (DESTINATION_PAGES_DATA[clean]) {
-      base = DESTINATION_PAGES_DATA[clean];
-    } else {
-      for (const key of Object.keys(DESTINATION_PAGES_DATA)) {
-        if (DESTINATION_PAGES_DATA[key].name.toLowerCase() === slugOrName.toLowerCase()) {
-          base = DESTINATION_PAGES_DATA[key];
-          break;
-        }
-      }
+  if (!slugOrName) return DESTINATION_PAGES_DATA['uk'];
+  const clean = slugOrName
+    .toLowerCase()
+    .replace(/^study-in-/, '')
+    .trim()
+    .replace(/\s+/g, '-');
+  if (DESTINATION_PAGES_DATA[clean]) {
+    return DESTINATION_PAGES_DATA[clean];
+  }
+  // Search by name
+  for (const key of Object.keys(DESTINATION_PAGES_DATA)) {
+    if (DESTINATION_PAGES_DATA[key].name.toLowerCase() === slugOrName.toLowerCase()) {
+      return DESTINATION_PAGES_DATA[key];
     }
   }
-  const meta = getCountryMeta(base.name || base.slug);
-  return {
-    ...base,
-    primaryColor: meta.primaryColor,
-    accentColor: meta.accentColor,
-    lightBg: meta.lightBg,
-    borderLight: meta.borderLight,
-  };
+  return DESTINATION_PAGES_DATA['uk'];
 }
