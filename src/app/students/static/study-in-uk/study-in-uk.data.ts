@@ -426,7 +426,7 @@ export const UK_UNIVERSITIES: UkUniversity[] = [
     city: 'United Kingdom',
     worldRank: 'GMC & WHO Recognized',
     medicalRank: 'Accreditation: GMC',
-    popularCourse: 'MBBS in Medicne and Surgery',
+    popularCourse: 'MBBS in Medicine and Surgery',
     tuitionFeeRange: '£49,000 / yr (Total: £245,000)',
     ucatNeet: 'No UCAT Required · Direct Entry | 12th: A Level - AAA, IB - 36, CBSE, CISCE...',
     ieltsScore: 'IELTS - 7, Pearson - 76, Toefl - 102, DET - 130 | Waiver: Y (CBSE, ICSE -85%, Stateboard - 85%)',

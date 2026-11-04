@@ -64,7 +64,7 @@ export class StudyInUk implements OnInit {
   readonly activeHeroCard = signal<number>(0); // 0: Test Prep, 1: Loan, 2: Scholarships
   readonly selectedCategory = signal<'all' | 'mbbs' | 'md'>('all');
   readonly selectedBranchId = signal<string>('chennai');
-  readonly openFaqIndices = signal<Set<number>>(new Set([0])); // First open by default
+  readonly openFaqIndices = signal<Set<number>>(new Set<number>()); // All FAQs collapsed by default showing + symbol
   readonly showAllPrograms = signal<boolean>(false);
   readonly showAllUniversities = signal<boolean>(false);
   readonly showAllMasters = signal<boolean>(false);

@@ -71,12 +71,12 @@
               </div>
               <div class="peach-card-content">
                 <h3 class="card-main-title">
-                  Test Prep <span class="card-sub-paren">(UCAT | NEET UG | IELTS | OET)</span>
+                  Test Prep <span class="card-sub-paren">(NEET | UCAT | MCAT)</span>
                 </h3>
                 <p class="card-description">
                   Worried about getting the score you need? Take classes with us, get access to free mock tests, clarify your doubts with our experts &amp; you are sure to crack the test. Call now for a Free Demo.
                 </p>
-                <button type="button" class="gs-btn-dark" (click)="openExpertModal('UCAT & IELTS Test Prep Demo')">
+                <button type="button" class="gs-btn-dark hero-card-action-btn" (click)="openExpertModal('NEET, UCAT & MCAT Test Prep Demo')">
                   Request Callback
                 </button>
               </div>
@@ -98,7 +98,7 @@
                 <p class="card-description">
                   Finance your UK tuition and living expenses with zero financial strain. Collateral and non-collateral medical education loans with subsidized interest rates via our 15+ partner banks. Sanction in 48 to 72 hours.
                 </p>
-                <button type="button" class="gs-btn-dark" (click)="scrollToSection('mid-callback')">
+                <button type="button" class="gs-btn-dark hero-card-action-btn" (click)="openExpertModal('UK Medical Education Loan Guidance')">
                   Request Callback
                 </button>
               </div>
@@ -120,7 +120,7 @@
                 <p class="card-description">
                   Access prestigious UK government and university funding: Chevening, Commonwealth, GREAT Scholarships, and university vice-chancellor merit grants up to £10,000. Automatic fee reductions available.
                 </p>
-                <button type="button" class="gs-btn-dark" (click)="scrollToSection('scholarships-table')">
+                <button type="button" class="gs-btn-dark hero-card-action-btn" (click)="openExpertModal('UK Medical Scholarships Guidance')">
                   Request Callback
                 </button>
               </div>
@@ -218,8 +218,8 @@
             </div>
 
             <div class="dream-icon-card">
-              <span class="dream-icon-label">UCAT &amp; IELTS Coaching</span>
-              <img src="/assets/gostudy/guidance-coaching.png" alt="UCAT Coaching" class="dream-3d-img" />
+              <span class="dream-icon-label">NEET &amp; UCAT Coaching</span>
+              <img src="/assets/gostudy/guidance-coaching.png" alt="NEET & UCAT Coaching" class="dream-3d-img" />
             </div>
 
             <div class="dream-icon-card">
@@ -244,6 +244,7 @@
                 <span class="pill-prefix">+91</span>
                 <input
                   type="tel"
+                  class="mobile-input-field pill-clean-input"
                   placeholder="Mobile Number"
                   name="inlinePhone"
                   [ngModel]="inlinePhone()"
@@ -432,7 +433,7 @@
             <div class="univ-row-right">
               <span class="univ-row-fee">{{ u.tuitionFeeRange }}</span>
               <button type="button" class="univ-action-btn" (click)="openExpertModal('University Details: ' + u.name + ' - ' + u.popularCourse)">
-                View Details &gt;
+                Inquire &gt;
               </button>
             </div>
           </div>

@@ -89,6 +89,8 @@ describe('StudyInUk Component', () => {
   });
 
   it('should toggle FAQ accordion items', () => {
+    expect(component.isFaqOpen(0)).toBe(false);
+    component.toggleFaq(0);
     expect(component.isFaqOpen(0)).toBe(true);
     component.toggleFaq(0);
     expect(component.isFaqOpen(0)).toBe(false);

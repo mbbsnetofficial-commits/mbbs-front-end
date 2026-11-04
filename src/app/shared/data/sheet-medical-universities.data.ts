@@ -2150,7 +2150,7 @@ export const SHEET_MEDICAL_PROGRAMS: readonly SheetMedicalProgram[] = [
     country: 'UK',
     university: 'University of Lancashire',
     logo: '/images/universities/partners/university-of-lancashire.svg',
-    courseName: 'MBBS in Medicne and Surgery',
+    courseName: 'MBBS in Medicine and Surgery',
     url: 'https://www.lancashire.ac.uk/undergraduate/courses/medicine-mbbs',
     grade12: 'A Level - AAA, IB - 36, CBSE, CISCE, All State Boards - 90 %',
     exam: 'NR',
