@@ -108,13 +108,13 @@ describe('StudyInUk Component', () => {
     expect(component.isExpertModalOpen()).toBe(false);
   });
 
-  it('should open and close the guide download modal', () => {
-    expect(component.isGuideModalOpen()).toBe(false);
+  it('should open unified consultation modal via openGuideModal', () => {
+    expect(component.isExpertModalOpen()).toBe(false);
     component.openGuideModal();
-    expect(component.isGuideModalOpen()).toBe(true);
+    expect(component.isExpertModalOpen()).toBe(true);
 
     component.closeGuideModal();
-    expect(component.isGuideModalOpen()).toBe(false);
+    expect(component.isExpertModalOpen()).toBe(false);
   });
 
   it('should submit inline callback when valid 10-digit mobile number is entered', () => {

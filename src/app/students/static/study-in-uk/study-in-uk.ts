@@ -78,27 +78,13 @@ export class StudyInUk implements OnInit {
   readonly midPhoneError = signal<string>('');
   readonly midPhoneSubmitted = signal<boolean>(false);
 
-  // Expert Consultation Modal State
+  // Expert Consultation Modal State (Single Unified Popup: Only Phone Number)
   readonly isExpertModalOpen = signal<boolean>(false);
-  readonly modalName = signal<string>('');
   readonly modalPhone = signal<string>('');
-  readonly modalEmail = signal<string>('');
-  readonly modalIntake = signal<string>('September 2026');
-  readonly modalCourse = signal<string>('MBBS / Medicine');
-  readonly modalNotes = signal<string>('');
+  readonly modalCourse = signal<string>('Study in UK - Medical Consultation');
   readonly modalLoading = signal<boolean>(false);
   readonly modalSubmitted = signal<boolean>(false);
   readonly modalError = signal<string>('');
-
-  // Guide Download Modal State
-  readonly isGuideModalOpen = signal<boolean>(false);
-  readonly guideName = signal<string>('');
-  readonly guidePhone = signal<string>('');
-  readonly guideEmail = signal<string>('');
-  readonly guideCourse = signal<string>('Medicine & Health Sciences');
-  readonly guideLoading = signal<boolean>(false);
-  readonly guideSubmitted = signal<boolean>(false);
-  readonly guideError = signal<string>('');
 
   // Toast Notification
   readonly toastMessage = signal<string>('');
@@ -243,8 +229,6 @@ export class StudyInUk implements OnInit {
       event.preventDefault();
     }
     const phone = this.modalPhone().trim().replace(/\D/g, '');
-    const name = this.modalName().trim();
-    const email = this.modalEmail().trim();
 
     if (!phone || phone.length < 10) {
       this.modalError.set('Please enter a valid 10-digit mobile number.');
@@ -254,7 +238,7 @@ export class StudyInUk implements OnInit {
     this.modalLoading.set(true);
 
     const topic = this.modalCourse() || 'Study in UK - Medical Consultation';
-    const notes = `Study in UK Modal Lead: Name: ${name || 'N/A'}, Email: ${email || 'N/A'}, Topic: ${topic}`;
+    const notes = `Study in UK Modal Lead: Topic: ${topic}`;
 
     this.cseService
       .submitExpertLead(phone, '+91', 'study-in-uk-modal', notes)
@@ -263,16 +247,12 @@ export class StudyInUk implements OnInit {
           this.modalLoading.set(false);
           this.modalSubmitted.set(true);
           this.modalPhone.set('');
-          this.modalName.set('');
-          this.modalEmail.set('');
           this.showToast('Callback requested! Our UK Medical Admissions specialist will call you shortly.');
         },
         error: () => {
           this.modalLoading.set(false);
           this.modalSubmitted.set(true);
           this.modalPhone.set('');
-          this.modalName.set('');
-          this.modalEmail.set('');
           this.showToast('Callback requested! An admissions counselor will reach out shortly.');
         },
       });
@@ -283,50 +263,15 @@ export class StudyInUk implements OnInit {
     if (this.isExpertModalOpen()) {
       this.closeExpertModal();
     }
-    if (this.isGuideModalOpen()) {
-      this.closeGuideModal();
-    }
   }
 
-  // Open & Close Guide Download Modal
-  openGuideModal(): void {
-    this.guideSubmitted.set(false);
-    this.guideError.set('');
-    this.isGuideModalOpen.set(true);
+  // Unified alias for Guide Download buttons
+  openGuideModal(topic = 'UK Medical Admissions Guide'): void {
+    this.openExpertModal(topic);
   }
 
   closeGuideModal(): void {
-    this.isGuideModalOpen.set(false);
-  }
-
-  submitGuideDownloadLead(): void {
-    const phone = this.guidePhone().trim();
-    const name = this.guideName().trim();
-    const email = this.guideEmail().trim();
-
-    if (!phone || phone.length < 10) {
-      this.guideError.set('Please enter a valid 10-digit phone number.');
-      return;
-    }
-    this.guideError.set('');
-    this.guideLoading.set(true);
-
-    const notes = `UK Guide Download: Name: ${name || 'N/A'}, Email: ${email || 'N/A'}, Course: ${this.guideCourse()}`;
-
-    this.cseService
-      .submitExpertLead(phone, '+91', 'uk-guide-download-modal', notes)
-      .subscribe({
-        next: () => {
-          this.guideLoading.set(false);
-          this.guideSubmitted.set(true);
-          this.showToast('UK Guide sent to your contact details!');
-        },
-        error: () => {
-          this.guideLoading.set(false);
-          this.guideSubmitted.set(true);
-          this.showToast('UK Guide download link prepared!');
-        },
-      });
+    this.closeExpertModal();
   }
 
   scrollToSection(sectionId: string): void {
