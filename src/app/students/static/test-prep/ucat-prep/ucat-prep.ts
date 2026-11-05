@@ -46,6 +46,40 @@ export interface UcatModule {
   isHighYield: boolean;
 }
 
+export interface StudyMaterialGuide {
+  id: string;
+  title: string;
+  pdfUrl: string;
+  filename: string;
+}
+
+export const UCAT_STUDY_MATERIAL_GUIDES: Record<string, StudyMaterialGuide> = {
+  'study-abroad': {
+    id: 'study-abroad',
+    title: 'Study Abroad',
+    pdfUrl: '/documents/MBBS_NET_Study_Medicine_Abroad_Guide.pdf',
+    filename: 'MBBS_NET_Study_Medicine_Abroad_Guide.pdf',
+  },
+  'ucat-prep': {
+    id: 'ucat-prep',
+    title: 'UCAT Prep',
+    pdfUrl: '/documents/MBBS_NET_UCAT_Prep_Guide.pdf',
+    filename: 'MBBS_NET_UCAT_Prep_Guide.pdf',
+  },
+  'education-loan': {
+    id: 'education-loan',
+    title: 'Education Loan',
+    pdfUrl: '/documents/MBBS_NET_Education_Loan_Guide.pdf',
+    filename: 'MBBS_NET_Education_Loan_Guide.pdf',
+  },
+  'scholarship': {
+    id: 'scholarship',
+    title: 'Scholarship',
+    pdfUrl: '/documents/MBBS_NET_Scholarship_Guide_and_App_Workflow.pdf',
+    filename: 'MBBS_NET_Scholarship_Guide_and_App_Workflow.pdf',
+  },
+};
+
 export interface UcatSuccessStory {
   id: string;
   name: string;
@@ -546,6 +580,27 @@ export class UcatPrepComponent {
     }
   }
 
+  // Guide Selection & Brochure Download
+  public readonly selectedGuideKey = signal<'study-abroad' | 'ucat-prep' | 'education-loan' | 'scholarship'>('ucat-prep');
+  public readonly hasSubmittedGuidePhone = signal<boolean>(false);
+
+  public get currentGuide(): StudyMaterialGuide {
+    return UCAT_STUDY_MATERIAL_GUIDES[this.selectedGuideKey()] || UCAT_STUDY_MATERIAL_GUIDES['ucat-prep'];
+  }
+
+  public openGuideDownload(guideKey: 'study-abroad' | 'ucat-prep' | 'education-loan' | 'scholarship'): void {
+    this.selectedGuideKey.set(guideKey);
+    const guide = this.currentGuide;
+
+    // If user has already entered their number previously in this session/browser, download immediately
+    if (this.hasSubmittedGuidePhone()) {
+      this.triggerGuideDownload(guide);
+      return;
+    }
+
+    this.openCallbackModal('guidebook');
+  }
+
   // Modal Actions
   public openCallbackModal(mode: 'advisor' | 'masterclass' | 'guidebook' | 'demo' | 'plan' = 'advisor'): void {
     this.modalMode.set(mode);
@@ -571,63 +626,81 @@ export class UcatPrepComponent {
 
   public submitCallbackRequest(event: SubmitEvent): void {
     event.preventDefault();
+    const mode = this.modalMode();
+    if (mode === 'guidebook') {
+      this.submitGuideDownload(event);
+      return;
+    }
+
     const cleaned = this.mobileNumber().trim().replace(/\D/g, '');
     if (!cleaned || cleaned.length < 10) {
       this.callbackError.set('Please enter a valid 10-digit mobile number');
       return;
     }
 
-    const mode = this.modalMode();
-    const source =
-      mode === 'masterclass'
-        ? 'ucat-prep-masterclass'
-        : mode === 'guidebook'
-        ? 'ucat-prep-guidebook'
-        : 'ucat-prep-advisor';
+    const source = mode === 'masterclass' ? 'ucat-prep-masterclass' : 'ucat-prep-advisor';
     const notes =
       mode === 'masterclass'
         ? 'UCAT Prep 2026 Masterclass Registration'
-        : mode === 'guidebook'
-        ? 'UCAT 2026 Guide-Book Download Request'
         : 'UCAT Prep Medical Advisor Callback';
 
     this.cseService.submitExpertLead(cleaned, '+91', source, notes).subscribe({
       next: () => {
         this.callbackError.set('');
-        if (mode === 'guidebook') {
-          this.triggerGuideDownload();
-        } else {
-          this.callbackSubmitted.set(true);
-          this.mobileNumber.set('');
-        }
+        this.callbackSubmitted.set(true);
+        this.mobileNumber.set('');
       },
       error: () => {
         this.callbackError.set('');
-        if (mode === 'guidebook') {
-          this.triggerGuideDownload();
-        } else {
-          this.callbackSubmitted.set(true);
-          this.mobileNumber.set('');
-        }
+        this.callbackSubmitted.set(true);
+        this.mobileNumber.set('');
       },
     });
   }
 
   public submitGuideDownload(event: SubmitEvent): void {
-    this.submitCallbackRequest(event);
+    event.preventDefault();
+    const cleaned = this.mobileNumber().trim().replace(/\D/g, '');
+    if (!cleaned || cleaned.length < 10) {
+      this.callbackError.set('Please enter a valid 10-digit mobile number');
+      return;
+    }
+
+    this.callbackError.set('');
+    this.hasSubmittedGuidePhone.set(true);
+    if (typeof localStorage !== 'undefined') {
+      try {
+        localStorage.setItem('mbbs_guide_phone', cleaned);
+      } catch {}
+    }
+
+    const guide = this.currentGuide;
+
+    // 1. Immediately trigger the download synchronously in the user click event thread
+    // This guarantees modern browsers will not block the download popup
+    this.triggerGuideDownload(guide);
+
+    // 2. Submit lead in the background
+    const notes = `UCAT 2026 Guide-Book Download Request: ${guide.title} (${guide.filename})`;
+    this.cseService.submitExpertLead(cleaned, '+91', 'ucat-prep-guidebook', notes).subscribe({
+      next: () => {},
+      error: () => {},
+    });
   }
 
-  public triggerGuideDownload(): void {
+  public triggerGuideDownload(guide?: StudyMaterialGuide): void {
+    const targetGuide = guide || this.currentGuide;
     this.callbackModalOpen.set(false);
     this.callbackError.set('');
     this.mobileNumber.set('');
-    this.toastMessage.set('Your UCAT 2026 Preparation Guide is downloading.');
+    this.toastMessage.set(`Your ${targetGuide.title} Guide is downloading.`);
     this.isToastVisible.set(true);
 
     if (typeof document !== 'undefined') {
       const link = document.createElement('a');
-      link.href = '/documents/MBBS_NET_Medical_Entrance_Test_Prep_Guide.pdf';
-      link.download = 'MBBS_NET_Medical_Entrance_Test_Prep_Guide.pdf';
+      link.href = targetGuide.pdfUrl;
+      link.download = targetGuide.filename;
+      link.rel = 'noopener noreferrer';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

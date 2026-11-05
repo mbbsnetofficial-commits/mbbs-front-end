@@ -37,7 +37,7 @@
           <button
             class="enroll-now-btn"
             type="button"
-            (click)="openCallbackModal('guidebook')"
+            (click)="openGuideDownload('neet-prep')"
           >
             Download
           </button>
@@ -565,45 +565,73 @@
     </p>
 
     <div class="material-list-section">
-      <div class="gs-cta-download-cards">
+      <!-- Card 1: Study Abroad -->
+      <div
+        class="gs-cta-download-cards"
+        (click)="openGuideDownload('study-abroad')"
+        role="button"
+        tabindex="0"
+        aria-label="Download Study Abroad Guide"
+      >
         <div class="download-img-card">
           <h2>Study Abroad</h2>
           <img src="/assets/gostudy/goals-cta-icons.png" alt="Study Abroad" />
         </div>
-        <div class="gs-cta-download" (click)="openCallbackModal('guidebook')">
+        <div class="gs-cta-download">
           <p>Download</p>
           <img src="/assets/gostudy/gs-download-icon.png" class="gs-cta-download-icon" alt="" />
         </div>
       </div>
 
-      <div class="gs-cta-download-cards">
+      <!-- Card 2: NEET Prep -->
+      <div
+        class="gs-cta-download-cards"
+        (click)="openGuideDownload('neet-prep')"
+        role="button"
+        tabindex="0"
+        aria-label="Download NEET Prep Guide"
+      >
         <div class="download-img-card">
           <h2>NEET Prep</h2>
           <img src="/assets/gostudy/gs-book-icon.png" alt="NEET Prep" />
         </div>
-        <div class="gs-cta-download" (click)="openCallbackModal('guidebook')">
+        <div class="gs-cta-download">
           <p>Download</p>
           <img src="/assets/gostudy/gs-download-icon.png" class="gs-cta-download-icon" alt="" />
         </div>
       </div>
 
-      <div class="gs-cta-download-cards">
+      <!-- Card 3: Education Loan -->
+      <div
+        class="gs-cta-download-cards"
+        (click)="openGuideDownload('education-loan')"
+        role="button"
+        tabindex="0"
+        aria-label="Download Education Loan Guide"
+      >
         <div class="download-img-card">
           <h2>Education Loan</h2>
           <img src="/assets/gostudy/gs-loan-cta-icon.png" alt="Education Loan" />
         </div>
-        <div class="gs-cta-download" (click)="openCallbackModal('advisor')">
+        <div class="gs-cta-download">
           <p>Download</p>
           <img src="/assets/gostudy/gs-download-icon.png" class="gs-cta-download-icon" alt="" />
         </div>
       </div>
 
-      <div class="gs-cta-download-cards">
+      <!-- Card 4: Scholarship -->
+      <div
+        class="gs-cta-download-cards"
+        (click)="openGuideDownload('scholarship')"
+        role="button"
+        tabindex="0"
+        aria-label="Download Scholarship Guide"
+      >
         <div class="download-img-card">
           <h2>Scholarship</h2>
           <img src="/assets/gostudy/gs-scholarship-icon.png" alt="Scholarship" />
         </div>
-        <div class="gs-cta-download" (click)="openCallbackModal('advisor')">
+        <div class="gs-cta-download">
           <p>Download</p>
           <img src="/assets/gostudy/gs-download-icon.png" class="gs-cta-download-icon" alt="" />
         </div>
@@ -788,7 +816,7 @@
 
       <h3 id="download-modal-title" class="download-modal-title">
         Share your number here<br />
-        and get instant access to your guide!
+        and get instant access to your {{ currentGuide.title }} guide!
       </h3>
 
       <form class="download-modal-form" (submit)="submitGuideDownload($event)">
@@ -823,6 +851,23 @@
           <span>Download now</span>
         </button>
       </form>
+
+      <!-- Direct download fallback option -->
+      <div style="text-align: center; margin-top: 14px;">
+        <a
+          [href]="currentGuide.pdfUrl"
+          [download]="currentGuide.filename"
+          (click)="triggerGuideDownload(currentGuide)"
+          style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #092B2A; text-decoration: underline;"
+        >
+          <span>Or click here to download directly</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </a>
+      </div>
 
       <div class="modal-footer-separator" aria-hidden="true"></div>
 
