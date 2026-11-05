@@ -12,7 +12,7 @@
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a routerLink="/" class="inactive">Home</a>
       <span class="bc-sep">&gt;</span>
-      <span class="breadcrumb-text active">{{ destination().name }}</span>
+      <span class="breadcrumb-text active" [style.color]="destination().heroPrimaryColor">{{ destination().name }}</span>
     </nav>
 
     <div class="gs-first-container">
@@ -20,12 +20,12 @@
       <!-- Left Column: Primary Copy & Green Callback Pill -->
       <div class="gs-first-container-left">
         <h1 class="article-heading-one">
-          {{ destination().heroTitle }}
+          Why Study Medicine &amp; Higher Education in <span [style.color]="destination().heroPrimaryColor">{{ destination().name }}</span>?
         </h1>
 
         <div class="article-content" [class.crop-content]="!isReadMoreExpanded()">
           <p>
-            <b>Studying in {{ destination().name }}</b> {{ destination().heroP1 }}
+            <b>Studying in <span [style.color]="destination().heroPrimaryColor">{{ destination().name }}</span></b> {{ destination().heroP1 }}
           </p>
           <p>
             {{ destination().heroP2 }}
@@ -62,9 +62,8 @@
           </div>
         </div>
 
-        <!-- Peach / Country Light Unique Color Card Container -->
-        <div class="hero-peach-card"
-             [style.background-color]="destination().heroCardBg">
+        <!-- Peach Card Container -->
+        <div class="hero-peach-card">
           
           <!-- Slide 0: Test Prep -->
           @if (activeHeroCard() === 0) {

@@ -9,14 +9,9 @@
 }
 
 
-// Subtle ambient glow in hero section
 .gs-first-section {
   position: relative;
-  background: radial-gradient(circle at 100% 0%, var(--hero-light-bg, transparent) 0%, transparent 40%),
-              radial-gradient(circle at 0% 100%, var(--hero-light-bg, transparent) 0%, transparent 35%);
-  border-radius: 28px;
-  padding-top: 10px;
-  transition: background 0.3s ease;
+  background: transparent;
 }
 
 .gs-panoramic-section {
