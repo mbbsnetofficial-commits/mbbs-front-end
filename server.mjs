@@ -1,6 +1,7 @@
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
+import { createBrotliCompress, createGzip } from 'node:zlib';
 
 const host = '0.0.0.0';
 const port = Number.parseInt(process.env.PORT ?? '3000', 10);
@@ -79,13 +80,46 @@ createServer((request, response) => {
     });
     createReadStream(file, { start, end }).pipe(response);
   } else {
-    response.writeHead(200, {
-      'Content-Type': contentType,
-      'Content-Length': stat.size,
-      'Accept-Ranges': 'bytes',
-      'Cache-Control': file === indexFile ? 'no-cache' : 'public, max-age=31536000, immutable',
-    });
-    createReadStream(file).pipe(response);
+    const ext = extname(file).toLowerCase();
+    const acceptEncoding = request.headers['accept-encoding'] ?? '';
+    const compressibleTypes = new Set(['.html', '.js', '.css', '.json', '.svg', '.map']);
+    const isCompressible = compressibleTypes.has(ext);
+
+    const securityHeaders = {
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'SAMEORIGIN',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+    };
+
+    if (isCompressible && acceptEncoding.includes('br')) {
+      response.writeHead(200, {
+        ...securityHeaders,
+        'Content-Type': contentType,
+        'Vary': 'Accept-Encoding',
+        'Content-Encoding': 'br',
+        'Cache-Control': file === indexFile ? 'no-cache' : 'public, max-age=31536000, immutable',
+      });
+      createReadStream(file).pipe(createBrotliCompress()).pipe(response);
+    } else if (isCompressible && acceptEncoding.includes('gzip')) {
+      response.writeHead(200, {
+        ...securityHeaders,
+        'Content-Type': contentType,
+        'Vary': 'Accept-Encoding',
+        'Content-Encoding': 'gzip',
+        'Cache-Control': file === indexFile ? 'no-cache' : 'public, max-age=31536000, immutable',
+      });
+      createReadStream(file).pipe(createGzip()).pipe(response);
+    } else {
+      response.writeHead(200, {
+        ...securityHeaders,
+        'Content-Type': contentType,
+        'Content-Length': stat.size,
+        'Accept-Ranges': 'bytes',
+        'Vary': 'Accept-Encoding',
+        'Cache-Control': file === indexFile ? 'no-cache' : 'public, max-age=31536000, immutable',
+      });
+      createReadStream(file).pipe(response);
+    }
   }
 }).listen(port, host, () => {
   console.log(`Frontend listening on http://${host}:${port}`);

@@ -26,11 +26,11 @@ export class SeoService {
 
   private readonly siteBaseUrl = 'https://mbbs.net';
   private readonly defaultTitle =
-    'MBBS.NET | Study MBBS Abroad & in India - Official Medical Admissions Portal';
+    'MBBS - Admission, Top Medical Colleges, Fees & Eligibility | MBBS.NET';
   private readonly defaultDescription =
-    "MBBS.NET is India's leading medical education portal for MBBS admissions abroad and in India. Explore top NMC & WHO approved medical universities across 20+ countries, 100% English medium, zero donation, low fees, NEET prep, and 1-on-1 doctor mentorship.";
+    'Official MBBS admissions portal for 2026. Explore top NMC & WHO approved medical colleges in India and 20+ countries abroad with low fees, zero donation, NEET prep, and 1-on-1 doctor mentorship.';
   private readonly defaultKeywords =
-    'MBBS, study MBBS abroad, MBBS admission, MBBS in India, MBBS fees, NMC approved medical universities, WHO recognized medical colleges, NEET prep, NEET UG 2026, study medicine abroad, MBBS in Georgia, MBBS in Russia, MBBS in Uzbekistan, MBBS in Kazakhstan, medical entrance coaching, medical admissions guidance, medical counselling, doctor degree';
+    'MBBS, mbbs admission, mbbs in india, study mbbs abroad, mbbs fees, mbbs eligibility, nmc approved medical universities, who recognized medical colleges, neet prep, neet ug 2026, study medicine abroad, MBBS in Georgia, MBBS in Russia, MBBS in Uzbekistan, MBBS in Kazakhstan, medical entrance coaching, medical admissions guidance, medical counselling, doctor degree, mbbs course duration';
   private readonly defaultImage = 'https://mbbs.net/images/app-logo.png';
 
   private isInitialized = false;
@@ -143,11 +143,11 @@ export class SeoService {
 
     if (url === '' || url === '/') {
       this.updateSeo({
-        title: 'MBBS.NET | Study MBBS Abroad & in India - Official Medical Admissions Portal',
+        title: 'MBBS - Admission, Top Medical Colleges, Fees & Eligibility | MBBS.NET',
         description:
-          "MBBS.NET is India's leading medical education portal for MBBS admissions abroad and in India. Explore top NMC & WHO approved medical universities across 20+ countries with 100% English medium, zero donation, affordable fees, and NEET prep.",
+          'Official MBBS admissions portal for 2026. Explore top NMC & WHO approved medical colleges in India and 20+ countries abroad with low fees, zero donation, NEET prep, and 1-on-1 doctor mentorship.',
         keywords:
-          'MBBS, study MBBS abroad, MBBS admission, MBBS in India, MBBS fees, NMC approved medical universities, WHO recognized medical colleges, NEET prep, study medicine abroad, MBBS in Georgia, MBBS in Russia, MBBS in Uzbekistan, MBBS in Kazakhstan, medical entrance exams, doctor admissions',
+          'MBBS, mbbs admission, mbbs in india, study mbbs abroad, mbbs fees, mbbs eligibility, nmc approved medical universities, who recognized medical colleges, neet prep, neet ug 2026, study medicine abroad, MBBS in Georgia, MBBS in Russia, MBBS in Uzbekistan, MBBS in Kazakhstan, medical entrance coaching, medical admissions guidance, medical counselling, doctor degree, mbbs course duration',
         canonicalUrl: this.siteBaseUrl,
         schema: {
           '@context': 'https://schema.org',
@@ -156,8 +156,8 @@ export class SeoService {
               '@type': 'WebSite',
               '@id': `${this.siteBaseUrl}/#website`,
               url: this.siteBaseUrl,
-              name: 'MBBS.NET',
-              alternateName: ['MBBS', 'MBBS Portal', 'Study MBBS Abroad', 'MBBS Admissions'],
+              name: 'MBBS',
+              alternateName: ['MBBS.NET', 'MBBS Admissions', 'Study MBBS', 'Study MBBS Abroad', 'MBBS in India'],
               description:
                 'Official medical admissions portal for MBBS in India & abroad. Explore NMC & WHO accredited universities across 20+ countries.',
               potentialAction: {
@@ -167,7 +167,7 @@ export class SeoService {
               },
             },
             {
-              '@type': 'EducationalOrganization',
+              '@type': ['EducationalOrganization', 'MedicalOrganization'],
               '@id': `${this.siteBaseUrl}/#organization`,
               name: 'MBBS.NET',
               url: this.siteBaseUrl,
@@ -176,6 +176,16 @@ export class SeoService {
               description:
                 'Premier medical education and admissions platform helping students secure MBBS admissions in NMC and WHO approved universities in India and overseas.',
               telephone: '+91-7810028959',
+              email: 'contact@mbbs.net',
+              knowsAbout: [
+                'MBBS',
+                'Bachelor of Medicine and Bachelor of Surgery',
+                'Medical Education',
+                'NEET UG 2026',
+                'UCAT UK & ANZ',
+                'NMC FMGL Regulations',
+                'Medical Admissions',
+              ],
               contactPoint: {
                 '@type': 'ContactPoint',
                 telephone: '+91-7810028959',
@@ -188,6 +198,56 @@ export class SeoService {
                 'https://www.instagram.com/mbbsnet',
                 'https://www.youtube.com/@mbbsnet',
                 'https://twitter.com/mbbsnet',
+              ],
+            },
+            {
+              '@type': 'FAQPage',
+              '@id': `${this.siteBaseUrl}/#faq`,
+              mainEntity: [
+                {
+                  '@type': 'Question',
+                  name: 'What is MBBS and what is the course duration in India and abroad?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'MBBS stands for Bachelor of Medicine and Bachelor of Surgery. In India and NMC-compliant foreign universities, the course duration is typically 5.5 years, comprising 4.5 years of academic and clinical training followed by 1 year of compulsory rotating medical internship (CRMI).',
+                  },
+                },
+                {
+                  '@type': 'Question',
+                  name: 'Is NEET qualification mandatory to study MBBS abroad?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Yes. As per National Medical Commission (NMC) regulations, qualifying NEET-UG is strictly mandatory for all Indian students planning to study MBBS abroad. A qualified NEET score is valid for 3 years for foreign medical admissions.',
+                  },
+                },
+                {
+                  '@type': 'Question',
+                  name: 'Are foreign MBBS degrees valid for medical practice in India?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Yes, provided the degree complies with NMC Foreign Medical Graduate Licentiate (FMGL) Regulations 2021: minimum 54 months course duration, 12 months internship at the same institution, English medium of instruction, and clearing the FMGE / NExT screening exam upon returning to India.',
+                  },
+                },
+                {
+                  '@type': 'Question',
+                  name: 'What are the top countries to study MBBS abroad for Indian students?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Top destinations include United Kingdom, Australia, Georgia, Russia, Uzbekistan, Kazakhstan, and the Philippines, offering WHO and NMC recognized medical curricula, world-class clinical hospital rotations, and affordable fees.',
+                  },
+                },
+              ],
+            },
+            {
+              '@type': 'BreadcrumbList',
+              '@id': `${this.siteBaseUrl}/#breadcrumb`,
+              itemListElement: [
+                {
+                  '@type': 'ListItem',
+                  position: 1,
+                  name: 'Home',
+                  item: `${this.siteBaseUrl}/`,
+                },
               ],
             },
           ],

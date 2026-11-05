@@ -19,5 +19,17 @@ Allow: /assets/
 User-agent: Bingbot
 Allow: /
 
+User-agent: Applebot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+# Host
+Host: https://mbbs.net
+
 # Sitemap Location
 Sitemap: https://mbbs.net/sitemap.xml
