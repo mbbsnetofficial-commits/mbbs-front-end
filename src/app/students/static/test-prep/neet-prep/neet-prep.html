@@ -272,12 +272,6 @@
               [src]="activeCurriculumContent().videoThumb"
               [alt]="activeCurriculumContent().videoTitle"
             />
-            <img
-              id="play_button_one"
-              class="left-img-play-btn"
-              src="/assets/gostudy/gs-play-button.png"
-              alt="Play Button"
-            />
             <div class="curriculum-video-caption">
               <span>{{ activeCurriculumContent().videoTitle }}</span>
             </div>
@@ -307,14 +301,32 @@
             <h3 class="curriculum-headline">{{ activeCurriculumContent().heading }}</h3>
             <h4 class="curriculum-subheading">{{ activeCurriculumContent().subheading }}</h4>
             <ul class="course-content-list">
-              <li *ngFor="let item of activeCurriculumContent().bullets">{{ item }}</li>
+              <li *ngFor="let item of activeCurriculumContent().bullets">
+                <span class="bullet-check-circle" aria-hidden="true">&#10003;</span>
+                <span class="bullet-text">{{ item }}</span>
+              </li>
             </ul>
-            <p class="test-know-more"><a routerLink="/dynamic/neet">Know more</a></p>
+            <div class="curriculum-card-footer">
+              <p class="test-know-more">
+                <a routerLink="/dynamic/neet" class="know-more-link">
+                  <span>Know full syllabus & topics</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+              </p>
+            </div>
           </div>
 
           <div class="enrollment-promo-cta">
-            <p>{{ activeCurriculumContent().promoText }}</p>
-            <button class="curriculum-enroll-cta-btn" type="button" (click)="openCallbackModal('demo')">{{ activeCurriculumContent().ctaText }}</button>
+            <div class="promo-text-wrap">
+              <p class="promo-heading">{{ activeCurriculumContent().promoText }}</p>
+              <span class="promo-subnote">1-on-1 Doctor Doubt Clinics · NTA Pattern Timed Drills</span>
+            </div>
+            <button class="curriculum-enroll-cta-btn" type="button" (click)="openCallbackModal('demo')">
+              {{ activeCurriculumContent().ctaText }}
+            </button>
           </div>
         </div>
       </div>
@@ -600,48 +612,152 @@
   </section>
 
   <!-- ============================================================ -->
-  <!-- SECTION 10: FINAL TRUST CTA BANNER (SPEC)                    -->
+  <!-- SECTION 10: TRUST MASTERCLASS BANNER (MBBS.NET STYLE)        -->
   <!-- ============================================================ -->
-  <section class="gs-final-cta-trust limitwidth landing-gs-final-cta-trust masterclass-cta-section">
-    <div class="content">
-      <p class="gs-final-cta-para masterclass-title">Trust us on helping you with what you need!</p>
-      <button
-        class="gs-final-cta-button btn-masterclass"
-        type="button"
-        (click)="openCallbackModal('masterclass')"
-      >
-        Join free Masterclass
-      </button>
+  <section class="trust-masterclass-section masterclass-cta-section limitwidth" aria-label="Medical Mentorship Masterclass">
+    <div class="trust-masterclass-container">
+      <div class="trust-masterclass-card">
+        <!-- Top-Left Corner Geometric Ribbon -->
+        <div class="card-decor decor-top-left" aria-hidden="true">
+          <svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="0,0 68,0 0,68" fill="#ffffff" fill-opacity="0.38" />
+            <polygon points="0,0 46,0 0,46" fill="#092B2A" fill-opacity="0.12" />
+          </svg>
+        </div>
+
+        <!-- Bottom-Left Corner Geometric Ribbon -->
+        <div class="card-decor decor-bottom-left" aria-hidden="true">
+          <svg width="58" height="58" viewBox="0 0 58 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="0,58 58,58 0,0" fill="#ffffff" fill-opacity="0.4" />
+            <polygon points="0,58 38,58 0,20" fill="#092B2A" fill-opacity="0.12" />
+          </svg>
+        </div>
+
+        <!-- Right Edge Semi-Circular Tab Accent -->
+        <div class="card-decor decor-right" aria-hidden="true">
+          <svg width="60" height="96" viewBox="0 0 60 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60,0 C38,18 28,32 28,48 C28,64 38,78 60,96 L60,0 Z" fill="#ffffff" fill-opacity="0.45" />
+            <path d="M60,12 C44,26 36,36 36,48 C36,60 44,70 60,84 L60,12 Z" fill="#092B2A" fill-opacity="0.1" />
+          </svg>
+        </div>
+
+        <!-- Central Editorial Content -->
+        <div class="trust-masterclass-content">
+          <h2 class="trust-masterclass-title masterclass-title">
+            Trust us on helping you with what you need!
+          </h2>
+
+          <button
+            type="button"
+            class="btn-masterclass"
+            (click)="openCallbackModal('masterclass')"
+            aria-haspopup="dialog"
+            aria-label="Join free Masterclass"
+          >
+            <span>Join free Masterclass</span>
+          </button>
+        </div>
+
+        <!-- High-Resolution Faculty Team Cutout -->
+        <div class="trust-faculty-wrap">
+          <img
+            src="/images/medical-mentors-team.png"
+            alt="MBBS.net Academic Doctors and Expert Medical Mentors"
+            class="trust-faculty-img"
+            loading="lazy"
+          />
+        </div>
+      </div>
     </div>
-    <img src="/assets/gostudy/consulatant-collage.png" class="gs-final-cta-group-img" alt="Medical Faculty Mentors" />
-    <img src="/assets/gostudy/test-prep-cta-triangle.png" class="gs-final-cta-triangle-img" alt="" />
-    <img src="/assets/gostudy/test-prep-half-round.png" class="gs-final-cta-halfround-img" alt="" />
-    <img src="/assets/gostudy/test-prep-cutx.png" class="gs-final-cta-cutx-img" alt="" />
   </section>
 
   <!-- ============================================================ -->
-  <!-- SECTION 11: FAQ ACCORDION (SPEC)                             -->
+  <!-- SECTION 11: LANDING FAQ ACCORDION (MBBS.NET STYLE)          -->
   <!-- ============================================================ -->
-  <section class="gs-faq-container limitwidth cta-padding-top faq-section-adjust-style landing-gs-faq-container">
-    <h2 class="gs-faq-h2">FAQ</h2>
-    <div class="gs-faq-category"></div>
-    <div class="gs-faq-content-container landing-gs-faq-content-container active faq-card-box">
-      <ng-container *ngFor="let faq of faqs; let i = index">
-        <div class="gs-qanda faq-item" [class.faq-open]="openFaqIndex() === i">
-          <div class="faq-question-row" (click)="toggleFaq(i)">
-            <h3>{{ faq.question }}</h3>
-            <img
-              [src]="openFaqIndex() === i ? '/assets/gostudy/show-less.png' : '/assets/gostudy/show-more.png'"
-              class="faq-toggle-icon"
-              width="20"
-              height="20"
-              alt="Toggle FAQ"
-            />
+  <section class="landing-faq-section gs-faq-container limitwidth faq-section-adjust-style" id="faq" aria-labelledby="faq-heading">
+    <div class="faq-container">
+      <!-- Centered Heading matching mbbs.net reference -->
+      <h2 id="faq-heading" class="faq-heading gs-faq-h2">FAQ’s</h2>
+
+      <!-- Centered Category Filter Pills matching mbbs.net -->
+      <div class="faq-pills" role="tablist" aria-label="FAQ Categories">
+        <button
+          type="button"
+          role="tab"
+          class="faq-pill-btn"
+          [class.is-active]="activeFaqCategory() === 'neet'"
+          [attr.aria-selected]="activeFaqCategory() === 'neet'"
+          (click)="selectFaqCategory('neet')"
+        >
+          NEET Prep
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="faq-pill-btn"
+          [class.is-active]="activeFaqCategory() === 'services'"
+          [attr.aria-selected]="activeFaqCategory() === 'services'"
+          (click)="selectFaqCategory('services')"
+        >
+          Our Services
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="faq-pill-btn"
+          [class.is-active]="activeFaqCategory() === 'countries'"
+          [attr.aria-selected]="activeFaqCategory() === 'countries'"
+          (click)="selectFaqCategory('countries')"
+        >
+          Countries
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="faq-pill-btn"
+          [class.is-active]="activeFaqCategory() === 'student-life'"
+          [attr.aria-selected]="activeFaqCategory() === 'student-life'"
+          (click)="selectFaqCategory('student-life')"
+        >
+          Student Life
+        </button>
+      </div>
+
+      <!-- Centered Rounded Accordion Card Box -->
+      <div class="faq-card-box">
+        <div class="faq-accordion" role="list">
+          <div
+            *ngFor="let item of currentDisplayFaqs; let i = index; let last = last"
+            class="faq-item gs-qanda"
+            [class.is-open]="openFaqIndex() === i"
+            [class.faq-open]="openFaqIndex() === i"
+            [class.is-last]="last"
+            role="listitem"
+          >
+            <button
+              type="button"
+              class="faq-trigger faq-question-row"
+              (click)="toggleFaq(i)"
+              [attr.aria-expanded]="openFaqIndex() === i"
+            >
+              <h3 class="faq-question">{{ item.question }}</h3>
+              <span class="faq-toggle-icon" aria-hidden="true">
+                <span class="icon-line icon-h"></span>
+                <span
+                  class="icon-line icon-v"
+                  [class.is-hidden]="openFaqIndex() === i"
+                ></span>
+              </span>
+            </button>
+
+            <div class="faq-panel" [class.is-expanded]="openFaqIndex() === i">
+              <div class="faq-answer-inner" *ngIf="openFaqIndex() === i">
+                <p class="faq-answer-text faq-body" [innerHTML]="item.answer"></p>
+              </div>
+            </div>
           </div>
-          <p *ngIf="openFaqIndex() === i" class="faq-body" [innerHTML]="faq.answer"></p>
         </div>
-        <hr *ngIf="i < faqs.length - 1" />
-      </ng-container>
+      </div>
     </div>
   </section>
 
