@@ -23,7 +23,7 @@
         <div class="test-enroll-left">
           <img
             class="ielts-book"
-            src="/assets/gostudy/ielts-doc-img.png"
+            src="/assets/gostudy/neet-guide-book.jpg"
             alt="NEET UG 2026 Guide Book"
           />
         </div>
@@ -255,10 +255,10 @@
     <h2 class="head-text">Test Curriculum</h2>
 
     <ul class="test-prep-curriculum-list">
-      <li [class.active-test]="activeCurriculumTab() === 0" (click)="setCurriculumTab(0); setSubject('all')">NEET UG</li>
-      <li [class.active-test]="activeCurriculumTab() === 1" (click)="setCurriculumTab(1); setSubject('biology')">Biology</li>
-      <li [class.active-test]="activeCurriculumTab() === 2" (click)="setCurriculumTab(2); setSubject('chemistry')">Chemistry</li>
-      <li [class.active-test]="activeCurriculumTab() === 3" (click)="setCurriculumTab(3); setSubject('physics')">Physics</li>
+      <li [class.active-test]="activeCurriculumTab() === 0" (click)="setCurriculumTab(0)">NEET UG</li>
+      <li [class.active-test]="activeCurriculumTab() === 1" (click)="setCurriculumTab(1)">Biology</li>
+      <li [class.active-test]="activeCurriculumTab() === 2" (click)="setCurriculumTab(2)">Chemistry</li>
+      <li [class.active-test]="activeCurriculumTab() === 3" (click)="setCurriculumTab(3)">Physics</li>
       <li [class.active-test]="activeCurriculumTab() === 4" (click)="setCurriculumTab(4)">Mock Tests</li>
     </ul>
 
@@ -269,8 +269,8 @@
             <img
               id="main_video_one"
               class="testprep-curriculum-vid"
-              src="/assets/gostudy/ielts-thumbnail.jpeg"
-              alt="NEET UG Video Class Preview"
+              [src]="activeCurriculumContent().videoThumb"
+              [alt]="activeCurriculumContent().videoTitle"
             />
             <img
               id="play_button_one"
@@ -278,6 +278,9 @@
               src="/assets/gostudy/gs-play-button.png"
               alt="Play Button"
             />
+            <div class="curriculum-video-caption">
+              <span>{{ activeCurriculumContent().videoTitle }}</span>
+            </div>
           </div>
 
           <!-- NMC Accreditation & Statutory Mandate Card (SPEC) -->
@@ -300,22 +303,18 @@
 
         <div class="right">
           <div class="syllabus-section">
-            <h3>How Will You Benefit from Us?</h3>
+            <div class="tab-badge-pill">{{ activeCurriculumContent().badge }}</div>
+            <h3 class="curriculum-headline">{{ activeCurriculumContent().heading }}</h3>
+            <h4 class="curriculum-subheading">{{ activeCurriculumContent().subheading }}</h4>
             <ul class="course-content-list">
-              <li>Unlimited access to NEET chapter-wise question banks</li>
-              <li>Complimentary NCERT line-by-line summary notes</li>
-              <li>Flexible live & recorded batch schedules with doctor faculty</li>
-              <li>Assistance with NTA registration & MCC state counselling</li>
-              <li>One-on-one doctor doubt-clearing sessions</li>
-              <li>50+ Full-length timed mock tests with NTA exam simulation</li>
-              <li>Constructive feedback and error analysis to eliminate negative marks</li>
+              <li *ngFor="let item of activeCurriculumContent().bullets">{{ item }}</li>
             </ul>
             <p class="test-know-more"><a routerLink="/dynamic/neet">Know more</a></p>
           </div>
 
           <div class="enrollment-promo-cta">
-            <p>Hit your target 650+ score in just 12 weeks—yes, it's possible!</p>
-            <button class="curriculum-enroll-cta-btn" type="button" (click)="openCallbackModal('demo')">Book a FREE Demo</button>
+            <p>{{ activeCurriculumContent().promoText }}</p>
+            <button class="curriculum-enroll-cta-btn" type="button" (click)="openCallbackModal('demo')">{{ activeCurriculumContent().ctaText }}</button>
           </div>
         </div>
       </div>
@@ -395,49 +394,7 @@
   </section>
 
   <!-- ============================================================ -->
-  <!-- SECTION 5: SUCCESS STORIES                                   -->
-  <!-- ============================================================ -->
-  <section class="success-stories">
-    <h2 class="success-stories-heading">Success Stories</h2>
-    <div class="success-stories-main">
-      <div class="stories-left">
-        <img
-          id="stories_img_big"
-          class="stories-img-big active"
-          [src]="activeStory().img"
-          [alt]="activeStory().name"
-        />
-      </div>
-      <div class="stories-right">
-        <div class="stories-bio active" [id]="activeStory().id">
-          <h3 class="story-name">{{ activeStory().name }}</h3>
-          <h3 class="academics">{{ activeStory().score }} · {{ activeStory().college }}</h3>
-          <p>{{ activeStory().quote }}</p>
-        </div>
-
-        <div class="story-scroll-container">
-          <div class="story-small-image-scroll">
-            <div
-              *ngFor="let story of stories; let i = index"
-              class="student-img"
-              [class.active-thumb]="activeStoryIndex() === i"
-              (click)="setStory(i)"
-            >
-              <img
-                class="student-scroll-img"
-                [src]="story.img"
-                [alt]="story.name"
-              />
-            </div>
-          </div>
-          <div class="scrolling-our-story"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- SECTION 6: DID YOU KNOW? CTA BANNER                          -->
+  <!-- SECTION 5: DID YOU KNOW? CTA BANNER                          -->
   <!-- ============================================================ -->
   <section class="enrollment-cta limitwidth">
     <img class="icon" src="/assets/gostudy/bulb-icon-one.png" alt="" />
@@ -466,7 +423,7 @@
   </section>
 
   <!-- ============================================================ -->
-  <!-- SECTION 7: OUR PRICING AND PLANS                             -->
+  <!-- SECTION 6: OUR PRICING AND PLANS                             -->
   <!-- ============================================================ -->
   <section class="test-prep-pricing-container">
     <h2 class="head-text">Our pricing and plans</h2>
@@ -474,16 +431,19 @@
       <div class="pricing-plans-list">
         <!-- Plan 1: Diagnostic Demo -->
         <div
-          class="plan-price-container"
+          class="plan-price-container tier-demo-box"
           id="first_plan"
           [class.active]="activePlanIndex() === 0"
           (click)="setPlan(0)"
         >
-          <img
-            alt="Demo Plan"
-            src="/assets/gostudy/price-section-two.png"
-            class="pricing-plan-img"
-          />
+          <div class="pricing-img-wrapper">
+            <span class="pricing-tier-tag tier-tag-demo">Diagnostic Demo</span>
+            <img
+              alt="Demo Plan"
+              src="/assets/gostudy/neet-plan-demo.jpg"
+              class="pricing-plan-img"
+            />
+          </div>
           <div class="pricing-content-container">
             <div class="content">
               <h3 class="pricing-title">Demo</h3>
@@ -508,16 +468,19 @@
 
         <!-- Plan 2: Intensive Batch (Featured) -->
         <div
-          class="plan-price-container"
+          class="plan-price-container tier-batch-box featured-tier"
           id="second_plan"
           [class.active]="activePlanIndex() === 1"
           (click)="setPlan(1)"
         >
-          <img
-            alt="Intensive Batch"
-            src="/assets/gostudy/price-section-three.png"
-            class="pricing-plan-img"
-          />
+          <div class="pricing-img-wrapper">
+            <span class="pricing-tier-tag tier-tag-batch">Most Popular · 120 Hrs Live</span>
+            <img
+              alt="Intensive Batch"
+              src="/assets/gostudy/neet-plan-batch.jpg"
+              class="pricing-plan-img"
+            />
+          </div>
           <div class="pricing-content-container">
             <div class="content">
               <h3 class="pricing-title">Intensive Batch</h3>
@@ -542,16 +505,19 @@
 
         <!-- Plan 3: Intensive 1-on-1 -->
         <div
-          class="plan-price-container"
+          class="plan-price-container tier-mentor-box"
           id="six_plan"
           [class.active]="activePlanIndex() === 2"
           (click)="setPlan(2)"
         >
-          <img
-            alt="Intensive 1 ON 1"
-            src="/assets/gostudy/price-section-one.png"
-            class="pricing-plan-img"
-          />
+          <div class="pricing-img-wrapper">
+            <span class="pricing-tier-tag tier-tag-mentor">VIP 1-on-1 Doctor Mentor</span>
+            <img
+              alt="Intensive 1 ON 1"
+              src="/assets/gostudy/neet-plan-mentor.jpg"
+              class="pricing-plan-img"
+            />
+          </div>
           <div class="pricing-content-container">
             <div class="content">
               <h3 class="pricing-title">Intensive 1 ON 1</h3>
@@ -575,65 +541,6 @@
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- SECTION 8: TIPS & TRICKS VIDEOS                              -->
-  <!-- ============================================================ -->
-  <section class="tips-video-container">
-    <h2 class="head-text">Tips & Tricks Videos</h2>
-    <p class="tips-video-content">
-      Obtaining a flawless score on the NEET exam can be challenging, but fear not—here are some insider tips and videos from top doctor rankers for acing the test.
-    </p>
-
-    <div class="video-list-section">
-      <img
-        class="video-nav-btn prev"
-        src="/assets/gostudy/scroll-white-arrow-right.png"
-        alt="Previous"
-      />
-      <div class="video-card-container" (click)="openCallbackModal('masterclass')">
-        <img
-          class="testprep-tips-video"
-          src="/assets/gostudy/ielts-thumbnail.jpeg"
-          alt="NEET Biology Tricks"
-        />
-      </div>
-      <div class="video-card-container main-video" (click)="openCallbackModal('masterclass')">
-        <img
-          class="testprep-tips-video"
-          src="/assets/gostudy/ielts-thumbnail.jpeg"
-          alt="NEET High-Yield Strategy"
-        />
-        <img
-          id="play_button"
-          class="left-img-play-btn"
-          src="/assets/gostudy/gs-play-button.png"
-          alt="Play Button"
-        />
-      </div>
-      <div class="video-card-container" (click)="openCallbackModal('masterclass')">
-        <img
-          class="testprep-tips-video"
-          src="/assets/gostudy/ielts-thumbnail.jpeg"
-          alt="NEET Physics Shortcuts"
-        />
-      </div>
-      <img
-        class="video-nav-btn next"
-        src="/assets/gostudy/scroll-white-arrow-right.png"
-        alt="Next"
-      />
-    </div>
-
-    <button
-      class="more-video-btn"
-      type="button"
-      (click)="openCallbackModal('masterclass')"
-    >
-      <span>View all videos</span>
-      <img src="/assets/gostudy/more-right-arrow.png" alt="Right Arrow" />
-    </button>
   </section>
 
   <!-- ============================================================ -->
@@ -741,8 +648,77 @@
   <!-- ============================================================ -->
   <!-- CALLBACK / MASTERCLASS SINGLE-PHONE MODAL (SPEC)             -->
   <!-- ============================================================ -->
-  <div *ngIf="callbackModalOpen()" class="modal-backdrop" (click)="closeCallbackModal()">
-    <div class="modal-card" (click)="$event.stopPropagation()">
+  <!-- ============================================================ -->
+  <!-- CALLBACK & GUIDEBOOK DOWNLOAD POP-UP MODALS                  -->
+  <!-- ============================================================ -->
+  <div *ngIf="callbackModalOpen()" class="modal-backdrop download-modal-backdrop" (click)="closeCallbackModal()">
+    <!-- Lander Guide Download Dialog (Matching user reference from abroad-dream-resources) -->
+    <div
+      *ngIf="modalMode() === 'guidebook'"
+      class="download-modal-dialog"
+      (click)="$event.stopPropagation()"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="download-modal-title"
+    >
+      <button
+        type="button"
+        class="modal-close-btn"
+        (click)="closeCallbackModal()"
+        aria-label="Close dialog"
+      >
+        &times;
+      </button>
+
+      <h3 id="download-modal-title" class="download-modal-title">
+        Share your number here<br />
+        and get instant access to your guide!
+      </h3>
+
+      <form class="download-modal-form" (submit)="submitGuideDownload($event)">
+        <!-- Mobile Number Pill Input -->
+        <div class="mobile-input-pill" [class.has-error]="callbackError()">
+          <span class="country-prefix">+91</span>
+          <input
+            type="tel"
+            class="mobile-number-input"
+            placeholder="Mobile Number"
+            [value]="mobileNumber()"
+            (input)="onMobileInput($event)"
+            maxlength="10"
+            inputmode="numeric"
+            autocomplete="tel"
+            required
+            autofocus
+            aria-label="Mobile Number"
+          />
+        </div>
+
+        <p *ngIf="callbackError()" class="modal-error-msg" role="alert">
+          {{ callbackError() }}
+        </p>
+
+        <!-- Download Now Pill Button (#e2fe54 Primary Lime Theme) -->
+        <button
+          type="submit"
+          class="btn-download-now"
+          aria-label="Download now"
+        >
+          <span>Download now</span>
+        </button>
+      </form>
+
+      <div class="modal-footer-separator" aria-hidden="true"></div>
+
+      <p class="modal-legal-note">
+        By continuing, you agree to our
+        <a href="javascript:void(0)" class="legal-link">terms</a> and
+        <a href="javascript:void(0)" class="legal-link">privacy policy</a>
+      </p>
+    </div>
+
+    <!-- Masterclass / Advisor Callback Modal (SPEC) -->
+    <div *ngIf="modalMode() !== 'guidebook'" class="modal-card" (click)="$event.stopPropagation()">
       <button type="button" class="modal-close-btn" (click)="closeCallbackModal()" aria-label="Close modal">✕</button>
 
       <!-- Confirmation state when submitted -->
@@ -764,8 +740,6 @@
           {{
             modalMode() === 'masterclass'
               ? 'Join Free NEET Masterclass'
-              : modalMode() === 'guidebook'
-              ? 'Download NEET 2026 Guide-Book'
               : modalMode() === 'demo'
               ? 'Book Your Free Diagnostic Demo'
               : 'Connect with a Medical Academic Advisor'
@@ -803,5 +777,35 @@
         </p>
       </form>
     </div>
+  </div>
+
+  <!-- Floating Toast Notification on Successful Guide Download -->
+  <div *ngIf="isToastVisible()" class="abroad-toast-notification" role="status" aria-live="polite">
+    <div class="toast-check-bubble" aria-hidden="true">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#092B2A"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="20 6 9 17 4 12" />
+      </svg>
+    </div>
+    <div class="toast-text-wrap">
+      <span class="toast-title">Download Started!</span>
+      <span class="toast-desc">{{ toastMessage() }}</span>
+    </div>
+    <button
+      type="button"
+      class="toast-close"
+      (click)="closeToast()"
+      aria-label="Dismiss notification"
+    >
+      &times;
+    </button>
   </div>
 </div>

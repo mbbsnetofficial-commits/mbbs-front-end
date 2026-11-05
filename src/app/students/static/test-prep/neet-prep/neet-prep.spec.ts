@@ -253,4 +253,80 @@ describe('NeetPrepComponent', () => {
     const counselorBanner = fixture.debugElement.query(By.css('.faq-counselor-banner'));
     expect(counselorBanner).toBeNull();
   });
+
+  it('should dynamically switch curriculum heading, bullets, and video thumbnail on tab selection', () => {
+    const tabListItems = fixture.debugElement.queryAll(By.css('.test-prep-curriculum-list li'));
+    expect(tabListItems.length).toBe(5);
+
+    // Initial tab 0: NEET UG
+    let headline = fixture.debugElement.query(By.css('.curriculum-headline'));
+    expect(headline.nativeElement.textContent).toContain('NEET UG 2026 Comprehensive Medical Curriculum');
+
+    // Click Biology tab (index 1)
+    tabListItems[1].nativeElement.click();
+    fixture.detectChanges();
+
+    headline = fixture.debugElement.query(By.css('.curriculum-headline'));
+    expect(headline.nativeElement.textContent).toContain('Biology Mastery');
+    expect(component.activeSubject()).toBe('biology');
+
+    const vidImg = fixture.debugElement.query(By.css('.testprep-curriculum-vid'));
+    expect(vidImg.nativeElement.getAttribute('src')).toBe('/images/pillar-biology.jpg');
+
+    // Click Mock Tests tab (index 4)
+    tabListItems[4].nativeElement.click();
+    fixture.detectChanges();
+
+    headline = fixture.debugElement.query(By.css('.curriculum-headline'));
+    expect(headline.nativeElement.textContent).toContain('50+ Full-Length NTA Simulation');
+  });
+
+  it('should render Lander guide download popup with #e2fe54 lime CTA when in guidebook mode', () => {
+    component.openCallbackModal('guidebook');
+    fixture.detectChanges();
+
+    // Lander guide dialog should be rendered
+    const dialog = fixture.debugElement.query(By.css('.download-modal-dialog'));
+    expect(dialog).toBeTruthy();
+
+    const title = dialog.query(By.css('.download-modal-title'));
+    expect(title.nativeElement.textContent).toContain('Share your number here');
+
+    const limeBtn = dialog.query(By.css('.btn-download-now'));
+    expect(limeBtn).toBeTruthy();
+    expect(limeBtn.nativeElement.textContent).toContain('Download now');
+
+    // Submit valid mobile number
+    component.mobileNumber.set('9876543210');
+    const submitEvent = new SubmitEvent('submit', { cancelable: true });
+    component.submitGuideDownload(submitEvent);
+    fixture.detectChanges();
+
+    expect(component.isToastVisible()).toBe(true);
+    expect(component.toastMessage()).toContain('NEET UG 2026 Preparation Guide is downloading');
+    expect(component.callbackModalOpen()).toBe(false);
+  });
+
+  it('should not render Success Stories or Tips & Tricks sections in the UI as requested', () => {
+    const storiesSec = fixture.debugElement.query(By.css('.success-stories'));
+    expect(storiesSec).toBeNull();
+
+    const tipsSec = fixture.debugElement.query(By.css('.tips-video-container'));
+    expect(tipsSec).toBeNull();
+  });
+
+  it('should render Pricing plans with authentic medical 3D images and tier tags', () => {
+    const planImages = fixture.debugElement.queryAll(By.css('.pricing-plan-img'));
+    expect(planImages.length).toBe(3);
+
+    expect(planImages[0].nativeElement.getAttribute('src')).toBe('/assets/gostudy/neet-plan-demo.jpg');
+    expect(planImages[1].nativeElement.getAttribute('src')).toBe('/assets/gostudy/neet-plan-batch.jpg');
+    expect(planImages[2].nativeElement.getAttribute('src')).toBe('/assets/gostudy/neet-plan-mentor.jpg');
+
+    const tierTags = fixture.debugElement.queryAll(By.css('.pricing-tier-tag'));
+    expect(tierTags.length).toBe(3);
+    expect(tierTags[0].nativeElement.textContent).toContain('Diagnostic Demo');
+    expect(tierTags[1].nativeElement.textContent).toContain('Most Popular');
+    expect(tierTags[2].nativeElement.textContent).toContain('VIP 1-on-1 Doctor Mentor');
+  });
 });

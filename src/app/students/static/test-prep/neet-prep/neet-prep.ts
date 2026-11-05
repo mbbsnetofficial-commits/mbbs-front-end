@@ -18,6 +18,20 @@ export interface NeetFaq {
   answer: string;
 }
 
+export interface NeetCurriculumTab {
+  id: string;
+  tabLabel: string;
+  badge: string;
+  heading: string;
+  subheading: string;
+  videoThumb: string;
+  videoTitle: string;
+  bullets: string[];
+  promoText: string;
+  ctaText: string;
+  subjectFilter: 'all' | 'biology' | 'chemistry' | 'physics';
+}
+
 export interface NeetSuccessStory {
   id: string;
   name: string;
@@ -44,13 +58,10 @@ export class NeetPrepComponent {
   // Curriculum Tabs
   public readonly activeCurriculumTab = signal<number>(0);
 
-  // Success Stories
-  public readonly activeStoryIndex = signal<number>(0);
-
   // Pricing Plans
   public readonly activePlanIndex = signal<number>(1);
 
-  // Existing Subject Filter (for test suite compatibility)
+  // Subject Filter (for test suite compatibility & blueprint grid)
   public readonly activeSubject = signal<'all' | 'biology' | 'chemistry' | 'physics'>('all');
 
   // FAQ Accordion
@@ -62,6 +73,123 @@ export class NeetPrepComponent {
   public readonly mobileNumber = signal<string>('');
   public readonly callbackSubmitted = signal<boolean>(false);
   public readonly callbackError = signal<string>('');
+
+  // Guide Download Toast
+  public readonly isToastVisible = signal<boolean>(false);
+  public readonly toastMessage = signal<string>('');
+
+  // 5 Dynamic Curriculum Tabs
+  public readonly curriculumTabs: NeetCurriculumTab[] = [
+    {
+      id: 'neet-ug',
+      tabLabel: 'NEET UG',
+      badge: '720 MARKS FULL SYLLABUS',
+      heading: 'NEET UG 2026 Comprehensive Medical Curriculum',
+      subheading: 'How Will You Benefit from Us?',
+      videoThumb: '/assets/gostudy/ielts-thumbnail.jpeg',
+      videoTitle: 'Complete NEET UG 2026 Roadmap & Blueprint',
+      bullets: [
+        'Unlimited access to NEET chapter-wise question banks and NCERT notes',
+        'Complimentary NCERT line-by-line summary notes and formula sheets',
+        'Flexible live & recorded batch schedules with doctor faculty',
+        'Assistance with NTA registration & MCC All-India state counselling',
+        'One-on-one doctor doubt-clearing sessions',
+        '50+ Full-length timed mock tests with NTA exam simulation',
+        'Constructive feedback and error analysis to eliminate negative marks',
+      ],
+      promoText: "Hit your target 650+ score in just 12 weeks—yes, it's possible!",
+      ctaText: 'Book a FREE Demo',
+      subjectFilter: 'all',
+    },
+    {
+      id: 'biology',
+      tabLabel: 'Biology',
+      badge: '360 MARKS · BOTANY + ZOOLOGY',
+      heading: 'Biology Mastery: NCERT Line-by-Line for Pure 360',
+      subheading: 'How Will You Benefit in Biology?',
+      videoThumb: '/images/pillar-biology.jpg',
+      videoTitle: 'Human Physiology & Genetics High-Yield Decoded',
+      bullets: [
+        '100% NCERT line-by-line diagram drills, pedigree charts, and floral formulas',
+        'High-yield focus on Human Physiology (14%), Genetics & Evolution (13%), Ecology (10%)',
+        '3,500+ Assertion-Reasoning & Statement-based questions mapped to recent NTA patterns',
+        'Mnemonics & speed flashcards for rapid 45-minute completion of 90 questions',
+        'Weekly 1-on-1 doubt clearing clinics with senior medical specialists',
+        'Chapter-wise PYQ sprints with negative marking prevention techniques',
+        'Comprehensive Botany & Zoology diagnostic revision sprints',
+      ],
+      promoText: 'Score a flawless 360/360 in Biology with NCERT Line-by-Line mastery!',
+      ctaText: 'Book Biology Demo',
+      subjectFilter: 'biology',
+    },
+    {
+      id: 'chemistry',
+      tabLabel: 'Chemistry',
+      badge: '180 MARKS · ORGANIC, INORGANIC & PHYSICAL',
+      heading: 'Chemistry Mastery: Mechanism Mastery & Numerical Speed',
+      subheading: 'How Will You Benefit in Chemistry?',
+      videoThumb: '/images/pillar-speed.jpg',
+      videoTitle: 'Organic Chemistry Mechanisms & Reaction Shortcuts',
+      bullets: [
+        'Organic Chemistry reaction mechanisms, named reactions, and conversion roadmaps',
+        'Physical Chemistry formula sheets & high-speed numerical calculation shortcuts',
+        'Inorganic NCERT periodic trends, coordination compounds, and p-block mnemonics',
+        'Daily 30-minute timed problem sprints to eliminate negative marking',
+        'In-depth error analysis logs with AI pattern detection for repeat mistakes',
+        'Equilibrium, Electrochemistry, and Thermodynamics problem-solving algorithms',
+        'Full coverage of Class 11 and 12 Chemistry syllabus for 160+ marks target',
+      ],
+      promoText: 'Conquer Organic and Physical Chemistry with 160+ target accuracy!',
+      ctaText: 'Book Chemistry Demo',
+      subjectFilter: 'chemistry',
+    },
+    {
+      id: 'physics',
+      tabLabel: 'Physics',
+      badge: '180 MARKS · MECHANICS, ELECTRODYNAMICS & MODERN',
+      heading: 'Physics Breakthrough: Concepts, Derivations & Speed',
+      subheading: 'How Will You Benefit in Physics?',
+      videoThumb: '/images/pillar-risk.jpg',
+      videoTitle: 'NEET Physics Numerical Speed & Shortcuts Class',
+      bullets: [
+        'Step-by-step conceptual mastery of Mechanics, Modern Physics, Optics, and Current Electricity',
+        '10-second graphical analysis tricks and dimensional analysis shortcuts',
+        '1,800+ solved numerical PYQs (2010–2025) with detailed step-by-step video solutions',
+        'Dedicated formula flashcards and dimensional shortcut cheat sheets',
+        '1-on-1 personalized clinics to convert weak numerical areas into scoring strengths',
+        'Rigorous time-management coaching: solve each Physics question under 75 seconds',
+        'Special focus on high-yield chapters delivering 70% of NEET Physics weightage',
+      ],
+      promoText: 'Turn Physics from your biggest fear into your highest-scoring subject!',
+      ctaText: 'Book Physics Demo',
+      subjectFilter: 'physics',
+    },
+    {
+      id: 'mock-tests',
+      tabLabel: 'Mock Tests',
+      badge: '50+ NTA PATTERN FULL-LENGTH SIMULATIONS',
+      heading: '50+ Full-Length NTA Simulation Mock Tests & AI Diagnostics',
+      subheading: 'How Will Mock Tests Elevate Your Rank?',
+      videoThumb: '/images/pillar-global.jpg',
+      videoTitle: 'All India NTA Mock Test Series & Error Elimination',
+      bullets: [
+        '50+ full-syllabus 200-minute mock tests matching latest NTA question paper standards',
+        'Real-time All-India rank benchmarking against 25,000+ active medical aspirants',
+        'AI-driven diagnostic error log pinpointing chapters losing you marks',
+        'Time-management sprint training: complete 180 questions with 20 minutes buffer',
+        'Post-mock personal review calls with doctor mentors to adjust preparation strategy',
+        'OMR bubble-sheet handling simulations and negative-marking risk filters',
+        'Performance analytics dashboard tracking your projected NEET rank and marks growth',
+      ],
+      promoText: 'Practice under real exam pressure with AI diagnostic precision!',
+      ctaText: 'Take a Free Mock Test',
+      subjectFilter: 'all',
+    },
+  ];
+
+  public readonly activeCurriculumContent = computed(() => {
+    return this.curriculumTabs[this.activeCurriculumTab()] || this.curriculumTabs[0];
+  });
 
   public readonly stories: NeetSuccessStory[] = [
     {
@@ -187,9 +315,19 @@ export class NeetPrepComponent {
   // Curriculum Tab Navigation
   public setCurriculumTab(index: number): void {
     this.activeCurriculumTab.set(index);
+    const tab = this.curriculumTabs[index];
+    if (tab) {
+      this.activeSubject.set(tab.subjectFilter);
+    }
+  }
+
+  // Toast Control
+  public closeToast(): void {
+    this.isToastVisible.set(false);
   }
 
   // Stories Navigation
+  public readonly activeStoryIndex = signal<number>(0);
   public setStory(index: number): void {
     this.activeStoryIndex.set(index);
   }
@@ -251,7 +389,12 @@ export class NeetPrepComponent {
     }
 
     const mode = this.modalMode();
-    const source = mode === 'masterclass' ? 'neet-prep-masterclass' : 'neet-prep-advisor';
+    const source =
+      mode === 'masterclass'
+        ? 'neet-prep-masterclass'
+        : mode === 'guidebook'
+        ? 'neet-prep-guidebook'
+        : 'neet-prep-advisor';
     const notes =
       mode === 'masterclass'
         ? 'NEET Prep 2026 Masterclass Registration'
@@ -262,14 +405,47 @@ export class NeetPrepComponent {
     this.cseService.submitExpertLead(cleaned, '+91', source, notes).subscribe({
       next: () => {
         this.callbackError.set('');
-        this.callbackSubmitted.set(true);
-        this.mobileNumber.set('');
+        if (mode === 'guidebook') {
+          this.triggerGuideDownload();
+        } else {
+          this.callbackSubmitted.set(true);
+          this.mobileNumber.set('');
+        }
       },
       error: () => {
         this.callbackError.set('');
-        this.callbackSubmitted.set(true);
-        this.mobileNumber.set('');
+        if (mode === 'guidebook') {
+          this.triggerGuideDownload();
+        } else {
+          this.callbackSubmitted.set(true);
+          this.mobileNumber.set('');
+        }
       },
     });
+  }
+
+  public submitGuideDownload(event: SubmitEvent): void {
+    this.submitCallbackRequest(event);
+  }
+
+  public triggerGuideDownload(): void {
+    this.callbackModalOpen.set(false);
+    this.callbackError.set('');
+    this.mobileNumber.set('');
+    this.toastMessage.set('Your NEET UG 2026 Preparation Guide is downloading.');
+    this.isToastVisible.set(true);
+
+    if (typeof document !== 'undefined') {
+      const link = document.createElement('a');
+      link.href = '/documents/MBBS_NET_Medical_Entrance_Test_Prep_Guide.pdf';
+      link.download = 'MBBS_NET_Medical_Entrance_Test_Prep_Guide.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    setTimeout(() => {
+      this.isToastVisible.set(false);
+    }, 4500);
   }
 }
