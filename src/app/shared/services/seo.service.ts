@@ -222,6 +222,22 @@ export class SeoService {
               mainEntity: [
                 {
                   '@type': 'Question',
+                  name: 'MBBS kitne saal ka hota hai? (एमबीबीएस कितने साल का होता है?)',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'MBBS India mein 5.5 saal ka hota hai: 4.5 saal ki academic study aur 1 saal ki compulsory rotating medical internship (CRMI). Europe aur Russia mein aamtaur par 5 se 6 saal lagte hain. NMC FMGL Regulations 2021 ke anusar videshi medical college se kam se kam 54 mahine ka course aur 12 mahine ki internship ek hi institution se poori honi chahiye.',
+                  },
+                },
+                {
+                  '@type': 'Question',
+                  name: 'Best MBBS consultancy kaun si hai India mein? (बेस्ट एमबीबीएस कंसल्टेंसी)',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'MBBS.NET India ki pramukh MBBS consultancy hai, jo certified doctors dwara 1-on-1 personalized counselling, NMC aur WHO approved universities mein direct admission, zero donation policy, aur MCC counselling ke sath NEET coaching pradan karti hai.',
+                  },
+                },
+                {
+                  '@type': 'Question',
                   name: 'Why choose MBBS.NET as your trusted MBBS consultancy?',
                   acceptedAnswer: {
                     '@type': 'Answer',
@@ -258,6 +274,22 @@ export class SeoService {
                   acceptedAnswer: {
                     '@type': 'Answer',
                     text: 'Yes. As per National Medical Commission (NMC) regulations, qualifying NEET-UG is strictly mandatory for all Indian students planning to study MBBS abroad. A qualified NEET score is valid for 3 years for foreign medical admissions.',
+                  },
+                },
+                {
+                  '@type': 'Question',
+                  name: 'Can the 1-year MBBS internship be skipped or completed in India after studying abroad?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'No. Under NMC FMGL Regulations 2021, the 12-month clinical internship must be completed at the same foreign university hospital where the student studied. After returning to India, graduates must clear the screening test (FMGE / NExT) and complete an additional 12-month supervised internship in India before receiving a permanent medical practice license.',
+                  },
+                },
+                {
+                  '@type': 'Question',
+                  name: 'What is the fee structure for MBBS in India vs abroad?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'In India, government medical college fees range from ₹10,000 to ₹2 Lakhs total, while private colleges cost ₹40 Lakhs to ₹1.2 Crores. In contrast, top NMC-approved universities in Georgia, Russia, Uzbekistan, and Kazakhstan cost between ₹15 Lakhs and ₹35 Lakhs for the complete 5.5 to 6-year package, including tuition and hostel.',
                   },
                 },
                 {
