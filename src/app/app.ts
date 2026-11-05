@@ -9,6 +9,7 @@ import {
 } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { LogoLoader } from './shared/ui/logo-loader/logo-loader.component';
+import { SeoService } from './shared/services/seo.service';
 
 @Component({
   selector: 'app-root',
@@ -51,12 +52,15 @@ import { LogoLoader } from './shared/ui/logo-loader/logo-loader.component';
 })
 export class App implements OnDestroy {
   private readonly router = inject(Router, { optional: true });
+  private readonly seoService = inject(SeoService, { optional: true });
   readonly isNavigating = signal<boolean>(false);
   readonly showOverlay = signal<boolean>(false);
   private overlayTimer: any = null;
   private navSub: Subscription | null = null;
 
   constructor() {
+    this.seoService?.initAutoTracking();
+
     if (!this.router) return;
 
     this.navSub = this.router.events.subscribe((event) => {

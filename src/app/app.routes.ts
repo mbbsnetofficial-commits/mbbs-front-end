@@ -17,6 +17,7 @@ export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
+    title: 'MBBS.NET | Study MBBS Abroad & in India - Official Medical Admissions Portal',
     loadComponent: () =>
       import('./students/static/dashboard/dashboard').then(({ Dashboard }) => Dashboard),
   },
