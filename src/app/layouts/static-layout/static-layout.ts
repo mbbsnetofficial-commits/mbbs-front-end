@@ -76,6 +76,12 @@ export class StaticLayout {
     this.mobileNavOpen.update((open) => !open);
   }
 
+  public scrollToTop(): void {
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+  }
+
   public closeMobileNav(): void {
     this.mobileNavOpen.set(false);
     this.closeMegaMenu();

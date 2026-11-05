@@ -356,6 +356,12 @@ export class Dashboard implements OnDestroy {
     }
   }
 
+  public scrollToTop(): void {
+    if (isPlatformBrowser(this.platformId) && typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+  }
+
   public openStartConversation(event?: Event): void {
     if (event) {
       event.preventDefault();

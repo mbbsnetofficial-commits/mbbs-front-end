@@ -12,7 +12,7 @@
     <!-- Integrated Cinematic Header (Transparent over video, compact on scroll) -->
     <header class="site-header" [class.is-scrolled]="isScrolled()" (mouseleave)="onHeaderMouseLeave()">
       <div class="header-inner">
-        <a class="brand" routerLink="/" aria-label="MBBS home" (click)="closeMobileNav()">
+        <a class="brand" routerLink="/" aria-label="MBBS home" (click)="closeMobileNav(); scrollToTop()">
           <span class="brand-mark">
             <img src="/images/app-logo.png" alt="MBBS Logo" class="brand-logo-img" />
           </span>
@@ -30,7 +30,7 @@
             <div class="destinations-dropdown-card" role="menu" (mouseenter)="cancelCloseDropdown()"
               (mouseleave)="scheduleCloseDropdown()">
               @for (country of destinationCountries; track country) {
-                <a [routerLink]="'/study-in-' + getCountrySlug(country)" role="menuitem" (click)="closeMegaMenu()">{{ country }}</a>
+                <a [routerLink]="'/study-in-' + getCountrySlug(country)" role="menuitem" (click)="closeMegaMenu(); scrollToTop()">{{ country }}</a>
               }
             </div>
             }
@@ -44,23 +44,23 @@
             @if (activeMegaMenu() === 'neet') {
             <div class="test-prep-dropdown-card" role="menu" (mouseenter)="cancelCloseDropdown()"
               (mouseleave)="scheduleCloseDropdown()">
-              <a routerLink="/test-prep/neet" role="menuitem" (click)="closeMegaMenu()">NEET</a>
-              <a routerLink="/test-prep/ucat" role="menuitem" (click)="closeMegaMenu()">UCAT</a>
+              <a routerLink="/test-prep/neet" role="menuitem" (click)="closeMegaMenu(); scrollToTop()">NEET</a>
+              <a routerLink="/test-prep/ucat" role="menuitem" (click)="closeMegaMenu(); scrollToTop()">UCAT</a>
             </div>
             }
           </div>
 
-          <a routerLink="/education-loan">Education Loan</a>
-          <a routerLink="/free-premium-services">Our Services</a>
+          <a routerLink="/education-loan" (click)="scrollToTop()">Education Loan</a>
+          <a routerLink="/free-premium-services" (click)="scrollToTop()">Our Services</a>
         </nav>
 
         <div class="header-actions">
-          <a class="univ-portal-link" routerLink="/university/auth/login" (click)="closeMobileNav()">
+          <a class="univ-portal-link" routerLink="/university/auth/login" (click)="closeMobileNav(); scrollToTop()">
             <app-icon name="graduation-cap" [size]="14" />
             <span>University Portal</span>
           </a>
-          <a class="login-link" routerLink="/auth/login" (click)="closeMobileNav()">Log in</a>
-          <a class="primary" routerLink="/auth/register" (click)="closeMobileNav()">
+          <a class="login-link" routerLink="/auth/login" (click)="closeMobileNav(); scrollToTop()">Log in</a>
+          <a class="primary" routerLink="/auth/register" (click)="closeMobileNav(); scrollToTop()">
             <span>Create account</span>
             <app-icon name="arrow-right" [size]="14" />
           </a>
@@ -157,10 +157,10 @@
       <div class="mobile-nav-drawer" aria-label="Mobile Navigation">
         <nav class="mobile-nav-links">
           <a href="#destinations" (click)="closeMobileNav()">Destinations</a>
-          <a routerLink="/test-prep/neet" (click)="closeMobileNav()">NEET</a>
-          <a routerLink="/test-prep/ucat" (click)="closeMobileNav()">UCAT</a>
-          <a routerLink="/education-loan" (click)="closeMobileNav()">Education Loan</a>
-          <a routerLink="/free-premium-services" (click)="closeMobileNav()">Our Services</a>
+          <a routerLink="/test-prep/neet" (click)="closeMobileNav(); scrollToTop()">NEET</a>
+          <a routerLink="/test-prep/ucat" (click)="closeMobileNav(); scrollToTop()">UCAT</a>
+          <a routerLink="/education-loan" (click)="closeMobileNav(); scrollToTop()">Education Loan</a>
+          <a routerLink="/free-premium-services" (click)="closeMobileNav(); scrollToTop()">Our Services</a>
         </nav>
 
         @if (groupedUniversities().length > 0) {
@@ -181,13 +181,13 @@
         }
 
         <div class="mobile-nav-actions">
-          <a class="mobile-portal-link" routerLink="/university/auth/login" (click)="closeMobileNav()">
+          <a class="mobile-portal-link" routerLink="/university/auth/login" (click)="closeMobileNav(); scrollToTop()">
             <app-icon name="graduation-cap" [size]="15" />
             <span>University Portal</span>
           </a>
           <div class="mobile-auth-row">
-            <a class="mobile-login-link" routerLink="/auth/login" (click)="closeMobileNav()">Log in</a>
-            <a class="mobile-register-link" routerLink="/auth/register" (click)="closeMobileNav()">
+            <a class="mobile-login-link" routerLink="/auth/login" (click)="closeMobileNav(); scrollToTop()">Log in</a>
+            <a class="mobile-register-link" routerLink="/auth/register" (click)="closeMobileNav(); scrollToTop()">
               Create account <app-icon name="arrow-right" [size]="14" />
             </a>
           </div>

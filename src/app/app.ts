@@ -78,6 +78,9 @@ export class App implements OnDestroy {
       ) {
         this.isNavigating.set(false);
         this.showOverlay.set(false);
+        if (event instanceof NavigationEnd && typeof window !== 'undefined') {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        }
         if (this.overlayTimer) {
           clearTimeout(this.overlayTimer);
           this.overlayTimer = null;
