@@ -17,7 +17,8 @@ export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    title: 'MBBS - Admission, Top Medical Colleges, Fees & Eligibility | MBBS.NET',
+    title:
+      'MBBS Consultancy - Medical Admissions in India & Abroad, Top Colleges & Fees | MBBS.NET',
     loadComponent: () =>
       import('./students/static/dashboard/dashboard').then(({ Dashboard }) => Dashboard),
   },
@@ -146,7 +147,7 @@ export const routes: Routes = [
       {
         path: '',
         pathMatch: 'full',
-        title: 'Services We Offer | Free Premium Services | MBBS.NET',
+        title: 'Free MBBS Counselling & Admission Consultancy Services | MBBS.NET',
         loadComponent: () =>
           import(
             './students/static/free-premium-services/free-premium-services'

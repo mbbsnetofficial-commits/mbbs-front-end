@@ -26,11 +26,11 @@ export class SeoService {
 
   private readonly siteBaseUrl = 'https://mbbs.net';
   private readonly defaultTitle =
-    'MBBS - Admission, Top Medical Colleges, Fees & Eligibility | MBBS.NET';
+    'MBBS Consultancy - Medical Admissions in India & Abroad, Top Colleges & Fees | MBBS.NET';
   private readonly defaultDescription =
-    'Official MBBS admissions portal for 2026. Explore top NMC & WHO approved medical colleges in India and 20+ countries abroad with low fees, zero donation, NEET prep, and 1-on-1 doctor mentorship.';
+    "India's leading MBBS consultancy for medical admissions in India & 20+ countries abroad. Expert doctor counselling, NMC & WHO approved universities, zero donation, direct MBBS admission consultancy, and NEET prep.";
   private readonly defaultKeywords =
-    'MBBS, mbbs admission, mbbs in india, study mbbs abroad, mbbs fees, mbbs eligibility, nmc approved medical universities, who recognized medical colleges, neet prep, neet ug 2026, study medicine abroad, MBBS in Georgia, MBBS in Russia, MBBS in Uzbekistan, MBBS in Kazakhstan, medical entrance coaching, medical admissions guidance, medical counselling, doctor degree, mbbs course duration';
+    'mbbs consultancy, consultancy, mbbs admission consultancy, medical consultancy, best mbbs consultancy in india, study mbbs abroad consultancy, mbbs abroad consultants, medical admission consultants, mbbs, study mbbs abroad, mbbs in india, mbbs admission 2026, mbbs fees, nmc approved medical universities, who recognized medical colleges, neet prep, doctor counselling, mbbs course duration';
   private readonly defaultImage = 'https://mbbs.net/images/app-logo.png';
 
   private isInitialized = false;
@@ -143,11 +143,12 @@ export class SeoService {
 
     if (url === '' || url === '/') {
       this.updateSeo({
-        title: 'MBBS - Admission, Top Medical Colleges, Fees & Eligibility | MBBS.NET',
+        title:
+          'MBBS Consultancy - Medical Admissions in India & Abroad, Top Colleges & Fees | MBBS.NET',
         description:
-          'Official MBBS admissions portal for 2026. Explore top NMC & WHO approved medical colleges in India and 20+ countries abroad with low fees, zero donation, NEET prep, and 1-on-1 doctor mentorship.',
+          "India's leading MBBS consultancy for medical admissions in India & 20+ countries abroad. Expert doctor counselling, NMC & WHO approved universities, zero donation, direct MBBS admission consultancy, and NEET prep.",
         keywords:
-          'MBBS, mbbs admission, mbbs in india, study mbbs abroad, mbbs fees, mbbs eligibility, nmc approved medical universities, who recognized medical colleges, neet prep, neet ug 2026, study medicine abroad, MBBS in Georgia, MBBS in Russia, MBBS in Uzbekistan, MBBS in Kazakhstan, medical entrance coaching, medical admissions guidance, medical counselling, doctor degree, mbbs course duration',
+          'mbbs consultancy, consultancy, mbbs admission consultancy, medical consultancy, best mbbs consultancy in india, study mbbs abroad consultancy, mbbs abroad consultants, medical admission consultants, mbbs, study mbbs abroad, mbbs in india, mbbs admission 2026, mbbs fees, nmc approved medical universities, who recognized medical colleges, neet prep, doctor counselling, mbbs course duration',
         canonicalUrl: this.siteBaseUrl,
         schema: {
           '@context': 'https://schema.org',
@@ -156,10 +157,17 @@ export class SeoService {
               '@type': 'WebSite',
               '@id': `${this.siteBaseUrl}/#website`,
               url: this.siteBaseUrl,
-              name: 'MBBS',
-              alternateName: ['MBBS.NET', 'MBBS Admissions', 'Study MBBS', 'Study MBBS Abroad', 'MBBS in India'],
+              name: 'MBBS Consultancy',
+              alternateName: [
+                'MBBS',
+                'MBBS.NET',
+                'MBBS Admission Consultancy',
+                'Medical Admission Consultancy',
+                'Study MBBS Abroad Consultancy',
+                'MBBS Abroad Consultants',
+              ],
               description:
-                'Official medical admissions portal for MBBS in India & abroad. Explore NMC & WHO accredited universities across 20+ countries.',
+                'Official MBBS consultancy and medical admissions portal for MBBS in India & abroad. Explore NMC & WHO accredited universities across 20+ countries.',
               potentialAction: {
                 '@type': 'SearchAction',
                 target: `${this.siteBaseUrl}/?s={search_term_string}`,
@@ -167,20 +175,28 @@ export class SeoService {
               },
             },
             {
-              '@type': ['EducationalOrganization', 'MedicalOrganization'],
+              '@type': ['EducationalOrganization', 'MedicalOrganization', 'ProfessionalService'],
               '@id': `${this.siteBaseUrl}/#organization`,
-              name: 'MBBS.NET',
+              name: 'MBBS.NET - MBBS Admission Consultancy',
               url: this.siteBaseUrl,
               logo: `${this.siteBaseUrl}/images/app-logo.png`,
               image: `${this.siteBaseUrl}/images/app-logo.png`,
               description:
-                'Premier medical education and admissions platform helping students secure MBBS admissions in NMC and WHO approved universities in India and overseas.',
+                'Premier MBBS consultancy and medical admission consulting firm providing 1-on-1 doctor counselling, NMC-compliant university selection, document apostille, and direct MBBS admissions in India and abroad.',
               telephone: '+91-7810028959',
               email: 'contact@mbbs.net',
+              priceRange: '$$',
+              address: {
+                '@type': 'PostalAddress',
+                addressCountry: 'IN',
+              },
               knowsAbout: [
-                'MBBS',
-                'Bachelor of Medicine and Bachelor of Surgery',
-                'Medical Education',
+                'MBBS Consultancy',
+                'Consultancy',
+                'MBBS Admission Consultancy',
+                'Medical Admission Consultancy',
+                'Study MBBS Abroad Consulting',
+                'MBBS in India Admissions',
                 'NEET UG 2026',
                 'UCAT UK & ANZ',
                 'NMC FMGL Regulations',
@@ -206,6 +222,30 @@ export class SeoService {
               mainEntity: [
                 {
                   '@type': 'Question',
+                  name: 'Why choose MBBS.NET as your trusted MBBS consultancy?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'MBBS.NET is India’s leading MBBS consultancy offering 100% transparent medical admission guidance. We provide 1-on-1 mentorship by practicing doctors, verify complete NMC & WHO university compliance, secure zero-donation admissions, manage visa processing, and offer targeted NEET and UCAT coaching.',
+                  },
+                },
+                {
+                  '@type': 'Question',
+                  name: 'What services does a study MBBS abroad consultancy provide?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'An authorized MBBS consultancy assists students and parents with university selection, documentation translation and apostille, government medical board clearances, student visa stamping, education loan sanctioning without collateral, flight booking, and foreign campus hostel accommodation.',
+                  },
+                },
+                {
+                  '@type': 'Question',
+                  name: 'How to select the best MBBS admission consultancy for overseas medical colleges?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'Choose an MBBS consultancy that strictly adheres to the NMC Foreign Medical Graduate Licentiate (FMGL) Regulations 2021: verifying a minimum 54-month English-medium medical degree with 12 months clinical internship at the same hospital, transparent university fee structures, and zero hidden charges.',
+                  },
+                },
+                {
+                  '@type': 'Question',
                   name: 'What is MBBS and what is the course duration in India and abroad?',
                   acceptedAnswer: {
                     '@type': 'Answer',
@@ -222,18 +262,10 @@ export class SeoService {
                 },
                 {
                   '@type': 'Question',
-                  name: 'Are foreign MBBS degrees valid for medical practice in India?',
-                  acceptedAnswer: {
-                    '@type': 'Answer',
-                    text: 'Yes, provided the degree complies with NMC Foreign Medical Graduate Licentiate (FMGL) Regulations 2021: minimum 54 months course duration, 12 months internship at the same institution, English medium of instruction, and clearing the FMGE / NExT screening exam upon returning to India.',
-                  },
-                },
-                {
-                  '@type': 'Question',
                   name: 'What are the top countries to study MBBS abroad for Indian students?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'Top destinations include United Kingdom, Australia, Georgia, Russia, Uzbekistan, Kazakhstan, and the Philippines, offering WHO and NMC recognized medical curricula, world-class clinical hospital rotations, and affordable fees.',
+                    text: 'Top destinations recommended by MBBS consultants include United Kingdom, Australia, Georgia, Russia, Uzbekistan, Kazakhstan, and the Philippines, offering WHO and NMC recognized medical curricula, world-class clinical hospital rotations, and affordable fees.',
                   },
                 },
               ],
@@ -322,11 +354,11 @@ export class SeoService {
       });
     } else if (url === '/free-premium-services') {
       this.updateSeo({
-        title: 'Free Premium Medical Services & Counselling | MBBS.NET',
+        title: 'Free MBBS Counselling & Admission Consultancy Services | MBBS.NET',
         description:
-          'Comprehensive 100% free medical admission services: profile evaluation, university shortlisting, documentation apostille, visa stamping, and arrival support by MBBS.NET.',
+          'Comprehensive 100% free MBBS admission consultancy and medical counselling: profile evaluation, university shortlisting, documentation apostille, visa stamping, and arrival support by MBBS.NET.',
         keywords:
-          'free medical counselling, MBBS admission services, MBBS abroad consultant free, university shortlisting, student visa assistance',
+          'free mbbs consultancy, mbbs admission consultancy, medical counselling, study mbbs abroad consultants, overseas education consultancy, mbbs consultancy services',
         canonicalUrl: canonical,
       });
     } else if (url === '/terms-and-conditions') {
