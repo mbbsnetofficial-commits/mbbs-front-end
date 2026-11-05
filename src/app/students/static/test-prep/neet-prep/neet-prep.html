@@ -833,65 +833,157 @@
       </p>
     </div>
 
-    <!-- Masterclass / Advisor Callback Modal (SPEC) -->
-    <div *ngIf="modalMode() !== 'guidebook'" class="modal-card" (click)="$event.stopPropagation()">
-      <button type="button" class="modal-close-btn" (click)="closeCallbackModal()" aria-label="Close modal">✕</button>
+    <!-- Masterclass / Advisor Callback Modal (Signature MBBS.NET 2-Column Dialog) -->
+    <div
+      *ngIf="modalMode() !== 'guidebook'"
+      class="expert-modal-dialog modal-card"
+      (click)="$event.stopPropagation()"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="expert-modal-heading"
+    >
+      <!-- Modal Close Button (×) -->
+      <button
+        type="button"
+        class="modal-close-btn"
+        (click)="closeCallbackModal()"
+        aria-label="Close dialog"
+      >
+        &times;
+      </button>
 
-      <!-- Confirmation state when submitted -->
-      <div *ngIf="callbackSubmitted()" class="modal-success-box">
-        <div class="success-icon-badge">✓</div>
-        <h3 class="modal-banner-title">Callback Requested!</h3>
-        <p class="success-desc">
-          Thank you! Our senior medical academic advisor has received your request and will call you within 15 minutes.
-        </p>
-        <button type="button" class="callback-submit-btn" (click)="closeCallbackModal()">
-          Close
-        </button>
+      <div class="modal-grid">
+        <!-- LEFT BANNER: Festive Green with Celebration, Confetti & 3D Graduation Cap -->
+        <div class="modal-banner-col">
+          <!-- Falling Celebration Confetti -->
+          <div class="confetti-container" aria-hidden="true">
+            <span class="confetti c1"></span>
+            <span class="confetti c2"></span>
+            <span class="confetti c3"></span>
+            <span class="confetti c4"></span>
+            <span class="confetti c5"></span>
+            <span class="confetti c6"></span>
+            <span class="confetti c7"></span>
+            <span class="confetti c8"></span>
+          </div>
+
+          <h2 class="modal-banner-title" *ngIf="modalMode() === 'masterclass'">
+            Join<br />
+            Free NEET<br />
+            Masterclass!
+          </h2>
+          <h2 class="modal-banner-title" *ngIf="modalMode() !== 'masterclass'">
+            Save<br />
+            big on NEET<br />
+            coaching<br />
+            fees!
+          </h2>
+
+          <!-- 3D Graduation Cap Art (Matching MBBS.NET Reference) -->
+          <div class="grad-cap-art" aria-hidden="true">
+            <img
+              src="/images/grad-cap-3d-clean.png"
+              alt="Graduation celebration"
+              class="grad-cap-3d-img"
+            />
+          </div>
+        </div>
+
+        <!-- RIGHT FORM: White Form Column (Matching MBBS.NET Reference) -->
+        <div class="modal-form-col">
+          <!-- Brand Logo -->
+          <div class="modal-brand-header">
+            <div class="modal-brand-logo">
+              <img
+                src="/images/app-logo.png"
+                alt="MBBS Logo"
+                class="modal-brand-logo-img"
+              />
+              <span class="brand-text">Mbbs<span class="brand-dot">.net</span></span>
+            </div>
+          </div>
+
+          <!-- Main Heading -->
+          <h3 id="expert-modal-heading" class="modal-lead-heading">
+            We are just a call away from making your <strong>medical dreams into reality!!</strong>
+          </h3>
+
+          <!-- Form or Success State -->
+          <div *ngIf="callbackSubmitted()" class="callback-success-card modal-success-box">
+            <div class="success-icon-wrap" aria-hidden="true">&#10003;</div>
+            <h4 class="success-title">Callback Requested!</h4>
+            <p class="success-desc">
+              An MBBS.net <strong>Medical Academic Advisor</strong> will call you shortly within 15 minutes.
+            </p>
+          </div>
+
+          <form
+            *ngIf="!callbackSubmitted()"
+            class="callback-form modal-form"
+            (submit)="submitCallbackRequest($event)"
+          >
+            <div class="phone-input-group" [class.has-error]="callbackError()">
+              <span class="country-prefix-pill prefix-number">+91</span>
+              <span class="prefix-divider"></span>
+              <input
+                type="tel"
+                class="mobile-input-field"
+                placeholder="Mobile Number"
+                maxlength="10"
+                name="mobile"
+                [value]="mobileNumber()"
+                (input)="onMobileInput($event)"
+                inputmode="numeric"
+                autocomplete="tel"
+                aria-label="Mobile Number"
+                required
+              />
+            </div>
+
+            <p *ngIf="callbackError()" class="form-error-msg callbackError" role="alert">
+              {{ callbackError() }}
+            </p>
+
+            <button type="submit" class="callback-submit-btn">
+              Request Callback
+            </button>
+          </form>
+
+          <!-- Secondary Contact Section (Scan to Chat + Hotline) -->
+          <div class="secondary-contact-wrap">
+            <!-- Scan to Chat QR -->
+            <div class="scan-chat-block">
+              <span class="chat-label">SCAN TO CHAT</span>
+              <a
+                href="https://wa.me/917810028959?text=Hi%20MBBS.net%20advisors,%20I%20would%20like%20guidance%20for%20NEET%20Prep"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="qr-code-link"
+                aria-label="Scan or click QR code to chat with an admissions specialist on WhatsApp (+91 78100 28959)"
+                title="Click or scan to chat on WhatsApp (+91 78100 28959)"
+              >
+                <svg viewBox="0 0 29 29" class="qr-svg" shape-rendering="crispEdges" aria-hidden="true">
+                  <path fill="#ffffff" d="M0 0h29v29H0z"/>
+                  <path stroke="#000000" stroke-width="1" d="M2 2.5h7m4 0h1m1 0h2m3 0h7M2 3.5h1m5 0h1m1 0h1m7 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m2 0h1m1 0h4m3 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m2 0h3m1 0h1m2 0h1m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 9.5h1m3 0h1M2 10.5h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m7 0h1m2 0h1M3 11.5h1m1 0h1m3 0h2m8 0h2m5 0h1M2 12.5h1m2 0h1m1 0h2m2 0h1m2 0h2m2 0h1m1 0h2m2 0h3M5 13.5h1m1 0h1m5 0h1m3 0h1m7 0h1M2 14.5h2m1 0h1m2 0h2m4 0h2m4 0h2m1 0h1m1 0h2M3 15.5h1m2 0h1m2 0h2m1 0h3m1 0h2m1 0h2m2 0h1m2 0h1M2 16.5h1m2 0h2m1 0h1m1 0h1m1 0h3m4 0h1m1 0h1m2 0h3M3 17.5h3m1 0h1m2 0h2m2 0h2m2 0h3m1 0h1m2 0h1M2 18.5h1m2 0h1m1 0h2m4 0h1m2 0h8M10 19.5h4m3 0h2m3 0h2m1 0h2M2 20.5h7m3 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2M2 21.5h1m5 0h1m4 0h1m3 0h2m3 0h2m1 0h2M2 22.5h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h6m1 0h1M2 23.5h1m1 0h3m1 0h1m2 0h1m1 0h3m5 0h5M2 24.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m3 0h1m3 0h1M2 25.5h1m5 0h1m3 0h1m1 0h5m1 0h1m1 0h2m1 0h1M2 26.5h7m1 0h4m2 0h6m3 0h2"/>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Phone Reach Block -->
+            <div class="phone-reach-block modal-compact-contact">
+              <span class="reach-label">You can always reach us on</span>
+              <a href="tel:+917810028959" class="reach-number">+91 78100 28959</a>
+            </div>
+          </div>
+
+          <!-- Legal Disclaimer -->
+          <p class="modal-legal-copy">
+            By continuing, you agree to our
+            <a routerLink="/terms-and-conditions" (click)="closeCallbackModal()">terms</a> and
+            <a routerLink="/privacy-policy" (click)="closeCallbackModal()">privacy policy</a>
+          </p>
+        </div>
       </div>
-
-      <!-- Phone Entry Form -->
-      <form *ngIf="!callbackSubmitted()" (submit)="submitCallbackRequest($event)" class="modal-form">
-        <div class="modal-badge-tag">EXPERT NEET GUIDANCE</div>
-        <h3 class="modal-banner-title">
-          {{
-            modalMode() === 'masterclass'
-              ? 'Join Free NEET Masterclass'
-              : modalMode() === 'demo'
-              ? 'Book Your Free Diagnostic Demo'
-              : 'Connect with a Medical Academic Advisor'
-          }}
-        </h3>
-        <p class="modal-subtitle">
-          Enter your 10-digit mobile number to immediately connect with our medical entrance experts.
-        </p>
-
-        <div class="phone-input-group">
-          <span class="prefix-number">+91</span>
-          <span class="prefix-divider"></span>
-          <input
-            type="tel"
-            class="mobile-input-field"
-            placeholder="Mobile Number"
-            [value]="mobileNumber()"
-            (input)="onMobileInput($event)"
-            maxlength="10"
-            required
-            autocomplete="tel"
-          />
-        </div>
-
-        <div *ngIf="callbackError()" class="form-error-msg">
-          {{ callbackError() }}
-        </div>
-
-        <button type="submit" class="callback-submit-btn">
-          Request Callback
-        </button>
-
-        <p class="modal-compact-contact">
-          Need urgent assistance? Call us directly: <a href="tel:+917810028959">+91 78100 28959</a>
-        </p>
-      </form>
     </div>
   </div>
 
