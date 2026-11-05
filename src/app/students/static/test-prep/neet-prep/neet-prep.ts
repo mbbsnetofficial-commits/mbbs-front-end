@@ -1,8 +1,7 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { Icon } from '../../../../shared/ui/icon/icon';
 import { CseService } from '../../../../shared/services/cse.service';
 
 export interface NeetChapter {
@@ -19,23 +18,102 @@ export interface NeetFaq {
   answer: string;
 }
 
+export interface NeetSuccessStory {
+  id: string;
+  name: string;
+  score: string;
+  college: string;
+  quote: string;
+  img: string;
+}
+
 @Component({
   selector: 'app-neet-prep',
   standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule, Icon],
+  imports: [CommonModule, RouterLink, FormsModule],
   templateUrl: './neet-prep.html',
   styleUrl: './neet-prep.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NeetPrepComponent {
   private readonly cseService = inject(CseService);
+
+  // Hero Slider
+  public readonly activeHeroSlide = signal<number>(0);
+
+  // Curriculum Tabs
+  public readonly activeCurriculumTab = signal<number>(0);
+
+  // Success Stories
+  public readonly activeStoryIndex = signal<number>(0);
+
+  // Pricing Plans
+  public readonly activePlanIndex = signal<number>(1);
+
+  // Existing Subject Filter (for test suite compatibility)
   public readonly activeSubject = signal<'all' | 'biology' | 'chemistry' | 'physics'>('all');
+
+  // FAQ Accordion
   public readonly openFaqIndex = signal<number | null>(null);
+
+  // Callback / Enrollment Modal
   public readonly callbackModalOpen = signal<boolean>(false);
-  public readonly modalMode = signal<'advisor' | 'masterclass'>('advisor');
+  public readonly modalMode = signal<'advisor' | 'masterclass' | 'guidebook' | 'demo' | 'plan'>('advisor');
   public readonly mobileNumber = signal<string>('');
   public readonly callbackSubmitted = signal<boolean>(false);
   public readonly callbackError = signal<string>('');
+
+  public readonly stories: NeetSuccessStory[] = [
+    {
+      id: 'student_1',
+      name: 'Dr. Aanya Sharma',
+      score: 'Score: 682/720',
+      college: 'AIIMS Rishikesh',
+      quote:
+        'MBBS.net transformed my approach to NEET Physics and Organic Chemistry. The chapter-wise drills and continuous doctor mentorship helped me eliminate negative marking and jump from 520 in initial diagnostic tests to 682 in the final exam. The personal guidance made every minute of my study count!',
+      img: '/assets/gostudy/mathews-jomy.jpg',
+    },
+    {
+      id: 'student_2',
+      name: 'Rohan Verma',
+      score: 'Score: 665/720',
+      college: 'Maulana Azad Medical College (MAMC)',
+      quote:
+        'I want to express my heartfelt thanks to my mentor at MBBS.net. Their systematic NCERT line-by-line coverage and 1-on-1 doubt clearing gave me clarity on difficult physiology concepts. The 50+ timed NTA mock tests simulated the exact exam day conditions!',
+      img: '/assets/gostudy/chandraleka-viswanaath-santhamani.jpg',
+    },
+    {
+      id: 'student_3',
+      name: 'Sneha Kulkarni',
+      score: 'Score: 658/720',
+      college: 'St. George’s University (SGU) International MD',
+      quote:
+        'The dual-track mentorship at MBBS.net gave me total peace of mind. While preparing for NEET with their high-yield biology sprints, my advisor also processed my international medical admissions and scholarship. Truly the best medical mentorship platform!',
+      img: '/assets/gostudy/abhishek-pawar.jpg',
+    },
+    {
+      id: 'student_4',
+      name: 'Devansh Nair',
+      score: 'Score: 645/720',
+      college: 'Charles University First Faculty of Medicine',
+      quote:
+        'The intensive test series and personalized error analytics at MBBS.net helped me identify my weak chapters in Mechanics and Physical Chemistry within week one. The instructors are patient, encouraging, and top subject experts!',
+      img: '/assets/gostudy/anand-mathew.jpg',
+    },
+    {
+      id: 'student_5',
+      name: 'Priyanka Patel',
+      score: 'Score: 638/720',
+      college: 'Semmelweis University Faculty of Medicine',
+      quote:
+        'I enrolled in the Intensive Batch and was amazed by the structured daily classes and Saturday live doubt clinics. MBBS.net provided the exact strategies needed to clear both NEET and European medical entrance requirements seamlessly!',
+      img: '/assets/gostudy/kevin_jones.jpg',
+    },
+  ];
+
+  public readonly activeStory = computed(() => {
+    return this.stories[this.activeStoryIndex()] || this.stories[0];
+  });
 
   public readonly chapters: NeetChapter[] = [
     // Biology
@@ -71,32 +149,57 @@ export class NeetPrepComponent {
 
   public readonly faqs: NeetFaq[] = [
     {
-      question: 'Is qualifying NEET mandatory for studying MBBS abroad?',
+      question: 'What are the various sections in NEET UG, and what is the duration of the test?',
       answer:
-        'Yes. Per the National Medical Commission (NMC) Foreign Medical Graduate Licentiate (FMGL) Regulations, Indian students aspiring to study medicine in any overseas university must qualify NEET UG. The qualifying result remains valid for 3 academic years for overseas admissions.',
+        'The NEET UG examination comprises four subjects:<br>Physics: 45 questions (180 Marks)<br>Chemistry: 45 questions (180 Marks)<br>Botany: 45 questions (180 Marks)<br>Zoology: 45 questions (180 Marks)<br>Total Duration is 200 minutes (3 hours 20 minutes) for 720 total marks.',
     },
     {
-      question: 'What is the cutoff score required to qualify NEET for MBBS abroad?',
+      question: 'Do MBBS.net NEET trainers offer one-on-one sessions?',
       answer:
-        'Students only need to achieve the minimum qualifying percentile benchmark: 50th percentile for General/EWS candidates (typically 135–145 marks out of 720) and 40th percentile for OBC/SC/ST candidates (typically 105–115 marks out of 720). High scores also unlock international merit scholarships.',
+        'Yes, we provide specialized one-on-one sessions for students eager to get their doubts answered, review mock test errors, and comprehend complex numerical and organic mechanisms.',
     },
     {
-      question: 'What is the NEET UG 2026 exam pattern and marking scheme?',
+      question: 'How do I register for the NEET UG exam?',
       answer:
-        'NEET UG comprises 200 multiple-choice questions across Physics, Chemistry, and Biology (Botany & Zoology), out of which students must attempt 180 questions for 720 total marks. Each correct answer awards +4 marks, while an incorrect response deducts -1 mark (negative marking). Duration is 3 hours 20 minutes.',
+        'The NEET UG exam is conducted by the National Testing Agency (NTA). Log on to the official exams.nta.ac.in/NEET website during the open window, complete registration, upload required documents, and pay the examination fee online. We at MBBS.net guide you through every step of this process efficiently and hassle-free.',
     },
     {
-      question: 'How do MBBS.net practice tests prepare me for the actual NTA exam?',
+      question: 'How will MBBS.net tutors help me crack the NEET exam?',
       answer:
-        'MBBS.net mock test engine simulates the exact NTA exam pattern with timed sections, OMR visual feedback, instant solution keys, and comprehensive percentile analytics. You can take chapter-wise micro-tests or full-length timed simulations.',
+        'As certified medical instructors and top doctor rankers, we push your boundaries, optimize your NCERT study effectiveness, and enable you to progress at your own pace. We ensure that every study hour is dedicated to high-yield topics and test-taking strategies.',
     },
     {
-      question: 'Can I study MBBS abroad if I have a low NEET score?',
+      question: 'Who should take the NEET UG exam?',
       answer:
-        'As long as your score meets or exceeds the official qualifying percentile cutoff, you are 100% eligible for NMC-approved medical universities across the UK, Australia, Europe (Czech Republic, Hungary, Poland, Romania, Cyprus), and Georgia.',
+        'Individuals aspiring to pursue MBBS, BDS, and AYUSH courses in India or enroll in NMC and WHO approved medical universities abroad must take the NEET UG exam. MBBS.net helps you achieve your desired qualifying and competitive score.',
     },
   ];
 
+  // Hero Slide Navigation
+  public prevHeroSlide(): void {
+    this.activeHeroSlide.update((v) => (v === 0 ? 1 : 0));
+  }
+
+  public nextHeroSlide(): void {
+    this.activeHeroSlide.update((v) => (v === 0 ? 1 : 0));
+  }
+
+  // Curriculum Tab Navigation
+  public setCurriculumTab(index: number): void {
+    this.activeCurriculumTab.set(index);
+  }
+
+  // Stories Navigation
+  public setStory(index: number): void {
+    this.activeStoryIndex.set(index);
+  }
+
+  // Pricing Plan Navigation
+  public setPlan(index: number): void {
+    this.activePlanIndex.set(index);
+  }
+
+  // Subject Filter (test compatibility)
   public setSubject(subject: 'all' | 'biology' | 'chemistry' | 'physics'): void {
     this.activeSubject.set(subject);
   }
@@ -107,6 +210,7 @@ export class NeetPrepComponent {
     return this.chapters.filter((c) => c.subject === s);
   }
 
+  // FAQ Accordion
   public toggleFaq(index: number): void {
     if (this.openFaqIndex() === index) {
       this.openFaqIndex.set(null);
@@ -115,7 +219,8 @@ export class NeetPrepComponent {
     }
   }
 
-  public openCallbackModal(mode: 'advisor' | 'masterclass' = 'advisor'): void {
+  // Modal Actions
+  public openCallbackModal(mode: 'advisor' | 'masterclass' | 'guidebook' | 'demo' | 'plan' = 'advisor'): void {
     this.modalMode.set(mode);
     this.callbackModalOpen.set(true);
     this.callbackSubmitted.set(false);
@@ -147,7 +252,12 @@ export class NeetPrepComponent {
 
     const mode = this.modalMode();
     const source = mode === 'masterclass' ? 'neet-prep-masterclass' : 'neet-prep-advisor';
-    const notes = mode === 'masterclass' ? 'NEET Prep 2026 Masterclass Registration' : 'NEET Prep Medical Advisor Callback';
+    const notes =
+      mode === 'masterclass'
+        ? 'NEET Prep 2026 Masterclass Registration'
+        : mode === 'guidebook'
+        ? 'NEET UG 2026 Guide-Book Download Request'
+        : 'NEET Prep Medical Advisor Callback';
 
     this.cseService.submitExpertLead(cleaned, '+91', source, notes).subscribe({
       next: () => {
