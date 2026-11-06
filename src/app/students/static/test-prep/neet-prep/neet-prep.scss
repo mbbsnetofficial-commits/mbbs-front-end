@@ -79,11 +79,26 @@
       right: -20px;
     }
 
+    @media (max-width: 1024px) {
+      width: 40px;
+      height: 40px;
+      &.left { left: 8px; }
+      &.right { right: 8px; }
+    }
+
     @media (max-width: 768px) {
       width: 36px;
       height: 36px;
       &.left { left: 4px; }
       &.right { right: 4px; }
+    }
+
+    @media (max-width: 640px) {
+      top: 155px;
+      width: 32px;
+      height: 32px;
+      &.left { left: 6px; }
+      &.right { right: 6px; }
     }
   }
 
@@ -225,11 +240,40 @@
       }
     }
 
+    @media (min-width: 901px) and (max-width: 1199px) {
+      padding: 36px 40px;
+      min-height: 460px;
+      border-radius: 28px;
+
+      .test-enroll-left {
+        width: 44%;
+        img { max-height: 360px; }
+        .ielts-book { max-height: 330px; }
+      }
+
+      .test-enroll-right {
+        width: 54%;
+        .article-heading-one {
+          font-size: clamp(24px, 2.6vw, 34px);
+          margin-bottom: 12px;
+        }
+        .test-enroll-content {
+          font-size: 15px;
+          margin-bottom: 20px;
+        }
+        .enroll-now-btn {
+          padding: 12px 32px;
+          font-size: 15px;
+        }
+      }
+    }
+
     @media (max-width: 900px) {
       flex-direction: column;
-      padding: 36px 24px;
+      padding: 36px 28px;
       text-align: center;
       min-height: auto;
+      border-radius: 26px;
 
       .test-enroll-left, .test-enroll-right {
         width: 100%;
@@ -237,12 +281,59 @@
 
       .test-enroll-left {
         margin-bottom: 24px;
-        img { max-height: 280px; }
-        .ielts-book { max-height: 240px; }
+        img { max-height: 290px; }
+        .ielts-book { max-height: 260px; }
       }
 
-      .test-enroll-right .enquiry-google-review {
-        justify-content: center;
+      .test-enroll-right {
+        .article-heading-one {
+          font-size: clamp(23px, 3.4vw, 30px);
+        }
+        .test-enroll-content {
+          font-size: 15px;
+        }
+        .enquiry-google-review {
+          justify-content: center;
+        }
+      }
+    }
+
+    @media (max-width: 640px) {
+      padding: 24px 16px 28px;
+      border-radius: 22px;
+
+      .test-enroll-left {
+        margin-bottom: 18px;
+        img { max-height: 230px; }
+        .ielts-book { max-height: 200px; border-radius: 16px; }
+      }
+
+      .test-enroll-right {
+        .article-heading-one {
+          font-size: clamp(19px, 5.2vw, 22px);
+          line-height: 1.25;
+          margin-bottom: 10px;
+        }
+
+        .test-enroll-content {
+          font-size: 13.5px;
+          line-height: 1.5;
+          margin-bottom: 18px;
+        }
+
+        .enroll-now-btn {
+          width: 100%;
+          max-width: 260px;
+          padding: 12px 24px;
+          font-size: 15px;
+        }
+
+        .enquiry-google-review {
+          margin-top: 14px;
+          gap: 8px;
+          .review-stars { height: 17px; }
+          p { font-size: 13px; }
+        }
       }
     }
   }
@@ -304,23 +395,72 @@
     }
   }
 
-  @media (max-width: 1024px) {
+  @media (min-width: 1025px) and (max-width: 1280px) {
+    gap: 12px;
+    padding: 18px 20px;
+    .pipeline-step-item {
+      gap: 10px;
+      padding-right: 8px;
+      .step-text-wrap {
+        h4 { font-size: 13.5px; }
+        p { font-size: 11px; }
+      }
+    }
+  }
+
+  @media (min-width: 601px) and (max-width: 1024px) {
     grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-    .pipeline-step-item:nth-child(2) {
-      border-right: none;
+    gap: 18px 24px;
+    padding: 22px 24px;
+
+    .pipeline-step-item {
+      &:nth-child(1),
+      &:nth-child(2) {
+        border-bottom: 1px solid #f0f0f0;
+        padding-bottom: 14px;
+      }
+
+      &:nth-child(2n) {
+        border-right: none;
+        padding-right: 0;
+      }
     }
   }
 
   @media (max-width: 600px) {
     grid-template-columns: 1fr;
+    padding: 14px 16px;
+    gap: 12px;
+    border-radius: 18px;
+    margin-bottom: 36px;
+
     .pipeline-step-item {
+      gap: 10px;
       border-right: none;
       border-bottom: 1px solid #f0f0f0;
-      padding-bottom: 12px;
+      padding-bottom: 10px;
+
       &:last-child {
         border-bottom: none;
         padding-bottom: 0;
+      }
+
+      .step-num-circle {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        font-size: 12px;
+      }
+
+      .step-text-wrap {
+        h4 {
+          font-size: 13.5px;
+          margin-bottom: 2px;
+        }
+        p {
+          font-size: 11.5px;
+          line-height: 1.35;
+        }
       }
     }
   }
@@ -333,6 +473,29 @@
   margin-bottom: 70px;
   overflow: hidden;
   position: relative;
+
+  @media (max-width: 640px) {
+    margin-bottom: 44px;
+
+    .gs-university-scrolling {
+      padding: 14px 0;
+
+      .scroll-blurred-left,
+      .scroll-blurred-right {
+        width: 50px;
+      }
+
+      .gs-media-icons table td {
+        padding: 0 20px;
+
+        img.media-logo {
+          height: 34px;
+          max-height: 38px;
+          max-width: 120px;
+        }
+      }
+    }
+  }
 
   .gs-university-scrolling {
     position: relative;
@@ -439,6 +602,7 @@
         width: 100%;
         height: 440px;
         object-fit: cover;
+        object-position: top center;
         border-radius: 32px;
       }
     }
@@ -515,16 +679,88 @@
       }
     }
 
+    @media (min-width: 901px) and (max-width: 1199px) {
+      gap: 22px;
+      .ranging-right {
+        width: 40%;
+        .ranking-img {
+          height: 420px;
+          object-position: top center;
+        }
+      }
+      .ranging-left {
+        width: 60%;
+        gap: 16px;
+        padding: 26px 20px;
+        .ranging-purpose-child .ranking-title {
+          gap: 10px;
+          h4 { font-size: 15.5px; }
+          p { font-size: 12.5px; line-height: 1.5; }
+        }
+      }
+    }
+
     @media (max-width: 900px) {
       flex-direction: column;
+      gap: 28px;
       .ranging-right {
         width: 100%;
-        .ranking-img { height: 320px; }
+        .ranking-img {
+          height: clamp(340px, 46vw, 420px);
+          object-position: top center;
+        }
       }
       .ranging-left {
         width: 100%;
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px 16px;
+        padding: 28px 22px;
       }
+    }
+
+    @media (max-width: 640px) {
+      gap: 20px;
+      .ranging-right {
+        border-radius: 20px;
+        .ranking-img {
+          height: clamp(260px, 72vw, 320px);
+          border-radius: 20px;
+        }
+      }
+      .ranging-left {
+        grid-template-columns: 1fr;
+        padding: 18px 14px;
+        border-radius: 20px;
+        gap: 16px;
+        .ranging-purpose-child .ranking-title {
+          gap: 10px;
+          .ranking-imgs {
+            width: 30px;
+            height: 30px;
+          }
+          h4 {
+            font-size: 15px;
+            margin-bottom: 4px;
+          }
+          p {
+            font-size: 12.5px;
+            line-height: 1.5;
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    margin-bottom: 60px;
+    h2 {
+      font-size: clamp(22px, 5.8vw, 26px);
+      margin-bottom: 10px;
+    }
+    .why-study-first-para {
+      font-size: 13.5px;
+      line-height: 1.6;
+      margin-bottom: 20px;
     }
   }
 }
@@ -556,6 +792,25 @@
     margin: 0 auto 48px;
     max-width: 720px;
 
+    @media (max-width: 1024px) {
+      gap: 10px 14px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 600px) {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      justify-content: flex-start;
+      gap: 6px;
+      padding: 0 4px 8px;
+      margin-bottom: 24px;
+      scrollbar-width: none;
+      &::-webkit-scrollbar { display: none; }
+    }
+
     li {
       font-size: 18px;
       line-height: 2;
@@ -565,6 +820,18 @@
       cursor: pointer;
       position: relative;
       transition: color 0.2s ease;
+
+      @media (max-width: 1024px) {
+        font-size: 16px;
+        padding: 0 12px 6px;
+      }
+
+      @media (max-width: 600px) {
+        font-size: 14px;
+        padding: 4px 12px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
 
       &:hover {
         color: #111111;
@@ -865,9 +1132,136 @@
         }
       }
 
+      @media (min-width: 901px) and (max-width: 1199px) {
+        gap: 24px;
+        .left {
+          width: 50%;
+          .video-preview-wrapper .testprep-curriculum-vid {
+            height: 280px;
+          }
+          .nmc-header-media .nmc-certificate-img {
+            height: 120px;
+          }
+        }
+        .right {
+          width: 50%;
+          .syllabus-section {
+            padding: 24px 20px;
+            .curriculum-headline { font-size: 20px; }
+            .course-content-list li { font-size: 13.5px; }
+          }
+          .enrollment-promo-cta {
+            padding: 16px 18px;
+            .promo-text-wrap {
+              .promo-heading { font-size: 13.5px; }
+              .promo-subnote { font-size: 11px; }
+            }
+            .curriculum-enroll-cta-btn {
+              padding: 10px 18px;
+              font-size: 13px;
+            }
+          }
+        }
+      }
+
       @media (max-width: 900px) {
         flex-direction: column;
+        gap: 24px;
         .left, .right { width: 100%; }
+        .left .video-preview-wrapper .testprep-curriculum-vid {
+          height: clamp(260px, 40vw, 360px);
+        }
+      }
+
+      @media (max-width: 640px) {
+        gap: 18px;
+        margin-bottom: 24px;
+
+        .left {
+          gap: 12px;
+          .video-preview-wrapper {
+            border-radius: 18px;
+            .testprep-curriculum-vid {
+              height: clamp(190px, 50vw, 240px);
+            }
+            .curriculum-video-caption {
+              font-size: 11.5px;
+              padding: 14px 12px 8px;
+            }
+          }
+          .nmc-header-media {
+            border-radius: 16px;
+            .nmc-certificate-img {
+              height: 100px;
+            }
+            .nmc-badge-overlay {
+              padding: 12px 14px;
+              gap: 6px;
+              .nmc-media-seal-badge {
+                font-size: 9.5px;
+              }
+              .statutory-pill-group .statutory-pill {
+                font-size: 9.5px;
+                padding: 2px 7px;
+              }
+            }
+          }
+        }
+
+        .right {
+          .syllabus-section {
+            padding: 18px 14px;
+            border-radius: 18px;
+            .tab-badge-pill {
+              font-size: 10px;
+              padding: 2px 10px;
+            }
+            .curriculum-headline {
+              font-size: 17.5px;
+            }
+            .curriculum-subheading {
+              font-size: 13px;
+              margin-bottom: 12px;
+            }
+            .course-content-list {
+              gap: 9px;
+              margin-bottom: 16px;
+              li {
+                font-size: 13px;
+                gap: 8px;
+                .bullet-check-circle {
+                  width: 17px;
+                  height: 17px;
+                  font-size: 9px;
+                }
+              }
+            }
+            .curriculum-card-footer .test-know-more .know-more-link {
+              font-size: 13px;
+            }
+          }
+
+          .enrollment-promo-cta {
+            padding: 16px 14px;
+            border-radius: 16px;
+            gap: 12px;
+            flex-direction: column;
+            text-align: center;
+            .promo-text-wrap {
+              .promo-heading {
+                font-size: 13.5px;
+              }
+              .promo-subnote {
+                font-size: 11px;
+              }
+            }
+            .curriculum-enroll-cta-btn {
+              width: 100%;
+              padding: 11px 20px;
+              font-size: 13.5px;
+            }
+          }
+        }
       }
     }
 
@@ -1003,10 +1397,71 @@
         }
       }
 
+      @media (min-width: 901px) and (max-width: 1199px) {
+        gap: 22px;
+        padding: 26px;
+        grid-template-columns: 0.85fr 1.15fr;
+        .spotlight-media-col .spotlight-cover-img {
+          height: 100%;
+          min-height: 240px;
+        }
+      }
+
       @media (max-width: 900px) {
         grid-template-columns: 1fr;
+        padding: 24px 20px;
         .spotlight-media-col .spotlight-cover-img {
-          height: 200px;
+          height: clamp(220px, 32vw, 290px);
+          min-height: auto;
+        }
+        .spotlight-details-col .subject-filter-pills {
+          flex-wrap: wrap;
+        }
+      }
+
+      @media (max-width: 640px) {
+        padding: 18px 14px;
+        border-radius: 20px;
+        gap: 16px;
+
+        .spotlight-media-col .spotlight-cover-img {
+          height: clamp(170px, 46vw, 210px);
+          border-radius: 14px;
+        }
+
+        .spotlight-details-col {
+          .spotlight-headline {
+            font-size: 17px;
+            line-height: 1.3;
+          }
+          .spotlight-desc {
+            font-size: 13px;
+            margin-bottom: 14px;
+          }
+          .subject-filter-pills {
+            gap: 5px;
+            margin-bottom: 14px;
+            .sub-pill {
+              padding: 4px 10px;
+              font-size: 11.5px;
+            }
+          }
+          .chapters-grid {
+            grid-template-columns: 1fr;
+            max-height: 240px;
+            gap: 8px;
+            .chapter-chip {
+              padding: 8px 10px;
+              .chip-info {
+                .chap-name { font-size: 12px; }
+                .chap-std { font-size: 10px; }
+              }
+              .chip-metric {
+                .chap-wt { font-size: 11px; }
+                .chap-qs { font-size: 9.5px; }
+              }
+            }
+          }
         }
       }
     }
@@ -1120,6 +1575,34 @@
     text-align: center;
     .enrollment-cta-left { padding-right: 0; margin-bottom: 24px; }
     .icon { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    padding: 28px 16px;
+    border-radius: 20px;
+    margin-bottom: 60px;
+
+    .enrollment-cta-left {
+      margin-bottom: 16px;
+      .enrollment-cta-bold {
+        font-size: 21px;
+        margin-bottom: 6px;
+      }
+      .enrollment-cta-content {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+    }
+
+    .enrollment-cta-right .enrollment-cta-card-button {
+      .enrollment-cta-button {
+        width: 100%;
+        max-width: 280px;
+        padding: 12px 20px;
+        font-size: 14.5px;
+      }
+      p { font-size: 12px; }
+    }
   }
 }
 
@@ -1371,6 +1854,71 @@
           transform: none;
         }
       }
+
+      @media (max-width: 640px) {
+        gap: 18px;
+        max-width: 380px;
+
+        .plan-price-container {
+          padding: 16px 14px 18px;
+          border-radius: 20px;
+
+          .pricing-img-wrapper {
+            height: 160px;
+            margin-bottom: 14px;
+            border-radius: 14px;
+          }
+
+          .pricing-content-container {
+            padding: 0 4px;
+
+            .content {
+              .pricing-title {
+                font-size: 20px;
+                margin-bottom: 4px;
+              }
+
+              .pricing-plan-desc {
+                font-size: 13px;
+                margin-bottom: 12px;
+              }
+
+              .plan-cost {
+                font-size: 14px;
+                margin-bottom: 14px;
+
+                span {
+                  font-size: 23px;
+                }
+              }
+
+              .plan-highlights {
+                margin-bottom: 20px;
+                padding-left: 16px;
+
+                li {
+                  font-size: 13px;
+                  line-height: 1.5;
+                  margin-bottom: 6px;
+                }
+              }
+            }
+
+            .pricing-cta-btn {
+              padding: 12px 0;
+              font-size: 14.5px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    margin-bottom: 60px;
+
+    .head-text {
+      margin-bottom: 24px;
     }
   }
 }
@@ -1476,6 +2024,84 @@
       }
     }
   }
+
+  @media (max-width: 640px) {
+    margin-bottom: 60px;
+
+    .head-text {
+      margin-bottom: 8px;
+    }
+
+    .study-material-desc {
+      font-size: 14px;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .material-list-section {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 400px;
+      margin: 0 auto;
+
+      .gs-cta-download-cards {
+        width: 100%;
+        height: 200px;
+        border-radius: 18px;
+        padding: 10px;
+
+        .download-img-card {
+          height: 135px;
+          border-radius: 14px;
+          padding: 10px 8px;
+
+          h2 {
+            font-size: 12.5px;
+            line-height: 1.25;
+          }
+
+          img {
+            max-height: 75px;
+            bottom: 6px;
+          }
+        }
+
+        .gs-cta-download {
+          padding: 4px 0;
+          gap: 6px;
+
+          p {
+            font-size: 13.5px;
+          }
+
+          .gs-cta-download-icon {
+            width: 15px;
+            height: 15px;
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 340px) {
+    .material-list-section {
+      grid-template-columns: 1fr;
+      max-width: 260px;
+
+      .gs-cta-download-cards {
+        height: 210px;
+
+        .download-img-card {
+          height: 145px;
+
+          img {
+            max-height: 85px;
+          }
+        }
+      }
+    }
+  }
 }
 
 // ============================================================
@@ -1488,6 +2114,10 @@
   margin: 0 auto 90px;
   padding: 0 20px;
   box-sizing: border-box;
+
+  @media (max-width: 640px) {
+    margin-bottom: 60px;
+  }
 
   .trust-masterclass-container {
     width: 100%;
@@ -1605,6 +2235,14 @@
 
       &:active {
         transform: translateY(0) scale(0.99);
+      }
+
+      @media (max-width: 640px) {
+        width: 100%;
+        max-width: 280px;
+        padding: 12px 20px;
+        font-size: 14.5px;
+        min-height: 44px;
       }
     }
   }
@@ -1839,17 +2477,51 @@
   }
 
   @media (max-width: 640px) {
-    margin-bottom: 70px;
+    margin-bottom: 60px;
+
+    .faq-heading {
+      margin-bottom: 18px;
+    }
+
     .faq-card-box {
       border-radius: 20px;
-      padding: 20px 18px;
+      padding: 18px 14px;
     }
+
     .faq-pills {
       gap: 8px;
+      margin-bottom: 22px;
+
       .faq-pill-btn {
-        min-width: 110px;
-        padding: 9px 18px;
-        font-size: 14px;
+        min-width: 90px;
+        padding: 8px 14px;
+        font-size: 13.5px;
+      }
+    }
+
+    .faq-item {
+      .faq-trigger {
+        padding: 16px 0;
+        gap: 12px;
+
+        .faq-question {
+          font-size: 14.5px;
+          line-height: 1.4;
+        }
+
+        .faq-toggle-icon {
+          width: 18px;
+          height: 18px;
+
+          .icon-line.icon-h { width: 14px; }
+          .icon-line.icon-v { height: 14px; }
+        }
+      }
+
+      .faq-panel .faq-answer-text {
+        font-size: 13.5px;
+        line-height: 1.6;
+        padding-bottom: 16px;
       }
     }
   }
@@ -1868,6 +2540,10 @@
   align-items: center;
   justify-content: center;
   padding: 20px;
+
+  @media (max-width: 640px) {
+    padding: 12px;
+  }
 
   .expert-modal-dialog {
     position: relative;
@@ -2452,6 +3128,9 @@
     border-radius: 28px;
     width: 100%;
     max-width: 490px;
+    max-height: 92vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     padding: 38px 36px 28px;
     box-sizing: border-box;
     position: relative;
@@ -2459,8 +3138,45 @@
     animation: modalSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
 
     @media (max-width: 480px) {
-      padding: 32px 22px 22px;
-      border-radius: 22px;
+      padding: 28px 18px 20px;
+      border-radius: 20px;
+      max-width: 96vw;
+
+      .download-modal-title {
+        font-size: 18px;
+        margin: 4px 0 18px;
+      }
+
+      .mobile-input-pill {
+        height: 48px;
+        margin-bottom: 16px;
+
+        .country-prefix {
+          font-size: 14px;
+          padding: 0 12px 0 14px;
+        }
+
+        .mobile-number-input,
+        input[type='tel'] {
+          font-size: 14px;
+          padding: 0 14px !important;
+        }
+      }
+
+      .btn-download-now {
+        width: 100%;
+        min-width: 0;
+        height: 46px;
+        font-size: 15px;
+      }
+
+      .modal-footer-separator {
+        margin: 18px 0 12px;
+      }
+
+      .modal-legal-note {
+        font-size: 11.5px;
+      }
     }
 
     .modal-close-btn {
@@ -2689,6 +3405,15 @@
     &:hover {
       color: #ffffff;
     }
+  }
+
+  @media (max-width: 640px) {
+    left: 16px;
+    right: 16px;
+    bottom: 20px;
+    padding: 12px 14px;
+    gap: 10px;
+    border-radius: 14px;
   }
 }
 

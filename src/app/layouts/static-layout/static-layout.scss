@@ -633,6 +633,64 @@ $mbbs-lime-glow: rgba(226, 254, 84, 0.35);
 // ------------------------------------------------------------
 // RESPONSIVE STYLES
 // ------------------------------------------------------------
+// Tablet Landscape & Compact Laptops (e.g. 1024px iPad, 1080px, 1180px)
+@media (min-width: 961px) and (max-width: 1180px) {
+  .site-header {
+    padding: 0 16px;
+    height: 74px;
+  }
+
+  .header-inner {
+    gap: 12px;
+  }
+
+  .brand {
+    gap: 8px;
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+    }
+
+    .brand-name-img {
+      height: 28px;
+    }
+  }
+
+  .desktop-nav {
+    gap: 2px;
+
+    > a,
+    > .nav-dropdown-wrap > button {
+      padding: 8px 10px;
+      font-size: 13.5px;
+      gap: 4px;
+    }
+  }
+
+  .header-actions {
+    gap: 8px;
+
+    .univ-portal-link {
+      padding: 7px 10px;
+      font-size: 12.5px;
+      gap: 5px;
+    }
+
+    .login-link {
+      padding: 7px 10px;
+      font-size: 12.5px;
+    }
+
+    .primary {
+      padding: 8px 14px;
+      font-size: 12.5px;
+      gap: 6px;
+    }
+  }
+}
+
+// Tablet Portrait & Mobile (<=960px)
 @media (max-width: 960px) {
   .desktop-nav {
     display: none;
@@ -695,6 +753,7 @@ $mbbs-lime-glow: rgba(226, 254, 84, 0.35);
 
   .footer-main-grid {
     grid-template-columns: 1fr 1fr;
+    gap: 36px 24px;
   }
 
   .footer-brand-col {
@@ -710,5 +769,6 @@ $mbbs-lime-glow: rgba(226, 254, 84, 0.35);
 
   .footer-main-grid {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
 }
