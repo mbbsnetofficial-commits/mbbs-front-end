@@ -18,9 +18,23 @@ export const routes: Routes = [
     path: '',
     pathMatch: 'full',
     title:
+      'MBBS.NET B2B Agency Network | Global Medical Admissions Operating System',
+    loadComponent: () =>
+      import('./agencies/landing/pages/agency-landing/agency-landing.component').then(
+        (m) => m.AgencyLandingComponent
+      ),
+  },
+  {
+    path: 'students',
+    title:
       'MBBS Consultancy - Medical Admissions in India & Abroad, Top Colleges & Fees | MBBS.NET',
     loadComponent: () =>
       import('./students/static/dashboard/dashboard').then(({ Dashboard }) => Dashboard),
+  },
+  {
+    path: 'student',
+    redirectTo: '/students',
+    pathMatch: 'full',
   },
   {
     path: 'blogs',
@@ -285,6 +299,16 @@ export const routes: Routes = [
     path: 'universities',
     loadChildren: () =>
       import('./universities/university.routes').then((m) => m.universityRoutes),
+  },
+  {
+    path: 'agencies',
+    loadChildren: () =>
+      import('./agencies/agency.routes').then((m) => m.agencyRoutes),
+  },
+  {
+    path: 'agency',
+    redirectTo: '/agencies',
+    pathMatch: 'prefix',
   },
   {
     path: '**',

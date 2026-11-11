@@ -55,6 +55,10 @@
         </nav>
 
         <div class="header-actions">
+          <a class="univ-portal-link agency-nav-link" routerLink="/agencies" (click)="closeMobileNav(); scrollToTop()">
+            <app-icon name="globe" [size]="14" />
+            <span>Agency Network</span>
+          </a>
           <a class="univ-portal-link" routerLink="/university/auth/login" (click)="closeMobileNav(); scrollToTop()">
             <app-icon name="graduation-cap" [size]="14" />
             <span>University Portal</span>
