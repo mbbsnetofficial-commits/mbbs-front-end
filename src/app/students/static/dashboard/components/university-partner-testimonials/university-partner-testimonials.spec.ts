@@ -31,7 +31,7 @@ describe('UniversityPartnerTestimonials', () => {
     expect(cards.length).toBe(7);
   });
 
-  it('should render Nilanjana Shihn as first partner with correct role and image', () => {
+  it('should render Nilanjana Shihn as first partner with correct role and no round avatar circle', () => {
     const firstCard = fixture.debugElement.query(By.css('.partner-card'));
     expect(firstCard).toBeTruthy();
 
@@ -42,7 +42,7 @@ describe('UniversityPartnerTestimonials', () => {
     expect(roleEl.nativeElement.textContent).toContain('Regional Manager South Asia & Africa, TCD');
 
     const imgEl = firstCard.query(By.css('.partner-avatar-img'));
-    expect(imgEl.nativeElement.getAttribute('src')).toBe('/assets/gostudy/reviewers/nilanjana-shihn.webp');
+    expect(imgEl).toBeNull();
   });
 
   it('should render Mr Dermott Henry with NUI Galway role and testimonial quote', () => {

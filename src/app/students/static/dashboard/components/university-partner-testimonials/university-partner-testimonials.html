@@ -45,14 +45,8 @@
     >
       @for (partner of partners; track partner.id) {
         <article class="partner-card" [class.is-expanded]="expandedCardId() === partner.id">
-          <!-- Card Header: Round Avatar + Name & Designation -->
+          <!-- Card Header: Name & Designation (Round circle avatar removed as requested) -->
           <div class="partner-card-header">
-            <img
-              [src]="partner.image"
-              [alt]="partner.alt"
-              class="partner-avatar-img"
-              loading="lazy"
-            />
             <div class="partner-info-box">
               <h3 class="partner-name">{{ partner.name }}</h3>
               <p class="partner-role">{{ partner.role }}</p>
