@@ -431,6 +431,11 @@ describe('Dashboard Navigation', () => {
       const comparison2 = contactMapEl.nativeElement.compareDocumentPosition(footerEl.nativeElement);
       expect(comparison2 & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
+
+    it('should render StudentsInterestedPerks gallery section on the dashboard', () => {
+      const perksEl = fixture.debugElement.query(By.css('app-students-interested-perks'));
+      expect(perksEl).toBeTruthy();
+    });
   });
 });
 

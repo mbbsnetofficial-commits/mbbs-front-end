@@ -1,0 +1,179 @@
+<section class="students-perks-section" aria-labelledby="students-perks-heading">
+  <div class="perks-outer-container">
+    <!-- Header Block -->
+    <div class="perks-header-row">
+      <h2 id="students-perks-heading" class="perks-main-heading">{{ sectionHeading }}</h2>
+    </div>
+
+    <!-- Cards Scroll / Grid Container -->
+    <div class="perks-scroll-track" role="region" aria-label="Student Perks Cards">
+      @for (card of cards; track card.id) {
+        <div class="perk-card-wrapper">
+          <!-- Floating Student Avatars + Count Pill -->
+          <div class="floating-people-badge" [attr.aria-label]="card.badgeCount + ' students interested'">
+            <div class="avatar-stack">
+              @for (avatar of card.avatars; track avatar) {
+                <img [src]="avatar" alt="Student" class="avatar-thumb" loading="lazy" />
+              }
+            </div>
+            <span class="count-badge">{{ card.badgeCount }}</span>
+          </div>
+
+          <!-- Main Feature Card -->
+          <article class="perk-card" [ngClass]="card.bgClass">
+            <!-- Guides Badge (Matching Reference Image top-right) -->
+            @if (card.hasGuidesBadge) {
+              <button
+                type="button"
+                class="card-guides-btn"
+                (click)="openGuidesModal(card.title)"
+                [attr.aria-label]="'Download ' + card.title + ' Guide'"
+              >
+                <span>Guides</span>
+                <img
+                  src="/assets/gostudy/student-perks/gs-download-icon-black.webp"
+                  alt=""
+                  class="guides-download-icon"
+                  aria-hidden="true"
+                />
+              </button>
+            }
+
+            <!-- Card Banner Illustration with Responsive Picture -->
+            <div class="card-banner-box">
+              <picture>
+                <source media="(max-width: 700px)" [srcset]="card.bannerMobile" />
+                <img
+                  [src]="card.bannerDesktop"
+                  [alt]="card.title"
+                  class="card-banner-img"
+                  loading="lazy"
+                />
+              </picture>
+            </div>
+
+            <!-- Card Body Content -->
+            <div class="card-body">
+              <h3 class="card-title">{{ card.title }}</h3>
+              <p class="card-desc">{{ card.description }}</p>
+
+              <!-- Card Action Button -->
+              <div class="card-action-wrap">
+                @if (card.isExternal && card.ctaLink) {
+                  <a
+                    [href]="card.ctaLink"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-cta-btn"
+                    [attr.aria-label]="card.ctaText"
+                  >
+                    <span>{{ card.ctaText }}</span>
+                    @if (card.ctaHasArrow) {
+                      <span class="cta-arrow" aria-hidden="true">↗</span>
+                    }
+                  </a>
+                } @else if (card.ctaLink) {
+                  <a
+                    [routerLink]="card.ctaLink"
+                    class="card-cta-btn"
+                    [attr.aria-label]="card.ctaText"
+                  >
+                    <span>{{ card.ctaText }}</span>
+                    @if (card.ctaHasArrow) {
+                      <span class="cta-arrow" aria-hidden="true">↗</span>
+                    }
+                  </a>
+                } @else {
+                  <button
+                    type="button"
+                    class="card-cta-btn"
+                    (click)="openGuidesModal(card.title)"
+                    [attr.aria-label]="card.ctaText"
+                  >
+                    <span>{{ card.ctaText }}</span>
+                  </button>
+                }
+              </div>
+            </div>
+          </article>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Download Guide Modal -->
+  @if (isModalOpen()) {
+    <div
+      class="guide-modal-backdrop"
+      (click)="closeModal()"
+      role="presentation"
+    >
+      <div
+        class="guide-modal-dialog"
+        (click)="$event.stopPropagation()"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="guide-modal-title"
+      >
+        <button
+          type="button"
+          class="modal-close-btn"
+          (click)="closeModal()"
+          aria-label="Close dialog"
+        >
+          &times;
+        </button>
+
+        @if (!isSuccess()) {
+          <div class="modal-content-wrap">
+            <h3 id="guide-modal-title" class="modal-title">
+              Get Instant Access to Your Free {{ selectedGuideTitle() }} Guide
+            </h3>
+            <p class="modal-subtitle">
+              Enter your mobile number to receive the comprehensive handbook with free admission checklist &amp; guidance.
+            </p>
+
+            <form class="modal-form" (submit)="onModalSubmit($event)">
+              <div class="phone-input-group" [class.has-error]="errorMessage()">
+                <span class="country-code">+91</span>
+                <input
+                  type="tel"
+                  class="phone-input"
+                  placeholder="Mobile Number"
+                  [value]="mobileNumber()"
+                  (input)="onMobileInput($any($event.target).value)"
+                  maxlength="10"
+                  inputmode="numeric"
+                  autocomplete="tel"
+                  required
+                  autofocus
+                  aria-label="Mobile Number"
+                />
+              </div>
+
+              @if (errorMessage()) {
+                <p class="error-msg" role="alert">{{ errorMessage() }}</p>
+              }
+
+              <button
+                type="submit"
+                class="modal-submit-btn"
+                [disabled]="isSubmitting() || mobileNumber().length < 10"
+              >
+                <span>{{ isSubmitting() ? 'Sending Guide…' : 'Download Guide Now' }}</span>
+              </button>
+            </form>
+          </div>
+        } @else {
+          <div class="modal-success-wrap" role="status">
+            <div class="success-icon-circle" aria-hidden="true">✓</div>
+            <h3 class="success-title">Guide Sent Successfully!</h3>
+            <p class="success-desc">
+              Your {{ selectedGuideTitle() }} guide has been dispatched to +91 {{ mobileNumber() }}. Our medical education mentors are also available for 1-on-1 counseling.
+            </p>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</section>
