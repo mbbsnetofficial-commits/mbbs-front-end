@@ -44,7 +44,7 @@ export class UniversityPartnerTestimonials implements AfterViewInit {
       image: '/assets/gostudy/reviewers/nilanjana-shihn.webp',
       alt: 'Nilanjana Shihn - Trinity College Dublin',
       quote:
-        'Trinity has been working with Gostudy for over 4 years now and we are very impressed with their work style as well as comprehensive understanding of Ireland as a promising study destination. They have been recruiting good number of high quality students for us every year. However, their key strength is to recruit students for some of our most competitive and niche programmes. Gostudy is undoubtedly one of our most trusted and successful agent partners.',
+        'Trinity has been working with MBBS.NET for over 4 years now and we are very impressed with their work style as well as comprehensive understanding of Ireland as a promising study destination. They have been recruiting good number of high quality students for us every year. However, their key strength is to recruit students for some of our most competitive and niche programmes. MBBS.NET is undoubtedly one of our most trusted and successful agent partners.',
     },
     {
       id: 'dermott-henry',
@@ -53,7 +53,7 @@ export class UniversityPartnerTestimonials implements AfterViewInit {
       image: '/assets/gostudy/reviewers/dermott-henry.webp',
       alt: 'Mr Dermott Henry - National University of Ireland Galway',
       quote:
-        'NUI Galway has been working with Gostudy for a number of years now, and they are an integral part of our trusted agent network. Gostudy assists our students along their journey to studying at NUI Galway, from the initial inquiry by prospective students for information on which is the best study program to help them realise their dreams and reach their full potential, right through to the time they depart home to travel to Galway. It is very important to NUI Galway that we work with agencies that offer the best service to our students, and by working with Gostudy we believe students will be supported properly throughout the process. We would have no hesitation in recommending Gostudy to any students wishing to study at NUI Galway.',
+        'NUI Galway has been working with MBBS.NET for a number of years now, and they are an integral part of our trusted agent network. MBBS.NET assists our students along their journey to studying at NUI Galway, from the initial inquiry by prospective students for information on which is the best study program to help them realise their dreams and reach their full potential, right through to the time they depart home to travel to Galway. It is very important to NUI Galway that we work with agencies that offer the best service to our students, and by working with MBBS.NET we believe students will be supported properly throughout the process. We would have no hesitation in recommending MBBS.NET to any students wishing to study at NUI Galway.',
     },
     {
       id: 'vaidehi-garigapati',
@@ -62,7 +62,7 @@ export class UniversityPartnerTestimonials implements AfterViewInit {
       image: '/assets/gostudy/reviewers/vaidehi-garigapati.jpeg',
       alt: 'Vaidehi Garigapati - University College Cork',
       quote:
-        'While our association with Gostudy is relatively new, we can confidently say that our partnership with them for our recruitment efforts will be one for the long run. The team is extremely professional and diligent, and we are happy to support their growth plans for India and other markets.',
+        'While our association with MBBS.NET is relatively new, we can confidently say that our partnership with them for our recruitment efforts will be one for the long run. The team is extremely professional and diligent, and we are happy to support their growth plans for India and other markets.',
     },
     {
       id: 'colum-cronin',
@@ -71,7 +71,7 @@ export class UniversityPartnerTestimonials implements AfterViewInit {
       image: '/assets/gostudy/reviewers/colum-cronin.webp',
       alt: 'Colum Cronin - Dublin City University',
       quote:
-        'Gostudy has been a respected partner of Dublin City University for a number of years sending numerous high quality students to study at the institution. Additionally we have always found Gostudy staff to be professional and well trained, and Gostudy has always supported students along their journey from initial application to departing India. At DCU we are happy to consider Gostudy a trusted agent.',
+        'MBBS.NET has been a respected partner of Dublin City University for a number of years sending numerous high quality students to study at the institution. Additionally we have always found MBBS.NET staff to be professional and well trained, and MBBS.NET has always supported students along their journey from initial application to departing India. At DCU we are happy to consider MBBS.NET a trusted agent.',
     },
     {
       id: 'amanda-noonam',
@@ -80,7 +80,7 @@ export class UniversityPartnerTestimonials implements AfterViewInit {
       image: '/assets/gostudy/reviewers/amanda-noonam.webp',
       alt: 'Amanda Noonam - University of Limerick',
       quote:
-        'The University of Limerick (UL) has been working with Gostudy since 2019 and they form part of our trusted Indian Agent Network. UL would have be happy to recommend Gostudy to any Indian student with a desire to study in Ireland. The team of counsellors are very knowledgeable about the Irish education system and the programmes offered at each of the Irish Universities. UL is very pleased with the applications received from Gostudy and have a good working relationship with them.',
+        'The University of Limerick (UL) has been working with MBBS.NET since 2019 and they form part of our trusted Indian Agent Network. UL would have be happy to recommend MBBS.NET to any Indian student with a desire to study in Ireland. The team of counsellors are very knowledgeable about the Irish education system and the programmes offered at each of the Irish Universities. UL is very pleased with the applications received from MBBS.NET and have a good working relationship with them.',
     },
     {
       id: 'agnieszka-kasprzak',
@@ -89,7 +89,7 @@ export class UniversityPartnerTestimonials implements AfterViewInit {
       image: '/assets/gostudy/reviewers/tudublin.webp',
       alt: 'Agnieszka Kasprzak - Technological University Dublin',
       quote:
-        'My name is Agnieszka Kasprzak. I am a Recruitment Officer for India/South Asia in the International Office of the Technological University Dublin (TUDublin). If you are looking for a professional education advisor I would highly recommend Gostudy. Gostudy has provided an ethical and professional service in their dealings with both students and our University. Gostudy has an extremely strong level of expertise in the Irish education sector and visa process. We have been impressed with the quality of students provided by the agency as well as the academic standards of applicants. Students coming through Gostudy have achieved results surpassing our hopes and most graduated with honours and found a path to their dreams jobs.',
+        'My name is Agnieszka Kasprzak. I am a Recruitment Officer for India/South Asia in the International Office of the Technological University Dublin (TUDublin). If you are looking for a professional education advisor I would highly recommend MBBS.NET. MBBS.NET has provided an ethical and professional service in their dealings with both students and our University. MBBS.NET has an extremely strong level of expertise in the Irish education sector and visa process. We have been impressed with the quality of students provided by the agency as well as the academic standards of applicants. Students coming through MBBS.NET have achieved results surpassing our hopes and most graduated with honours and found a path to their dreams jobs.',
     },
     {
       id: 'binny-tangri',
@@ -98,7 +98,7 @@ export class UniversityPartnerTestimonials implements AfterViewInit {
       image: '/assets/gostudy/reviewers/binny-tangri.webp',
       alt: 'Binny Tangri - Maynooth University',
       quote:
-        'Go Ireland team has been fantastic to work with! We have been impressed by their hard work and student focused approach. They have particularly shined in the conversion rate of students from the time an application is received to the arrival of students in Ireland. One of the best things about working with Go Ireland team is their caring and ethical approach to working with students supported by their market intelligence. The whole team has always been very warm and welcoming. I would recommend their services to anyone because they are attentive in their dealing with students, kind, and easy to work with!',
+        'MBBS.NET team has been fantastic to work with! We have been impressed by their hard work and student focused approach. They have particularly shined in the conversion rate of students from the time an application is received to the arrival of students in Ireland. One of the best things about working with MBBS.NET team is their caring and ethical approach to working with students supported by their market intelligence. The whole team has always been very warm and welcoming. I would recommend their services to anyone because they are attentive in their dealing with students, kind, and easy to work with!',
     },
   ];
 

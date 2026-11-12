@@ -29,7 +29,7 @@ describe('PremiumAwards', () => {
   it('should render the awards description paragraph with highlighted text', () => {
     const descEl = fixture.debugElement.query(By.css('.awards-description'));
     expect(descEl).toBeTruthy();
-    expect(descEl.nativeElement.textContent).toContain('GoStudy has earned prestigious accolades');
+    expect(descEl.nativeElement.textContent).toContain('MBBS.NET has earned prestigious accolades');
     expect(descEl.nativeElement.textContent).toContain('trusted Education Consultancy India');
 
     const strongEl = descEl.query(By.css('.highlight-text'));

@@ -150,7 +150,7 @@ export const FREE_PREMIUM_SERVICES: readonly ServiceDetail[] = [
     title: "Application Filling",
     videoUrl: "https://www.go.study/assets/service-media/videos/application-filling.mp4",
     posterUrl: "/images/service-media/application-filling.jpg",
-    description: "A strong application can differentiate you from other applicants and a proper application filing ensures a smooth transition to your chosen program. Our service team at Gostudy ensures all required documents and information are submitted correctly and on time. We make it a point to meet deadlines, avoiding last-minute rush and potential rejection. A well-prepared application creates a positive impression on admission committees and a strong application can differentiate you from other applicants. This means, that we adhere to specific university and program requirements including academics, English language proficiency, supporting documents such as letters of recommendation, admission essay, portfolio. Incomplete or inaccurate applications may lead to rejection in few countries. We make sure that all your supporting documents are also in place, giving room for scholarship opportunities. In most countries, the application you submit for admission is considered for scholarships.",
+    description: "A strong application can differentiate you from other applicants and a proper application filing ensures a smooth transition to your chosen program. Our service team at MBBS.NET ensures all required documents and information are submitted correctly and on time. We make it a point to meet deadlines, avoiding last-minute rush and potential rejection. A well-prepared application creates a positive impression on admission committees and a strong application can differentiate you from other applicants. This means, that we adhere to specific university and program requirements including academics, English language proficiency, supporting documents such as letters of recommendation, admission essay, portfolio. Incomplete or inaccurate applications may lead to rejection in few countries. We make sure that all your supporting documents are also in place, giving room for scholarship opportunities. In most countries, the application you submit for admission is considered for scholarships.",
     faqs: [
       {
         question: "Why is application filing important for abroad studies?",
@@ -184,7 +184,7 @@ export const FREE_PREMIUM_SERVICES: readonly ServiceDetail[] = [
     description: "Universities conduct interviews for international students to assess their language proficiency, cultural adaptability, and academic preparedness beyond what's reflected in their transcripts and test scores. It is more of a qualitative parameter to assess your abilities and also, its a chance to explain any setbacks that were previously in your profile. It could be the backlogs or an education gap or a career gap. The interview provides an opportunity for the university to evaluate the student's communication skills, clarity of thought, and ability to express themselves effectively in the language of instruction. Additionally, it allows the university to gauge the student's motivation, goals, and fit with the program, as well as their potential to succeed in a new cultural and academic environment. The interview also gives the university a chance to answer questions and provide information about the program, campus life, and support services, ensuring the student makes an informed decision about their studies. Overall, the interview helps universities make more informed admission decisions and ensures that international students are well-prepared for academic success. Performing well in the admission interview proves your interest so we make sure that you do well in the admission interview.",
     faqs: [
       {
-        question: "Why do I need interview assistance from Gostudy for overseas studies?",
+        question: "Why do I need interview assistance from MBBS.NET for overseas studies?",
         answer: "To prepare for the university's admission interview, showcase your strengths, and increase your chances of acceptance."
       },
       {
@@ -216,18 +216,18 @@ export const FREE_PREMIUM_SERVICES: readonly ServiceDetail[] = [
     title: "University Follow up",
     videoUrl: "https://www.go.study/assets/service-media/videos/followup.mp4",
     posterUrl: "/images/service-media/followup.jpg",
-    description: "University follow-up by Gostudy is a crucial service for students studying abroad, ensuring a seamless and successful application process. After submitting applications, consultancies will track the progress, follow up with universities, and keep students informed about the status of their applications. This proactive approach helps to expedite the process, resolve any issues promptly, and increase the chances of acceptance. We will also verify that all required documents are received by the university, confirm receipt of applications, and pursue updates on application reviews. By maintaining open communication channels with universities, Gostudy can address any concerns or additional requirements, ultimately leading to a successful admission outcome. This follow-up service alleviates students' stress, allowing them to focus on preparations for their studies abroad, while we handle the administrative tasks, ensuring a smooth transition to their chosen program.",
+    description: "University follow-up by MBBS.NET is a crucial service for students studying abroad, ensuring a seamless and successful application process. After submitting applications, consultancies will track the progress, follow up with universities, and keep students informed about the status of their applications. This proactive approach helps to expedite the process, resolve any issues promptly, and increase the chances of acceptance. We will also verify that all required documents are received by the university, confirm receipt of applications, and pursue updates on application reviews. By maintaining open communication channels with universities, MBBS.NET can address any concerns or additional requirements, ultimately leading to a successful admission outcome. This follow-up service alleviates students' stress, allowing them to focus on preparations for their studies abroad, while we handle the administrative tasks, ensuring a smooth transition to their chosen program.",
     faqs: [
       {
         question: "Why is university follow-up necessary?",
-        answer: "To ensure timely processing, address issues, and confirm receipt of applications, Gostudy follows up for admission, fee receipts, and any doubts that the student mat have."
+        answer: "To ensure timely processing, address issues, and confirm receipt of applications, MBBS.NET follows up for admission, fee receipts, and any doubts that the student mat have."
       },
       {
-        question: "Will Gostudy communicate with universities on my behalf?",
+        question: "Will MBBS.NET communicate with universities on my behalf?",
         answer: "Yes, they will liaison with universities to resolve issues and provide updates."
       },
       {
-        question: "Can Gostudy expedite the application process?",
+        question: "Can MBBS.NET expedite the application process?",
         answer: "Yes, by promptly addressing issues and ensuring all required documents are submitted."
       },
       {
@@ -247,7 +247,7 @@ export const FREE_PREMIUM_SERVICES: readonly ServiceDetail[] = [
     title: "Scholarship Guidance",
     videoUrl: "https://www.go.study/assets/service-media/videos/scholarship-guide.mp4",
     posterUrl: "/images/service-media/scholarship-guide.jpg",
-    description: "One of the most common questions before an application is submitted is about scholarships. We do help you in applying for scholarships and we inform the rewards that are offered by universities as well as the country. Many of our students have won full grants and we are proud of it. Scholarship assistance by Gostudy is a valuable service for students planning to study abroad, helping them navigate the complex process of securing financial aid. We will guide you in identifying suitable scholarships, assessing eligibility, and preparing applications. We will also assist with crafting compelling essays, gathering required documents, and submitting applications on time. Additionally, Gostudy often has established relationships with universities and scholarship providers, increasing the chances of securing awards. By leveraging our expertise and knowledge, we can significantly enhance students' prospects of securing scholarships, grants, and other forms of financial assistance. This support enables students to focus on their academic preparations while consultancies handle the scholarship application process, making studying abroad more accessible and affordable.",
+    description: "One of the most common questions before an application is submitted is about scholarships. We do help you in applying for scholarships and we inform the rewards that are offered by universities as well as the country. Many of our students have won full grants and we are proud of it. Scholarship assistance by MBBS.NET is a valuable service for students planning to study abroad, helping them navigate the complex process of securing financial aid. We will guide you in identifying suitable scholarships, assessing eligibility, and preparing applications. We will also assist with crafting compelling essays, gathering required documents, and submitting applications on time. Additionally, MBBS.NET often has established relationships with universities and scholarship providers, increasing the chances of securing awards. By leveraging our expertise and knowledge, we can significantly enhance students' prospects of securing scholarships, grants, and other forms of financial assistance. This support enables students to focus on their academic preparations while consultancies handle the scholarship application process, making studying abroad more accessible and affordable.",
     faqs: [
       {
         question: "What types of scholarships are offered?",
@@ -255,7 +255,7 @@ export const FREE_PREMIUM_SERVICES: readonly ServiceDetail[] = [
       },
       {
         question: "What is the scholarship application process?",
-        answer: "Gostudy guides students through eligibility assessment, application preparation, and submission."
+        answer: "MBBS.NET guides students through eligibility assessment, application preparation, and submission."
       },
       {
         question: "Can you guarantee scholarship awards?",
@@ -270,7 +270,7 @@ export const FREE_PREMIUM_SERVICES: readonly ServiceDetail[] = [
         answer: "6-12 months before program start dates to ensure timely processing."
       },
       {
-        question: "Can Gostudy help with scholarship essays and applications?",
+        question: "Can MBBS.NET help with scholarship essays and applications?",
         answer: "Yes, they provide guidance on crafting compelling essays and preparing strong applications."
       },
     ],
@@ -282,7 +282,7 @@ export const FREE_PREMIUM_SERVICES: readonly ServiceDetail[] = [
     title: "Education Loan",
     videoUrl: "https://www.go.study/assets/service-media/videos/loan.mp4",
     posterUrl: "/images/service-media/loan.jpg",
-    description: "Education loan assistance by Gostudy is a vital service for students planning to study abroad, helping them navigate the complex process of securing financial aid. Gostudy will guide you in identifying suitable loan options, assessing eligibility, and preparing applications. We will also assist with gathering required documents, such as proof of admission, financial statements, and creditworthiness, and submitting applications to banks and financial institutions. Additionally, Gostudy has established relationships with banks and financial services, increasing the chances of securing loans at competitive interest rates. By leveraging their expertise and knowledge, we can significantly enhance your prospects of securing education loans, enabling them to fund their studies abroad. This support includes loan amount calculation, interest rate negotiation, and repayment planning, making studying abroad more accessible and affordable.",
+    description: "Education loan assistance by MBBS.NET is a vital service for students planning to study abroad, helping them navigate the complex process of securing financial aid. MBBS.NET will guide you in identifying suitable loan options, assessing eligibility, and preparing applications. We will also assist with gathering required documents, such as proof of admission, financial statements, and creditworthiness, and submitting applications to banks and financial institutions. Additionally, MBBS.NET has established relationships with banks and financial services, increasing the chances of securing loans at competitive interest rates. By leveraging their expertise and knowledge, we can significantly enhance your prospects of securing education loans, enabling them to fund their studies abroad. This support includes loan amount calculation, interest rate negotiation, and repayment planning, making studying abroad more accessible and affordable.",
     faqs: [
       {
         question: "What types of education loans can you assist with?",
@@ -298,7 +298,7 @@ export const FREE_PREMIUM_SERVICES: readonly ServiceDetail[] = [
       },
       {
         question: "What is the loan application process timeline?",
-        answer: "Gostudy has a huge network of loan providers and can get your loan approved in ly 2-6 weeks. Depending on lenders, there might be a change in"
+        answer: "MBBS.NET has a huge network of loan providers and can get your loan approved in ly 2-6 weeks. Depending on lenders, there might be a change in"
       },
     ],
   },
@@ -379,7 +379,7 @@ export const FREE_PREMIUM_SERVICES: readonly ServiceDetail[] = [
     title: "Travel & Accommodation",
     videoUrl: "https://www.go.study/assets/service-media/videos/travel.mp4",
     posterUrl: "/images/service-media/travel.jpg",
-    description: "The study abroad journey is far from over after securing admission and a visa. It extends to the excitement of travelling to a new country, where each step, from packing to boarding the flight, will set the stage for a journey beyond academics, shaping your education, global perspective, and personal growth. Our efforts to provide you with the best study abroad experience extend to finding the best travel deals and safe accommodation spots at your convenience. Finding the right travel and accommodation deal can be a herculean task without proper guidance, we at Gostudy have a team of experts who are experienced in booking the best flight deals that perfectly fall within your budget well before in advance. Additionally, through our extensive network and tie-ups, we can help you find your home away from your home, either at the heart of the city or close to the university. Moreover, your safety is our priority, and all our accommodation spots are verified, which would be a peaceful place for your study journey. At Gostudy, we value every student's unique preferences; to ensure that all our student's queries are addressed, we offer personalised consultation to tailor your travel and accommodation options. Hence, trust us with your travel plans while you work on your study abroad plans.",
+    description: "The study abroad journey is far from over after securing admission and a visa. It extends to the excitement of travelling to a new country, where each step, from packing to boarding the flight, will set the stage for a journey beyond academics, shaping your education, global perspective, and personal growth. Our efforts to provide you with the best study abroad experience extend to finding the best travel deals and safe accommodation spots at your convenience. Finding the right travel and accommodation deal can be a herculean task without proper guidance, we at MBBS.NET have a team of experts who are experienced in booking the best flight deals that perfectly fall within your budget well before in advance. Additionally, through our extensive network and tie-ups, we can help you find your home away from your home, either at the heart of the city or close to the university. Moreover, your safety is our priority, and all our accommodation spots are verified, which would be a peaceful place for your study journey. At MBBS.NET, we value every student's unique preferences; to ensure that all our student's queries are addressed, we offer personalised consultation to tailor your travel and accommodation options. Hence, trust us with your travel plans while you work on your study abroad plans.",
     faqs: [
       {
         question: "Can I get an accommodation spot close to the university?",
@@ -402,8 +402,8 @@ export const FREE_PREMIUM_SERVICES: readonly ServiceDetail[] = [
         answer: "Booking your accommodation before your travel is recommended, and our team will find you the best accommodation spots at the best price."
       },
       {
-        question: "Can I trust Gostudy to book my travel and accommodation?",
-        answer: "Yes, Gostudy has a team of industrial experts with a proven track record of sealing the best deals for our students."
+        question: "Can I trust MBBS.NET to book my travel and accommodation?",
+        answer: "Yes, MBBS.NET has a team of industrial experts with a proven track record of sealing the best deals for our students."
       },
     ],
   },

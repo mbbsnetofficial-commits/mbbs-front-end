@@ -57,7 +57,7 @@ describe('UniversityPartnerTestimonials', () => {
     expect(roleEl.nativeElement.textContent).toContain('NUI, Galway');
 
     const quoteEl = dermottCard.query(By.css('.partner-quote-text'));
-    expect(quoteEl.nativeElement.textContent).toContain('NUI Galway has been working with Gostudy');
+    expect(quoteEl.nativeElement.textContent).toContain('NUI Galway has been working with MBBS.NET');
   });
 
   it('should render previous and next navigation arrow buttons', () => {

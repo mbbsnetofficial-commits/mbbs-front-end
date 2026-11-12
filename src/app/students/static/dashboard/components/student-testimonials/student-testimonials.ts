@@ -25,7 +25,7 @@ export class StudentTestimonials {
       name: 'Abhishek Pawar',
       subtitle: 'MSc Data Analytics - National College of Ireland',
       quote:
-        'I had an outstanding experience with Go Ireland and Mateen. They took care of everything, from preparing for English proficiency exams to selecting courses and finding excellent accommodation. As a working professional, I was struggling to find time for the visa and admission process, but Go Ireland and Mateen handled everything with expertise, making the entire process incredibly smooth for me. Mateen supported me at every stage of this journey. I truly believe they are the best in the market and I would give them a 10 out of 10 for their service and support. Thanks a lot.',
+        'I had an outstanding experience with MBBS.NET and Mateen. They took care of everything, from preparing for English proficiency exams to selecting courses and finding excellent accommodation. As a working professional, I was struggling to find time for the visa and admission process, but MBBS.NET and Mateen handled everything with expertise, making the entire process incredibly smooth for me. Mateen supported me at every stage of this journey. I truly believe they are the best in the market and I would give them a 10 out of 10 for their service and support. Thanks a lot.',
       image: '/assets/gostudy/abhishek-pawar.jpg',
       alt: 'Abhishek Pawar - Student Testimonial',
     },
