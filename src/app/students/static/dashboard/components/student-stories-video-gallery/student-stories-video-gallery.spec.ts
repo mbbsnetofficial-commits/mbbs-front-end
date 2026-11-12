@@ -31,13 +31,21 @@ describe('StudentStoriesVideoGallery', () => {
     expect(cards.length).toBe(4);
   });
 
-  it('should render video elements with correct source URLs', () => {
+  it('should render video elements with correct local source URLs', () => {
     const videos = fixture.debugElement.queryAll(By.css('.story-video-player'));
     expect(videos.length).toBe(4);
-    expect(videos[0].nativeElement.getAttribute('src')).toContain('ayishree-testimonial.mp4');
-    expect(videos[1].nativeElement.getAttribute('src')).toContain('nithyashree-testimonial.mp4');
-    expect(videos[2].nativeElement.getAttribute('src')).toContain('annie-testimonial.mp4');
-    expect(videos[3].nativeElement.getAttribute('src')).toContain('priyanka-testimonial.mp4');
+    expect(videos[0].nativeElement.getAttribute('src')).toBe(
+      '/assets/gostudy/student-stories/videos/ayishree-testimonial.mp4'
+    );
+    expect(videos[1].nativeElement.getAttribute('src')).toBe(
+      '/assets/gostudy/student-stories/videos/nithyashree-testimonial.mp4'
+    );
+    expect(videos[2].nativeElement.getAttribute('src')).toBe(
+      '/assets/gostudy/student-stories/videos/annie-testimonial.mp4'
+    );
+    expect(videos[3].nativeElement.getAttribute('src')).toBe(
+      '/assets/gostudy/student-stories/videos/priyanka-testimonial.mp4'
+    );
   });
 
   it('should render play button overlays with SVG icons on unplayed cards', () => {
