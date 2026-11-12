@@ -26,19 +26,20 @@ describe('ContactLocationMap', () => {
     expect(headingEl.nativeElement.textContent?.trim()).toBe('Contact us');
   });
 
-  it('should render location subtitle "M A D R A S   E N G I N E E R I N G   C O L L E G E"', () => {
+  it('should render location subtitle "G O S T U D Y   A N N A   N A G A R"', () => {
     const subtitleEl = fixture.debugElement.query(By.css('.location-subtitle'));
     expect(subtitleEl).toBeTruthy();
     expect(subtitleEl.nativeElement.textContent?.trim()).toBe(
-      'M A D R A S   E N G I N E E R I N G   C O L L E G E'
+      'G O S T U D Y   A N N A   N A G A R'
     );
   });
 
-  it('should render location address for Madras Engineering College in Vellarai', () => {
+  it('should render location address for GoStudy in Anna Nagar East, Chennai', () => {
     const addressEl = fixture.debugElement.query(By.css('.location-address'));
     expect(addressEl).toBeTruthy();
-    expect(addressEl.nativeElement.textContent).toContain('Tambaram Road, Vellarai');
-    expect(addressEl.nativeElement.textContent).toContain('Tamil Nadu - 602105, India');
+    expect(addressEl.nativeElement.textContent).toContain('2nd Avenue');
+    expect(addressEl.nativeElement.textContent).toContain('Anna Nagar East');
+    expect(addressEl.nativeElement.textContent).toContain('Chennai, Tamil Nadu - 600102, India');
   });
 
   it('should render phone number +91 78100 28959 in the contact channels bar with tel: link', () => {
@@ -66,7 +67,7 @@ describe('ContactLocationMap', () => {
     const iframeEl = fixture.debugElement.query(By.css('.map-iframe'));
     expect(iframeEl).toBeTruthy();
     expect(iframeEl.nativeElement.getAttribute('src')).toContain('maps.google.com/maps');
-    expect(iframeEl.nativeElement.getAttribute('src')).toContain('Madras+Engineering+College');
+    expect(iframeEl.nativeElement.getAttribute('src')).toContain('Anna+Nagar');
 
     const duplicateOverlay = fixture.debugElement.query(By.css('.map-floating-card'));
     expect(duplicateOverlay).toBeNull();
