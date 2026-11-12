@@ -29,6 +29,7 @@ import { AbroadDreamResources } from './components/abroad-dream-resources/abroad
 import { StudentStoriesVideoGallery } from './components/student-stories-video-gallery/student-stories-video-gallery';
 import { StudentTestimonials } from './components/student-testimonials/student-testimonials';
 import { UniversityPartnerTestimonials } from './components/university-partner-testimonials/university-partner-testimonials';
+import { PremiumAwards } from './components/premium-awards/premium-awards';
 import { TestPrepCurriculum } from './components/test-prep-curriculum/test-prep-curriculum';
 import { HowWeWork } from './components/how-we-work/how-we-work';
 import { StudyAbroadAdvisors } from './components/study-abroad-advisors/study-abroad-advisors';
@@ -64,6 +65,7 @@ export interface MegaMenuSection {
     StudentStoriesVideoGallery,
     StudentTestimonials,
     UniversityPartnerTestimonials,
+    PremiumAwards,
     TrustMasterclassBanner,
     UniversityPartnersTicker,
     MediaCoverageTicker,
