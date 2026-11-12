@@ -26,6 +26,7 @@ import { TrustMasterclassBanner } from './components/trust-masterclass-banner/tr
 import { UniversityPartnersTicker } from './components/university-partners-ticker/university-partners-ticker';
 import { MediaCoverageTicker } from './components/media-coverage-ticker/media-coverage-ticker';
 import { AbroadDreamResources } from './components/abroad-dream-resources/abroad-dream-resources';
+import { StudentStoriesVideoGallery } from './components/student-stories-video-gallery/student-stories-video-gallery';
 import { StudentTestimonials } from './components/student-testimonials/student-testimonials';
 import { UniversityPartnerTestimonials } from './components/university-partner-testimonials/university-partner-testimonials';
 import { TestPrepCurriculum } from './components/test-prep-curriculum/test-prep-curriculum';
@@ -60,6 +61,7 @@ export interface MegaMenuSection {
     ExpertCallbackBanner,
     TestPrepCurriculum,
     AbroadDreamResources,
+    StudentStoriesVideoGallery,
     StudentTestimonials,
     UniversityPartnerTestimonials,
     TrustMasterclassBanner,
