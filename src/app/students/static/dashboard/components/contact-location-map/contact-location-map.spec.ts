@@ -26,20 +26,20 @@ describe('ContactLocationMap', () => {
     expect(headingEl.nativeElement.textContent?.trim()).toBe('Contact us');
   });
 
-  it('should render location subtitle "M B B S . N E T   A N N A   N A G A R"', () => {
+  it('should render location subtitle "G O S T U D Y   A N N A   N A G A R"', () => {
     const subtitleEl = fixture.debugElement.query(By.css('.location-subtitle'));
     expect(subtitleEl).toBeTruthy();
     expect(subtitleEl.nativeElement.textContent?.trim()).toBe(
-      'M B B S . N E T   A N N A   N A G A R'
+      'G O S T U D Y   A N N A   N A G A R'
     );
   });
 
-  it('should render location address for MBBS.NET in Anna Nagar East, Chennai', () => {
+  it('should render location address for Gostudy in Anna Nagar East, Chennai', () => {
     const addressEl = fixture.debugElement.query(By.css('.location-address'));
     expect(addressEl).toBeTruthy();
-    expect(addressEl.nativeElement.textContent).toContain('2nd Avenue');
-    expect(addressEl.nativeElement.textContent).toContain('Anna Nagar East');
-    expect(addressEl.nativeElement.textContent).toContain('Chennai, Tamil Nadu - 600102, India');
+    expect(addressEl.nativeElement.textContent).toContain('2nd Ave');
+    expect(addressEl.nativeElement.textContent).toContain('near Roundtana');
+    expect(addressEl.nativeElement.textContent).toContain('Chennai, Tamil Nadu 600102, India');
   });
 
   it('should render phone number +91 78100 28959 in the contact channels bar with tel: link', () => {
