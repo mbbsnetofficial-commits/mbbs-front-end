@@ -42,13 +42,13 @@
       @for (card of cards; track card.id) {
         <div class="perk-card-wrapper">
           <!-- Floating Student Avatars + Count Pill -->
-          <div class="floating-people-badge" [attr.aria-label]="card.badgeCount + ' students interested'">
-            <div class="avatar-stack">
+          <div class="floating-people-badge">
+            <div class="badge-avatar-stack">
               @for (avatar of card.avatars; track avatar) {
-                <img [src]="avatar" alt="Student" class="avatar-thumb" loading="lazy" />
+                <img [src]="avatar" alt="Student avatar" class="badge-avatar-img" loading="lazy" />
               }
             </div>
-            <span class="count-badge">{{ card.badgeCount }}</span>
+            <span class="badge-count-text">{{ card.badgeCount }}</span>
           </div>
 
           <!-- Main Feature Card -->
@@ -59,15 +59,14 @@
                 type="button"
                 class="card-guides-btn"
                 (click)="openGuidesModal(card.title)"
-                [attr.aria-label]="'Download ' + card.title + ' Guide'"
+                [attr.aria-label]="'Download ' + card.title + ' Guides'"
               >
                 <span>Guides</span>
-                <img
-                  src="/assets/gostudy/student-perks/gs-download-icon-black.webp"
-                  alt=""
-                  class="guides-download-icon"
-                  aria-hidden="true"
-                />
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
               </button>
             }
 
@@ -119,10 +118,13 @@
                   <button
                     type="button"
                     class="card-cta-btn"
-                    (click)="openGuidesModal(card.title)"
+                    (click)="openExpertModal(card.title)"
                     [attr.aria-label]="card.ctaText"
                   >
                     <span>{{ card.ctaText }}</span>
+                    @if (card.ctaHasArrow) {
+                      <span class="cta-arrow" aria-hidden="true">↗</span>
+                    }
                   </button>
                 }
               </div>
@@ -133,20 +135,21 @@
     </div>
   </div>
 
-  <!-- Download Guide Modal -->
+  <!-- USUAL POP-UP MODAL (Matching User Reference Image & System Expert Callback Modal) -->
   @if (isModalOpen()) {
     <div
-      class="guide-modal-backdrop"
+      class="expert-modal-backdrop guide-modal-backdrop"
       (click)="closeModal()"
       role="presentation"
     >
       <div
-        class="guide-modal-dialog"
+        class="expert-modal-dialog guide-modal-dialog"
         (click)="$event.stopPropagation()"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="guide-modal-title"
+        aria-labelledby="expert-modal-heading"
       >
+        <!-- Modal Close Button (×) -->
         <button
           type="button"
           class="modal-close-btn"
@@ -156,55 +159,132 @@
           &times;
         </button>
 
-        @if (!isSuccess()) {
-          <div class="modal-content-wrap">
-            <h3 id="guide-modal-title" class="modal-title">
-              Get Instant Access to Your Free {{ selectedGuideTitle() }} Guide
-            </h3>
-            <p class="modal-subtitle">
-              Enter your mobile number to receive the comprehensive handbook with free admission checklist &amp; guidance.
-            </p>
+        <div class="modal-grid">
+          <!-- LEFT BANNER: Festive Green with Celebration, Confetti & 3D Graduation Cap -->
+          <div class="modal-banner-col">
+            <!-- Falling Celebration Confetti -->
+            <div class="confetti-container" aria-hidden="true">
+              <span class="confetti c1"></span>
+              <span class="confetti c2"></span>
+              <span class="confetti c3"></span>
+              <span class="confetti c4"></span>
+              <span class="confetti c5"></span>
+              <span class="confetti c6"></span>
+              <span class="confetti c7"></span>
+              <span class="confetti c8"></span>
+            </div>
 
-            <form class="modal-form" (submit)="onModalSubmit($event)">
-              <div class="phone-input-group" [class.has-error]="errorMessage()">
-                <span class="country-code">+91</span>
-                <input
-                  type="tel"
-                  class="phone-input"
-                  placeholder="Mobile Number"
-                  [value]="mobileNumber()"
-                  (input)="onMobileInput($any($event.target).value)"
-                  maxlength="10"
-                  inputmode="numeric"
-                  autocomplete="tel"
-                  required
-                  autofocus
-                  aria-label="Mobile Number"
+            <h2 class="modal-banner-title">
+              Save<br />
+              big on your<br />
+              application<br />
+              fees!
+            </h2>
+
+            <!-- 3D Graduation Cap Art (Matching Reference Image) -->
+            <div class="grad-cap-art" aria-hidden="true">
+              <img
+                src="/images/grad-cap-3d-clean.png"
+                alt="Graduation celebration"
+                class="grad-cap-3d-img"
+              />
+            </div>
+          </div>
+
+          <!-- RIGHT FORM: White Form Column -->
+          <div class="modal-form-col">
+            <!-- Brand Logo -->
+            <div class="modal-brand-header">
+              <div class="modal-brand-logo">
+                <img
+                  src="/images/app-logo.png"
+                  alt="MBBS Logo"
+                  class="modal-brand-logo-img"
                 />
+                <span class="brand-text">Mbbs<span class="brand-dot">.net</span></span>
+              </div>
+            </div>
+
+            <!-- Main Heading -->
+            <h3 id="expert-modal-heading" class="modal-lead-heading">
+              We are just a call away from making your <strong>dreams into reality!!</strong>
+            </h3>
+
+            @if (!isSuccess()) {
+              <form class="callback-form modal-form" (submit)="onModalSubmit($event)">
+                <div class="phone-input-group" [class.has-error]="errorMessage()">
+                  <span class="country-prefix-pill country-code">+91</span>
+                  <input
+                    type="tel"
+                    class="mobile-input-field phone-input"
+                    placeholder="Mobile Number"
+                    maxlength="10"
+                    name="mobile"
+                    [value]="mobileNumber()"
+                    (input)="onMobileInput($any($event.target).value)"
+                    autocomplete="tel"
+                    aria-label="Mobile Number"
+                    required
+                  />
+                </div>
+
+                @if (errorMessage()) {
+                  <p class="form-error-msg error-msg" role="alert">{{ errorMessage() }}</p>
+                }
+
+                <button
+                  type="submit"
+                  class="callback-submit-btn modal-submit-btn"
+                  [disabled]="isSubmitting() || mobileNumber().length < 10"
+                >
+                  {{ isSubmitting() ? 'Requesting Callback…' : 'Request Callback' }}
+                </button>
+              </form>
+            } @else {
+              <div class="callback-success-card modal-success-wrap" role="status">
+                <div class="success-icon-wrap success-icon-circle" aria-hidden="true">&#10003;</div>
+                <h4 class="success-title">Callback Requested!</h4>
+                <p class="success-desc">
+                  An MBBS.net <strong>{{ selectedGuideTitle() }}</strong> specialist will call you shortly within 15 minutes.
+                </p>
+              </div>
+            }
+
+            <!-- Secondary Contact Section (Scan to Chat + Hotline) -->
+            <div class="secondary-contact-wrap">
+              <!-- Scan to Chat QR -->
+              <div class="scan-chat-block">
+                <span class="chat-label">SCAN TO CHAT</span>
+                <a
+                  href="https://wa.me/917810028959?text=Hi%20MBBS.net%20advisors,%20I%20would%20like%20guidance%20for%20studying%20medicine%20abroad"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="qr-code-link"
+                  aria-label="Scan or click QR code to chat with an admissions specialist on WhatsApp (+91 78100 28959)"
+                  title="Click or scan to chat on WhatsApp (+91 78100 28959)"
+                >
+                  <svg viewBox="0 0 29 29" class="qr-svg" shape-rendering="crispEdges" aria-hidden="true">
+                    <path fill="#ffffff" d="M0 0h29v29H0z"/>
+                    <path stroke="#000000" stroke-width="1" d="M2 2.5h7m4 0h1m1 0h2m3 0h7M2 3.5h1m5 0h1m1 0h1m7 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m2 0h1m1 0h4m3 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m2 0h3m1 0h1m2 0h1m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 9.5h1m3 0h1M2 10.5h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m7 0h1m2 0h1M3 11.5h1m1 0h1m3 0h2m8 0h2m5 0h1M2 12.5h1m2 0h1m1 0h2m2 0h1m2 0h2m2 0h1m1 0h2m2 0h3M5 13.5h1m1 0h1m5 0h1m3 0h1m7 0h1M2 14.5h2m1 0h1m2 0h2m4 0h2m4 0h2m1 0h1m1 0h2M3 15.5h1m2 0h1m2 0h2m1 0h3m1 0h2m1 0h2m2 0h1m2 0h1M2 16.5h1m2 0h2m1 0h1m1 0h1m1 0h3m4 0h1m1 0h1m2 0h3M3 17.5h3m1 0h1m2 0h2m2 0h2m2 0h3m1 0h1m2 0h1M2 18.5h1m2 0h1m1 0h2m4 0h1m2 0h8M10 19.5h4m3 0h2m3 0h2m1 0h2M2 20.5h7m3 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2M2 21.5h1m5 0h1m4 0h1m3 0h2m3 0h2m1 0h2M2 22.5h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h6m1 0h1M2 23.5h1m1 0h3m1 0h1m2 0h1m1 0h3m5 0h5M2 24.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m3 0h1m3 0h1M2 25.5h1m5 0h1m3 0h1m1 0h5m1 0h1m1 0h2m1 0h1M2 26.5h7m1 0h4m2 0h6m3 0h2"/>
+                  </svg>
+                </a>
               </div>
 
-              @if (errorMessage()) {
-                <p class="error-msg" role="alert">{{ errorMessage() }}</p>
-              }
+              <!-- Phone Reach Block -->
+              <div class="phone-reach-block">
+                <span class="reach-label">You can always reach us on</span>
+                <a href="tel:+917810028959" class="reach-number">+91 78100 28959</a>
+              </div>
+            </div>
 
-              <button
-                type="submit"
-                class="modal-submit-btn"
-                [disabled]="isSubmitting() || mobileNumber().length < 10"
-              >
-                <span>{{ isSubmitting() ? 'Sending Guide…' : 'Download Guide Now' }}</span>
-              </button>
-            </form>
-          </div>
-        } @else {
-          <div class="modal-success-wrap" role="status">
-            <div class="success-icon-circle" aria-hidden="true">✓</div>
-            <h3 class="success-title">Guide Sent Successfully!</h3>
-            <p class="success-desc">
-              Your {{ selectedGuideTitle() }} guide has been dispatched to +91 {{ mobileNumber() }}. Our medical education mentors are also available for 1-on-1 counseling.
+            <!-- Legal Disclaimer -->
+            <p class="modal-legal-copy">
+              By continuing, you agree to our
+              <a routerLink="/terms-and-conditions" (click)="closeModal()">terms</a> and
+              <a routerLink="/privacy-policy" (click)="closeModal()">privacy policy</a>
             </p>
           </div>
-        }
+        </div>
       </div>
     </div>
   }
