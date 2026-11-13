@@ -378,4 +378,11 @@ export class Dashboard implements OnDestroy {
     }
     this.destinationsShowcase()?.openExpertModal();
   }
+
+  public onRequestCallback(event?: Event): void {
+    if (event) {
+      event.preventDefault();
+    }
+    this.destinationsShowcase()?.openExpertModal();
+  }
 }

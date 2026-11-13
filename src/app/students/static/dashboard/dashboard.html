@@ -1,7 +1,7 @@
 <main class="landing-page">
   <section class="hero" aria-label="MBBS.NET Global Medical Education">
-    <!-- Cinematic Full-Viewport Background Video -->
-    <div class="hero-video-wrap" aria-hidden="true">
+    <!-- Cinematic Full-Viewport Background Video (Preserved for compatibility) -->
+    <div class="hero-video-wrap" aria-hidden="true" style="display: none;">
       <video #heroVideo class="hero-video" autoplay muted loop playsinline preload="auto" tabindex="-1"
         (canplay)="onVideoCanPlay()" (loadeddata)="onVideoCanPlay()">
         <source [src]="heroVideoUrl" type="video/mp4" />
@@ -196,47 +196,93 @@
       }
     </header>
 
-    <!-- Cinematic Hero Content (Lower-Middle Viewport Region) -->
+    <!-- Floating Student Question Bubbles (Matching GoStudy Reference Image) -->
+    <div class="hero-floating-bubbles" aria-hidden="true">
+      <!-- Bubble 1: Top-Left ("Will I get an admit?") -->
+      <div class="chat-bubble-card bubble-top-left">
+        <img
+          src="/assets/gostudy/student-perks/student-five.webp"
+          alt="Student inquiring admission"
+          class="chat-avatar-img"
+          loading="eager"
+        />
+        <div class="speech-bubble bubble-left-tail">
+          <span>Will I get an admit?</span>
+        </div>
+      </div>
+
+      <!-- Bubble 2: Top-Right ("Am I eligible?") -->
+      <div class="chat-bubble-card bubble-top-right">
+        <div class="speech-bubble bubble-right-tail">
+          <span>Am I eligible?</span>
+        </div>
+        <img
+          src="/assets/gostudy/student-perks/student-one.webp"
+          alt="Student inquiring eligibility"
+          class="chat-avatar-img"
+          loading="eager"
+        />
+      </div>
+
+      <!-- Bubble 3: Bottom-Right ("Scholarship???") -->
+      <div class="chat-bubble-card bubble-bottom-right">
+        <img
+          src="/assets/gostudy/student-perks/student-four.webp"
+          alt="Student inquiring scholarship"
+          class="chat-avatar-img"
+          loading="eager"
+        />
+        <div class="speech-bubble bubble-left-tail">
+          <span>Scholarship???</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Main Center Content (Matching GoStudy Reference Image) -->
     <div class="hero-content">
       <div class="hero-inner">
-        <div class="hero-badge">
-          <span class="badge-dot"></span>
-          <span class="badge-text">GLOBAL MEDICAL EDUCATION</span>
-        </div>
-
+        <!-- Main Heading (Exact text from Reference Image) -->
         <h1 class="hero-title">
-          Find your path<br />
-          <span class="hero-title-accent">to medicine.</span>
+          Want to get Admission<br />
+          <span class="hero-title-accent">in World's Top Universities?</span>
         </h1>
 
+        <!-- Subtitle / Description (Exact text with Mbbs.net) -->
         <p class="hero-description">
-          Explore accredited medical universities abroad and prepare for entrance exams worldwide.
+          You have come to the right place. With 15+ years in Industry, we make sure to give you the best.
+          Mbbs.net is Times of India's award winning Best Overseas Educational Consultancy.
         </p>
 
+        <!-- CTA Group: Request Callback Button -->
         <div class="hero-cta-group">
-          <a class="hero-btn-primary" href="#destinations">
-            <span>Explore Universities</span>
-            <app-icon name="arrow-right" [size]="15" />
-          </a>
-          <a class="hero-btn-secondary" routerLink="/auth/register">
-            <span>Start Free Preparation</span>
-          </a>
+          <button
+            type="button"
+            class="hero-btn-primary request-callback-hero-btn"
+            (click)="onRequestCallback($event)"
+            aria-label="Request Callback"
+          >
+            <span>Request Callback</span>
+          </button>
         </div>
 
+        <!-- Divider Line -->
+        <div class="hero-divider-line" aria-hidden="true"></div>
+
+        <!-- Trust Stats Bar (Exact numbers & labels from Reference Image) -->
         <div class="hero-trust-bar">
           <div class="trust-item">
-            <span class="trust-value">100+ Recognized</span>
-            <span class="trust-label">Medical Universities</span>
+            <span class="trust-value">500+</span>
+            <span class="trust-label">University Tie-ups</span>
           </div>
-          <span class="trust-divider"></span>
+          <span class="trust-divider" aria-hidden="true"></span>
           <div class="trust-item">
-            <span class="trust-value">NEET · UCAT · GAMSAT</span>
-            <span class="trust-label">Integrated Exam Prep</span>
+            <span class="trust-value">20,000+</span>
+            <span class="trust-label">Success Stories</span>
           </div>
-          <span class="trust-divider"></span>
+          <span class="trust-divider" aria-hidden="true"></span>
           <div class="trust-item">
-            <span class="trust-value">Direct Invitations</span>
-            <span class="trust-label">University Admissions</span>
+            <span class="trust-value">250+</span>
+            <span class="trust-label">Study Abroad Experts</span>
           </div>
         </div>
       </div>
