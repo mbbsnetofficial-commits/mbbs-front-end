@@ -97,7 +97,7 @@ describe('StudentsInterestedPerks', () => {
     expect(imgEl.nativeElement.getAttribute('src')).toContain('best-university.webp');
   });
 
-  it('should open usual expert callback pop-up modal when Explore Now button is clicked', () => {
+  it('should open GoStudy guide download pop-up modal when Explore Now button is clicked', () => {
     expect(component.isModalOpen()).toBe(false);
 
     // Study Abroad is Card 2 (index 1)
@@ -111,16 +111,16 @@ describe('StudentsInterestedPerks', () => {
 
     expect(component.isModalOpen()).toBe(true);
 
-    const modalDialog = fixture.debugElement.query(By.css('.expert-modal-dialog'));
+    const modalDialog = fixture.debugElement.query(By.css('.guide-modal-dialog'));
     expect(modalDialog).toBeTruthy();
-    expect(modalDialog.nativeElement.textContent).toContain('Save big on your application fees!');
-    expect(modalDialog.nativeElement.textContent).toContain('We are just a call away from making your');
-    expect(modalDialog.nativeElement.textContent).toContain('Request Callback');
-    expect(modalDialog.nativeElement.textContent).toContain('SCAN TO CHAT');
-    expect(modalDialog.nativeElement.textContent).toContain('+91 78100 28959');
+    expect(modalDialog.nativeElement.textContent).toContain('Share your number here');
+    expect(modalDialog.nativeElement.textContent).toContain('and get instant access to your guide!');
+    expect(modalDialog.nativeElement.textContent).toContain('Download now');
+    expect(modalDialog.nativeElement.textContent).toContain('terms');
+    expect(modalDialog.nativeElement.textContent).toContain('privacy policy');
   });
 
-  it('should open usual pop-up modal when a Guides button is clicked', () => {
+  it('should open GoStudy guide download pop-up modal when a Guides button is clicked', () => {
     expect(component.isModalOpen()).toBe(false);
 
     const guidesBtn = fixture.debugElement.query(By.css('.card-guides-btn'));
@@ -131,10 +131,11 @@ describe('StudentsInterestedPerks', () => {
 
     expect(component.isModalOpen()).toBe(true);
 
-    const modalDialog = fixture.debugElement.query(By.css('.expert-modal-dialog'));
+    const modalDialog = fixture.debugElement.query(By.css('.guide-modal-dialog'));
     expect(modalDialog).toBeTruthy();
-    expect(modalDialog.nativeElement.textContent).toContain('Save big on your application fees!');
-    expect(modalDialog.nativeElement.textContent).toContain('We are just a call away from making your');
+    expect(modalDialog.nativeElement.textContent).toContain('Share your number here');
+    expect(modalDialog.nativeElement.textContent).toContain('and get instant access to your guide!');
+    expect(modalDialog.nativeElement.textContent).toContain('Download now');
   });
 
   it('should validate phone input and handle guide download flow', () => {
