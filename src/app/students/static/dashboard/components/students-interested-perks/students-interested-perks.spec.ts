@@ -49,9 +49,30 @@ describe('StudentsInterestedPerks', () => {
     expect(cards[2].nativeElement.classList).toContain('perk-bg-coral');
     expect(cards[2].nativeElement.textContent).toContain('Education Loan');
 
-    // Card 4: IELTS (Lavender)
+    // Card 4: NEET | UCAT | MCAT (Lavender)
     expect(cards[3].nativeElement.classList).toContain('perk-bg-lavender');
-    expect(cards[3].nativeElement.textContent).toContain('IELTS');
+    expect(cards[3].nativeElement.textContent).toContain('NEET | UCAT | MCAT');
+    expect(cards[3].nativeElement.textContent).toContain('Download Free Prep Book');
+  });
+
+  it('should support navigation arrow buttons to scroll cards track', () => {
+    const prevBtn = fixture.debugElement.query(By.css('.nav-arrow-btn.prev-btn'));
+    const nextBtn = fixture.debugElement.query(By.css('.nav-arrow-btn.next-btn'));
+    expect(prevBtn).toBeTruthy();
+    expect(nextBtn).toBeTruthy();
+
+    const scrollSpyPrev = vi.spyOn(component, 'scrollPrev');
+    const scrollSpyNext = vi.spyOn(component, 'scrollNext');
+
+    component.canScrollRight.set(true);
+    component.canScrollLeft.set(true);
+    fixture.detectChanges();
+
+    nextBtn.nativeElement.click();
+    expect(scrollSpyNext).toHaveBeenCalled();
+
+    prevBtn.nativeElement.click();
+    expect(scrollSpyPrev).toHaveBeenCalled();
   });
 
   it('should render floating student avatar badges and counts above cards', () => {

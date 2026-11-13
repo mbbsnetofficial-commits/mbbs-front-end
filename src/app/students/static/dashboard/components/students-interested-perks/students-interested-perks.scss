@@ -1,6 +1,6 @@
 // ===========================================================================
 // Students Often Interested In - Multi-Perk Cards Gallery
-// Matching Reference Image & GoStudy Visual Aesthetics
+// Matching Reference Image & GoStudy Visual Aesthetics & Dynamic Animations
 // ===========================================================================
 
 :host {
@@ -24,9 +24,13 @@
 }
 
 // ---------------------------------------------------------------------------
-// Header Block
+// Header Block (Heading + Nav Arrows)
 // ---------------------------------------------------------------------------
 .perks-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   margin-bottom: clamp(18px, 2.5vw, 28px);
 }
 
@@ -38,6 +42,50 @@
   letter-spacing: -0.025em;
   margin: 0;
   line-height: 1.2;
+}
+
+// Navigation Arrow Buttons (GoStudy Circular Control Style)
+.perks-nav-arrows {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  @media (max-width: 640px) {
+    display: none; // Native touch swipe on mobile
+  }
+}
+
+.nav-arrow-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid #e5e7eb;
+  background: #ffffff;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover:not(:disabled) {
+    background: #111827;
+    color: #ffffff;
+    border-color: #111827;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    border-color: #e5e7eb;
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -52,6 +100,7 @@
   -webkit-overflow-scrolling: touch;
   padding: 8px 4px 28px 4px;
   margin: 0 -4px;
+  scroll-behavior: smooth;
 
   // Hide scrollbar while preserving smooth swipe
   scrollbar-width: none;
@@ -72,7 +121,7 @@
   flex-direction: column;
 
   @media (max-width: 1200px) {
-    flex: 0 0 310px;
+    flex: 0 0 320px;
   }
 
   @media (max-width: 768px) {
@@ -89,6 +138,11 @@
   gap: 10px;
   margin-bottom: 12px;
   padding-right: 8px;
+  transition: transform 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .avatar-stack {
@@ -104,9 +158,15 @@
   object-fit: cover;
   margin-right: -10px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
 
   &:last-child {
     margin-right: 0;
+  }
+
+  &:hover {
+    transform: scale(1.15) translateY(-2px);
+    z-index: 5;
   }
 }
 
@@ -130,12 +190,20 @@
   justify-content: space-between;
   min-height: 440px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
   box-sizing: border-box;
 
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 42px rgba(0, 0, 0, 0.1);
+
+    .card-banner-img {
+      transform: scale(1.04) translateY(-3px);
+    }
+
+    .cta-arrow {
+      transform: translate(2px, -2px);
+    }
   }
 }
 
@@ -183,15 +251,20 @@
     width: 15px;
     height: 15px;
     object-fit: contain;
+    transition: transform 0.25s ease;
   }
 
   &:hover {
-    opacity: 0.8;
-    transform: translateY(-1px);
+    opacity: 0.85;
+    transform: translateY(-2px);
+
+    .guides-download-icon {
+      transform: translateY(2px);
+    }
   }
 }
 
-// Banner Image Illustration
+// Banner Image Illustration with Floating Animation
 .card-banner-box {
   width: 100%;
   height: 185px;
@@ -200,6 +273,15 @@
   justify-content: center;
   margin-top: 6px;
   margin-bottom: 12px;
+  perspective: 600px;
+}
+
+.card-banner-picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
 }
 
 .card-banner-img {
@@ -207,6 +289,36 @@
   max-height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.06));
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: floatPerkIllustration 4.5s ease-in-out infinite alternate;
+}
+
+// Stagger floating animations across cards for organic lively feel
+.perk-card-wrapper:nth-child(2) .card-banner-img {
+  animation-duration: 5.2s;
+  animation-delay: -1.2s;
+}
+
+.perk-card-wrapper:nth-child(3) .card-banner-img {
+  animation-duration: 4.8s;
+  animation-delay: -2.4s;
+}
+
+.perk-card-wrapper:nth-child(4) .card-banner-img {
+  animation-duration: 5.5s;
+  animation-delay: -0.7s;
+}
+
+@keyframes floatPerkIllustration {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(0.6deg);
+  }
+  100% {
+    transform: translateY(3px) rotate(-0.6deg);
+  }
 }
 
 // Card Text Content
@@ -257,18 +369,23 @@
   text-decoration: none;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   min-height: 42px;
 
   .cta-arrow {
     font-size: 14px;
     line-height: 1;
+    transition: transform 0.2s ease;
   }
 
   &:hover {
     background-color: #000000;
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+
+    .cta-arrow {
+      transform: translate(2px, -2px);
+    }
   }
 
   &:active {

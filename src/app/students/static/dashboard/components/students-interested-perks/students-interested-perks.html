@@ -1,12 +1,44 @@
 <section class="students-perks-section" aria-labelledby="students-perks-heading">
   <div class="perks-outer-container">
-    <!-- Header Block -->
+    <!-- Header Row (Heading + Nav Arrows) -->
     <div class="perks-header-row">
       <h2 id="students-perks-heading" class="perks-main-heading">{{ sectionHeading }}</h2>
+
+      <!-- Navigation Arrows Matching GoStudy Carousel Controls -->
+      <div class="perks-nav-arrows" aria-label="Perks carousel navigation">
+        <button
+          type="button"
+          class="nav-arrow-btn prev-btn"
+          (click)="scrollPrev()"
+          [disabled]="!canScrollLeft()"
+          aria-label="Previous cards"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="nav-arrow-btn next-btn"
+          (click)="scrollNext()"
+          [disabled]="!canScrollRight()"
+          aria-label="Next cards"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <!-- Cards Scroll / Grid Container -->
-    <div class="perks-scroll-track" role="region" aria-label="Student Perks Cards">
+    <!-- Cards Scroll Track -->
+    <div
+      #scrollTrack
+      class="perks-scroll-track"
+      (scroll)="updateScrollState()"
+      role="region"
+      aria-label="Student Perks Cards"
+    >
       @for (card of cards; track card.id) {
         <div class="perk-card-wrapper">
           <!-- Floating Student Avatars + Count Pill -->
@@ -21,7 +53,7 @@
 
           <!-- Main Feature Card -->
           <article class="perk-card" [ngClass]="card.bgClass">
-            <!-- Guides Badge (Matching Reference Image top-right) -->
+            <!-- Guides Badge (Top Right) -->
             @if (card.hasGuidesBadge) {
               <button
                 type="button"
@@ -39,9 +71,9 @@
               </button>
             }
 
-            <!-- Card Banner Illustration with Responsive Picture -->
+            <!-- Card Banner Illustration with Responsive Picture and Floating Elements -->
             <div class="card-banner-box">
-              <picture>
+              <picture class="card-banner-picture">
                 <source media="(max-width: 700px)" [srcset]="card.bannerMobile" />
                 <img
                   [src]="card.bannerDesktop"

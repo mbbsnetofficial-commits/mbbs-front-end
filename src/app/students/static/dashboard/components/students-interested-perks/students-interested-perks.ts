@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  ViewChild,
+  signal,
+  AfterViewInit,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
@@ -26,8 +33,12 @@ export interface StudentPerkCard {
   styleUrl: './students-interested-perks.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class StudentsInterestedPerks {
+export class StudentsInterestedPerks implements AfterViewInit {
+  @ViewChild('scrollTrack') private scrollTrack?: ElementRef<HTMLDivElement>;
+
   readonly sectionHeading = 'Students often interested in';
+  readonly canScrollLeft = signal<boolean>(false);
+  readonly canScrollRight = signal<boolean>(true);
 
   readonly cards: readonly StudentPerkCard[] = [
     {
@@ -91,10 +102,10 @@ export class StudentsInterestedPerks {
       hasGuidesBadge: true,
     },
     {
-      id: 'ielts',
-      title: 'IELTS',
+      id: 'neet-ucat-mcat',
+      title: 'NEET | UCAT | MCAT',
       description:
-        'Ace your way to IELTS band 8 with MBBS.NET! Get the best training, live interactive classes, free mock tests and class recordings from Certified IELTS experts.',
+        'Ace your medical entrance exams with MBBS.NET! Get expert faculty coaching, live interactive classes, full-length timed mock tests, and comprehensive high-yield question banks for NEET, UCAT & MCAT.',
       bgClass: 'perk-bg-lavender',
       badgeCount: '+ 4589',
       avatars: [
@@ -104,7 +115,7 @@ export class StudentsInterestedPerks {
       ],
       bannerDesktop: '/assets/gostudy/student-perks/home-best-university-two.webp',
       bannerMobile: '/assets/gostudy/student-perks/home-best-university-two-mob.webp',
-      ctaText: 'Download Free IELTS Book',
+      ctaText: 'Download Free Prep Book',
       ctaHasArrow: false,
       hasGuidesBadge: true,
     },
@@ -112,11 +123,44 @@ export class StudentsInterestedPerks {
 
   // Lead modal state
   readonly isModalOpen = signal<boolean>(false);
-  readonly selectedGuideTitle = signal<string>('Study Abroad Guide');
+  readonly selectedGuideTitle = signal<string>('NEET & UCAT Guide');
   readonly mobileNumber = signal<string>('');
   readonly isSubmitting = signal<boolean>(false);
   readonly isSuccess = signal<boolean>(false);
   readonly errorMessage = signal<string>('');
+
+  ngAfterViewInit(): void {
+    this.updateScrollState();
+  }
+
+  scrollPrev(): void {
+    const el = this.scrollTrack?.nativeElement;
+    if (el) {
+      if (typeof el.scrollBy === 'function') {
+        el.scrollBy({ left: -380, behavior: 'smooth' });
+      } else {
+        el.scrollLeft -= 380;
+      }
+    }
+  }
+
+  scrollNext(): void {
+    const el = this.scrollTrack?.nativeElement;
+    if (el) {
+      if (typeof el.scrollBy === 'function') {
+        el.scrollBy({ left: 380, behavior: 'smooth' });
+      } else {
+        el.scrollLeft += 380;
+      }
+    }
+  }
+
+  updateScrollState(): void {
+    const el = this.scrollTrack?.nativeElement;
+    if (!el) return;
+    this.canScrollLeft.set(el.scrollLeft > 15);
+    this.canScrollRight.set(el.scrollLeft + el.clientWidth < el.scrollWidth - 15);
+  }
 
   openGuidesModal(guideTitle: string): void {
     this.selectedGuideTitle.set(guideTitle);
