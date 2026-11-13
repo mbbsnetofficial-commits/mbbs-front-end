@@ -74,7 +74,7 @@ export class StudentsInterestedPerks implements AfterViewInit {
       avatars: [
         '/assets/gostudy/student-perks/student-three.webp',
         '/assets/gostudy/student-perks/student-two.webp',
-        '/assets/gostudy/student-one.webp',
+        '/assets/gostudy/student-perks/student-one.webp',
       ],
       bannerDesktop: '/assets/gostudy/student-perks/home-best-university.webp',
       bannerMobile: '/assets/gostudy/student-perks/home-best-university-mob.webp',

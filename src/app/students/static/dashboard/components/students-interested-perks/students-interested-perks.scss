@@ -135,9 +135,11 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 12px;
-  padding-right: 8px;
+  padding-right: 12px;
+  height: 32px;
+  white-space: nowrap;
   transition: transform 0.25s ease;
 
   &:hover {
@@ -145,37 +147,54 @@
   }
 }
 
-.avatar-stack {
+.avatar-stack,
+.badge-avatar-stack {
   display: inline-flex;
   align-items: center;
+  flex-direction: row;
+  flex-shrink: 0;
 }
 
-.avatar-thumb {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 2px solid #ffffff;
-  object-fit: cover;
-  margin-right: -10px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+.avatar-thumb,
+.badge-avatar-img {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  max-width: 28px !important;
+  max-height: 28px !important;
+  border-radius: 50% !important;
+  border: 2px solid #ffffff !important;
+  object-fit: cover !important;
+  margin-right: -8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
   transition: transform 0.2s ease;
+  display: inline-block !important;
+  flex-shrink: 0;
+  vertical-align: middle;
 
   &:last-child {
     margin-right: 0;
   }
 
   &:hover {
-    transform: scale(1.15) translateY(-2px);
+    transform: scale(1.18) translateY(-2px);
     z-index: 5;
   }
 }
 
-.count-badge {
+.count-badge,
+.badge-count-text {
   font-family: var(--font-sans, 'Satoshi', system-ui, sans-serif);
   font-size: 13.5px;
   font-weight: 700;
-  color: #374151;
+  color: #1f2937;
   letter-spacing: -0.01em;
+  white-space: nowrap;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 2px;
 }
 
 // ---------------------------------------------------------------------------

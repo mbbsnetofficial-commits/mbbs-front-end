@@ -43,12 +43,19 @@
         <div class="perk-card-wrapper">
           <!-- Floating Student Avatars + Count Pill -->
           <div class="floating-people-badge">
-            <div class="badge-avatar-stack">
+            <div class="avatar-stack badge-avatar-stack">
               @for (avatar of card.avatars; track avatar) {
-                <img [src]="avatar" alt="Student avatar" class="badge-avatar-img" loading="lazy" />
+                <img
+                  [src]="avatar"
+                  alt="Student avatar"
+                  class="avatar-thumb badge-avatar-img"
+                  width="28"
+                  height="28"
+                  loading="lazy"
+                />
               }
             </div>
-            <span class="badge-count-text">{{ card.badgeCount }}</span>
+            <span class="count-badge badge-count-text">{{ card.badgeCount }}</span>
           </div>
 
           <!-- Main Feature Card -->
