@@ -287,6 +287,11 @@ export const routes: Routes = [
       import('./universities/university.routes').then((m) => m.universityRoutes),
   },
   {
+    path: 'agencies',
+    loadChildren: () =>
+      import('./agencies/agency.routes').then((m) => m.agencyRoutes),
+  },
+  {
     path: '**',
     title: '404 - Page Not Found | MBBS.NET',
     loadComponent: () =>
