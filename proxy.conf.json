@@ -1,6 +1,6 @@
 {
   "/api/v1": {
-    "target": "http://localhost:3000",
+    "target": "https://api.mbbs.net",
     "secure": false,
     "changeOrigin": true
   },

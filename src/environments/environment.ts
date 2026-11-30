@@ -1,7 +1,7 @@
 export const environment = {
   production: false,
 
-  apiBaseUrl: 'http://localhost:3000/api/v1',
+  apiBaseUrl: 'https://api.mbbs.net/api/v1',
 
   gamsatApiBaseUrl: 'https://api2.mbbs.net/api/v1',
 
