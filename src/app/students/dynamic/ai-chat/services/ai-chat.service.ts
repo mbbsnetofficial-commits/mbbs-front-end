@@ -1,6 +1,6 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, catchError, throwError } from 'rxjs';
 import { environment } from '../../../../../environments/environment';
 import { AI_CHAT_API, DEFAULT_WELCOME_MESSAGE } from '../constants/ai-chat.constants';
 import { ChatApiResponse, ChatMessage, ChatRequest, GroundedSourcesCount } from '../models/ai-chat.model';
@@ -19,6 +19,7 @@ export const CHAT_STORAGE_KEY = 'mbbs_knowledge_base_chat_messages';
 export class AiChatService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = environment.aiChatApiBaseUrl || environment.apiBaseUrl;
+  private readonly fallbackBaseUrl = environment.apiBaseUrl;
 
   readonly messages = signal<ChatMessage[]>(this.loadStoredMessages());
   readonly lastGroundedSources = signal<GroundedSourcesCount | null>(null);
@@ -117,7 +118,22 @@ export class AiChatService {
    */
   sendMessage(prompt: string): Observable<ChatApiResponse> {
     const payload: ChatRequest = { prompt };
-    const url = `${this.baseUrl}${AI_CHAT_API.CHAT}`;
-    return this.http.post<ChatApiResponse>(url, payload);
+    const primaryUrl = `${this.baseUrl}${AI_CHAT_API.CHAT}`;
+    const fallbackUrl = `${this.fallbackBaseUrl}${AI_CHAT_API.CHAT}`;
+
+    return this.http.post<ChatApiResponse>(primaryUrl, payload).pipe(
+      catchError((error: unknown) => {
+        const status = error instanceof HttpErrorResponse
+          ? error.status
+          : (error as { status?: number } | null)?.status;
+        const isGatewayUnavailable =
+          status === 0 || status === 404 || status === 502 || status === 503 || status === 504;
+
+        if (isGatewayUnavailable && this.fallbackBaseUrl && fallbackUrl !== primaryUrl) {
+          return this.http.post<ChatApiResponse>(fallbackUrl, payload);
+        }
+        return throwError(() => error);
+      })
+    );
   }
 }

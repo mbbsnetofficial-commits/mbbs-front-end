@@ -88,6 +88,39 @@ describe('AiChatService', () => {
     expect(errorResponse.status).toBe(500);
   });
 
+  it('should fall back to environment.apiBaseUrl when primary aiChatApiBaseUrl returns 404', () => {
+    const mockPrompt = 'List medical universities in Georgia';
+    const mockResponse: ChatApiResponse = {
+      success: true,
+      data: {
+        prompt: mockPrompt,
+        response: 'Tbilisi State Medical University',
+        groundedSourcesCount: {
+          countries: 50,
+          universities: 363,
+          courses: 374,
+          courseRequirements: 374,
+          countryQuestions: 483,
+          sources: 536,
+        },
+      },
+    };
+
+    let result: ChatApiResponse | undefined;
+    service.sendMessage(mockPrompt).subscribe((res) => {
+      result = res;
+    });
+
+    const primaryReq = httpTestingController.expectOne(`${baseUrl}${AI_CHAT_API.CHAT}`);
+    primaryReq.flush('404 page not found', { status: 404, statusText: 'Not Found' });
+
+    const fallbackReq = httpTestingController.expectOne(`${environment.apiBaseUrl}${AI_CHAT_API.CHAT}`);
+    expect(fallbackReq.request.method).toBe('POST');
+    fallbackReq.flush(mockResponse);
+
+    expect(result).toEqual(mockResponse);
+  });
+
   describe('Message Persistence Across Tabs & Logout Reset', () => {
     it('should initialize with the initial welcome message', () => {
       expect(service.messages().length).toBe(1);
