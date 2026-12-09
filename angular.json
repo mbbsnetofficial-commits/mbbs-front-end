@@ -82,7 +82,7 @@
               "buildTarget": "mbbs-front-end-01:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "production"
         },
         "test": {
           "builder": "@angular/build:unit-test"
