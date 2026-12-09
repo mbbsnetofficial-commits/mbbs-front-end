@@ -1,5 +1,5 @@
 export const environment = {
-  production: true,
+  production: false,
 
   apiBaseUrl: 'https://api.mbbs.net/api/v1',
 
