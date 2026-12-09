@@ -28,11 +28,27 @@ When any form submits:
 
 ### Environment Configuration
 
-Configured in [`src/environments/environment.ts`](../src/environments/environment.ts) and [`src/environments/environment.prod.ts`](../src/environments/environment.prod.ts):
+Configured in [`src/environments/environment.ts`](../src/environments/environment.ts) and [`src/environments/environment.prod.ts`](../src/environments/environment.prod.ts) across **two intake channels**:
 
-- `peopleIndexWebhookUrl`: `https://api.peopleindex.ai/api/integrations/website-enquiries`
-- `peopleIndexIntakeKey`: Intake key sent in `X-Intake-Key`
-- `peopleIndexSigningSecret`: HMAC-SHA256 secret used to compute `X-Intake-Signature`
+1. **Website Enquiries Channel** (all landing/modal/callback/agency-inquiry forms):
+   - `peopleIndexWebhookUrl`: `https://api.peopleindex.ai/api/integrations/website-enquiries`
+   - `peopleIndexIntakeKey`: Intake key sent in `X-Intake-Key`
+   - `peopleIndexSigningSecret`: HMAC-SHA256 secret used to compute `X-Intake-Signature`
+
+2. **Portal Onboarding Channel** (Student Create Account `/auth/register`):
+   - `peopleIndexPortalOnboardingWebhookUrl`: `https://api.peopleindex.ai/api/integrations/website-enquiries`
+   - `peopleIndexPortalOnboardingTestUrl`: `https://api.peopleindex.ai/api/integrations/website-enquiries/test`
+   - `peopleIndexPortalOnboardingIntakeKey`: Portal Onboarding intake key (`X-Intake-Key`)
+   - `peopleIndexPortalOnboardingSigningSecret`: Portal Onboarding HMAC-SHA256 signing secret (`X-Intake-Signature`)
+
+### Portal Onboarding (Create Account) Flow
+
+1. Student fills **Full name** + **WhatsApp Number** (country code + 10-digit number) and accepts Terms on [`Register`](../src/app/students/auth/components/register/register.ts).
+2. Clicking **Continue to verify OTP** calls `AuthService.register({ fullName, phoneNumber })` (`POST /api/v1/auth/sign-up`).
+3. As soon as registration succeeds and the WhatsApp OTP is dispatched:
+   - Session state is stored and the router navigates to `/auth/otp`.
+   - [`CseService.submitPortalOnboardingEnquiry`](../src/app/shared/services/cse.service.ts) signs and sends a non-blocking `POST` to `peopleIndexPortalOnboardingWebhookUrl` using `peopleIndexPortalOnboardingIntakeKey` + `peopleIndexPortalOnboardingSigningSecret` (or `peopleIndexPortalOnboardingTestUrl` when `{ dryRun: true }` is passed).
+   - If the registration API fails (e.g., duplicate mobile number), the webhook is **not** dispatched.
 
 ### JSON Payload Schema
 
@@ -91,3 +107,4 @@ Configured in [`src/environments/environment.ts`](../src/environments/environmen
 | `StudyDestinationComponent` / `StudyInUk` (Modal) | `study-in-<slug>-modal` | `Destination Consultation Modal` | `MBBS.net Destination Enquiry` |
 | `DestinationsShowcase` | `destination-<id>` / `destinations-showcase` | `Request Callback Modal` | `MBBS.net Callback Enquiry` |
 | `AgencyLandingComponent` | `agency-partnership-inquiry` | `Agency Partnership Inquiry Form` | `<contact_name> (<agency_name>)` + `email` |
+| `Register` (Portal Onboarding) | `portal-onboarding-create-account` | `Portal Onboarding - Create Account` | Student `fullName` (dedicated Portal Onboarding intake key) |

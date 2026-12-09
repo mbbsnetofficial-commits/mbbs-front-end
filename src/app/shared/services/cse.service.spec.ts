@@ -266,4 +266,49 @@ describe('CseService & PeopleIndex Webhook Integration', () => {
     expect(webhookBody.phone).toEqual({ country_code: '91', number: '9876543210' });
     expect(webhookBody.comments).toContain('Form: Agency Partnership Inquiry Form');
   });
+
+  it('should sign and POST Portal Onboarding payload with Portal Onboarding key and secret', async () => {
+    const res = await new Promise<any>((resolve, reject) => {
+      service
+        .submitPortalOnboardingEnquiry('Sanjay Kumar', '9876543210', '+91')
+        .subscribe({ next: resolve, error: reject });
+    });
+
+    expect(res.lead_id).toBe('PI-L-test-123');
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+
+    const [calledUrl, options] = fetchSpy.mock.calls[0];
+    expect(calledUrl).toBe((environment as any).peopleIndexPortalOnboardingWebhookUrl);
+    expect(options.method).toBe('POST');
+    expect(options.credentials).toBe('omit');
+    expect(options.headers['X-Intake-Key']).toBe(
+      (environment as any).peopleIndexPortalOnboardingIntakeKey
+    );
+
+    const expectedSig = hmacSha256Hex(
+      (environment as any).peopleIndexPortalOnboardingSigningSecret,
+      `${options.body}\n${options.headers['X-Intake-Timestamp']}`
+    );
+    expect(options.headers['X-Intake-Signature']).toBe(expectedSig);
+
+    const body = JSON.parse(options.body);
+    expect(body.external_id).toMatch(/^mbbs-portal-onboarding-create-account-\d+-[a-z0-9]+$/);
+    expect(body.name).toBe('Sanjay Kumar');
+    expect(body.phone).toEqual({ country_code: '91', number: '9876543210' });
+    expect(body.comments).toContain('Form: Portal Onboarding - Create Account');
+    expect(body.comments).toContain('Source: portal-onboarding-create-account');
+  });
+
+  it('should target Portal Onboarding test URL when dryRun is true', async () => {
+    await new Promise<any>((resolve, reject) => {
+      service
+        .submitPortalOnboardingEnquiry('Sanjay Kumar', '9876543210', '+44', { dryRun: true })
+        .subscribe({ next: resolve, error: reject });
+    });
+
+    const [calledUrl, options] = fetchSpy.mock.calls[0];
+    expect(calledUrl).toBe((environment as any).peopleIndexPortalOnboardingTestUrl);
+    const body = JSON.parse(options.body);
+    expect(body.phone).toEqual({ country_code: '44', number: '9876543210' });
+  });
 });

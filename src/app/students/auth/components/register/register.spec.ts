@@ -5,11 +5,13 @@ import { of, throwError } from 'rxjs';
 
 import { Register } from './register';
 import { AuthService } from '../../services/auth.service';
+import { CseService } from '../../../../shared/services/cse.service';
 
 describe('Register', () => {
   let component: Register;
   let fixture: ComponentFixture<Register>;
   let authService: AuthService;
+  let cseService: CseService;
   let router: Router;
 
   beforeEach(async () => {
@@ -21,6 +23,7 @@ describe('Register', () => {
     fixture = TestBed.createComponent(Register);
     component = fixture.componentInstance;
     authService = TestBed.inject(AuthService);
+    cseService = TestBed.inject(CseService);
     router = TestBed.inject(Router);
     await fixture.whenStable();
   }, 30000);
@@ -39,7 +42,7 @@ describe('Register', () => {
     expect(component['registerForm'].invalid).toBe(true);
   });
 
-  it('should call register API and navigate to OTP on success', () => {
+  it('should call register API, dispatch Portal Onboarding webhook, and navigate to OTP on success', () => {
     const registerSpy = vi.spyOn(authService, 'register').mockReturnValue(
       of({
         status: 'success',
@@ -47,6 +50,9 @@ describe('Register', () => {
         data: { phoneNumber: '+919876543210', expiresInMinutes: 5 }
       })
     );
+    const onboardingSpy = vi
+      .spyOn(cseService, 'submitPortalOnboardingEnquiry')
+      .mockReturnValue(of({ lead_id: 'PI-L-onboarding-1', result: 'created' }));
     const routerSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
 
     component['registerForm'].controls.fullName.setValue('Sanjay Kumar');
@@ -60,6 +66,7 @@ describe('Register', () => {
       fullName: 'Sanjay Kumar',
       phoneNumber: '+919876543210'
     });
+    expect(onboardingSpy).toHaveBeenCalledWith('Sanjay Kumar', '9876543210', '+91');
     expect(sessionStorage.getItem('pendingVerificationPhone')).toBe('+919876543210');
     expect(sessionStorage.getItem('pendingAuthPurpose')).toBe('register');
     expect(sessionStorage.getItem('pendingResendCooldown')).toBe('60');
@@ -67,12 +74,13 @@ describe('Register', () => {
     expect(routerSpy).toHaveBeenCalledWith(['/auth/otp']);
   });
 
-  it('should display error message on registration failure', () => {
+  it('should display error message and not dispatch webhook on registration failure', () => {
     vi.spyOn(authService, 'register').mockReturnValue(
       throwError(() => ({
         error: { message: 'This mobile number is already registered. Please log in.' }
       }))
     );
+    const onboardingSpy = vi.spyOn(cseService, 'submitPortalOnboardingEnquiry');
 
     component['registerForm'].controls.fullName.setValue('Sanjay Kumar');
     component['registerForm'].controls.countryCode.setValue('+91');
@@ -81,6 +89,7 @@ describe('Register', () => {
 
     component['register']();
 
+    expect(onboardingSpy).not.toHaveBeenCalled();
     expect(component['errorMessage']()).toBe('This mobile number is already registered. Please log in.');
   });
 });

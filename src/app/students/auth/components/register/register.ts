@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 
 import { AuthShell } from '../shared/auth-shell/auth-shell';
 import { Icon } from '../../../../shared/ui/icon/icon';
+import { CseService } from '../../../../shared/services/cse.service';
 import { extractApiErrorMessage } from '../../../../shared/utils/error.utils';
 import { AuthService } from '../../services/auth.service';
 import { extractOtpResendCooldown } from '../../utils/auth.utils';
@@ -25,6 +26,7 @@ export class Register {
   private readonly formBuilder = inject(NonNullableFormBuilder);
   private readonly router = inject(Router);
   private readonly authService = inject(AuthService);
+  private readonly cseService = inject(CseService, { optional: true });
 
   protected readonly isSubmitting = signal(false);
   protected readonly errorMessage = signal('');
@@ -110,6 +112,15 @@ export class Register {
         sessionStorage.setItem('pendingAuthPurpose', 'register');
         sessionStorage.setItem('pendingResendCooldown', String(resendCooldown));
         sessionStorage.setItem('pendingOtpExpiresIn', '1');
+
+        // Dispatch signed Portal Onboarding webhook in the background (non-blocking)
+        this.cseService
+          ?.submitPortalOnboardingEnquiry(properFullName, cleanDigits, raw.countryCode)
+          .subscribe({
+            error: (webhookErr) => {
+              console.warn('Portal onboarding webhook error (non-blocking):', webhookErr);
+            },
+          });
 
         this.router.navigate(['/auth/otp']);
       },

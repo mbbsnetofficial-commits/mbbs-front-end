@@ -25,6 +25,18 @@ export class CseService {
     (environment as any).peopleIndexIntakeKey || 'piw_2_eb40d4394328f8b0b77e8ba00efda1cfa396964d9a85787d9bccddbaa8cb1f81';
   private readonly peopleIndexSigningSecret =
     (environment as any).peopleIndexSigningSecret || 'e47201277b1f7543c63a16203150bf8f61f9ed7dabe096867ce634f99e02d38b';
+  private readonly peopleIndexPortalOnboardingWebhookUrl =
+    (environment as any).peopleIndexPortalOnboardingWebhookUrl ||
+    'https://api.peopleindex.ai/api/integrations/website-enquiries';
+  private readonly peopleIndexPortalOnboardingTestUrl =
+    (environment as any).peopleIndexPortalOnboardingTestUrl ||
+    'https://api.peopleindex.ai/api/integrations/website-enquiries/test';
+  private readonly peopleIndexPortalOnboardingIntakeKey =
+    (environment as any).peopleIndexPortalOnboardingIntakeKey ||
+    'piw_2_94b6ea08b0314f13600309005e430088733afc7636d09377a8c9ed3153a8c768';
+  private readonly peopleIndexPortalOnboardingSigningSecret =
+    (environment as any).peopleIndexPortalOnboardingSigningSecret ||
+    '78ada8babea8b5e511ebc40ebf10b4a47c22f6c875157c223068cde5ababc21e';
 
   private adminCountriesResponseCache$: Observable<{ status: string; count: number; data: AdminCountry[] }> | null = null;
   private groupedUniversitiesCache$: Observable<GroupedCountryUniversities[]> | null = null;
@@ -209,6 +221,12 @@ export class CseService {
         leadName: 'MBBS.net Agency Partnership Inquiry',
         defaultDetails: 'B2B Agency Onboarding Application',
       },
+      {
+        matches: (s) => s === 'portal-onboarding-create-account',
+        formLabel: 'Portal Onboarding - Create Account',
+        leadName: 'MBBS.net Portal Onboarding',
+        defaultDetails: 'Student Account Onboarding (WhatsApp OTP Verification)',
+      },
     ];
 
     const matched = rules.find((rule) => rule.matches(cleanSource));
@@ -273,34 +291,30 @@ export class CseService {
   }
 
   /**
-   * Sends a signed POST request (X-Intake-Key, X-Intake-Timestamp, X-Intake-Signature)
-   * directly to the PeopleIndex website-enquiries webhook.
-   *
+   * Shared signed POST dispatcher for any PeopleIndex webhook intake channel.
    * Signing format: lowercase hex HMAC-SHA256(signingSecret, `${rawBody}\n${unixTimestamp}`).
    */
-  submitPeopleIndexEnquiry(
-    phone: string,
-    countryCode = '+91',
-    source = 'landing-expert-callback-banner',
-    notes = '',
-    options?: PeopleIndexEnquiryOptions
+  private postSignedPeopleIndexWebhook(
+    webhookUrl: string,
+    intakeKey: string,
+    signingSecret: string,
+    payload: PeopleIndexEnquiryPayload
   ): Observable<PeopleIndexWebhookResponse> {
     if (typeof fetch !== 'function') {
       return throwError(() => new Error('Fetch API is not available in this environment'));
     }
 
-    const payload = this.buildPeopleIndexEnquiryPayload(phone, countryCode, source, notes, options);
     const rawBody = JSON.stringify(payload);
     const timestamp = String(Math.floor(Date.now() / 1000));
-    const signature = hmacSha256Hex(this.peopleIndexSigningSecret, `${rawBody}\n${timestamp}`);
+    const signature = hmacSha256Hex(signingSecret, `${rawBody}\n${timestamp}`);
 
     return new Observable<PeopleIndexWebhookResponse>((observer) => {
-      fetch(this.peopleIndexWebhookUrl, {
+      fetch(webhookUrl, {
         method: 'POST',
         credentials: 'omit',
         headers: {
           'Content-Type': 'application/json',
-          'X-Intake-Key': this.peopleIndexIntakeKey,
+          'X-Intake-Key': intakeKey,
           'X-Intake-Timestamp': timestamp,
           'X-Intake-Signature': signature,
         },
@@ -324,6 +338,62 @@ export class CseService {
           observer.error(err);
         });
     }).pipe(timeout(10000));
+  }
+
+  /**
+   * Sends a signed POST request (X-Intake-Key, X-Intake-Timestamp, X-Intake-Signature)
+   * directly to the PeopleIndex website-enquiries webhook.
+   */
+  submitPeopleIndexEnquiry(
+    phone: string,
+    countryCode = '+91',
+    source = 'landing-expert-callback-banner',
+    notes = '',
+    options?: PeopleIndexEnquiryOptions
+  ): Observable<PeopleIndexWebhookResponse> {
+    const payload = this.buildPeopleIndexEnquiryPayload(phone, countryCode, source, notes, options);
+    return this.postSignedPeopleIndexWebhook(
+      this.peopleIndexWebhookUrl,
+      this.peopleIndexIntakeKey,
+      this.peopleIndexSigningSecret,
+      payload
+    );
+  }
+
+  /**
+   * Sends a signed POST request to the dedicated PeopleIndex Portal Onboarding webhook channel
+   * when a student submits the Create Account form.
+   */
+  submitPortalOnboardingEnquiry(
+    fullName: string,
+    phone: string,
+    countryCode = '+91',
+    options?: { dryRun?: boolean; notes?: string }
+  ): Observable<PeopleIndexWebhookResponse> {
+    const cleanName = (fullName || '').trim() || 'MBBS.net Student';
+    const notes =
+      (options?.notes || '').trim() ||
+      `Portal Onboarding - Create Account (WhatsApp OTP Verification) | Name: ${cleanName}`;
+    const payload = this.buildPeopleIndexEnquiryPayload(
+      phone,
+      countryCode,
+      'portal-onboarding-create-account',
+      notes,
+      {
+        name: cleanName,
+        formLabel: 'Portal Onboarding - Create Account',
+      }
+    );
+    const targetUrl = options?.dryRun
+      ? this.peopleIndexPortalOnboardingTestUrl
+      : this.peopleIndexPortalOnboardingWebhookUrl;
+
+    return this.postSignedPeopleIndexWebhook(
+      targetUrl,
+      this.peopleIndexPortalOnboardingIntakeKey,
+      this.peopleIndexPortalOnboardingSigningSecret,
+      payload
+    );
   }
 
   /**
