@@ -1,0 +1,93 @@
+# PeopleIndex Website Enquiries Webhook Integration
+
+This document describes the end-to-end PeopleIndex CRM webhook process, payload contract, HMAC-SHA256 signing flow, and every enquiry/callback entry point wired in `mbbs-front-end`.
+
+---
+
+## 1. Architecture & Dual-Dispatch Flow
+
+All public lead, callback, guide-download, masterclass, and partnership enquiry forms route through a single centralized service method:
+
+- **Service:** [`CseService.submitExpertLead`](../src/app/shared/services/cse.service.ts)
+- **Webhook Helper:** [`CseService.submitPeopleIndexEnquiry`](../src/app/shared/services/cse.service.ts)
+- **Payload Builder:** [`CseService.buildPeopleIndexEnquiryPayload`](../src/app/shared/services/cse.service.ts)
+- **Signer:** [`hmacSha256Hex`](../src/app/shared/utils/hmac.utils.ts)
+- **Models:** [`PeopleIndexEnquiryPayload`](../src/app/shared/models/expert-lead.model.ts)
+
+When any form submits:
+
+1. Input phone number (and optional free-form international prefix via `parsePhoneWithCountryCode`) is normalized into digits and a country code (`+91` default).
+2. `CseService.submitExpertLead(...)` dispatches **two requests in parallel** via RxJS `forkJoin`:
+   - **Primary Backend:** `POST ${environment.cseApiBaseUrl}/cse/expert-leads`
+   - **PeopleIndex CRM Webhook:** `POST ${environment.peopleIndexWebhookUrl}` (`https://api.peopleindex.ai/api/integrations/website-enquiries`)
+3. Each branch catches its own error independently. `submitExpertLead` succeeds as soon as **either** destination records the enquiry, ensuring student/partner UX stays resilient even if one endpoint experiences transient downtime.
+
+---
+
+## 2. Webhook Request Format & HMAC-SHA256 Signing
+
+### Environment Configuration
+
+Configured in [`src/environments/environment.ts`](../src/environments/environment.ts) and [`src/environments/environment.prod.ts`](../src/environments/environment.prod.ts):
+
+- `peopleIndexWebhookUrl`: `https://api.peopleindex.ai/api/integrations/website-enquiries`
+- `peopleIndexIntakeKey`: Intake key sent in `X-Intake-Key`
+- `peopleIndexSigningSecret`: HMAC-SHA256 secret used to compute `X-Intake-Signature`
+
+### JSON Payload Schema
+
+```json
+{
+  "external_id": "mbbs-students-interested-perks-1796817150000-ab12cd",
+  "name": "MBBS.net Guide Download",
+  "phone": {
+    "country_code": "91",
+    "number": "9876543210"
+  },
+  "email": "optional@example.com",
+  "comments": "Form: Guide Download Modal | Source: students-interested-perks | Details: Perk Specialist Request: Study Abroad | Page: /"
+}
+```
+
+- `external_id`: Unique deterministic-prefix identifier (`mbbs-<source-slug>-<timestamp>-<random6>`).
+- `name`: Explicit `options.name` -> extracted `Name: ...` from `notes` -> mapped form context name.
+- `phone.country_code`: Digits only (e.g. `"91"`).
+- `phone.number`: Digits only (e.g. `"9876543210"`).
+- `email` *(optional)*: Included when provided by the form (e.g. Agency Partnership Inquiry) or parsed from `Email: ...` in `notes`.
+- `comments`: Structured audit string containing `Form`, `Source`, `Details`, and `Page` path.
+
+### Signing Headers
+
+1. Serialize the payload once: `rawBody = JSON.stringify(payload)`
+2. Compute UNIX epoch seconds: `timestamp = String(Math.floor(Date.now() / 1000))`
+3. Compute lowercase hex HMAC-SHA256 using `hmacSha256Hex(signingSecret, `${rawBody}\n${timestamp}`)`
+4. Send `fetch(peopleIndexWebhookUrl, { method: 'POST', credentials: 'omit', ... })` with headers:
+   - `Content-Type: application/json`
+   - `X-Intake-Key: <peopleIndexIntakeKey>`
+   - `X-Intake-Timestamp: <timestamp>`
+   - `X-Intake-Signature: <signature>`
+
+---
+
+## 3. Bound Forms & Source Mapping Matrix
+
+| Component | `source` Value | Resolved `Form` Label | Resolved Default `name` |
+| :--- | :--- | :--- | :--- |
+| `ExpertCallbackBanner` | `landing-expert-callback-banner` | `Talk to Expert Banner` | `MBBS.net Expert Callback` |
+| `StudentsInterestedPerks` | `students-interested-perks` | `Guide Download Modal` | `MBBS.net Guide Download` |
+| `AbroadDreamResources` | `abroad dream` | `Guide Download Modal` | `MBBS.net Guide Download` |
+| `NeetPrepComponent` / `UcatPrepComponent` (Guidebook) | `neet-prep-guidebook` / `ucat-prep-guidebook` | `Guide Download Modal` | `MBBS.net Guide Download` |
+| `TrustMasterclassBanner` | `landing-trust-masterclass` | `Masterclass Registration Modal` | `MBBS.net Masterclass Registration` (or `Name:` if supplied) |
+| `NeetPrepComponent` / `UcatPrepComponent` (Masterclass) | `neet-prep-masterclass` / `ucat-prep-masterclass` | `Masterclass Registration Modal` | `MBBS.net Masterclass Registration` |
+| `TestPrepCurriculum` | `test prep demo` | `Test Prep Demo Callback` | `MBBS.net Test Prep Demo` |
+| `NeetPrepComponent` / `UcatPrepComponent` (Demo) | `neet-prep-demo` / `ucat-prep-demo` | `Test Prep Demo Callback` | `MBBS.net Test Prep Demo` |
+| `NeetPrepComponent` / `UcatPrepComponent` (Study Plan) | `neet-prep-plan` / `ucat-prep-plan` | `Test Prep Study Plan Callback` | `MBBS.net Test Prep Plan` |
+| `NeetPrepComponent` / `UcatPrepComponent` (Advisor) | `neet-prep-advisor` / `ucat-prep-advisor` | `Test Prep Advisor Callback` | `MBBS.net Test Prep Advisor` |
+| `EducationLoan` | `education-loan` / `education-loan-<bankId>` | `Education Loan Callback` | `MBBS.net Loan Enquiry` |
+| `HowWeWork` | `how-we-work` / `how-we-work-step-<id>` | `How We Work Roadmap Modal` | `MBBS.net Roadmap Enquiry` |
+| `FreePremiumServices` | `free-premium-services` / `service-<id>` | `Free Premium Services Modal` | `MBBS.net Services Enquiry` |
+| `StudyDestinationComponent` / `StudyInUk` (Highlights) | `<slug>-highlights-inline-form` | `Destination Highlights Inline Form` | `MBBS.net Destination Enquiry` |
+| `StudyInUk` (Mid Banner) | `uk-mid-banner-callback` | `Destination Mid-Page Banner` | `MBBS.net Destination Enquiry` |
+| `StudyDestinationComponent` / `StudyInUk` (Modal) | `study-in-<slug>-modal` | `Destination Consultation Modal` | `MBBS.net Destination Enquiry` |
+| `DestinationsShowcase` | `destination-<id>` / `destinations-showcase` | `Request Callback Modal` | `MBBS.net Callback Enquiry` |
+| `AgencyLandingComponent` | `agency-partnership-inquiry` | `Agency Partnership Inquiry Form` | `<contact_name> (<agency_name>)` + `email` |

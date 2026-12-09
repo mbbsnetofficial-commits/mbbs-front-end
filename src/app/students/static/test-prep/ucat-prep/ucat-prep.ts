@@ -638,11 +638,21 @@ export class UcatPrepComponent {
       return;
     }
 
-    const source = mode === 'masterclass' ? 'ucat-prep-masterclass' : 'ucat-prep-advisor';
-    const notes =
-      mode === 'masterclass'
-        ? 'UCAT Prep 2026 Masterclass Registration'
-        : 'UCAT Prep Medical Advisor Callback';
+    const sourceMap: Record<'advisor' | 'masterclass' | 'demo' | 'plan', string> = {
+      masterclass: 'ucat-prep-masterclass',
+      demo: 'ucat-prep-demo',
+      plan: 'ucat-prep-plan',
+      advisor: 'ucat-prep-advisor',
+    };
+    const notesMap: Record<'advisor' | 'masterclass' | 'demo' | 'plan', string> = {
+      masterclass: 'UCAT Prep 2026 Masterclass Registration',
+      demo: 'UCAT Prep 2026 Free Demo Class Request',
+      plan: 'UCAT Prep 2026 Study Plan Request',
+      advisor: 'UCAT Prep Medical Advisor Callback',
+    };
+    const safeMode = mode === 'masterclass' || mode === 'demo' || mode === 'plan' ? mode : 'advisor';
+    const source = sourceMap[safeMode];
+    const notes = notesMap[safeMode];
 
     this.cseService.submitExpertLead(cleaned, '+91', source, notes).subscribe({
       next: () => {

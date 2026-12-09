@@ -1,9 +1,16 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, catchError, forkJoin, map, of, shareReplay, timeout } from 'rxjs';
+import { Observable, catchError, forkJoin, map, of, shareReplay, throwError, timeout } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { AdminCountry, AdminUniversity, GroupedCountryUniversities } from '../models/admin-university.model';
-import { ExpertLead, ExpertLeadResponse, AdminExpertLeadsResponse } from '../models/expert-lead.model';
+import {
+  AdminExpertLeadsResponse,
+  ExpertLeadResponse,
+  PeopleIndexEnquiryOptions,
+  PeopleIndexEnquiryPayload,
+  PeopleIndexWebhookResponse,
+} from '../models/expert-lead.model';
+import { hmacSha256Hex } from '../utils/hmac.utils';
 import { INDIA_FALLBACK_COUNTRY, INDIA_FALLBACK_UNIVERSITIES } from '../../students/static/dashboard/components/destinations-map/india-destination.data';
 
 @Injectable({
@@ -12,6 +19,12 @@ import { INDIA_FALLBACK_COUNTRY, INDIA_FALLBACK_UNIVERSITIES } from '../../stude
 export class CseService {
   private readonly http = inject(HttpClient, { optional: true });
   private readonly baseUrl = (environment as any).cseApiBaseUrl || 'https://api2.mbbs.net/api/v1';
+  private readonly peopleIndexWebhookUrl =
+    (environment as any).peopleIndexWebhookUrl || 'https://api.peopleindex.ai/api/integrations/website-enquiries';
+  private readonly peopleIndexIntakeKey =
+    (environment as any).peopleIndexIntakeKey || 'piw_2_eb40d4394328f8b0b77e8ba00efda1cfa396964d9a85787d9bccddbaa8cb1f81';
+  private readonly peopleIndexSigningSecret =
+    (environment as any).peopleIndexSigningSecret || 'e47201277b1f7543c63a16203150bf8f61f9ed7dabe096867ce634f99e02d38b';
 
   private adminCountriesResponseCache$: Observable<{ status: string; count: number; data: AdminCountry[] }> | null = null;
   private groupedUniversitiesCache$: Observable<GroupedCountryUniversities[]> | null = null;
@@ -62,42 +75,336 @@ export class CseService {
   }
 
   /**
-   * Submit an expert callback lead (stores phone number into MongoDB database expert_leads)
+   * Splits a free-form phone input (such as "+91 98765 43210" or "9876543210")
+   * into a normalized country code ("+91") and local digit string ("9876543210").
    */
-  submitExpertLead(
+  parsePhoneWithCountryCode(
+    rawPhone: string,
+    fallbackCountryCode = '+91'
+  ): { countryCode: string; phone: string } {
+    const trimmed = (rawPhone || '').trim();
+    const fallbackDigits = (fallbackCountryCode || '+91').replace(/\D/g, '') || '91';
+    const normalizedFallback = `+${fallbackDigits}`;
+
+    const spacedIntlMatch = trimmed.match(/^\+(\d{1,3})[\s-]+(.+)$/);
+    if (spacedIntlMatch) {
+      return {
+        countryCode: `+${spacedIntlMatch[1]}`,
+        phone: spacedIntlMatch[2].replace(/\D/g, ''),
+      };
+    }
+
+    const digits = trimmed.replace(/\D/g, '');
+    if (trimmed.startsWith('+') && digits.length > 10) {
+      const dialCodeLen = digits.length - 10;
+      if (dialCodeLen >= 1 && dialCodeLen <= 3) {
+        return {
+          countryCode: `+${digits.slice(0, dialCodeLen)}`,
+          phone: digits.slice(dialCodeLen),
+        };
+      }
+    }
+
+    if (digits.length === 12 && digits.startsWith('91')) {
+      return { countryCode: '+91', phone: digits.slice(2) };
+    }
+
+    return { countryCode: normalizedFallback, phone: digits };
+  }
+
+  /**
+   * Resolves clear form metadata (form label, enquiry name, optional email, and details)
+   * for PeopleIndex CRM from the submitting component's source slug and notes.
+   */
+  private resolvePeopleIndexFormContext(
+    source: string,
+    notes: string,
+    options?: PeopleIndexEnquiryOptions
+  ): { formLabel: string; leadName: string; email?: string; details: string } {
+    const cleanSource = (source || 'website-enquiry').trim().toLowerCase();
+    const trimmedNotes = (notes || '').trim();
+
+    const rules: Array<{
+      matches: (s: string) => boolean;
+      formLabel: string;
+      leadName: string;
+      defaultDetails: string;
+    }> = [
+      {
+        matches: (s) => s === 'landing-expert-callback-banner',
+        formLabel: 'Talk to Expert Banner',
+        leadName: 'MBBS.net Expert Callback',
+        defaultDetails: 'Any country, any course - Expert Callback Banner',
+      },
+      {
+        matches: (s) =>
+          s === 'students-interested-perks' || s === 'abroad dream' || s.includes('guidebook'),
+        formLabel: 'Guide Download Modal',
+        leadName: 'MBBS.net Guide Download',
+        defaultDetails: 'Share your number here - Instant Guide Access',
+      },
+      {
+        matches: (s) => s.includes('education-loan'),
+        formLabel: 'Education Loan Callback',
+        leadName: 'MBBS.net Loan Enquiry',
+        defaultDetails: 'Education Loan Callback Request',
+      },
+      {
+        matches: (s) => s.includes('masterclass'),
+        formLabel: 'Masterclass Registration Modal',
+        leadName: 'MBBS.net Masterclass Registration',
+        defaultDetails: 'Join free Masterclass - Callback Registration',
+      },
+      {
+        matches: (s) => s.includes('demo'),
+        formLabel: 'Test Prep Demo Callback',
+        leadName: 'MBBS.net Test Prep Demo',
+        defaultDetails: 'Free Demo Class Callback Request',
+      },
+      {
+        matches: (s) => s === 'neet-prep-plan' || s === 'ucat-prep-plan',
+        formLabel: 'Test Prep Study Plan Callback',
+        leadName: 'MBBS.net Test Prep Plan',
+        defaultDetails: 'Test Prep Study Plan Request',
+      },
+      {
+        matches: (s) => s === 'neet-prep-advisor' || s === 'ucat-prep-advisor',
+        formLabel: 'Test Prep Advisor Callback',
+        leadName: 'MBBS.net Test Prep Advisor',
+        defaultDetails: 'Test Prep Medical Advisor Callback',
+      },
+      {
+        matches: (s) => s.startsWith('how-we-work'),
+        formLabel: 'How We Work Roadmap Modal',
+        leadName: 'MBBS.net Roadmap Enquiry',
+        defaultDetails: 'How We Work Step Callback',
+      },
+      {
+        matches: (s) => s.startsWith('service-') || s === 'free-premium-services',
+        formLabel: 'Free Premium Services Modal',
+        leadName: 'MBBS.net Services Enquiry',
+        defaultDetails: 'Free Premium Services Consultation',
+      },
+      {
+        matches: (s) => s.includes('highlights-inline-form'),
+        formLabel: 'Destination Highlights Inline Form',
+        leadName: 'MBBS.net Destination Enquiry',
+        defaultDetails: 'Study Destination Highlights Callback Form',
+      },
+      {
+        matches: (s) => s.includes('mid-banner-callback'),
+        formLabel: 'Destination Mid-Page Banner',
+        leadName: 'MBBS.net Destination Enquiry',
+        defaultDetails: 'Study Destination Mid-Page Callback Banner',
+      },
+      {
+        matches: (s) => s.startsWith('study-in-') && s.endsWith('-modal'),
+        formLabel: 'Destination Consultation Modal',
+        leadName: 'MBBS.net Destination Enquiry',
+        defaultDetails: 'Study Destination Modal Consultation',
+      },
+      {
+        matches: (s) => s === 'agency-partnership-inquiry',
+        formLabel: 'Agency Partnership Inquiry Form',
+        leadName: 'MBBS.net Agency Partnership Inquiry',
+        defaultDetails: 'B2B Agency Onboarding Application',
+      },
+    ];
+
+    const matched = rules.find((rule) => rule.matches(cleanSource));
+    let formLabel = options?.formLabel?.trim() || matched?.formLabel || 'Request Callback Modal';
+    let leadName = matched?.leadName || 'MBBS.net Callback Enquiry';
+    const defaultDetails = matched?.defaultDetails || 'Save big on application fees - Request Callback';
+
+    const nameMatch = trimmedNotes.match(/Name:\s*([^|,\n]+)/i);
+    if (options?.name?.trim()) {
+      leadName = options.name.trim();
+    } else if (nameMatch?.[1]?.trim()) {
+      leadName = nameMatch[1].trim();
+    }
+
+    const emailMatch = trimmedNotes.match(/Email:\s*([^\s|,\n]+@[^\s|,\n]+)/i);
+    const resolvedEmail = options?.email?.trim() || emailMatch?.[1]?.trim() || undefined;
+
+    return {
+      formLabel,
+      leadName,
+      ...(resolvedEmail ? { email: resolvedEmail } : {}),
+      details: trimmedNotes || defaultDetails,
+    };
+  }
+
+  /**
+   * Builds the PeopleIndex website-enquiries webhook JSON payload from form inputs.
+   */
+  buildPeopleIndexEnquiryPayload(
     phone: string,
     countryCode = '+91',
     source = 'landing-expert-callback-banner',
-    notes = ''
-  ): Observable<ExpertLeadResponse> {
-    const url = `${this.baseUrl}/cse/expert-leads`;
-    const payload = {
-      phone,
-      country_code: countryCode,
+    notes = '',
+    options?: PeopleIndexEnquiryOptions
+  ): PeopleIndexEnquiryPayload {
+    const cleanNumber = (phone || '').replace(/\D/g, '');
+    const cleanCountryCode = (countryCode || '+91').replace(/\D/g, '') || '91';
+    const safeSourceSlug =
+      (source || 'website')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'website';
+
+    const uniqueSuffix = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const { formLabel, leadName, email, details } = this.resolvePeopleIndexFormContext(
       source,
       notes,
-    };
+      options
+    );
+    const pagePath = typeof window !== 'undefined' && window.location ? window.location.pathname : '/';
 
-    if (this.http) {
-      return this.http.post<ExpertLeadResponse>(url, payload);
+    return {
+      external_id: `mbbs-${safeSourceSlug}-${uniqueSuffix}`,
+      name: leadName,
+      phone: {
+        country_code: cleanCountryCode,
+        number: cleanNumber,
+      },
+      ...(email ? { email } : {}),
+      comments: `Form: ${formLabel} | Source: ${source} | Details: ${details} | Page: ${pagePath}`,
+    };
+  }
+
+  /**
+   * Sends a signed POST request (X-Intake-Key, X-Intake-Timestamp, X-Intake-Signature)
+   * directly to the PeopleIndex website-enquiries webhook.
+   *
+   * Signing format: lowercase hex HMAC-SHA256(signingSecret, `${rawBody}\n${unixTimestamp}`).
+   */
+  submitPeopleIndexEnquiry(
+    phone: string,
+    countryCode = '+91',
+    source = 'landing-expert-callback-banner',
+    notes = '',
+    options?: PeopleIndexEnquiryOptions
+  ): Observable<PeopleIndexWebhookResponse> {
+    if (typeof fetch !== 'function') {
+      return throwError(() => new Error('Fetch API is not available in this environment'));
     }
 
-    // Native fetch fallback when HttpClient is not in testbed/environment
-    return new Observable<ExpertLeadResponse>((observer) => {
-      fetch(url, {
+    const payload = this.buildPeopleIndexEnquiryPayload(phone, countryCode, source, notes, options);
+    const rawBody = JSON.stringify(payload);
+    const timestamp = String(Math.floor(Date.now() / 1000));
+    const signature = hmacSha256Hex(this.peopleIndexSigningSecret, `${rawBody}\n${timestamp}`);
+
+    return new Observable<PeopleIndexWebhookResponse>((observer) => {
+      fetch(this.peopleIndexWebhookUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        credentials: 'omit',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Intake-Key': this.peopleIndexIntakeKey,
+          'X-Intake-Timestamp': timestamp,
+          'X-Intake-Signature': signature,
+        },
+        body: rawBody,
       })
-        .then((res) => res.json())
-        .then((data) => {
+        .then(async (res) => {
+          const text = await res.text();
+          let data: PeopleIndexWebhookResponse = {};
+          try {
+            data = text ? (JSON.parse(text) as PeopleIndexWebhookResponse) : {};
+          } catch {
+            data = { error: text };
+          }
+          if (!res.ok) {
+            throw new Error(data.error || `PeopleIndex webhook HTTP ${res.status}`);
+          }
           observer.next(data);
           observer.complete();
         })
         .catch((err) => {
           observer.error(err);
         });
-    });
+    }).pipe(timeout(10000));
+  }
+
+  /**
+   * Submit an expert callback / enquiry lead in parallel to:
+   * 1. Primary MBBS.net CSE backend (`POST ${baseUrl}/cse/expert-leads`)
+   * 2. PeopleIndex CRM webhook (`POST https://api.peopleindex.ai/api/integrations/website-enquiries`)
+   *
+   * Succeeds as soon as at least one destination records the enquiry so student/partner UX remains resilient.
+   */
+  submitExpertLead(
+    phone: string,
+    countryCode = '+91',
+    source = 'landing-expert-callback-banner',
+    notes = '',
+    options?: PeopleIndexEnquiryOptions
+  ): Observable<ExpertLeadResponse> {
+    const url = `${this.baseUrl}/cse/expert-leads`;
+    const payload: Record<string, string> = {
+      phone,
+      country_code: countryCode,
+      source,
+      notes,
+    };
+    if (options?.name?.trim()) {
+      payload['name'] = options.name.trim();
+    }
+    if (options?.email?.trim()) {
+      payload['email'] = options.email.trim();
+    }
+
+    const primaryRequest$: Observable<ExpertLeadResponse> = this.http
+      ? this.http.post<ExpertLeadResponse>(url, payload)
+      : new Observable<ExpertLeadResponse>((observer) => {
+          fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          })
+            .then(async (res) => {
+              const data = (await res.json()) as ExpertLeadResponse;
+              if (!res.ok) {
+                throw new Error(data?.message || `Primary CSE API HTTP ${res.status}`);
+              }
+              observer.next(data);
+              observer.complete();
+            })
+            .catch((err) => {
+              observer.error(err);
+            });
+        });
+
+    const primary$ = primaryRequest$.pipe(
+      map((data) => ({ ok: true as const, data })),
+      catchError((error) => of({ ok: false as const, error }))
+    );
+
+    const webhook$ = this.submitPeopleIndexEnquiry(phone, countryCode, source, notes, options).pipe(
+      map((data) => ({ ok: true as const, data })),
+      catchError((error) => of({ ok: false as const, error }))
+    );
+
+    return forkJoin({ primary: primary$, webhook: webhook$ }).pipe(
+      map(({ primary, webhook }) => {
+        if (primary.ok) {
+          return primary.data;
+        }
+        if (webhook.ok) {
+          return {
+            status: 'success',
+            message: 'Enquiry recorded successfully',
+            data: {
+              phone,
+              country_code: countryCode,
+              source,
+              notes,
+            },
+          };
+        }
+        throw primary.error || webhook.error;
+      })
+    );
   }
 
   /**

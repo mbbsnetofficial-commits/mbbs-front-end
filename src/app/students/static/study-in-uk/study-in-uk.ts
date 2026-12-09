@@ -161,7 +161,7 @@ export class StudyInUk implements OnInit {
 
   // Submission for Highlights Inline Form
   submitInlineCallback(): void {
-    const phone = this.inlinePhone().trim();
+    const phone = this.inlinePhone().trim().replace(/\D/g, '');
     if (!phone || phone.length < 10) {
       this.inlinePhoneError.set('Please enter a valid 10-digit mobile number');
       return;
@@ -187,7 +187,7 @@ export class StudyInUk implements OnInit {
 
   // Submission for Mid-page Callback Banner
   submitMidCallback(): void {
-    const phone = this.midPhone().trim();
+    const phone = this.midPhone().trim().replace(/\D/g, '');
     if (!phone || phone.length < 10) {
       this.midPhoneError.set('Please enter a valid 10-digit mobile number');
       return;

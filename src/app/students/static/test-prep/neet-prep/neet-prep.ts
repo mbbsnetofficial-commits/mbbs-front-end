@@ -519,11 +519,21 @@ export class NeetPrepComponent {
       return;
     }
 
-    const source = mode === 'masterclass' ? 'neet-prep-masterclass' : 'neet-prep-advisor';
-    const notes =
-      mode === 'masterclass'
-        ? 'NEET Prep 2026 Masterclass Registration'
-        : 'NEET Prep Medical Advisor Callback';
+    const sourceMap: Record<'advisor' | 'masterclass' | 'demo' | 'plan', string> = {
+      masterclass: 'neet-prep-masterclass',
+      demo: 'neet-prep-demo',
+      plan: 'neet-prep-plan',
+      advisor: 'neet-prep-advisor',
+    };
+    const notesMap: Record<'advisor' | 'masterclass' | 'demo' | 'plan', string> = {
+      masterclass: 'NEET Prep 2026 Masterclass Registration',
+      demo: 'NEET Prep 2026 Free Demo Class Request',
+      plan: 'NEET Prep 2026 Study Plan Request',
+      advisor: 'NEET Prep Medical Advisor Callback',
+    };
+    const safeMode = mode === 'masterclass' || mode === 'demo' || mode === 'plan' ? mode : 'advisor';
+    const source = sourceMap[safeMode];
+    const notes = notesMap[safeMode];
 
     this.cseService.submitExpertLead(cleaned, '+91', source, notes).subscribe({
       next: () => {

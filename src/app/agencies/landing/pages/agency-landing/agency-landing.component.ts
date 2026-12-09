@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AgencyTokenService } from '../../../services/agency-token.service';
+import { CseService } from '../../../../shared/services/cse.service';
 
 interface DestinationCard {
   country: string;
@@ -23,9 +24,11 @@ interface DestinationCard {
 export class AgencyLandingComponent {
   readonly tokenService = inject(AgencyTokenService);
   private readonly fb = inject(FormBuilder);
+  private readonly cseService = inject(CseService);
 
   inquiryFormSubmitted = false;
   inquiryFormSuccess = false;
+  isSubmitting = false;
 
   readonly inquiryForm: FormGroup = this.fb.group({
     agency_name: ['', [Validators.required, Validators.minLength(3)]],
@@ -82,21 +85,51 @@ export class AgencyLandingComponent {
 
   submitInquiry(): void {
     this.inquiryFormSubmitted = true;
-    if (this.inquiryForm.invalid) {
+    if (this.inquiryForm.invalid || this.isSubmitting) {
       this.inquiryForm.markAllAsTouched();
       return;
     }
 
-    // Simulate successful registration inquiry dispatch
-    setTimeout(() => {
-      this.inquiryFormSuccess = true;
-      this.inquiryForm.reset({
-        country: 'India',
-        annual_volume: '10-50',
-        primary_interest: 'Both Direct Admissions & Collaborations'
+    const raw = this.inquiryForm.getRawValue();
+    const agencyName = (raw.agency_name || '').trim();
+    const contactName = (raw.contact_name || '').trim();
+    const email = (raw.email || '').trim();
+    const { countryCode, phone } = this.cseService.parsePhoneWithCountryCode(raw.phone || '', '+91');
+    const notes = [
+      `Agency: ${agencyName}`,
+      `Contact: ${contactName}`,
+      `Email: ${email}`,
+      `Country: ${raw.country}`,
+      `Annual Volume: ${raw.annual_volume}`,
+      `Interest: ${raw.primary_interest}`,
+    ].join(' | ');
+
+    this.isSubmitting = true;
+    this.cseService
+      .submitExpertLead(phone, countryCode, 'agency-partnership-inquiry', notes, {
+        name: contactName ? `${contactName} (${agencyName})` : agencyName,
+        email,
+      })
+      .subscribe({
+        next: () => {
+          this.handleInquirySuccess();
+        },
+        error: () => {
+          // Resilient UX fallback matching other lead capture forms
+          this.handleInquirySuccess();
+        },
       });
-      this.inquiryFormSubmitted = false;
-    }, 600);
+  }
+
+  private handleInquirySuccess(): void {
+    this.isSubmitting = false;
+    this.inquiryFormSuccess = true;
+    this.inquiryForm.reset({
+      country: 'India',
+      annual_volume: '10-50',
+      primary_interest: 'Both Direct Admissions & Collaborations',
+    });
+    this.inquiryFormSubmitted = false;
   }
 
   scrollToSection(id: string): void {

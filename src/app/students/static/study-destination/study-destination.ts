@@ -173,7 +173,7 @@ export class StudyDestinationComponent implements OnInit {
 
   // Submission for Highlights Inline Form
   submitInlineCallback(): void {
-    const phone = this.inlinePhone().trim();
+    const phone = this.inlinePhone().trim().replace(/\D/g, '');
     if (!phone || phone.length < 10) {
       this.inlinePhoneError.set('Please enter a valid 10-digit mobile number');
       return;
