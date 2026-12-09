@@ -6,12 +6,14 @@ import { of, throwError } from 'rxjs';
 import { Otp } from './otp';
 import { AuthService } from '../../services/auth.service';
 import { TokenService } from '../../services/token.service';
+import { CseService } from '../../../../shared/services/cse.service';
 
 describe('Otp', () => {
   let component: Otp;
   let fixture: ComponentFixture<Otp>;
   let authService: AuthService;
   let tokenService: TokenService;
+  let cseService: CseService;
   let router: Router;
 
   beforeEach(async () => {
@@ -29,6 +31,7 @@ describe('Otp', () => {
     component = fixture.componentInstance;
     authService = TestBed.inject(AuthService);
     tokenService = TestBed.inject(TokenService);
+    cseService = TestBed.inject(CseService);
     router = TestBed.inject(Router);
     await fixture.whenStable();
   }, 30000);
@@ -97,6 +100,38 @@ describe('Otp', () => {
       phoneNumber: '+919444308959',
       otp: '1234'
     });
+    expect(routerSpy).toHaveBeenCalledWith(['/dynamic/neet']);
+  });
+
+  it('should retry Portal Onboarding webhook during OTP verify if initial dispatch failed', () => {
+    component['authPurpose'].set('register');
+    sessionStorage.setItem('pendingCountryCode', '+91');
+    sessionStorage.setItem('pendingPhoneDigits', '9444308959');
+    sessionStorage.setItem('pendingPortalOnboardingSent', '0');
+
+    vi.spyOn(authService, 'verifyRegisterOtp').mockReturnValue(
+      of({
+        status: 'success',
+        message: 'Account created successfully.',
+        data: {
+          accessToken: 'reg_access_jwt',
+          refreshToken: 'reg_refresh_jwt',
+          student_id: 'student_456'
+        }
+      })
+    );
+    const onboardingSpy = vi
+      .spyOn(cseService, 'submitPortalOnboardingEnquiry')
+      .mockReturnValue(of({ lead_id: 'PI-L-retry', result: 'created' }));
+    const routerSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+
+    component['verificationForm'].controls.otp.setValue('1234');
+    component['verifyOtp']();
+
+    expect(onboardingSpy).toHaveBeenCalledWith('Sanjay Kumar', '9444308959', '+91', {
+      notes: 'Student Account Onboarding (Verified via WhatsApp OTP)'
+    });
+    expect(sessionStorage.getItem('pendingPortalOnboardingSent')).toBeNull();
     expect(routerSpy).toHaveBeenCalledWith(['/dynamic/neet']);
   });
 

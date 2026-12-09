@@ -68,9 +68,36 @@ describe('Register', () => {
     });
     expect(onboardingSpy).toHaveBeenCalledWith('Sanjay Kumar', '9876543210', '+91');
     expect(sessionStorage.getItem('pendingVerificationPhone')).toBe('+919876543210');
+    expect(sessionStorage.getItem('pendingCountryCode')).toBe('+91');
+    expect(sessionStorage.getItem('pendingPhoneDigits')).toBe('9876543210');
     expect(sessionStorage.getItem('pendingAuthPurpose')).toBe('register');
+    expect(sessionStorage.getItem('pendingPortalOnboardingSent')).toBe('1');
     expect(sessionStorage.getItem('pendingResendCooldown')).toBe('60');
     expect(sessionStorage.getItem('pendingOtpExpiresIn')).toBe('1');
+    expect(routerSpy).toHaveBeenCalledWith(['/auth/otp']);
+  });
+
+  it('should still navigate to OTP with pendingPortalOnboardingSent=0 if webhook fails', () => {
+    vi.spyOn(authService, 'register').mockReturnValue(
+      of({
+        status: 'success',
+        message: "We've sent a verification code to your WhatsApp.",
+        data: { phoneNumber: '+919876543210', expiresInMinutes: 5 }
+      })
+    );
+    vi.spyOn(cseService, 'submitPortalOnboardingEnquiry').mockReturnValue(
+      throwError(() => new Error('Webhook network error'))
+    );
+    const routerSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+
+    component['registerForm'].controls.fullName.setValue('Sanjay Kumar');
+    component['registerForm'].controls.countryCode.setValue('+91');
+    component['registerForm'].controls.whatsappNumber.setValue('9876543210');
+    component['registerForm'].controls.termsAccepted.setValue(true);
+
+    component['register']();
+
+    expect(sessionStorage.getItem('pendingPortalOnboardingSent')).toBe('0');
     expect(routerSpy).toHaveBeenCalledWith(['/auth/otp']);
   });
 

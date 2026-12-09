@@ -46,9 +46,10 @@ Configured in [`src/environments/environment.ts`](../src/environments/environmen
 1. Student fills **Full name** + **WhatsApp Number** (country code + 10-digit number) and accepts Terms on [`Register`](../src/app/students/auth/components/register/register.ts).
 2. Clicking **Continue to verify OTP** calls `AuthService.register({ fullName, phoneNumber })` (`POST /api/v1/auth/sign-up`).
 3. As soon as registration succeeds and the WhatsApp OTP is dispatched:
-   - Session state is stored and the router navigates to `/auth/otp`.
-   - [`CseService.submitPortalOnboardingEnquiry`](../src/app/shared/services/cse.service.ts) signs and sends a non-blocking `POST` to `peopleIndexPortalOnboardingWebhookUrl` using `peopleIndexPortalOnboardingIntakeKey` + `peopleIndexPortalOnboardingSigningSecret` (or `peopleIndexPortalOnboardingTestUrl` when `{ dryRun: true }` is passed).
-   - If the registration API fails (e.g., duplicate mobile number), the webhook is **not** dispatched.
+   - [`Register.register`](../src/app/students/auth/components/register/register.ts) **awaits** [`CseService.submitPortalOnboardingEnquiry`](../src/app/shared/services/cse.service.ts) via `switchMap` (with a 5s timeout, `keepalive: true`, and `catchError` so onboarding UX never blocks) **before** navigating to `/auth/otp`.
+   - The request is signed with `peopleIndexPortalOnboardingIntakeKey` + `peopleIndexPortalOnboardingSigningSecret` and sent to `peopleIndexPortalOnboardingWebhookUrl` (or `peopleIndexPortalOnboardingTestUrl` when `{ dryRun: true }` is passed).
+   - `pendingPortalOnboardingSent` (`'1'` or `'0'`) is stored in `sessionStorage`; if the initial webhook call failed or timed out (`'0'`), [`Otp.verifyOtp`](../src/app/students/auth/components/otp/otp.ts) automatically retries [`submitPortalOnboardingEnquiry`](../src/app/shared/services/cse.service.ts) once when OTP verification succeeds.
+   - Note: If `POST /api/v1/auth/sign-up` fails (for example, the phone number is already registered on MBBS.net), the onboarding webhook intentionally does not fire. Additionally, if a phone number already exists in the PeopleIndex branch (`Chennai`), PeopleIndex may deduplicate/attach to the existing CRM lead rather than creating a duplicate `New` card.
 
 ### JSON Payload Schema
 

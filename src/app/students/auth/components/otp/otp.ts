@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { catchError, map, of, switchMap, timeout } from 'rxjs';
 
 import { AuthShell } from '../shared/auth-shell/auth-shell';
 import { Icon } from '../../../../shared/ui/icon/icon';
+import { CseService } from '../../../../shared/services/cse.service';
 import { extractApiErrorMessage } from '../../../../shared/utils/error.utils';
 import { TokenService } from '../../services/token.service';
 import { AuthService } from '../../services/auth.service';
@@ -23,6 +25,7 @@ export class Otp implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly authService = inject(AuthService);
   private readonly tokenService = inject(TokenService);
+  private readonly cseService = inject(CseService, { optional: true });
 
   protected readonly isSubmitting = signal(false);
   protected readonly isResending = signal(false);
@@ -202,9 +205,36 @@ export class Otp implements OnInit, OnDestroy {
     const otpValue = this.verificationForm.controls.otp.value.trim();
     const purpose = this.authPurpose();
 
-    const verifyReq$ = purpose === 'register'
-      ? this.authService.verifyRegisterOtp({ phoneNumber: phone, otp: otpValue })
-      : this.authService.verifyLoginOtp({ phoneNumber: phone, otp: otpValue });
+    const verifyReq$ = (
+      purpose === 'register'
+        ? this.authService.verifyRegisterOtp({ phoneNumber: phone, otp: otpValue })
+        : this.authService.verifyLoginOtp({ phoneNumber: phone, otp: otpValue })
+    ).pipe(
+      switchMap((res) => {
+        const shouldRetryOnboarding =
+          purpose === 'register' &&
+          sessionStorage.getItem('pendingPortalOnboardingSent') === '0' &&
+          Boolean(this.cseService);
+        if (!shouldRetryOnboarding || !this.cseService) {
+          return of(res);
+        }
+        const countryCode = sessionStorage.getItem('pendingCountryCode') || '+91';
+        const phoneDigits =
+          sessionStorage.getItem('pendingPhoneDigits') || phone.replace(/\D/g, '').slice(-10);
+        return this.cseService
+          .submitPortalOnboardingEnquiry(
+            this.fullName(),
+            phoneDigits,
+            countryCode,
+            { notes: 'Student Account Onboarding (Verified via WhatsApp OTP)' }
+          )
+          .pipe(
+            timeout(4000),
+            map(() => res),
+            catchError(() => of(res))
+          );
+      })
+    );
 
     verifyReq$.subscribe({
       next: (res) => {
@@ -233,9 +263,12 @@ export class Otp implements OnInit, OnDestroy {
         sessionStorage.removeItem('pendingVerificationPhone');
         sessionStorage.removeItem('pendingFormattedPhone');
         sessionStorage.removeItem('pendingFullName');
+        sessionStorage.removeItem('pendingCountryCode');
+        sessionStorage.removeItem('pendingPhoneDigits');
         sessionStorage.removeItem('pendingAuthPurpose');
         sessionStorage.removeItem('pendingOtpExpiresIn');
         sessionStorage.removeItem('pendingResendCooldown');
+        sessionStorage.removeItem('pendingPortalOnboardingSent');
 
         this.router.navigate(['/dynamic/neet']);
       },

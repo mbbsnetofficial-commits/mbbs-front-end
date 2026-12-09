@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { catchError, map, of, switchMap, timeout } from 'rxjs';
 
 import { AuthShell } from '../shared/auth-shell/auth-shell';
 import { Icon } from '../../../../shared/ui/icon/icon';
@@ -99,39 +100,52 @@ export class Register {
     this.isSubmitting.set(true);
     this.errorMessage.set('');
 
-    this.authService.register({
-      fullName: properFullName,
-      phoneNumber: e164Phone
-    }).subscribe({
-      next: (res) => {
-        this.isSubmitting.set(false);
-        const resendCooldown = extractOtpResendCooldown(res);
-        sessionStorage.setItem('pendingVerificationPhone', e164Phone);
-        sessionStorage.setItem('pendingFormattedPhone', displayPhone);
-        sessionStorage.setItem('pendingFullName', properFullName);
-        sessionStorage.setItem('pendingAuthPurpose', 'register');
-        sessionStorage.setItem('pendingResendCooldown', String(resendCooldown));
-        sessionStorage.setItem('pendingOtpExpiresIn', '1');
+    this.authService
+      .register({
+        fullName: properFullName,
+        phoneNumber: e164Phone,
+      })
+      .pipe(
+        switchMap((res) => {
+          if (!this.cseService) {
+            return of({ res, webhookSent: false });
+          }
+          return this.cseService
+            .submitPortalOnboardingEnquiry(properFullName, cleanDigits, raw.countryCode)
+            .pipe(
+              timeout(5000),
+              map(() => ({ res, webhookSent: true })),
+              catchError((webhookErr) => {
+                console.warn('Portal onboarding webhook error (non-blocking):', webhookErr);
+                return of({ res, webhookSent: false });
+              })
+            );
+        })
+      )
+      .subscribe({
+        next: ({ res, webhookSent }) => {
+          this.isSubmitting.set(false);
+          const resendCooldown = extractOtpResendCooldown(res);
+          sessionStorage.setItem('pendingVerificationPhone', e164Phone);
+          sessionStorage.setItem('pendingFormattedPhone', displayPhone);
+          sessionStorage.setItem('pendingFullName', properFullName);
+          sessionStorage.setItem('pendingCountryCode', raw.countryCode);
+          sessionStorage.setItem('pendingPhoneDigits', cleanDigits);
+          sessionStorage.setItem('pendingAuthPurpose', 'register');
+          sessionStorage.setItem('pendingResendCooldown', String(resendCooldown));
+          sessionStorage.setItem('pendingOtpExpiresIn', '1');
+          sessionStorage.setItem('pendingPortalOnboardingSent', webhookSent ? '1' : '0');
 
-        // Dispatch signed Portal Onboarding webhook in the background (non-blocking)
-        this.cseService
-          ?.submitPortalOnboardingEnquiry(properFullName, cleanDigits, raw.countryCode)
-          .subscribe({
-            error: (webhookErr) => {
-              console.warn('Portal onboarding webhook error (non-blocking):', webhookErr);
-            },
-          });
-
-        this.router.navigate(['/auth/otp']);
-      },
-      error: (err) => {
-        this.isSubmitting.set(false);
-        const msg = extractApiErrorMessage(
-          err,
-          'Unable to register. Please check your details and try again.'
-        );
-        this.errorMessage.set(msg);
-      }
-    });
+          this.router.navigate(['/auth/otp']);
+        },
+        error: (err) => {
+          this.isSubmitting.set(false);
+          const msg = extractApiErrorMessage(
+            err,
+            'Unable to register. Please check your details and try again.'
+          );
+          this.errorMessage.set(msg);
+        },
+      });
   }
 }

@@ -312,6 +312,7 @@ export class CseService {
       fetch(webhookUrl, {
         method: 'POST',
         credentials: 'omit',
+        keepalive: true,
         headers: {
           'Content-Type': 'application/json',
           'X-Intake-Key': intakeKey,
@@ -372,8 +373,7 @@ export class CseService {
   ): Observable<PeopleIndexWebhookResponse> {
     const cleanName = (fullName || '').trim() || 'MBBS.net Student';
     const notes =
-      (options?.notes || '').trim() ||
-      `Portal Onboarding - Create Account (WhatsApp OTP Verification) | Name: ${cleanName}`;
+      (options?.notes || '').trim() || 'Student Account Onboarding (WhatsApp OTP Verification)';
     const payload = this.buildPeopleIndexEnquiryPayload(
       phone,
       countryCode,
