@@ -15,7 +15,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 
 function run(cmd, options = {}) {
-  return execSync(cmd, { cwd: rootDir, stdio: 'pipe', encoding: 'utf8', ...options }).trim();
+  const result = execSync(cmd, { cwd: rootDir, stdio: 'pipe', encoding: 'utf8', ...options });
+  return typeof result === 'string' ? result.trim() : '';
 }
 
 function hasRemote(name) {
