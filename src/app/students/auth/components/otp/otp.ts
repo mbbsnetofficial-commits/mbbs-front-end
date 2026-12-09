@@ -211,27 +211,40 @@ export class Otp implements OnInit, OnDestroy {
         : this.authService.verifyLoginOtp({ phoneNumber: phone, otp: otpValue })
     ).pipe(
       switchMap((res) => {
-        const shouldRetryOnboarding =
-          purpose === 'register' &&
-          sessionStorage.getItem('pendingPortalOnboardingSent') === '0' &&
-          Boolean(this.cseService);
-        if (!shouldRetryOnboarding || !this.cseService) {
+        // Dispatch Portal Onboarding webhook only when a new user is created via sign-up OTP verification
+        if (purpose !== 'register' || !this.cseService) {
           return of(res);
         }
-        const countryCode = sessionStorage.getItem('pendingCountryCode') || '+91';
-        const phoneDigits =
-          sessionStorage.getItem('pendingPhoneDigits') || phone.replace(/\D/g, '').slice(-10);
+
+        const authData = res?.data;
+        const studentId =
+          authData?.student_id || authData?.user?.student_id || authData?.user?.id || '';
+        const resolvedName = (authData?.user?.fullName || this.fullName() || '').trim();
+        const resolvedEmail = authData?.user?.email?.trim() || undefined;
+
+        const storedCountryCode = sessionStorage.getItem('pendingCountryCode');
+        const storedDigits = sessionStorage.getItem('pendingPhoneDigits');
+        const parsedPhone =
+          storedCountryCode && storedDigits
+            ? { countryCode: storedCountryCode, phone: storedDigits }
+            : this.cseService.parsePhoneWithCountryCode(phone, '+91');
+
+        const notes = studentId
+          ? `Student Account Created via Sign Up (WhatsApp OTP Verified) | Student ID: ${studentId}`
+          : 'Student Account Created via Sign Up (WhatsApp OTP Verified)';
+
         return this.cseService
-          .submitPortalOnboardingEnquiry(
-            this.fullName(),
-            phoneDigits,
-            countryCode,
-            { notes: 'Student Account Onboarding (Verified via WhatsApp OTP)' }
-          )
+          .submitPortalOnboardingEnquiry(resolvedName, parsedPhone.phone, parsedPhone.countryCode, {
+            email: resolvedEmail,
+            notes,
+          })
           .pipe(
-            timeout(4000),
+            timeout(5000),
             map(() => res),
-            catchError(() => of(res))
+            catchError((webhookErr) => {
+              console.warn('Portal onboarding webhook error (non-blocking):', webhookErr);
+              return of(res);
+            })
           );
       })
     );
@@ -268,7 +281,6 @@ export class Otp implements OnInit, OnDestroy {
         sessionStorage.removeItem('pendingAuthPurpose');
         sessionStorage.removeItem('pendingOtpExpiresIn');
         sessionStorage.removeItem('pendingResendCooldown');
-        sessionStorage.removeItem('pendingPortalOnboardingSent');
 
         this.router.navigate(['/dynamic/neet']);
       },

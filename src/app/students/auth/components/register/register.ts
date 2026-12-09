@@ -1,11 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { catchError, map, of, switchMap, timeout } from 'rxjs';
 
 import { AuthShell } from '../shared/auth-shell/auth-shell';
 import { Icon } from '../../../../shared/ui/icon/icon';
-import { CseService } from '../../../../shared/services/cse.service';
 import { extractApiErrorMessage } from '../../../../shared/utils/error.utils';
 import { AuthService } from '../../services/auth.service';
 import { extractOtpResendCooldown } from '../../utils/auth.utils';
@@ -27,7 +25,6 @@ export class Register {
   private readonly formBuilder = inject(NonNullableFormBuilder);
   private readonly router = inject(Router);
   private readonly authService = inject(AuthService);
-  private readonly cseService = inject(CseService, { optional: true });
 
   protected readonly isSubmitting = signal(false);
   protected readonly errorMessage = signal('');
@@ -105,25 +102,8 @@ export class Register {
         fullName: properFullName,
         phoneNumber: e164Phone,
       })
-      .pipe(
-        switchMap((res) => {
-          if (!this.cseService) {
-            return of({ res, webhookSent: false });
-          }
-          return this.cseService
-            .submitPortalOnboardingEnquiry(properFullName, cleanDigits, raw.countryCode)
-            .pipe(
-              timeout(5000),
-              map(() => ({ res, webhookSent: true })),
-              catchError((webhookErr) => {
-                console.warn('Portal onboarding webhook error (non-blocking):', webhookErr);
-                return of({ res, webhookSent: false });
-              })
-            );
-        })
-      )
       .subscribe({
-        next: ({ res, webhookSent }) => {
+        next: (res) => {
           this.isSubmitting.set(false);
           const resendCooldown = extractOtpResendCooldown(res);
           sessionStorage.setItem('pendingVerificationPhone', e164Phone);
@@ -134,7 +114,6 @@ export class Register {
           sessionStorage.setItem('pendingAuthPurpose', 'register');
           sessionStorage.setItem('pendingResendCooldown', String(resendCooldown));
           sessionStorage.setItem('pendingOtpExpiresIn', '1');
-          sessionStorage.setItem('pendingPortalOnboardingSent', webhookSent ? '1' : '0');
 
           this.router.navigate(['/auth/otp']);
         },

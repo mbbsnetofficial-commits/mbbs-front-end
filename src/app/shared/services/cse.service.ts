@@ -363,17 +363,18 @@ export class CseService {
 
   /**
    * Sends a signed POST request to the dedicated PeopleIndex Portal Onboarding webhook channel
-   * when a student submits the Create Account form.
+   * when a new student account is successfully created from sign-up (OTP verified).
    */
   submitPortalOnboardingEnquiry(
     fullName: string,
     phone: string,
     countryCode = '+91',
-    options?: { dryRun?: boolean; notes?: string }
+    options?: { dryRun?: boolean; notes?: string; email?: string }
   ): Observable<PeopleIndexWebhookResponse> {
     const cleanName = (fullName || '').trim() || 'MBBS.net Student';
     const notes =
-      (options?.notes || '').trim() || 'Student Account Onboarding (WhatsApp OTP Verification)';
+      (options?.notes || '').trim() ||
+      'Student Account Created via Sign Up (WhatsApp OTP Verified)';
     const payload = this.buildPeopleIndexEnquiryPayload(
       phone,
       countryCode,
@@ -381,6 +382,7 @@ export class CseService {
       notes,
       {
         name: cleanName,
+        email: options?.email,
         formLabel: 'Portal Onboarding - Create Account',
       }
     );

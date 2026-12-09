@@ -15,6 +15,7 @@ describe('Register', () => {
   let router: Router;
 
   beforeEach(async () => {
+    sessionStorage.clear();
     await TestBed.configureTestingModule({
       imports: [Register],
       providers: [provideHttpClient(), provideRouter([])],
@@ -27,6 +28,10 @@ describe('Register', () => {
     router = TestBed.inject(Router);
     await fixture.whenStable();
   }, 30000);
+
+  afterEach(() => {
+    sessionStorage.clear();
+  });
 
   it('should create', () => {
     expect(component).toBeTruthy();
@@ -42,7 +47,7 @@ describe('Register', () => {
     expect(component['registerForm'].invalid).toBe(true);
   });
 
-  it('should call register API, dispatch Portal Onboarding webhook, and navigate to OTP on success', () => {
+  it('should call register API, store pending onboarding details, and navigate to OTP without firing webhook early', () => {
     const registerSpy = vi.spyOn(authService, 'register').mockReturnValue(
       of({
         status: 'success',
@@ -50,9 +55,7 @@ describe('Register', () => {
         data: { phoneNumber: '+919876543210', expiresInMinutes: 5 }
       })
     );
-    const onboardingSpy = vi
-      .spyOn(cseService, 'submitPortalOnboardingEnquiry')
-      .mockReturnValue(of({ lead_id: 'PI-L-onboarding-1', result: 'created' }));
+    const onboardingSpy = vi.spyOn(cseService, 'submitPortalOnboardingEnquiry');
     const routerSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
 
     component['registerForm'].controls.fullName.setValue('Sanjay Kumar');
@@ -66,38 +69,14 @@ describe('Register', () => {
       fullName: 'Sanjay Kumar',
       phoneNumber: '+919876543210'
     });
-    expect(onboardingSpy).toHaveBeenCalledWith('Sanjay Kumar', '9876543210', '+91');
+    expect(onboardingSpy).not.toHaveBeenCalled();
     expect(sessionStorage.getItem('pendingVerificationPhone')).toBe('+919876543210');
+    expect(sessionStorage.getItem('pendingFullName')).toBe('Sanjay Kumar');
     expect(sessionStorage.getItem('pendingCountryCode')).toBe('+91');
     expect(sessionStorage.getItem('pendingPhoneDigits')).toBe('9876543210');
     expect(sessionStorage.getItem('pendingAuthPurpose')).toBe('register');
-    expect(sessionStorage.getItem('pendingPortalOnboardingSent')).toBe('1');
     expect(sessionStorage.getItem('pendingResendCooldown')).toBe('60');
     expect(sessionStorage.getItem('pendingOtpExpiresIn')).toBe('1');
-    expect(routerSpy).toHaveBeenCalledWith(['/auth/otp']);
-  });
-
-  it('should still navigate to OTP with pendingPortalOnboardingSent=0 if webhook fails', () => {
-    vi.spyOn(authService, 'register').mockReturnValue(
-      of({
-        status: 'success',
-        message: "We've sent a verification code to your WhatsApp.",
-        data: { phoneNumber: '+919876543210', expiresInMinutes: 5 }
-      })
-    );
-    vi.spyOn(cseService, 'submitPortalOnboardingEnquiry').mockReturnValue(
-      throwError(() => new Error('Webhook network error'))
-    );
-    const routerSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
-
-    component['registerForm'].controls.fullName.setValue('Sanjay Kumar');
-    component['registerForm'].controls.countryCode.setValue('+91');
-    component['registerForm'].controls.whatsappNumber.setValue('9876543210');
-    component['registerForm'].controls.termsAccepted.setValue(true);
-
-    component['register']();
-
-    expect(sessionStorage.getItem('pendingPortalOnboardingSent')).toBe('0');
     expect(routerSpy).toHaveBeenCalledWith(['/auth/otp']);
   });
 

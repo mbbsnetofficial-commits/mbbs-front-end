@@ -47,37 +47,33 @@ Configured in [`src/environments/environment.ts`](../src/environments/environmen
 sequenceDiagram
   autonumber
   participant U as Student (/auth/register)
-  participant A as AuthService (/auth/sign-up)
+  participant A as AuthService
+  participant O as OTP Screen (/auth/otp)
   participant C as CseService (Portal Onboarding)
   participant P as PeopleIndex CRM (/website-enquiries)
-  participant O as OTP Screen (/auth/otp)
 
-  U->>A: Submit Full Name + WhatsApp Number
+  U->>A: POST /auth/sign-up (Full Name + WhatsApp Number)
   A-->>U: 200 OK (WhatsApp OTP dispatched)
-  U->>C: submitPortalOnboardingEnquiry(fullName, digits, countryCode)
-  C->>P: POST signed JSON (X-Intake-Key, X-Intake-Timestamp, X-Intake-Signature)
-  alt Webhook 200/201 OK
-    P-->>C: lead_id + branch + status=New
-    C-->>U: pendingPortalOnboardingSent = "1"
-  else Timeout (5s) or Network Error
-    C-->>U: Non-blocking fallback (pendingPortalOnboardingSent = "0")
+  U->>O: Redirect to /auth/otp (stores pending registration in sessionStorage)
+  O->>A: POST /auth/sign-up/verify-otp (4-digit OTP)
+  alt OTP Verified (New User Created)
+    A-->>O: 200 OK (accessToken, student_id, user)
+    O->>C: submitPortalOnboardingEnquiry(fullName, digits, countryCode, { email, notes })
+    C->>P: POST signed JSON (X-Intake-Key, X-Intake-Timestamp, X-Intake-Signature)
+    P-->>C: 201 Created (branch=Chennai, source=Portal Onboarding, status=New)
+    O-->>U: Redirect to /dynamic/neet
+  else Invalid/Expired OTP
+    A-->>O: 400 Error (Webhook NOT dispatched)
   end
-  U->>O: Redirect to /auth/otp
-  O->>A: POST /auth/sign-up/verify-otp
-  alt pendingPortalOnboardingSent == "0"
-    O->>C: Automatic retry submitPortalOnboardingEnquiry
-    C->>P: POST signed JSON
-  end
-  O-->>U: Session created -> /dynamic/neet
 ```
 
 1. Student fills **Full name** + **WhatsApp Number** (country code + 10-digit number) and accepts Terms on [`Register`](../src/app/students/auth/components/register/register.ts).
-2. Clicking **Continue to verify OTP** calls `AuthService.register({ fullName, phoneNumber })` (`POST /api/v1/auth/sign-up`).
-3. As soon as registration succeeds and the WhatsApp OTP is dispatched:
-   - [`Register.register`](../src/app/students/auth/components/register/register.ts) **awaits** [`CseService.submitPortalOnboardingEnquiry`](../src/app/shared/services/cse.service.ts) via `switchMap` (with a 5s timeout, `keepalive: true`, and `catchError` so onboarding UX never blocks) **before** navigating to `/auth/otp`.
-   - The request is signed with `peopleIndexPortalOnboardingIntakeKey` + `peopleIndexPortalOnboardingSigningSecret` and sent to `peopleIndexPortalOnboardingWebhookUrl` (or `peopleIndexPortalOnboardingTestUrl` when `{ dryRun: true }` is passed).
-   - `pendingPortalOnboardingSent` (`'1'` or `'0'`) is stored in `sessionStorage`; if the initial webhook call failed or timed out (`'0'`), [`Otp.verifyOtp`](../src/app/students/auth/components/otp/otp.ts) automatically retries [`submitPortalOnboardingEnquiry`](../src/app/shared/services/cse.service.ts) once when OTP verification succeeds.
-   - Note: If `POST /api/v1/auth/sign-up` fails (for example, the phone number is already registered on MBBS.net), the onboarding webhook intentionally does not fire. Additionally, if a phone number already exists in the PeopleIndex branch (`Chennai`), PeopleIndex may deduplicate/attach to the existing CRM lead rather than creating a duplicate `New` card.
+2. Clicking **Continue to verify OTP** calls `AuthService.register({ fullName, phoneNumber })` (`POST /api/v1/auth/sign-up`). Pending registration details (`pendingFullName`, `pendingCountryCode`, `pendingPhoneDigits`, `pendingAuthPurpose='register'`) are saved to `sessionStorage`, and the student navigates to `/auth/otp`.
+3. On `/auth/otp`, submitting the OTP calls `AuthService.verifyRegisterOtp({ phoneNumber, otp })` (`POST /api/v1/auth/sign-up/verify-otp`).
+4. **Only when `verifyRegisterOtp` succeeds (new user account is created):**
+   - [`Otp.verifyOtp`](../src/app/students/auth/components/otp/otp.ts) **awaits** [`CseService.submitPortalOnboardingEnquiry`](../src/app/shared/services/cse.service.ts) via `switchMap` (5s timeout, `keepalive: true`, non-blocking `catchError`) before redirecting to `/dynamic/neet`.
+   - The request uses `peopleIndexPortalOnboardingIntakeKey` + `peopleIndexPortalOnboardingSigningSecret` targeting `peopleIndexPortalOnboardingWebhookUrl` (or `peopleIndexPortalOnboardingTestUrl` when `{ dryRun: true }` is passed), including `student_id` and `email` (when returned by the backend).
+   - If OTP verification fails or the user logs in via `/auth/login`, the Portal Onboarding webhook does **not** fire. Additionally, if a phone number already exists in the PeopleIndex branch (`Chennai`), PeopleIndex may deduplicate/attach to the existing CRM lead rather than creating a duplicate `New` card.
 
 ### Dry-Run Verification Command
 

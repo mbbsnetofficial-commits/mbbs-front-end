@@ -64,6 +64,7 @@ describe('Otp', () => {
     );
     const saveTokensSpy = vi.spyOn(tokenService, 'saveTokens');
     const saveUserSpy = vi.spyOn(tokenService, 'saveUser');
+    const onboardingSpy = vi.spyOn(cseService, 'submitPortalOnboardingEnquiry');
     const routerSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
 
     component['verificationForm'].controls.otp.setValue('4827');
@@ -73,13 +74,17 @@ describe('Otp', () => {
       phoneNumber: '+919444308959',
       otp: '4827'
     });
+    expect(onboardingSpy).not.toHaveBeenCalled();
     expect(saveTokensSpy).toHaveBeenCalledWith('test_access_jwt', 'test_refresh_jwt', 'student_123', true);
     expect(saveUserSpy).toHaveBeenCalled();
     expect(routerSpy).toHaveBeenCalledWith(['/dynamic/neet']);
   });
 
-  it('should verify registration OTP when purpose is register', () => {
+  it('should verify registration OTP and create Portal Onboarding lead in PeopleIndex on success', () => {
     component['authPurpose'].set('register');
+    sessionStorage.setItem('pendingCountryCode', '+91');
+    sessionStorage.setItem('pendingPhoneDigits', '9444308959');
+
     const verifyRegSpy = vi.spyOn(authService, 'verifyRegisterOtp').mockReturnValue(
       of({
         status: 'success',
@@ -87,10 +92,19 @@ describe('Otp', () => {
         data: {
           accessToken: 'reg_access_jwt',
           refreshToken: 'reg_refresh_jwt',
-          student_id: 'student_456'
+          student_id: 'student_456',
+          user: {
+            id: 'u456',
+            student_id: 'student_456',
+            fullName: 'Sanjay Kumar',
+            email: 'sanjay@example.com'
+          }
         }
       })
     );
+    const onboardingSpy = vi
+      .spyOn(cseService, 'submitPortalOnboardingEnquiry')
+      .mockReturnValue(of({ lead_id: 'PI-L-signup-1', result: 'created' }));
     const routerSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
 
     component['verificationForm'].controls.otp.setValue('1234');
@@ -100,14 +114,19 @@ describe('Otp', () => {
       phoneNumber: '+919444308959',
       otp: '1234'
     });
+    expect(onboardingSpy).toHaveBeenCalledWith('Sanjay Kumar', '9444308959', '+91', {
+      email: 'sanjay@example.com',
+      notes: 'Student Account Created via Sign Up (WhatsApp OTP Verified) | Student ID: student_456'
+    });
+    expect(sessionStorage.getItem('pendingCountryCode')).toBeNull();
+    expect(sessionStorage.getItem('pendingPhoneDigits')).toBeNull();
     expect(routerSpy).toHaveBeenCalledWith(['/dynamic/neet']);
   });
 
-  it('should retry Portal Onboarding webhook during OTP verify if initial dispatch failed', () => {
+  it('should still complete sign-up navigation cleanly if PeopleIndex onboarding webhook errors', () => {
     component['authPurpose'].set('register');
     sessionStorage.setItem('pendingCountryCode', '+91');
     sessionStorage.setItem('pendingPhoneDigits', '9444308959');
-    sessionStorage.setItem('pendingPortalOnboardingSent', '0');
 
     vi.spyOn(authService, 'verifyRegisterOtp').mockReturnValue(
       of({
@@ -120,31 +139,30 @@ describe('Otp', () => {
         }
       })
     );
-    const onboardingSpy = vi
-      .spyOn(cseService, 'submitPortalOnboardingEnquiry')
-      .mockReturnValue(of({ lead_id: 'PI-L-retry', result: 'created' }));
+    vi.spyOn(cseService, 'submitPortalOnboardingEnquiry').mockReturnValue(
+      throwError(() => new Error('PeopleIndex temporary error'))
+    );
     const routerSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
 
     component['verificationForm'].controls.otp.setValue('1234');
     component['verifyOtp']();
 
-    expect(onboardingSpy).toHaveBeenCalledWith('Sanjay Kumar', '9444308959', '+91', {
-      notes: 'Student Account Onboarding (Verified via WhatsApp OTP)'
-    });
-    expect(sessionStorage.getItem('pendingPortalOnboardingSent')).toBeNull();
     expect(routerSpy).toHaveBeenCalledWith(['/dynamic/neet']);
   });
 
-  it('should handle verification error message', () => {
-    vi.spyOn(authService, 'verifyLoginOtp').mockReturnValue(
+  it('should handle verification error message and not dispatch webhook on invalid OTP', () => {
+    component['authPurpose'].set('register');
+    vi.spyOn(authService, 'verifyRegisterOtp').mockReturnValue(
       throwError(() => ({
         error: { message: 'Incorrect verification code. Please try again.' }
       }))
     );
+    const onboardingSpy = vi.spyOn(cseService, 'submitPortalOnboardingEnquiry');
 
     component['verificationForm'].controls.otp.setValue('0000');
     component['verifyOtp']();
 
+    expect(onboardingSpy).not.toHaveBeenCalled();
     expect(component['errorMessage']()).toBe('Incorrect verification code. Please try again.');
   });
 
