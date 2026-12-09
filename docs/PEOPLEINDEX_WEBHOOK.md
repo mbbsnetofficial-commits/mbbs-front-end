@@ -43,6 +43,34 @@ Configured in [`src/environments/environment.ts`](../src/environments/environmen
 
 ### Portal Onboarding (Create Account) Flow
 
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as Student (/auth/register)
+  participant A as AuthService (/auth/sign-up)
+  participant C as CseService (Portal Onboarding)
+  participant P as PeopleIndex CRM (/website-enquiries)
+  participant O as OTP Screen (/auth/otp)
+
+  U->>A: Submit Full Name + WhatsApp Number
+  A-->>U: 200 OK (WhatsApp OTP dispatched)
+  U->>C: submitPortalOnboardingEnquiry(fullName, digits, countryCode)
+  C->>P: POST signed JSON (X-Intake-Key, X-Intake-Timestamp, X-Intake-Signature)
+  alt Webhook 200/201 OK
+    P-->>C: lead_id + branch + status=New
+    C-->>U: pendingPortalOnboardingSent = "1"
+  else Timeout (5s) or Network Error
+    C-->>U: Non-blocking fallback (pendingPortalOnboardingSent = "0")
+  end
+  U->>O: Redirect to /auth/otp
+  O->>A: POST /auth/sign-up/verify-otp
+  alt pendingPortalOnboardingSent == "0"
+    O->>C: Automatic retry submitPortalOnboardingEnquiry
+    C->>P: POST signed JSON
+  end
+  O-->>U: Session created -> /dynamic/neet
+```
+
 1. Student fills **Full name** + **WhatsApp Number** (country code + 10-digit number) and accepts Terms on [`Register`](../src/app/students/auth/components/register/register.ts).
 2. Clicking **Continue to verify OTP** calls `AuthService.register({ fullName, phoneNumber })` (`POST /api/v1/auth/sign-up`).
 3. As soon as registration succeeds and the WhatsApp OTP is dispatched:
@@ -50,6 +78,14 @@ Configured in [`src/environments/environment.ts`](../src/environments/environmen
    - The request is signed with `peopleIndexPortalOnboardingIntakeKey` + `peopleIndexPortalOnboardingSigningSecret` and sent to `peopleIndexPortalOnboardingWebhookUrl` (or `peopleIndexPortalOnboardingTestUrl` when `{ dryRun: true }` is passed).
    - `pendingPortalOnboardingSent` (`'1'` or `'0'`) is stored in `sessionStorage`; if the initial webhook call failed or timed out (`'0'`), [`Otp.verifyOtp`](../src/app/students/auth/components/otp/otp.ts) automatically retries [`submitPortalOnboardingEnquiry`](../src/app/shared/services/cse.service.ts) once when OTP verification succeeds.
    - Note: If `POST /api/v1/auth/sign-up` fails (for example, the phone number is already registered on MBBS.net), the onboarding webhook intentionally does not fire. Additionally, if a phone number already exists in the PeopleIndex branch (`Chennai`), PeopleIndex may deduplicate/attach to the existing CRM lead rather than creating a duplicate `New` card.
+
+### Dry-Run Verification Command
+
+Run the built-in verification script against PeopleIndex's `/test` endpoints (zero production CRM side effects):
+
+```bash
+npm run verify:webhooks
+```
 
 ### JSON Payload Schema
 
