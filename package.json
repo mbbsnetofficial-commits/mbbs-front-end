@@ -11,7 +11,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "verify:webhooks": "node scripts/verify-peopleindex-webhook.mjs"
+    "verify:webhooks": "node scripts/verify-peopleindex-webhook.mjs",
+    "sync:dev": "node scripts/sync-dev-env.mjs"
   },
   "private": true,
   "packageManager": "npm@11.13.0",
