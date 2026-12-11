@@ -140,4 +140,6 @@ npm run verify:webhooks
 | `StudyDestinationComponent` / `StudyInUk` (Modal) | `study-in-<slug>-modal` | `Destination Consultation Modal` | `MBBS.net Destination Enquiry` |
 | `DestinationsShowcase` | `destination-<id>` / `destinations-showcase` | `Request Callback Modal` | `MBBS.net Callback Enquiry` |
 | `AgencyLandingComponent` | `agency-partnership-inquiry` | `Agency Partnership Inquiry Form` | `<contact_name> (<agency_name>)` + `email` |
-| `Register` (Portal Onboarding) | `portal-onboarding-create-account` | `Portal Onboarding - Create Account` | Student `fullName` (dedicated Portal Onboarding intake key) |
+| `ConsultantWidget` (Let's Speak) | `floating-consultant-widget` | `Speak with a Consultant Widget` | `MBBS.net Consultant Widget Callback` |
+| `ConsultantWidget` (WhatsApp) | `floating-consultant-whatsapp` | `Speak with a Consultant Widget (WhatsApp)` | `MBBS.net Consultant Widget WhatsApp` |
+| `Register` / `Otp` (Portal Onboarding) | `portal-onboarding-create-account` | `Portal Onboarding - Create Account` | Student `fullName` (dedicated Portal Onboarding intake key) |

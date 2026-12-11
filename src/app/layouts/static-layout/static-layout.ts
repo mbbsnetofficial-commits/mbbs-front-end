@@ -2,12 +2,13 @@ import { Component, HostListener, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Icon } from '../../shared/ui/icon/icon';
+import { ConsultantWidget } from '../../shared/components/consultant-widget/consultant-widget';
 import { MBBS_DESTINATION_COUNTRIES, getCountrySlug } from '../../shared/constants/destinations.constant';
 
 @Component({
   selector: 'app-static-layout',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive, RouterOutlet, Icon],
+  imports: [CommonModule, RouterLink, RouterLinkActive, RouterOutlet, Icon, ConsultantWidget],
   templateUrl: './static-layout.html',
   styleUrl: './static-layout.scss',
 })

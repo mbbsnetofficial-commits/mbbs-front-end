@@ -35,6 +35,7 @@ import { HowWeWork } from './components/how-we-work/how-we-work';
 import { StudyAbroadAdvisors } from './components/study-abroad-advisors/study-abroad-advisors';
 import { ContactLocationMap } from './components/contact-location-map/contact-location-map';
 import { StudentsInterestedPerks } from './components/students-interested-perks/students-interested-perks';
+import { ConsultantWidget } from '../../../shared/components/consultant-widget/consultant-widget';
 
 export interface MegaMenuLink {
   label: string;
@@ -74,6 +75,7 @@ export interface MegaMenuSection {
     StudyAbroadAdvisors,
     ContactLocationMap,
     StudentsInterestedPerks,
+    ConsultantWidget,
   ],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
