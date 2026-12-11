@@ -48,7 +48,7 @@ describe('ConsultantWidget', () => {
     expect(privacyLink.attributes['routerLink']).toBe('/privacy-policy');
   });
 
-  it('should minimize to launcher on close and reopen when launcher is clicked', () => {
+  it('should dismiss widget completely without showing a launcher pill when X is clicked', () => {
     const closeBtn = fixture.debugElement.query(By.css('.consultant-close-btn'));
     closeBtn.nativeElement.click();
     fixture.detectChanges();
@@ -56,14 +56,7 @@ describe('ConsultantWidget', () => {
     expect(component.isOpen()).toBe(false);
     expect(sessionStorage.getItem('mbbs_consultant_widget_dismissed')).toBe('1');
     expect(fixture.debugElement.query(By.css('.consultant-widget'))).toBeNull();
-
-    const launcher = fixture.debugElement.query(By.css('.consultant-launcher'));
-    expect(launcher).toBeTruthy();
-    launcher.nativeElement.click();
-    fixture.detectChanges();
-
-    expect(component.isOpen()).toBe(true);
-    expect(sessionStorage.getItem('mbbs_consultant_widget_dismissed')).toBeNull();
+    expect(fixture.debugElement.query(By.css('.consultant-launcher'))).toBeNull();
   });
 
   it('should validate mobile number before submitting Let\'s Speak', () => {
