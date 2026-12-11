@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
@@ -6,6 +8,8 @@ import { vi } from 'vitest';
 
 import { ConsultantWidget } from './consultant-widget';
 import { CseService } from '../../services/cse.service';
+import { environment } from '../../../../environments/environment';
+import { hmacSha256Hex } from '../../utils/hmac.utils';
 
 describe('ConsultantWidget', () => {
   let component: ConsultantWidget;
@@ -105,5 +109,89 @@ describe('ConsultantWidget', () => {
       'floating-consultant-whatsapp',
       'Speak with a Consultant Widget - WhatsApp Connect'
     );
+  });
+});
+
+describe('ConsultantWidget -> PeopleIndex Website Enquiry Webhook Integration', () => {
+  let component: ConsultantWidget;
+  let fixture: ComponentFixture<ConsultantWidget>;
+  let httpMock: HttpTestingController;
+  let fetchSpy: ReturnType<typeof vi.fn>;
+
+  beforeEach(async () => {
+    sessionStorage.clear();
+    fetchSpy = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 201,
+      text: async () =>
+        JSON.stringify({
+          ok: true,
+          lead_id: 'PI-L-widget-1',
+          result: 'created',
+          branch: 'Chennai',
+          source: 'Website Enquiry',
+          status: 'New',
+        }),
+    });
+    vi.stubGlobal('fetch', fetchSpy);
+
+    await TestBed.configureTestingModule({
+      imports: [ConsultantWidget],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(ConsultantWidget);
+    component = fixture.componentInstance;
+    httpMock = TestBed.inject(HttpTestingController);
+    fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    httpMock.verify();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    sessionStorage.clear();
+  });
+
+  it("should dispatch signed PeopleIndex website-enquiries webhook when Let's Speak is submitted", async () => {
+    component.countryCode.set('+91');
+    component.onMobileInput('9876543210');
+    component.onLetsSpeak();
+
+    const primaryReq = httpMock.expectOne(`${(environment as any).cseApiBaseUrl}/cse/expert-leads`);
+    expect(primaryReq.request.method).toBe('POST');
+    expect(primaryReq.request.body).toEqual({
+      phone: '9876543210',
+      country_code: '+91',
+      source: 'floating-consultant-widget',
+      notes: "Speak with a Consultant Widget - Let's Speak",
+    });
+    primaryReq.flush({ status: 'success', message: 'Lead saved' });
+
+    await vi.waitFor(() => {
+      expect(fetchSpy).toHaveBeenCalledTimes(1);
+    });
+
+    const [webhookUrl, options] = fetchSpy.mock.calls[0];
+    expect(webhookUrl).toBe((environment as any).peopleIndexWebhookUrl);
+    expect(options.method).toBe('POST');
+    expect(options.credentials).toBe('omit');
+    expect(options.headers['X-Intake-Key']).toBe((environment as any).peopleIndexIntakeKey);
+
+    const expectedSig = hmacSha256Hex(
+      (environment as any).peopleIndexSigningSecret,
+      `${options.body}\n${options.headers['X-Intake-Timestamp']}`
+    );
+    expect(options.headers['X-Intake-Signature']).toBe(expectedSig);
+
+    const body = JSON.parse(options.body);
+    expect(body.external_id).toMatch(/^mbbs-floating-consultant-widget-\d+-[a-z0-9]+$/);
+    expect(body.name).toBe('MBBS.net Consultant Widget Callback');
+    expect(body.phone).toEqual({ country_code: '91', number: '9876543210' });
+    expect(body.comments).toContain('Form: Speak with a Consultant Widget');
+
+    await vi.waitFor(() => {
+      expect(component.isSubmitted()).toBe(true);
+    });
   });
 });
