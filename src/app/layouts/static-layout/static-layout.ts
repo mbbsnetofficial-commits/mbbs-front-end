@@ -1,18 +1,21 @@
-import { Component, HostListener, signal } from '@angular/core';
+import { Component, HostListener, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Icon } from '../../shared/ui/icon/icon';
 import { ConsultantWidget } from '../../shared/components/consultant-widget/consultant-widget';
+import { HelpCallbackOverlay } from '../../shared/components/help-callback-overlay/help-callback-overlay';
+import { HelpCallbackOverlayService } from '../../shared/services/help-callback-overlay.service';
 import { MBBS_DESTINATION_COUNTRIES, getCountrySlug } from '../../shared/constants/destinations.constant';
 
 @Component({
   selector: 'app-static-layout',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive, RouterOutlet, Icon, ConsultantWidget],
+  imports: [CommonModule, RouterLink, RouterLinkActive, RouterOutlet, Icon, ConsultantWidget, HelpCallbackOverlay],
   templateUrl: './static-layout.html',
   styleUrl: './static-layout.scss',
 })
 export class StaticLayout {
+  private readonly helpOverlayService = inject(HelpCallbackOverlayService);
   public readonly isScrolled = signal<boolean>(false);
   public readonly mobileNavOpen = signal<boolean>(false);
   public readonly activeMegaMenu = signal<'destinations' | 'neet' | null>(null);
@@ -86,5 +89,12 @@ export class StaticLayout {
   public closeMobileNav(): void {
     this.mobileNavOpen.set(false);
     this.closeMegaMenu();
+  }
+
+  public openHelpCallbackOverlay(event?: Event): void {
+    if (event) {
+      event.preventDefault();
+    }
+    this.helpOverlayService.open();
   }
 }

@@ -1,0 +1,92 @@
+@if (overlayService.isOpen()) {
+  <div
+    class="help-cta-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="help-cta-heading"
+  >
+    <button
+      type="button"
+      class="help-cta-close"
+      (click)="close()"
+      aria-label="Close callback dialog"
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+
+    <div class="help-cta-center">
+      <h2 id="help-cta-heading" class="help-cta-heading">Do you want us to help you?</h2>
+
+      <div class="help-cta-perks">
+        <p>No processing fee | Application fee waiver</p>
+        <p>€4000 Scholarship on admit | SOP &amp; LOR preparation</p>
+        <p>Education Loan | Visa Assistance</p>
+      </div>
+
+      @if (!isSubmitted()) {
+        <form class="help-cta-form" (submit)="onSubmit($event)" novalidate>
+          <div class="help-cta-phone-pill" [class.has-error]="!!errorMessage()">
+            <span class="help-cta-prefix">+91</span>
+            <span class="help-cta-divider" aria-hidden="true"></span>
+            <input
+              type="tel"
+              class="help-cta-input"
+              name="mobileNumber"
+              placeholder="Mobile Number"
+              aria-label="Mobile Number"
+              maxlength="10"
+              inputmode="numeric"
+              autocomplete="tel-national"
+              [ngModel]="mobileNumber()"
+              (ngModelChange)="onMobileInput($event)"
+            />
+          </div>
+
+          @if (errorMessage()) {
+            <p class="help-cta-error" role="alert">{{ errorMessage() }}</p>
+          }
+
+          <button
+            type="submit"
+            class="help-cta-submit"
+            [disabled]="isSubmitting()"
+          >
+            {{ isSubmitting() ? 'Requesting Callback...' : 'Request Callback' }}
+          </button>
+
+          <p class="help-cta-legal">
+            I agree to MBBS.NET <a routerLink="/terms-and-conditions" (click)="close()">terms</a> and
+            <a routerLink="/privacy-policy" (click)="close()">privacy policy</a>
+          </p>
+        </form>
+      } @else {
+        <div class="help-cta-success" role="status">
+          <div class="help-cta-success-badge" aria-hidden="true">✓</div>
+          <h3 class="help-cta-success-title">Callback Requested!</h3>
+          <p class="help-cta-success-copy">
+            One of our 250+ online medical admissions experts will call you on
+            <strong>+91 {{ submittedNumber() }}</strong> shortly.
+          </p>
+          <button type="button" class="help-cta-done-btn" (click)="resetAndClose()">
+            Back to MBBS.NET
+          </button>
+        </div>
+      }
+    </div>
+
+    <div class="help-cta-experts">
+      <div class="experts-count-label">
+        <span class="experts-num">250+</span>
+        <span class="experts-sub">EXPERTS ONLINE</span>
+      </div>
+      <img
+        src="/images/medical-mentors-team.png"
+        alt="MBBS.NET Medical Admissions Experts Team"
+        class="experts-team-img"
+      />
+    </div>
+  </div>
+}

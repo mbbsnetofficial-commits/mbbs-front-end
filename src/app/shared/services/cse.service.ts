@@ -222,6 +222,12 @@ export class CseService {
         defaultDetails: 'B2B Agency Onboarding Application',
       },
       {
+        matches: (s) => s === 'fullscreen-help-callback-cta',
+        formLabel: 'Do You Want Us To Help You CTA',
+        leadName: 'MBBS.net Fullscreen Callback CTA',
+        defaultDetails: 'No processing fee | Application fee waiver | Scholarship & Visa Assistance',
+      },
+      {
         matches: (s) => s === 'floating-consultant-whatsapp',
         formLabel: 'Speak with a Consultant Widget (WhatsApp)',
         leadName: 'MBBS.net Consultant Widget WhatsApp',

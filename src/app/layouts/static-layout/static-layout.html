@@ -94,7 +94,7 @@
       <!-- Top CTA Block -->
       <div class="footer-cta-block">
         <h2 class="footer-cta-heading">READY TO START YOUR MEDICAL JOURNEY?</h2>
-        <a routerLink="/" fragment="contact" class="footer-pill-cta">
+        <a href="javascript:void(0)" class="footer-pill-cta" (click)="openHelpCallbackOverlay($event)" role="button">
           START A CONVERSATION.
         </a>
       </div>
@@ -218,4 +218,5 @@
   </footer>
 
   <app-consultant-widget />
+  <app-help-callback-overlay />
 </div>
