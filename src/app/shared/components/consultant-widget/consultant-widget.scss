@@ -347,53 +347,6 @@
   }
 }
 
-.consultant-launcher {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 80;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 14px 7px 8px;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 999px;
-  background: #092b2a;
-  color: #ffffff;
-  box-shadow: 0 14px 36px rgba(9, 43, 42, 0.28);
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    background: #0d3a38;
-    box-shadow: 0 18px 42px rgba(9, 43, 42, 0.34);
-  }
-}
-
-.launcher-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #22c55e;
-  margin-left: 2px;
-}
-
-.launcher-avatar {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center 15%;
-  border: 1.5px solid #e2fe54;
-}
-
-.launcher-label {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
 @media (max-width: 520px) {
   .consultant-widget {
     right: 12px;
@@ -404,10 +357,5 @@
 
   .consultant-photo-card {
     height: 128px;
-  }
-
-  .consultant-launcher {
-    right: 14px;
-    bottom: 14px;
   }
 }
