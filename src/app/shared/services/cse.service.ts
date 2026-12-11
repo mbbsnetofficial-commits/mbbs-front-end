@@ -222,6 +222,18 @@ export class CseService {
         defaultDetails: 'B2B Agency Onboarding Application',
       },
       {
+        matches: (s) => s === 'floating-consultant-whatsapp',
+        formLabel: 'Speak with a Consultant Widget (WhatsApp)',
+        leadName: 'MBBS.net Consultant Widget WhatsApp',
+        defaultDetails: 'Speak with a Consultant - WhatsApp Connect',
+      },
+      {
+        matches: (s) => s === 'floating-consultant-widget',
+        formLabel: 'Speak with a Consultant Widget',
+        leadName: 'MBBS.net Consultant Widget Callback',
+        defaultDetails: "Speak with a Consultant - Let's Speak",
+      },
+      {
         matches: (s) => s === 'portal-onboarding-create-account',
         formLabel: 'Portal Onboarding - Create Account',
         leadName: 'MBBS.net Portal Onboarding',

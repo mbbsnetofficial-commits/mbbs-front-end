@@ -231,6 +231,26 @@ describe('CseService & PeopleIndex Webhook Integration', () => {
     );
     expect(prepPlan.name).toBe('MBBS.net Test Prep Plan');
     expect(prepPlan.comments).toContain('Form: Test Prep Study Plan Callback');
+
+    const consultantWidget = service.buildPeopleIndexEnquiryPayload(
+      '9876543210',
+      '+91',
+      'floating-consultant-widget',
+      "Speak with a Consultant Widget - Let's Speak"
+    );
+    expect(consultantWidget.name).toBe('MBBS.net Consultant Widget Callback');
+    expect(consultantWidget.comments).toContain('Form: Speak with a Consultant Widget');
+
+    const consultantWhatsApp = service.buildPeopleIndexEnquiryPayload(
+      '9876543210',
+      '+44',
+      'floating-consultant-whatsapp',
+      'Speak with a Consultant Widget - WhatsApp Connect'
+    );
+    expect(consultantWhatsApp.name).toBe('MBBS.net Consultant Widget WhatsApp');
+    expect(consultantWhatsApp.comments).toContain(
+      'Form: Speak with a Consultant Widget (WhatsApp)'
+    );
   });
 
   it('should include email and contact name in both PeopleIndex webhook and primary API when provided', async () => {
