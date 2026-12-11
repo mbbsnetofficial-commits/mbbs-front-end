@@ -12,7 +12,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 54px 20px 0;
+  padding: clamp(36px, 6vh, 64px) 20px 0;
   overflow-y: auto;
   font-family: var(--font-sans, 'Satoshi', 'Inter', system-ui, sans-serif);
   animation: helpCtaFadeIn 0.22s ease-out;
@@ -53,8 +53,8 @@
   width: 100%;
   max-width: 640px;
   text-align: center;
-  margin: auto 0;
-  padding-bottom: 18px;
+  margin-top: clamp(8px, 3vh, 32px);
+  padding-bottom: 16px;
 }
 
 .help-cta-heading {
@@ -243,8 +243,8 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: 720px;
-  margin-top: 10px;
+  max-width: 780px;
+  margin-top: auto;
 }
 
 .experts-count-label {
@@ -268,8 +268,8 @@
 }
 
 .experts-team-img {
-  width: min(620px, 95vw);
-  max-height: clamp(170px, 31vh, 270px);
+  width: min(720px, 95vw);
+  max-height: clamp(200px, 36vh, 330px);
   object-fit: contain;
   object-position: bottom center;
   display: block;

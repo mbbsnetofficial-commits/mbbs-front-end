@@ -11,6 +11,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { CseService } from '../../services/cse.service';
+import { HelpCallbackOverlayService } from '../../services/help-callback-overlay.service';
 
 export interface CountryDialOption {
   readonly code: string;
@@ -32,6 +33,7 @@ const OFFICIAL_WHATSAPP_NUMBER = '917810028959';
 export class ConsultantWidget {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly cseService = inject(CseService, { optional: true });
+  private readonly helpOverlayService = inject(HelpCallbackOverlayService, { optional: true });
 
   readonly countryOptions: readonly CountryDialOption[] = [
     { code: '+91', flag: '🇮🇳', label: 'India (+91)' },
@@ -184,6 +186,7 @@ export class ConsultantWidget {
     this.submittedNumber.set(digits);
     this.isSubmitted.set(true);
     this.mobileNumber.set('');
+    this.helpOverlayService?.markSeen();
   }
 
   @HostListener('document:keydown.escape')

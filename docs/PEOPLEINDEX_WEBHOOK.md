@@ -41,6 +41,24 @@ Configured in [`src/environments/environment.ts`](../src/environments/environmen
    - `peopleIndexPortalOnboardingIntakeKey`: Portal Onboarding intake key (`X-Intake-Key`)
    - `peopleIndexPortalOnboardingSigningSecret`: Portal Onboarding HMAC-SHA256 signing secret (`X-Intake-Signature`)
 
+### Pop-Up & CTA Engagement Process Overview
+
+```mermaid
+flowchart TD
+  V[Visitor Lands on MBBS.NET] --> CW[Floating ConsultantWidget Opens Bottom-Right]
+  CW -->|Click X or Esc| CWD[Hidden Completely - No Launcher Pill<br/>sessionStorage: mbbs_consultant_widget_dismissed=1]
+  CW -->|Enter Phone + Let's Speak| CS[CseService.submitExpertLead<br/>source=floating-consultant-widget]
+  CW -->|Click WhatsApp| WA[Opens wa.me/917810028959<br/>Logs floating-consultant-whatsapp if valid phone]
+
+  V -->|Click Hero Request Callback / Footer CTA| HO[Full-Screen Green HelpCallbackOverlay Opens]
+  V -->|20s Idle or Desktop Exit-Intent once per session| HO
+  CS --> SUP[Suppresses Auto Full-Screen Pop-Up for Session]
+  HO -->|Click X or Esc| HOD[Closes & Marks Seen<br/>sessionStorage: mbbs_help_overlay_seen=1]
+  HO -->|Enter 10-digit Mobile + Request Callback| HS[CseService.submitExpertLead<br/>source=fullscreen-help-callback-cta]
+
+  CS & HS --> DUAL[Parallel Dispatch: MBBS.net /cse/expert-leads + Signed PeopleIndex /website-enquiries]
+```
+
 ### Full-Screen Help CTA Overlay (`Do you want us to help you?`)
 
 1. **Triggers:**
