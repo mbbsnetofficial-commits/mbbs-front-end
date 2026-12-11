@@ -98,6 +98,33 @@ describe('HelpCallbackOverlay', () => {
     expect(component.isSubmitted()).toBe(true);
     expect(fixture.debugElement.query(By.css('.help-cta-success'))).toBeTruthy();
   });
+
+  it('should auto-open once after 20s if unseen and never re-open after dismissal', () => {
+    vi.useFakeTimers();
+    try {
+      overlayService.disarmAutoTriggers();
+      sessionStorage.clear();
+      overlayService.isOpen.set(false);
+      overlayService.armAutoTriggers();
+
+      vi.advanceTimersByTime(19999);
+      expect(overlayService.isOpen()).toBe(false);
+
+      vi.advanceTimersByTime(1);
+      expect(overlayService.isOpen()).toBe(true);
+
+      overlayService.close();
+      expect(overlayService.isOpen()).toBe(false);
+      expect(overlayService.hasBeenSeen()).toBe(true);
+
+      // Re-arming in the same session should not reopen
+      overlayService.armAutoTriggers();
+      vi.advanceTimersByTime(30000);
+      expect(overlayService.isOpen()).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
 
 describe('HelpCallbackOverlay -> PeopleIndex Website Enquiry Webhook Integration', () => {
