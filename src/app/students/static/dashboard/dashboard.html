@@ -219,6 +219,9 @@
             <span>Explore Universities</span>
             <app-icon name="arrow-right" [size]="15" />
           </a>
+          <button type="button" class="hero-btn-secondary hero-btn-callback" (click)="openHelpCallbackOverlay($event)">
+            <span>Request Callback</span>
+          </button>
           <a class="hero-btn-secondary" routerLink="/auth/register">
             <span>Start Free Preparation</span>
           </a>
@@ -442,4 +445,5 @@
   </footer>
 
   <app-consultant-widget />
+  <app-help-callback-overlay />
 </main>

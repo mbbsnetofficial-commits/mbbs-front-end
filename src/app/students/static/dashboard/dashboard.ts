@@ -36,6 +36,8 @@ import { StudyAbroadAdvisors } from './components/study-abroad-advisors/study-ab
 import { ContactLocationMap } from './components/contact-location-map/contact-location-map';
 import { StudentsInterestedPerks } from './components/students-interested-perks/students-interested-perks';
 import { ConsultantWidget } from '../../../shared/components/consultant-widget/consultant-widget';
+import { HelpCallbackOverlay } from '../../../shared/components/help-callback-overlay/help-callback-overlay';
+import { HelpCallbackOverlayService } from '../../../shared/services/help-callback-overlay.service';
 
 export interface MegaMenuLink {
   label: string;
@@ -76,6 +78,7 @@ export interface MegaMenuSection {
     ContactLocationMap,
     StudentsInterestedPerks,
     ConsultantWidget,
+    HelpCallbackOverlay,
   ],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
@@ -90,6 +93,7 @@ export class Dashboard implements OnDestroy {
 
   protected readonly heroVideo = viewChild<ElementRef<HTMLVideoElement>>('heroVideo');
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly helpOverlayService = inject(HelpCallbackOverlayService);
   private readonly cseService = inject(CseService);
   private readonly route = inject(ActivatedRoute, { optional: true });
   private videoInitialized = false;
@@ -379,5 +383,12 @@ export class Dashboard implements OnDestroy {
       event.preventDefault();
     }
     this.destinationsShowcase()?.openExpertModal();
+  }
+
+  public openHelpCallbackOverlay(event?: Event): void {
+    if (event) {
+      event.preventDefault();
+    }
+    this.helpOverlayService.open();
   }
 }

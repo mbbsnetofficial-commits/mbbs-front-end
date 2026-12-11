@@ -41,6 +41,15 @@ Configured in [`src/environments/environment.ts`](../src/environments/environmen
    - `peopleIndexPortalOnboardingIntakeKey`: Portal Onboarding intake key (`X-Intake-Key`)
    - `peopleIndexPortalOnboardingSigningSecret`: Portal Onboarding HMAC-SHA256 signing secret (`X-Intake-Signature`)
 
+### Full-Screen Help CTA Overlay (`Do you want us to help you?`)
+
+1. **Triggers:**
+   - **Hero CTA (`Request Callback`)** on the landing page ([`Dashboard`](../src/app/students/static/dashboard/dashboard.ts)) or **`START A CONVERSATION.`** in [`StaticLayout`](../src/app/layouts/static-layout/static-layout.ts) footer.
+   - **Automatic once-per-session engagement:** [`HelpCallbackOverlayService`](../src/app/shared/services/help-callback-overlay.service.ts) opens once on desktop exit-intent (`mouseleave` near top edge after 3s) or after 20s idle if not already dismissed (`mbbs_help_overlay_seen` in `sessionStorage`).
+2. **Webhook Dispatch:**
+   - Submitting **Request Callback** calls `CseService.submitExpertLead(digits, '+91', 'fullscreen-help-callback-cta', notes)`.
+   - Dispatches in parallel to `POST /cse/expert-leads` and the signed PeopleIndex Website Enquiry webhook (`Form: Do You Want Us To Help You CTA`), then shows confirmation with 250+ online experts messaging.
+
 ### Floating Consultant Widget Flow (`Speak with a Consultant`)
 
 ```mermaid
@@ -172,4 +181,5 @@ npm run verify:webhooks
 | `AgencyLandingComponent` | `agency-partnership-inquiry` | `Agency Partnership Inquiry Form` | `<contact_name> (<agency_name>)` + `email` |
 | `ConsultantWidget` (Let's Speak) | `floating-consultant-widget` | `Speak with a Consultant Widget` | `MBBS.net Consultant Widget Callback` |
 | `ConsultantWidget` (WhatsApp) | `floating-consultant-whatsapp` | `Speak with a Consultant Widget (WhatsApp)` | `MBBS.net Consultant Widget WhatsApp` |
+| `HelpCallbackOverlay` (`Do you want us to help you?`) | `fullscreen-help-callback-cta` | `Do You Want Us To Help You CTA` | `MBBS.net Fullscreen Callback CTA` |
 | `Register` / `Otp` (Portal Onboarding) | `portal-onboarding-create-account` | `Portal Onboarding - Create Account` | Student `fullName` (dedicated Portal Onboarding intake key) |

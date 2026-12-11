@@ -251,6 +251,15 @@ describe('CseService & PeopleIndex Webhook Integration', () => {
     expect(consultantWhatsApp.comments).toContain(
       'Form: Speak with a Consultant Widget (WhatsApp)'
     );
+
+    const helpCta = service.buildPeopleIndexEnquiryPayload(
+      '9876543210',
+      '+91',
+      'fullscreen-help-callback-cta',
+      'Do you want us to help you? - Fullscreen Callback CTA'
+    );
+    expect(helpCta.name).toBe('MBBS.net Fullscreen Callback CTA');
+    expect(helpCta.comments).toContain('Form: Do You Want Us To Help You CTA');
   });
 
   it('should include email and contact name in both PeopleIndex webhook and primary API when provided', async () => {
