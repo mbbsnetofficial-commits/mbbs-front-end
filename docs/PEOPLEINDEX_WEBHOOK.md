@@ -41,6 +41,36 @@ Configured in [`src/environments/environment.ts`](../src/environments/environmen
    - `peopleIndexPortalOnboardingIntakeKey`: Portal Onboarding intake key (`X-Intake-Key`)
    - `peopleIndexPortalOnboardingSigningSecret`: Portal Onboarding HMAC-SHA256 signing secret (`X-Intake-Signature`)
 
+### Floating Consultant Widget Flow (`Speak with a Consultant`)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as Visitor (Any Landing / Static Page)
+  participant W as ConsultantWidget
+  participant C as CseService.submitExpertLead
+  participant B as MBBS.net API (/cse/expert-leads)
+  participant P as PeopleIndex CRM (/website-enquiries)
+  participant WA as WhatsApp (wa.me/917810028959)
+
+  alt Clicks "Let's Speak ->"
+    U->>W: Enter Country Code + Mobile Number
+    W->>C: submitExpertLead(digits, code, "floating-consultant-widget")
+    par Parallel Resilient Dispatch
+      C->>B: POST /cse/expert-leads (8s timeout)
+    and
+      C->>P: POST signed JSON (Website Enquiry X-Intake-Key + HMAC-SHA256)
+    end
+    W-->>U: Inline "Callback Requested!" confirmation
+  else Clicks "WhatsApp"
+    opt Valid mobile number entered
+      W->>C: submitExpertLead(digits, code, "floating-consultant-whatsapp")
+      C->>P: POST signed JSON (keepalive: true)
+    end
+    W->>WA: Open WhatsApp chat with pre-filled details
+  end
+```
+
 ### Portal Onboarding (Create Account) Flow
 
 ```mermaid

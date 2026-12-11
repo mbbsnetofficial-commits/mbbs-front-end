@@ -460,6 +460,7 @@ export class CseService {
         });
 
     const primary$ = primaryRequest$.pipe(
+      timeout(8000),
       map((data) => ({ ok: true as const, data })),
       catchError((error) => of({ ok: false as const, error }))
     );
